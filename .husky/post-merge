@@ -1,1 +1,2 @@
+echo "Installing dependencies"
 npm i
