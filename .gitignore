@@ -38,3 +38,5 @@ next-env.d.ts
 
 # Various
 .eslintcache
+.husky/_
+/.idea/
