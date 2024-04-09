@@ -1,2 +1,2 @@
 echo "Installing dependencies"
-npm i
+nvm use && npm i
