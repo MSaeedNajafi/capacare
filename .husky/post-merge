@@ -1,2 +1,6 @@
-echo "Installing dependencies"
-nvm use && npm i
+echo Setting node version according to .nvmrc
+echo Previous node version: `node -v`
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && [ -f .nvmrc ] && nvm use
+echo New node version: `node -v`
+echo Installing dependencies with node version: `node -v`
+npm i
