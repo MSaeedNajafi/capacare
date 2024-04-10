@@ -18,7 +18,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/app/*"],
+      "@components/*": ["./src/app/ui/components/*"]
     },
     "target": "ES2017"
   },
