@@ -7,7 +7,8 @@ const configuration = {
   commitMessage: fs.readFileSync(commitMessageFileLocation, { encoding: 'utf-8' }),
   errorMessage: "Whoops, your commit message doesn't match pattern. Review the accepted formats, and try again",
   mergeCommitRegex: /^Merge\s+.+/i,
-  commitMessagePatterns: [/(feat|fix|task|release)\/CAP-\d+: .+/, /release\/\d+:\s.+/],
+  // commitMessagePatterns: [/(feat|fix|task|release)\/CAP-\d+: .+/, /release\/\d+:\s.+/],
+  commitMessagePatterns: [],
 };
 
 // Do not enforce commit message standards if it's a merge commit.

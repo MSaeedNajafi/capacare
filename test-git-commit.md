@@ -1,1 +1,0 @@
-vasili tries to commit something.
