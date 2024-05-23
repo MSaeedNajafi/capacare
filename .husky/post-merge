@@ -1,8 +1,0 @@
-echo Setting node version according to .nvmrc
-echo Previous node version: `node -v`
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && [ -f .nvmrc ] && nvm use
-echo New node version: `node -v`
-echo Installing dependencies with node version: `node -v`
-echo Note: The node version has only been set for the installation of dependencies.
-echo You must still use 'nvm use' before running the development server.
-npm i
