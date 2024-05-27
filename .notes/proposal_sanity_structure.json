@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Content",
+    "children": [
+      {
+        "title": "Pages",
+        "items": {
+          "title": "Page",
+          "fields": [
+            { "type": "slug", "label": "unique URL-name (slug)" },
+            { "type": "string", "label": "Title" },
+            {
+              "type": "reference",
+              "to": [
+                { "type": "paragraph" },
+                { "type": "testimonials" },
+                { "type": "hero-section" },
+                { "type": "blog-posts" },
+                { "type": "sponsorlogos" },
+                { "type": "anual-reports" },
+                { "type": "contact-form" }
+              ],
+              "label": "Sections (components)"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Components",
+        "items": {
+          "title": "Component",
+          "description": "Components are parts that used in page sections. Much like widgets in WordPress",
+          "fields": [
+            { "type": "string", "label": "Label (unique name)", "required": true },
+            {
+              "type": "array",
+              "label": "Type",
+              "list": [
+                { "id": "paragraph" },
+                { "id": "testimonials" },
+                { "id": "hero-section" },
+                { "id": "blog-posts" },
+                { "id": "sponsorlogos" },
+                { "id": "anual-reports" },
+                { "id": "contact-form" }
+              ]
+            },
+            { "type": "string", "label": "Title" },
+            { "type": "text", "label": "Description" },
+            { "type": "text", "label": "Content" },
+            { "type": "media", "label": "Media" },
+            { "type": "url", "label": "Link to" },
+            {}
+          ]
+        }
+      },
+      {
+        "title": "Navigation"
+      }
+    ]
+  },
+  {
+    "title": "Settings"
+  }
+]
