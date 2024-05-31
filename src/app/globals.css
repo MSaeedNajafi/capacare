@@ -2,32 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Khula';
+  src: url('./ui/fonts/Khula-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal; /* Assuming the regular font style */
+}
+
+@font-face {
+  font-family: 'Khula';
+  src: url('./ui/fonts/Khula-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal; /* Assuming the regular font style */
+}
+
+@font-face {
+  font-family: 'Khula';
+  src: url('./ui/fonts/Khula-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal; /* Assuming the regular font style */
+}
+
+@font-face {
+  font-family: 'Khula';
+  src: url('./ui/fonts/Khula-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal; /* Assuming the regular font style */
+}
+
+@font-face {
+  font-family: 'Khula';
+  src: url('./ui/fonts/Khula-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal; /* Assuming the regular font style */
+}
+
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --text-color__default: 0, 0, 0;
+  --background-color__body: #e6e6e6;
+  --background-color__main: #f4f4f4;
+  --background-color__header: #fff;
+  --box-width: 1009px;
+  --header-height: 140px;
+  --footer-height: 90px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
   }
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(---text-color__default);
+  background: var(--background-color__body);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+* {
+  font-family: 'Khula', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: auto;
+}
+body {
+  @apply flex justify-center align-middle;
+}
+
+.box {
+  @apply flex min-h-full flex-col drop-shadow-lg;
+  max-width: var(--box-width);
+  margin: 0;
+}
+
+main {
+  @apply flex-auto p-basic-padding;
+  background-color: var(--background-color__main);
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { inter } from './ui/fonts/fonts';
+
+import Header from './ui/components/sections/header';
+import Footer from './ui/components/sections/footer';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -13,12 +15,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <header>header..</header>
-        <main className="flex min-h-screen flex-col items-center justify-between p-24">{children}</main>
-        <footer>footer...</footer>
-      </body>
-    </html>
+    // <html lang="en">
+    //   <body className={inter.className}>
+    //     <header>header..</header>
+    //     <main className="flex min-h-screen flex-col items-center justify-between p-24">{children}</main>
+    //     <footer>footer...</footer>
+    //   </body>
+    // </html>
+
+    <body>
+      <div className="box">
+        <Header />
+        <main>{children || 'loading page content...(or something)'}</main>
+        <Footer />
+      </div>
+    </body>
   );
 }
