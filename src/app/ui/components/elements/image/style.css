@@ -1,0 +1,12 @@
+img {
+  @apply inline-block rounded-md;
+}
+img.full {
+  @apply w-full;
+}
+img.right {
+  @apply float-right ml-4; /* Right float with some left margin */
+}
+img.left {
+  @apply float-left mr-4; /* Left float with some right margin */
+}
