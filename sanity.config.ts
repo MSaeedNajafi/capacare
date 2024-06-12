@@ -3,14 +3,14 @@
  */
 
 import { visionTool } from '@sanity/vision';
-import { defineConfig } from 'sanity';
+import { defineConfig, Preview } from 'sanity';
 import { structureTool } from 'sanity/structure';
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { apiVersion, dataset, projectId } from './sanity/env';
 import { schema } from './sanity/schema';
-import { deskStructure } from './sanity/structure/desk-structure';
 import { media } from 'sanity-plugin-media';
+import { structure } from '@/sanity/structure/structure';
 
 export default defineConfig({
   basePath: '/cms',
@@ -20,7 +20,8 @@ export default defineConfig({
   schema,
   plugins: [
     structureTool({
-      structure: deskStructure,
+      title: 'Content',
+      structure,
     }),
     // Vision is a tool that lets you query your content with GROQ in the studio
     // https://www.sanity.io/docs/the-vision-plugin
