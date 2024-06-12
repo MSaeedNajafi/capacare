@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TODO: Consider changing to SCSS. */
+
+:root {
+  --text-color__default: 0, 0, 0;
+  --background-color__body: #e6e6e6;
+  --background-color__main: #f4f4f4;
+  --background-color__header: #fff;
+  --box-width: 1009px;
+  --header-height: 140px;
+  --footer-height: 90px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  }
+}
+
+body {
+  color: var(---text-color__default);
+  background: var(--background-color__body);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: auto;
+}
+body {
+  @apply flex justify-center align-middle;
+}
+
+/* TODO: We can use a tailwind class instead of this. Checkout: https://tailwindcss.com/docs/container */
+.box {
+  @apply flex min-h-full flex-col drop-shadow-lg;
+  max-width: var(--box-width);
+  margin: 0;
+}
+
+main {
+  @apply flex-auto p-basic-padding;
+  background-color: var(--background-color__main);
+}
