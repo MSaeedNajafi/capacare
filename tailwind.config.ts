@@ -1,8 +1,17 @@
 import type { Config } from 'tailwindcss';
+// tailwind.config.js
+const { nextui } = require('@nextui-org/react');
 
+// import { theme } from './src/app/ui/theme.js';
+
+/** @type {import('tailwindcss').Config} */
 const config: Config = {
-  content: ['./src/pages/**/*.{js,ts,jsx,tsx,mdx}', './src/components/**/*.{js,ts,jsx,tsx,mdx}', './src/app/**/*.{js,ts,jsx,tsx,mdx}'],
-  // Anything placed directly under theme will overwrite/replace the default.
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}',
+  ],
   theme: {
     fontFamily: {
       khula: ['var(--font-khula)'],
@@ -19,7 +28,7 @@ const config: Config = {
       // TODO: Move colors up to theme object. We need to add all our theme colors in the colors object.
       colors: {
         logoColorRed: '#e72429',
-        logoColorGreen: '#8ec343',
+        logoColorGreen: '#e72429',
         bgColorBlack: '#2a373c',
       },
       spacing: {
@@ -34,6 +43,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  darkMode: 'class',
+  plugins: [nextui()],
 };
 export default config;
