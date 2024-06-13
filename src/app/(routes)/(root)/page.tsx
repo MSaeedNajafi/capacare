@@ -1,5 +1,4 @@
-import Image from 'next/image';
-import Content, { Props as propsContent } from '../ui/components/parts/content';
+import { Content } from '@/ui/components/parts/content';
 
 export default function Home() {
   return (
