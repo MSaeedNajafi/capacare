@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import Constructor, { Props } from './index';
+import { Content, Props } from './index';
 
 describe('Constructor component', () => {
   it('renders title, image, description, and content when provided', () => {
@@ -10,7 +10,7 @@ describe('Constructor component', () => {
       imageURL: 'https://example.com/image.jpg',
     };
 
-    const { getByText, getByAltText } = render(<Constructor {...props} />);
+    const { getByText, getByAltText } = render(<Content {...props} />);
 
     // Check if the title is rendered
     expect(getByText('Test Title')).toBeInTheDocument();
@@ -31,7 +31,7 @@ describe('Constructor component', () => {
       title: 'Only Title',
     };
 
-    const { getByText, queryByAltText, queryByText } = render(<Constructor {...props} />);
+    const { getByText, queryByAltText, queryByText } = render(<Content {...props} />);
 
     // Check if the title is rendered
     expect(getByText('Only Title')).toBeInTheDocument();
@@ -45,7 +45,7 @@ describe('Constructor component', () => {
   it('renders an empty article when no props are provided', () => {
     const props: Props = {};
 
-    const { container } = render(<Constructor {...props} />);
+    const { container } = render(<Content {...props} />);
 
     // Check that the article is empty
     expect(container.querySelector('article')).toBeEmptyDOMElement();

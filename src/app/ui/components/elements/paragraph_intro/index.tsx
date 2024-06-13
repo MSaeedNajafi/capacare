@@ -3,6 +3,6 @@ export interface Props {
   text: string;
 }
 
-export default (props: Props) => {
+export const ParagraphIntro = (props: Props) => {
   return <p className="intro">{props.text}</p>;
-}
+};

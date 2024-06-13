@@ -1,5 +1,4 @@
-import Content from '@/ui/components/parts/content';
-import Image from 'next/image';
+import { Content } from '@/ui/components/parts/content';
 
 export default function Home() {
   return (

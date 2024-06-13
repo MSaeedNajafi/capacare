@@ -5,6 +5,6 @@ export interface Props {
   style?: 'full' | 'left' | 'right';
 }
 
-export default (props: Props) => {
+export const Image = (props: Props) => {
   return <img className={props.style || 'full'} src={props.url} alt={props.text} title={props.text} aria-label={props.text} />;
-}
+};

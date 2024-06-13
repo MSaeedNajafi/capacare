@@ -3,6 +3,6 @@ export interface Props {
   text: string;
 }
 
-export default (props: Props) => {
+export const ParagraphRich = (props: Props) => {
   return <p className="rich" dangerouslySetInnerHTML={{ __html: props.text }}></p>;
-}
+};
