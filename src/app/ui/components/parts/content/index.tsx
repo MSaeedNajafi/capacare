@@ -17,8 +17,8 @@ export const Content: React.FC<{ contentProps: ContentProps[] }> = ({ contentPro
       {contentProps.map((item, index) => (
         <article key={index}>
           {item.title ? <Title level={index === 0 ? 1 : 2} text={item.title} /> : null}
-          {item.imageURL ? <Image url={item.imageURL} text="alternative text for image" /> : null}
           {item.description ? <ParagraphIntro text={item.description} /> : null}
+          {item.imageURL ? <Image url={item.imageURL} text="alternative text for image" /> : null}
           {item.content ? <ParagraphRich text={item.content} /> : null}
         </article>
       ))}
