@@ -55,3 +55,7 @@ main {
   @apply flex-auto p-basic-padding;
   background-color: var(--background-color__main);
 }
+
+a {
+  @apply text-primary hover:underline;
+}

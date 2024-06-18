@@ -1,10 +1,10 @@
 nav {
   @apply flex h-full flex-wrap items-center justify-end gap-8;
   a {
-    @apply shrink-0 uppercase hover:text-logoColorRed;
+    @apply shrink-0 uppercase hover:text-primary;
     font-weight: 600 !important;
   }
 }
 a.active {
-  @apply text-logoColorRed;
+  @apply text-primary underline;
 }
