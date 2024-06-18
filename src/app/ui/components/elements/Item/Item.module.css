@@ -1,0 +1,116 @@
+.container {
+  padding: 30px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+  background-color: #ffffff;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.icon {
+  color: #213047;
+  font-size: 60px;
+  line-height: inherit;
+  position: relative;
+  z-index: 5;
+  transition: all 0.4s ease;
+}
+
+.separator {
+  width: 10%;
+  /* margin: 10px 0; */
+  border-top: 3px solid #bbb;
+  transition: all 0.4s ease;
+  /* padding-bottom: 10px; */
+  margin-bottom: 20px;
+}
+
+.title {
+  /* margin-bottom: 10px; */
+  transition: all 0.4s ease;
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  /* margin-top: 20px; */
+}
+
+.hoverContent {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 40%;
+  /* transform: translateY(-100%); */
+  transition: all 0.4s ease;
+  text-align: center;
+  width: '100%';
+  /* gap: 20px; */
+}
+
+.hoverContent i {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.container:hover .icon {
+  transform: scale(0);
+  /* transform: translateY(-10px); */
+}
+
+.container:hover .separator {
+  width: 0;
+  margin: 0;
+  border: none;
+}
+
+.container:hover .title {
+  transform: translateY(-100px);
+  color: #f13e4b;
+}
+
+.container:hover .hoverContent {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* background-color: blue; */
+  /* gap: 100px; */
+}
+
+.circleIcon {
+  color: #f13e4b;
+}
+
+.container:hover {
+  box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.1);
+}
+
+.redirect {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.text {
+  text-align: center;
+}

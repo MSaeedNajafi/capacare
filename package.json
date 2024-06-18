@@ -16,6 +16,7 @@
     "test:watch": "jest --watch"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.2",
     "@sanity/image-url": "^1.0.2",
     "@sanity/react-loader": "^1.9.5",
     "@sanity/vision": "^3.36.2",

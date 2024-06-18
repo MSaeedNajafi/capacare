@@ -1,10 +1,16 @@
-nav {
-  @apply flex h-full flex-wrap items-center justify-end gap-8;
-  a {
-    @apply shrink-0 uppercase hover:text-logoColorRed;
-    font-weight: 600 !important;
-  }
+.container {
+  @apply flex flex-col space-y-1 text-white lg:flex-row lg:space-x-4 lg:space-y-0;
 }
-a.active {
-  @apply text-logoColorRed;
+
+/* Link styles */
+.nav-link {
+  @apply mx-5 py-2; /* mx-5 for horizontal margin, py-2 for vertical padding */
+}
+
+.active-item {
+  @apply border-b-4 border-pink-500 text-pink-500;
+}
+
+.inactive-item {
+  @apply border-b-4 border-gray-900 hover:border-pink-500 hover:text-pink-500;
 }

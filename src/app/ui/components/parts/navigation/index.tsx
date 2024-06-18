@@ -1,4 +1,3 @@
-'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import './style.css';
@@ -10,15 +9,26 @@ interface NavProp {
   }[];
 }
 
-export default function Nav(props: NavProp) {
+export default function Nav({ navItems }: NavProp) {
   const pathname = usePathname();
+
   return (
-    <nav>
-      {props.navItems.map((navItem) => (
-        <Link className={pathname === navItem.url ? 'active' : ''} href={navItem.url} key={navItem.url}>
-          {navItem.label}
+    <div className="container">
+      {navItems.map((navItem, index) => (
+        <Link
+          key={index}
+          href={navItem.url}
+          className={` ${pathname === navItem.url ? 'active-item' : 'inactive-item'}`}
+          style={{
+            margin: '0 20px',
+            borderRadius: '0',
+            padding: '10px 0',
+            paddingBottom: '10px',
+          }}
+        >
+          {navItem.label.toUpperCase()}
         </Link>
       ))}
-    </nav>
+    </div>
   );
 }

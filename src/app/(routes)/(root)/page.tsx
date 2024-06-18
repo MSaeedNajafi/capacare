@@ -3,6 +3,7 @@ import { Content } from '@/ui/components/parts/content';
 export default function Home() {
   return (
     <div>
+      <h1>Home Page</h1>
       <Content
         title="Cats Rule The World"
         description="

@@ -2,7 +2,8 @@ import Footer from '@/ui/components/sections/footer';
 import Header from '@/ui/components/sections/header';
 import type { Metadata } from 'next';
 import { Khula } from 'next/font/google';
-import '../../../assets/styles/globals.css';
+import '../../assets/styles/globals.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const khula = Khula({
   weight: ['300', '400', '600', '700', '800'], // light, regular, semi-bold, bold, extra-bold
@@ -28,7 +29,7 @@ export default function RootLayout({
         <div className="box">
           <Header />
           {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main>{children || 'loading page content...(or something)'}</main>
+          <main style={{ marginTop: '96px' }}>{children || 'loading page content...(or something)'}</main>
           <Footer />
         </div>
       </body>
