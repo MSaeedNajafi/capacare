@@ -1,4 +1,6 @@
-img {
+img.full,
+img.right,
+img.left {
   @apply inline-block rounded-md;
 }
 img.full {

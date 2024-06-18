@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Tabs, Tab, Card, CardBody } from '@nextui-org/react';
-import './style.css';
+import './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { Image } from '@/ui/components/elements/image';
 

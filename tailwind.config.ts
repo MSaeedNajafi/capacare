@@ -3,8 +3,9 @@ import type { Config } from 'tailwindcss';
 const { nextui } = require('@nextui-org/react');
 
 // import { theme } from './src/app/ui/theme.js';
-const TestToken = {};
-const CCdesignTokens: Config['theme'] = {
+type FontSizeType = Record<string, [string, { letterSpacing: string; lineHeight: string }]>;
+
+const CCdesignTokens: Config['theme'] & { fontSize: FontSizeType } = {
   colors: {
     primary: {
       DEFAULT: '#cf171b',
@@ -88,10 +89,16 @@ const config: Config = {
             disabledOpacity: '0.3',
             dividerWeight: '1px', // h-divider the default height applied to the divider component
             fontSize: {
-              tiny: CCdesignTokens.fontSize.xs, // text-tiny
-              small: CCdesignTokens.fontSize.sm, // text-small
-              medium: CCdesignTokens.fontSize.base, // text-medium
-              large: CCdesignTokens.fontSize.lg, // text-large
+              tiny: CCdesignTokens.fontSize.xs[0], // text-tiny
+              small: CCdesignTokens.fontSize.sm[0], // text-small
+              medium: CCdesignTokens.fontSize.base[0], // text-medium
+              large: CCdesignTokens.fontSize.lg[0], // text-large
+            },
+            lineHeight: {
+              tiny: CCdesignTokens.fontSize.xs[1].lineHeight, // line-height for text-tiny
+              small: CCdesignTokens.fontSize.sm[1].lineHeight, // line-height for text-small
+              medium: CCdesignTokens.fontSize.base[1].lineHeight, // line-height for text-medium
+              large: CCdesignTokens.fontSize.lg[1].lineHeight, // line-height for text-large
             },
             radius: {
               small: '8px', // rounded-small

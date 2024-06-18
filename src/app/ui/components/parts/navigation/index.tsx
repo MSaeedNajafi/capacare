@@ -15,7 +15,7 @@ export default function Nav(props: NavProp) {
   return (
     <nav>
       {props.navItems.map((navItem) => (
-        <Link className={pathname === navItem.url ? 'active' : null} href={navItem.url} key={navItem.url}>
+        <Link className={pathname === navItem.url ? 'active' : ''} href={navItem.url} key={navItem.url}>
           {navItem.label}
         </Link>
       ))}
