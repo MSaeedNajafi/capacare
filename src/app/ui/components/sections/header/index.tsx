@@ -40,7 +40,7 @@ export default function Header() {
 
         {/* Navigation menu */}
         <nav
-          className={` absolute left-0 top-full w-1/2 border bg-white  lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900 ${mobileMenuOpen ? 'block' : 'hidden'}`}
+          className={` absolute left-0 top-full w-1/2  bg-white  lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900 ${mobileMenuOpen ? 'block' : 'hidden'}`}
         >
           <Nav navItems={navitems} isMobile={mobileMenuOpen} />
         </nav>
