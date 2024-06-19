@@ -1,5 +1,5 @@
 .container {
-  @apply flex flex-col text-white lg:flex-row;
+  @apply flex flex-col text-gray-900 lg:flex-row;
 }
 
 .navLink {
@@ -7,9 +7,23 @@
 }
 
 .activeItem {
-  @apply border-b-4 border-customRed text-customRed;
+  @apply border-b-4 border-customRed font-bold text-customRed;
 }
 
 .inactiveItem {
-  @apply border-b-4 border-gray-900 hover:border-customRed hover:text-customRed;
+  @apply border-b-4 border-white font-bold hover:border-customRed hover:text-customRed;
+}
+
+/*  */
+
+.navLinkMobile {
+  @apply p-5;
+}
+
+.activeItemMobile {
+  @apply border-b border-gray-100 font-bold text-customRed;
+}
+
+.inactiveItemMovile {
+  @apply border-b border-gray-100  font-bold hover:text-customRed;
 }

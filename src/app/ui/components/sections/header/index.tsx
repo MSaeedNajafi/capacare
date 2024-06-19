@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import './style.css';
+import classNames from 'classnames'; // Import classnames library
+import styles from './header.module.css'; // Import the CSS module
 import Nav from '../../parts/navigation';
 import Image from 'next/image';
 
@@ -18,7 +19,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed left-0 top-0 z-50 h-24 w-full bg-gray-900 text-white">
+    <header className={classNames(styles.header, styles.headerItems)}>
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <div className="flex items-center">
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
@@ -27,7 +28,7 @@ export default function Header() {
         <div className="flex items-center space-x-4 lg:space-x-0">
           {/* Hamburger menu button */}
           <button className="focus:outline-none lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <svg className="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               {mobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -39,9 +40,9 @@ export default function Header() {
 
         {/* Navigation menu */}
         <nav
-          className={`absolute left-0 top-full w-full bg-gray-900 text-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900 ${mobileMenuOpen ? 'block' : 'hidden'}`}
+          className={` absolute left-0 top-full w-1/2 border bg-white  lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900 ${mobileMenuOpen ? 'block' : 'hidden'}`}
         >
-          <Nav navItems={navitems} />
+          <Nav navItems={navitems} isMobile={mobileMenuOpen} />
         </nav>
       </div>
     </header>

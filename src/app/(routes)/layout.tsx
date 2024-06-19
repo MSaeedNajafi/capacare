@@ -29,7 +29,7 @@ export default function RootLayout({
         <div className="box">
           <Header />
           {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main style={{ marginTop: '96px' }}>{children || 'loading page content...(or something)'}</main>
+          <main style={{ marginTop: '100px' }}>{children || 'loading page content...(or something)'}</main>
           <Footer />
         </div>
       </body>

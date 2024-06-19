@@ -14,12 +14,12 @@ export default function About() {
   return (
     <div className="font-mono z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <h1>About Page</h1>
-      <div>
+      {/* <div>
         <h1>Section 1</h1>
         <p>Some text</p>
-      </div>
+      </div> */}
       <div className="w-full items-center lg:flex lg:flex-col">
-        <h1>Section 2</h1>
+        {/* <h1>Section 2</h1> */}
         <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-2.5">
           {items.map((item) => (
             <Item key={item.title} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />

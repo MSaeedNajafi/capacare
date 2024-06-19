@@ -7,15 +7,20 @@ interface NavProp {
     label: string;
     url: string;
   }[];
+  isMobile: boolean;
 }
 
-export default function Nav({ navItems }: NavProp) {
+export default function Nav({ navItems, isMobile }: NavProp) {
   const pathname = usePathname();
 
   return (
-    <div className={styles.container}>
+    <div className={` ${styles.container}`}>
       {navItems.map((navItem, index) => (
-        <Link key={index} href={navItem.url} className={`${styles.navLink} ${pathname === navItem.url ? styles.activeItem : styles.inactiveItem}`}>
+        <Link
+          key={index}
+          href={navItem.url}
+          className={`${isMobile ? styles.navLinkMobile : styles.navLink} ${pathname === navItem.url ? (isMobile ? styles.activeItemMobile : styles.activeItem) : isMobile ? styles.inactiveItemMovile : styles.inactiveItem}`}
+        >
           {navItem.label.toUpperCase()}
         </Link>
       ))}
