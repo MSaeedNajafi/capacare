@@ -22,7 +22,7 @@ export default function About() {
         <h1>Section 2</h1>
         <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-2.5">
           {items.map((item) => (
-            <Item key={item.url} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />
+            <Item key={item.title} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />
           ))}
         </div>
       </div>

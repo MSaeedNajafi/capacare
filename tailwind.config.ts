@@ -21,6 +21,7 @@ const config: Config = {
         logoColorRed: '#e72429',
         logoColorGreen: '#8ec343',
         bgColorBlack: '#2a373c',
+        customRed: '#F13E4B',
       },
       spacing: {
         'basic-padding': '24px',

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import './style.css';
 import Nav from '../../parts/navigation';
+import Image from 'next/image';
 
 export default function Header() {
   const navitems = [
@@ -20,7 +21,7 @@ export default function Header() {
     <header className="fixed left-0 top-0 z-50 h-24 w-full bg-gray-900 text-white">
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <div className="flex items-center">
-          <h1 className="text-xl font-bold lg:text-center">Capacera</h1>
+          <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
         </div>
 
         <div className="flex items-center space-x-4 lg:space-x-0">
