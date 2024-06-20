@@ -4,6 +4,7 @@ import classNames from 'classnames'; // Import classnames library
 import styles from './header.module.css'; // Import the CSS module
 import Nav from '../../parts/navigation';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const navitems = [
@@ -18,10 +19,15 @@ export default function Header() {
   // State to manage the mobile menu visibility
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const router = useRouter();
+
+  const redirect = () => {
+    router.push('/');
+  };
   return (
     <header className={classNames(styles.header, styles.headerItems)}>
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        <div className="flex items-center">
+        <div className="flex cursor-pointer items-center" onClick={redirect}>
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
         </div>
 
