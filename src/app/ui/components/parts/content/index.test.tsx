@@ -1,53 +1,44 @@
+// Content.test.tsx
+
+import React from 'react';
 import { render } from '@testing-library/react';
-import { Content, Props } from './index';
+import { Content, ContentProps } from './index'; // Adjust the import path as per your project structure
 
-describe('Constructor component', () => {
-  it('renders title, image, description, and content when provided', () => {
-    const props: Props = {
-      title: 'Test Title',
-      description: 'Test Description',
-      content: 'Test Content',
-      imageURL: 'https://example.com/image.jpg',
-    };
+describe('Content component', () => {
+  const contentProps: ContentProps[] = [
+    {
+      title: 'Test Title 1',
+      description: 'Test Description 1',
+      imageURL: 'https://example.com/image1.jpg',
+      content: 'Test content 1',
+    },
+    {
+      title: 'Test Title 2',
+      description: 'Test Description 2',
+      imageURL: 'https://example.com/image2.jpg',
+      content: 'Test content 2',
+    },
+  ];
 
-    const { getByText, getByAltText } = render(<Content {...props} />);
+  it('renders all content items correctly', () => {
+    const { getByText, getAllByAltText } = render(<Content contentProps={contentProps} />);
 
-    // Check if the title is rendered
-    expect(getByText('Test Title')).toBeInTheDocument();
-
-    // Check if the image is rendered
-    expect(getByAltText('alternative text for image')).toBeInTheDocument();
-    expect(getByAltText('alternative text for image').getAttribute('src')).toBe(props.imageURL);
-
-    // Check if the description is rendered
-    expect(getByText('Test Description')).toBeInTheDocument();
-
-    // Check if the content is rendered
-    expect(getByText('Test Content')).toBeInTheDocument();
-  });
-
-  it('renders only title when other props are not provided', () => {
-    const props: Props = {
-      title: 'Only Title',
-    };
-
-    const { getByText, queryByAltText, queryByText } = render(<Content {...props} />);
-
-    // Check if the title is rendered
-    expect(getByText('Only Title')).toBeInTheDocument();
-
-    // Check that image, description, and content are not rendered
-    expect(queryByAltText('alternative text for image')).not.toBeInTheDocument();
-    expect(queryByText('Test Description')).not.toBeInTheDocument();
-    expect(queryByText('Test Content')).not.toBeInTheDocument();
-  });
-
-  it('renders an empty article when no props are provided', () => {
-    const props: Props = {};
-
-    const { container } = render(<Content {...props} />);
-
-    // Check that the article is empty
-    expect(container.querySelector('article')).toBeEmptyDOMElement();
+    // Assert that each item's content is rendered
+    contentProps.forEach((item) => {
+      if (item.title) {
+        expect(getByText(item.title)).toBeInTheDocument();
+      }
+      if (item.description) {
+        expect(getByText(item.description)).toBeInTheDocument();
+      }
+      if (item.imageURL) {
+        const images = getAllByAltText('alternative text for image');
+        const foundImage = images.find((img) => img.getAttribute('src') === item.imageURL);
+        expect(foundImage).toBeInTheDocument();
+      }
+      if (item.content) {
+        expect(getByText(item.content, { exact: false })).toBeInTheDocument();
+      }
+    });
   });
 });

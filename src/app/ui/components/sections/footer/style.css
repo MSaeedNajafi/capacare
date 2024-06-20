@@ -1,4 +1,4 @@
 footer {
-  @apply flex-shrink-0 flex-grow-0 bg-bgColorBlack p-basic-padding text-gray-400;
+  @apply flex-shrink-0 flex-grow-0 text-gray-400; /* bg-bgColorBlack */
   height: var(--footer-height);
 }

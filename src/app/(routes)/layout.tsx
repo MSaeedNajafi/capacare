@@ -1,3 +1,4 @@
+import { NextUIProvider } from '@nextui-org/react';
 import Footer from '@/ui/components/sections/footer';
 import Header from '@/ui/components/sections/header';
 import type { Metadata } from 'next';
@@ -26,12 +27,14 @@ export default function RootLayout({
     // TODO: Fix the main layout here, i.e. max-width container, etc.
     <html lang="en">
       <body className={khula.className}>
-        <div className="box">
-          <Header />
-          {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main style={{ marginTop: '100px' }}>{children || 'loading page content...(or something)'}</main>
-          <Footer />
-        </div>
+        <NextUIProvider>
+          <div className="box capacareTheme">
+            <Header />
+            {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
+            <main>{children || 'loading page content...(or something)'}</main>
+            <Footer />
+          </div>
+        </NextUIProvider>
       </body>
     </html>
   );
