@@ -31,7 +31,7 @@ export default function RootLayout({
           <div className="box capacareTheme">
             <Header />
             {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-            <main>{children || 'loading page content...(or something)'}</main>
+            <main className="mt-24">{children || 'loading page content...(or something)'}</main>
             <Footer />
           </div>
         </NextUIProvider>
