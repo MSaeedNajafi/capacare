@@ -1,0 +1,16 @@
+.h {
+  @apply mt-8
+  subpixel-antialiased;
+}
+h1.h {
+  @apply text-lg
+  font-bold
+  md:text-xl
+  lg:text-2xl;
+}
+h2.h {
+  @apply text-base
+  font-bold
+  md:text-lg
+  lg:text-xl;
+}

@@ -1,4 +1,4 @@
-import './style.css';
+import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { ParagraphRich } from '@/ui/components/elements/paragraph_rich';
 import { Image } from '@/ui/components/elements/image';
@@ -15,7 +15,7 @@ export const Content: React.FC<{ contentProps: ContentProps[] }> = ({ contentPro
   return (
     <>
       {contentProps.map((item, index) => (
-        <article key={index}>
+        <article key={index} className={style.content}>
           {item.title ? <Title level={index === 0 ? 1 : 2} text={item.title} /> : null}
           {item.description ? <ParagraphIntro text={item.description} /> : null}
           {item.imageURL ? <Image url={item.imageURL} text="alternative text for image" /> : null}

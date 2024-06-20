@@ -1,6 +1,7 @@
 .intro {
-  @apply text-sm 
-  font-bold
+  @apply my-6 
+  text-sm
+  font-bold  
   subpixel-antialiased
   md:text-base
   lg:text-lg;
