@@ -40,7 +40,9 @@ export default function Home() {
       <Hero contentProps={contentarray} />
       <hr />
       <Button color="primary">primary</Button>
-      <Button color="secondary">secondary</Button>
+      <Button color="default" radius="lg" variant="bordered">
+        default color
+      </Button>
     </div>
   );
 }

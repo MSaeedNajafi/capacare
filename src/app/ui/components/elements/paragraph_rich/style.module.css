@@ -1,6 +1,7 @@
 .rich {
   @apply my-8
   text-sm
+  text-foreground
   md:text-base
   lg:text-lg;
 }
