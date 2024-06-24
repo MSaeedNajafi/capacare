@@ -49,3 +49,10 @@ body {
 main {
   @apply flex-auto bg-background p-basic-padding;
 }
+
+.w-divider {
+  @apply mx-6;
+}
+.h-divider {
+  @apply my-8;
+}
