@@ -1,6 +1,6 @@
 export default function Join() {
   return (
-    <div className="font-mono z-10 w-full items-center justify-between lg:flex lg:flex-col">
+    <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <h1>Join us Page</h1>
       <div>
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since

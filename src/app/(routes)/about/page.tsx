@@ -12,7 +12,7 @@ export default function About() {
     { icon: 'fa-credit-card-alt', title: 'make a donation', text: 'Support our work', url: 'https://www.w3schools.com/' },
   ];
   return (
-    <div className="font-mono z-10 w-full items-center justify-between lg:flex lg:flex-col">
+    <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <h1>About Page</h1>
       {/* <div>
         <h1>Section 1</h1>

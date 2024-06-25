@@ -25,7 +25,7 @@ export default function Header() {
     router.push('/');
   };
   return (
-    <header className={classNames(styles.header, styles.headerItems)}>
+    <header className={[styles.header, styles.headerItems].join(' ')}>
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <div className="flex cursor-pointer items-center" onClick={redirect}>
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />

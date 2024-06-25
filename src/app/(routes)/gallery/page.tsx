@@ -1,6 +1,6 @@
 export default function Gallery() {
   return (
-    <div className="font-mono z-10 w-full items-center justify-between lg:flex lg:flex-col">
+    <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <h1>Gallery Page</h1>
       <div>
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever
