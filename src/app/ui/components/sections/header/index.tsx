@@ -44,7 +44,6 @@ export default function Header() {
         </div>
 
         <div className={styles.hamburgerMenuContainer}>
-          {/* Hamburger menu button */}
           <button className={styles.hamburgerMenu} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             <svg className="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               {mobileMenuOpen ? (
