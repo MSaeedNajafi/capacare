@@ -18,8 +18,8 @@ export default function Nav({ navItems, isMobile }: NavProp) {
 
   return (
     <nav
-      className={`${isMobile ? 'absolute left-0 top-full w-1/2 bg-white' : 'lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900'}
-        ${isMobile ? 'block' : 'hidden'}`}
+      className={`${isMobile ? styles.mobileView : styles.desktopView}
+        `}
     >
       <div className={styles.container}>
         {navItems.map((navItem, index) => {

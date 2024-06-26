@@ -1,5 +1,9 @@
 /* nav.module.css */
 
+.desktopView {
+  @apply hidden lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
+}
+
 .navContainer {
   @apply absolute left-0 top-full w-1/2 bg-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
 }
@@ -21,6 +25,10 @@
 }
 
 /* Mobile Menu Style */
+
+.mobileView {
+  @apply absolute left-0 top-full block w-1/2 bg-white;
+}
 
 .navLinkMobile {
   @apply p-5 hover:no-underline;
