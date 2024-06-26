@@ -1,4 +1,3 @@
-// TODO:AP - Add descriptions to all fields.
 import { defineField, defineType } from 'sanity';
 
 export const accessibleImage = defineType({
@@ -9,6 +8,7 @@ export const accessibleImage = defineType({
       name: 'image',
       type: 'image',
       title: 'Image',
+      description: 'Select an image to display.',
       validation: (Rule) => Rule.required(),
       options: {
         hotspot: true,
@@ -18,12 +18,14 @@ export const accessibleImage = defineType({
       name: 'alt',
       type: 'string',
       title: 'Alt Text',
+      description: 'A short description of your image (for screen readers).',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'caption',
       type: 'text',
       title: 'Caption',
+      description: 'An optional caption to display below the image.',
     }),
   ],
 });
