@@ -4,7 +4,6 @@ import Header from '@/ui/components/sections/header';
 import type { Metadata } from 'next';
 import { Khula } from 'next/font/google';
 import '../../assets/styles/globals.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const khula = Khula({
   weight: ['300', '400', '600', '700', '800'], // light, regular, semi-bold, bold, extra-bold
