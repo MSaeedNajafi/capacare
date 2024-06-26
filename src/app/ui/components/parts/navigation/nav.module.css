@@ -1,3 +1,9 @@
+/* nav.module.css */
+
+.navContainer {
+  @apply absolute left-0 top-full w-1/2 bg-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
+}
+
 .container {
   @apply flex flex-col text-gray-900 lg:flex-row;
 }
@@ -24,6 +30,6 @@
   @apply border-b-4 border-primary font-bold text-primary;
 }
 
-.inactiveItemMovile {
+.inactiveItemMobile {
   @apply border-b-4 border-white font-bold text-gray-900 hover:border-primary hover:text-primary;
 }

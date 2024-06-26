@@ -1,31 +1,43 @@
 'use client';
-import { useState } from 'react';
-import classNames from 'classnames'; // Import classnames library
-import styles from './header.module.css'; // Import the CSS module
+import { useState, useEffect } from 'react';
+import styles from './index.module.css'; // Import the CSS module
 import Nav from '../../parts/navigation';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import classNames from 'classnames';
+
+const navitems = [
+  { label: 'Home', url: '/' },
+  { label: 'About', url: '/about' },
+  { label: 'News', url: '/news' },
+  { label: 'Gallery', url: '/gallery' },
+  { label: 'Join us', url: '/join-us' },
+  { label: 'Contact', url: '/contact' },
+];
+
+const mobileSize = 768;
 
 export default function Header() {
-  const navitems = [
-    { label: 'Home', url: '/' },
-    { label: 'About', url: '/about' },
-    { label: 'News', url: '/news' },
-    { label: 'Gallery', url: '/gallery' },
-    { label: 'Join us', url: '/join-us' },
-    { label: 'Contact', url: '/contact' },
-  ];
-
-  // State to manage the mobile menu visibility
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Ensure the mobile menu is closed if it's kept open and the view switches to desktop mode
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > mobileSize) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const router = useRouter();
-
   const redirect = () => {
     router.push('/');
   };
   return (
-    <header className={[styles.header, styles.headerItems].join(' ')}>
+    <header className={classNames(styles.header, styles.headerItems)}>
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <div className="flex cursor-pointer items-center" onClick={redirect}>
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
@@ -44,12 +56,7 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Navigation menu */}
-        <nav
-          className={` absolute left-0 top-full w-1/2  bg-white  lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900 ${mobileMenuOpen ? 'block' : 'hidden'}`}
-        >
-          <Nav navItems={navitems} isMobile={mobileMenuOpen} />
-        </nav>
+        <Nav navItems={navitems} isMobile={mobileMenuOpen} />
       </div>
     </header>
   );
