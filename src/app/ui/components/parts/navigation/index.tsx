@@ -15,16 +15,21 @@ export default function Nav({ navItems, isMobile }: NavProp) {
   const pathname = usePathname();
   const activeItemClass = isMobile ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobile ? styles.inactiveItemMobile : styles.inactiveItem;
+  const classesNavLink = classNames({
+    [styles.navLinkMobile]: isMobile,
+    [styles.navLink]: !isMobile,
+  });
+  const classMobileOrDesktop = classNames({
+    [styles.mobileView]: isMobile,
+    [styles.desktopView]: !isMobile,
+  });
 
   return (
-    <nav
-      className={`${isMobile ? styles.mobileView : styles.desktopView}
-        `}
-    >
+    <nav className={classMobileOrDesktop}>
       <div className={styles.container}>
         {navItems.map((navItem, index) => {
           const isActive = pathname === navItem.url;
-          const linkClassNames = classNames(isMobile ? styles.navLinkMobile : styles.navLink, isActive ? activeItemClass : inactiveItemClass);
+          const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
           return (
             <Link key={index} href={navItem.url} className={linkClassNames}>
               {navItem.label.toUpperCase()}
