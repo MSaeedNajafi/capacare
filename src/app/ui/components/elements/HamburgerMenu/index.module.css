@@ -1,0 +1,11 @@
+.hamburgerMenuContainer {
+  @apply flex items-center space-x-4;
+}
+
+.hamburgerMenu {
+  @apply focus:outline-none md:hidden;
+}
+
+.svg {
+  @apply h-10 w-10;
+}
