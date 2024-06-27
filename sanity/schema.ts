@@ -1,11 +1,13 @@
+import { accessibleImage } from '@/sanity/schemas/objects/accessible-image';
 import { type SchemaTypeDefinition } from 'sanity';
+import { sponsor } from './schemas/documents/sponsor';
 import { about } from './schemas/pages/about';
 import { homepage } from './schemas/pages/homepage';
-import { accessibleImage } from '@/sanity/schemas/objects/accessible-image';
 
 const pages = [about, homepage];
 const objects = [accessibleImage];
+const documents = [sponsor];
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [...pages, ...objects],
+  types: [...pages, ...objects, ...documents],
 };
