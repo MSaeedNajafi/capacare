@@ -10,14 +10,6 @@
   @apply absolute left-0 top-full w-full bg-gray-900 text-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
 }
 
-.hamburgerMenu {
-  @apply focus:outline-none lg:hidden;
-}
-
-.hamburgerMenuContainer {
-  @apply flex items-center space-x-4;
-}
-
 .headerContainer {
   @apply container mx-auto flex items-center justify-between px-4 py-3;
 }

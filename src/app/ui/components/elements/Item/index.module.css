@@ -1,11 +1,5 @@
 .container {
-  padding: 30px;
-  border: 1px solid #e1e1e1;
-  border-radius: 4px;
-  background-color: #ffffff;
-  transition: all 0.4s ease;
-  overflow: hidden;
-  aspect-ratio: 1;
+  @apply aspect-square overflow-hidden rounded-md border border-gray-300 bg-white p-7 transition-all duration-400 ease-in-out;
 }
 
 .icon {
@@ -19,20 +13,15 @@
 
 .separator {
   width: 10%;
-  /* margin: 10px 0; */
   border-top: 3px solid #bbb;
   transition: all 0.4s ease;
-  /* padding-bottom: 10px; */
-  /* margin-bottom: 20px; */
 }
 
 .title {
-  /* margin-bottom: 10px; */
   transition: all 0.4s ease;
   font-size: 20px;
   font-weight: bold;
   text-transform: uppercase;
-  /* margin-top: 20px; */
 }
 
 .hoverContent {
@@ -41,11 +30,9 @@
   align-items: center;
   position: absolute;
   top: 40%;
-  /* transform: translateY(-100%); */
   transition: all 0.4s ease;
   text-align: center;
   width: '100%';
-  /* gap: 20px; */
 }
 
 .hoverContent i {
@@ -55,7 +42,6 @@
 
 .container:hover .icon {
   transform: scale(0);
-  /* transform: translateY(-10px); */
 }
 
 .container:hover .separator {
@@ -93,7 +79,6 @@
   width: 100%;
   height: 100%;
   position: relative;
-  /* background-color: blue; */
   gap: 20px;
 }
 

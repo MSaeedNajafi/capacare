@@ -5,6 +5,7 @@ import Nav from '../../parts/navigation';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import classNames from 'classnames';
+import { HamburgerMenu } from '../../elements/HamburgerMenu';
 
 const navitems = [
   { label: 'Home', url: '/' },
@@ -43,17 +44,7 @@ export default function Header() {
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
         </div>
 
-        <div className={styles.hamburgerMenuContainer}>
-          <button className={styles.hamburgerMenu} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            <svg className="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
+        <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
         <Nav navItems={navitems} isMobile={mobileMenuOpen} />
       </div>

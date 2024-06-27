@@ -4,14 +4,14 @@ import { IconType } from 'react-icons';
 import { Divider } from '@nextui-org/react';
 import { Text } from '@/ui/components/elements/Text';
 
-type ItemProps = {
+type IconLinkCardProps = {
   icon: IconType;
   title: string;
   text: string;
   redirectUrl: string;
 };
 
-const Item = ({ icon: Icon, title, text, redirectUrl }: ItemProps) => {
+const IconLinkCard = ({ icon: Icon, title, text, redirectUrl }: IconLinkCardProps) => {
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
@@ -38,4 +38,4 @@ const Item = ({ icon: Icon, title, text, redirectUrl }: ItemProps) => {
   );
 };
 
-export default Item;
+export default IconLinkCard;

@@ -1,4 +1,4 @@
-import Item from '@/ui/components/elements/Item/';
+import IconLinkCard from '@/ui/components/elements/Item';
 import { Text } from '@/ui/components/elements/Text';
 import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
 
@@ -25,7 +25,7 @@ export default function About() {
       <div className="w-full items-center lg:flex lg:flex-col">
         <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-2.5">
           {items.map((item) => (
-            <Item key={item.title} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />
+            <IconLinkCard key={item.title} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />
           ))}
         </div>
       </div>

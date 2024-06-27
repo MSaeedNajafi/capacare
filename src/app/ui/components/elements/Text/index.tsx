@@ -3,7 +3,6 @@ import styles from './index.module.css';
 import classNames from 'classnames';
 
 export interface TextProps {
-  // text: string;
   children: ReactNode;
   variant: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'subtitle1' | 'subtitle2' | 'body1' | 'body2' | 'button' | 'caption' | 'overline';
   asSpan?: boolean;
