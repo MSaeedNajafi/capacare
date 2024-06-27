@@ -8,7 +8,6 @@ export const accessibleImage = defineType({
       name: 'image',
       type: 'image',
       title: 'Image',
-      description: 'Select an image to display.',
       validation: (Rule) => Rule.required(),
       options: {
         hotspot: true,
