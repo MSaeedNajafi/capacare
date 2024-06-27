@@ -1,15 +1,11 @@
 /* nav.module.css */
 
 .desktopView {
-  @apply hidden lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
-}
-
-.navContainer {
-  @apply absolute left-0 top-full w-1/2 bg-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
+  @apply hidden md:relative md:flex md:w-auto md:bg-transparent md:text-gray-900;
 }
 
 .container {
-  @apply flex flex-col text-gray-900 lg:flex-row;
+  @apply flex flex-col text-gray-900  md:flex-row;
 }
 
 .navLink {

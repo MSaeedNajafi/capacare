@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import classNames from 'classnames';
 import { HamburgerMenu } from '../../elements/HamburgerMenu';
+import config from '../../../../../../tailwind.config';
 
 const navitems = [
   { label: 'Home', url: '/' },
@@ -20,11 +21,13 @@ const mobileSize = 768;
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Ensure the mobile menu is closed if it's kept open and the view switches to desktop mode
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= mobileSize);
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > mobileSize) {
+      const isMobile = window.innerWidth <= mobileSize;
+      setIsMobileView(isMobile);
+      if (!isMobile) {
         setMobileMenuOpen(false);
       }
     };
@@ -44,9 +47,9 @@ export default function Header() {
           <Image src="/static/capacare_original-1.png" width={150} height={150} alt="Picture of the author" />
         </div>
 
-        <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+        {isMobileView && <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />}
 
-        <Nav navItems={navitems} isMobile={mobileMenuOpen} />
+        <Nav navItems={navitems} isMobileMenuOpen={mobileMenuOpen} />
       </div>
     </header>
   );

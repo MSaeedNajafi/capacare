@@ -8,20 +8,20 @@ interface NavProp {
     label: string;
     url: string;
   }[];
-  isMobile?: boolean;
+  isMobileMenuOpen: boolean;
 }
 
-export default function Nav({ navItems, isMobile }: NavProp) {
+export default function Nav({ navItems, isMobileMenuOpen }: NavProp) {
   const pathname = usePathname();
-  const activeItemClass = isMobile ? styles.activeItemMobile : styles.activeItem;
-  const inactiveItemClass = isMobile ? styles.inactiveItemMobile : styles.inactiveItem;
+  const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
+  const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
   const classesNavLink = classNames({
-    [styles.navLinkMobile]: isMobile,
-    [styles.navLink]: !isMobile,
+    [styles.navLinkMobile]: isMobileMenuOpen,
+    [styles.navLink]: !isMobileMenuOpen,
   });
   const classMobileOrDesktop = classNames({
-    [styles.mobileView]: isMobile,
-    [styles.desktopView]: !isMobile,
+    [styles.mobileView]: isMobileMenuOpen,
+    [styles.desktopView]: !isMobileMenuOpen,
   });
 
   return (

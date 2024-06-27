@@ -3,7 +3,7 @@
 }
 
 .hamburgerMenu {
-  @apply focus:outline-none lg:hidden;
+  @apply focus:outline-none md:hidden;
 }
 
 .svg {
