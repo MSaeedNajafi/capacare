@@ -9,8 +9,8 @@ Lorem Ipsum.`;
 export default function Gallery() {
   return (
     <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
-      <Text variant="h1" text="Gallery Page" />
-      <Text variant="body1" text={random} />
+      <Text variant="h1">Gallery Page</Text>
+      <Text variant="body1">{random} </Text>
     </div>
   );
 }

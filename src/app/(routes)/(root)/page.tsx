@@ -38,7 +38,7 @@ export default function Home() {
   // const props = { ...contentarray[0] };
   return (
     <div>
-      <Text variant="h1" text="Home Page" />
+      <Text variant="h1">Home Page</Text>
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />

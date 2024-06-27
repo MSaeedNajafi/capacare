@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import styles from './index.module.css';
 import classNames from 'classnames';
 
 export interface TextProps {
-  text: string;
+  // text: string;
+  children: ReactNode;
   variant: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'subtitle1' | 'subtitle2' | 'body1' | 'body2' | 'button' | 'caption' | 'overline';
   asSpan?: boolean;
   additionalClasses?: string;
 }
 
-export const Text: React.FC<TextProps> = ({ text, variant, asSpan = false, additionalClasses }) => {
+export const Text: React.FC<TextProps> = ({ children, variant, asSpan = false, additionalClasses }) => {
   const getClassNames = (variant: TextProps['variant']) => {
     switch (variant) {
       case 'h1':
@@ -44,5 +45,5 @@ export const Text: React.FC<TextProps> = ({ text, variant, asSpan = false, addit
   };
 
   const combinedClassNames = classNames(getClassNames(variant), additionalClasses);
-  return asSpan ? <span className={combinedClassNames}>{text}</span> : <div className={combinedClassNames}>{text}</div>;
+  return asSpan ? <span className={combinedClassNames}>{children}</span> : <div className={combinedClassNames}>{children}</div>;
 };

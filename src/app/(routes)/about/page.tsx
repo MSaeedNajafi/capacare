@@ -21,7 +21,7 @@ export default function About() {
   ];
   return (
     <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
-      <Text variant="h1" text="About Page" />
+      <Text variant="h1">About Page</Text>
       <div className="w-full items-center lg:flex lg:flex-col">
         <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-2.5">
           {items.map((item) => (
@@ -29,7 +29,7 @@ export default function About() {
           ))}
         </div>
       </div>
-      <Text variant="body1" text={random} />
+      <Text variant="body1">{random}</Text>
     </div>
   );
 }

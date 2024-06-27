@@ -9,9 +9,8 @@ Lorem Ipsum.`;
 export default function News() {
   return (
     <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
-      <Text variant="h1" text="News Page" />
-
-      <Text variant="body1" text={random} />
+      <Text variant="h1">News Page</Text>
+      <Text variant="body1">{random} </Text>
     </div>
   );
 }

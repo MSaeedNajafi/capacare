@@ -21,11 +21,15 @@ const Item = ({ icon: Icon, title, text, redirectUrl }: ItemProps) => {
         <Divider className={styles.separator} />
 
         <div className={styles.title}>
-          <Text variant="h6" additionalClasses={styles.text} text={title} />
+          <Text variant="h6" additionalClasses={styles.text}>
+            {title}
+          </Text>
         </div>
         <div className={styles.hoverContent}>
           <Link href={redirectUrl} className={styles.redirect}>
-            <Text variant="body2" additionalClasses={styles.itemText} text={text} />
+            <Text variant="body2" additionalClasses={styles.itemText}>
+              {text}
+            </Text>
             <Icon style={{ fontSize: 20 }} />
           </Link>
         </div>
