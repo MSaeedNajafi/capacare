@@ -63,7 +63,7 @@ export const homepage = defineType({
       description:
         'Add sponsors to the homepage. You can select any sponsor which has been created using the Sponsors interface. You can choose the order by reordering the list. Only published sponsors will show up in the list.',
       of: [{ type: 'reference', to: [{ type: 'sponsor' }] }],
-      validation: (Rule) => Rule.unique().min(4),
+      validation: (Rule) => Rule.unique().min(2),
       group: 'sponsorsGroup',
     }),
   ],

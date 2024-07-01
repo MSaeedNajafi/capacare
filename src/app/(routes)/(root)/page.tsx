@@ -1,6 +1,36 @@
+import { client } from '@/sanity/lib/sanity-client/client';
 import { Content } from '@/ui/components/parts/content';
+import { groq } from 'next-sanity';
 
-export default function Home() {
+// TODO:AP - Consider extracting query to a queries.ts file.
+// TODO:AP - Look into Zod to type the responses from Sanity.
+const getPageContent = async () => {
+  try {
+    const data = await client.fetch(groq`
+      *[_type == 'homepage' && !(_id in path('drafts.**'))][0]{
+        title,
+        subtitle,
+        heroCtas,
+        heroImage,
+        'sponsors': sponsors[]-> {
+          sponsorName,
+          sponsorDescription,
+          sponsorUrl,
+          sponsorLogo
+        }
+      }`);
+    return data;
+  } catch (error) {
+    // TODO - Look into implementing better error handling.
+    console.error('Failed to fetch page content:', error);
+    return { error: 'Failed to fetch page content' };
+  }
+};
+
+export default async function Home() {
+  const content = await getPageContent();
+  console.log('content :', content);
+
   return (
     <div>
       <Content
