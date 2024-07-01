@@ -1,7 +1,9 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import Image from 'next/image';
-import { Button, Divider as D } from '@nextui-org/react';
+import { Button } from '@nextui-org/react';
+import { Divider } from '@nextui-org/divider';
+import { Text } from '@/ui/components/elements/Text';
 
 export default function Home() {
   const contentarray = [
@@ -28,12 +30,12 @@ export default function Home() {
   // const props = { ...contentarray[0] };
   return (
     <div>
-      <h1>Home Page</h1>
-      <D />
+      <Text variant="h1">Home Page</Text>
+      <Divider className="horizontal" />
       <Content contentProps={contentarray} />
-      <D />
+      <Divider className="horizontal" />
       <Hero contentProps={contentarray} />
-      <D />
+      <Divider className="horizontal" />
       <Button color="primary">primary</Button>
       <Button color="default" radius="lg" variant="bordered">
         default color

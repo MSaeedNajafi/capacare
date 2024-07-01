@@ -1,29 +1,42 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './nav.module.css';
+import classNames from 'classnames';
 
 interface NavProp {
   navItems: {
     label: string;
     url: string;
   }[];
-  isMobile: boolean;
+  isMobileMenuOpen: boolean;
 }
 
-export default function Nav({ navItems, isMobile }: NavProp) {
+export default function Nav({ navItems, isMobileMenuOpen }: NavProp) {
   const pathname = usePathname();
+  const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
+  const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
+  const classesNavLink = classNames({
+    [styles.navLinkMobile]: isMobileMenuOpen,
+    [styles.navLink]: !isMobileMenuOpen,
+  });
+  const classMobileOrDesktop = classNames({
+    [styles.mobileView]: isMobileMenuOpen,
+    [styles.desktopView]: !isMobileMenuOpen,
+  });
 
   return (
-    <div className={` ${styles.container}`}>
-      {navItems.map((navItem, index) => (
-        <Link
-          key={index}
-          href={navItem.url}
-          className={`${isMobile ? styles.navLinkMobile : styles.navLink} ${pathname === navItem.url ? (isMobile ? styles.activeItemMobile : styles.activeItem) : isMobile ? styles.inactiveItemMovile : styles.inactiveItem}`}
-        >
-          {navItem.label.toUpperCase()}
-        </Link>
-      ))}
-    </div>
+    <nav className={classMobileOrDesktop}>
+      <div className={styles.container}>
+        {navItems.map((navItem, index) => {
+          const isActive = pathname === navItem.url;
+          const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
+          return (
+            <Link key={index} href={navItem.url} className={linkClassNames}>
+              {navItem.label.toUpperCase()}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

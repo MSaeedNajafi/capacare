@@ -1,4 +1,5 @@
 import style from './style.module.css';
+
 export interface Props {
   text: string;
 }
