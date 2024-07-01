@@ -1,8 +1,5 @@
-// TODO:AP - Create CTA type of type object and then add here in the hero section
 // TODO:AP - Investigate how to convert the home page into an array with references to heroSection, sponsorsSection, blogSection, etc.
-// TODO:AP - Look at errors in console within cms
-import { client } from '@/sanity/lib/sanity-client/client';
-import { defineField, defineType, ValidationContext } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 export const homepage = defineType({
   name: 'homepage',
@@ -42,6 +39,15 @@ export const homepage = defineType({
       group: 'heroGroup',
     }),
     defineField({
+      name: 'heroCtas',
+      type: 'array',
+      title: 'Hero Call to Action Buttons',
+      description: 'Configure the call to action buttons displayed on the hero section. You can add up to 2 buttons.',
+      of: [{ type: 'callToAction' }],
+      validation: (Rule) => Rule.required().min(1),
+      group: 'heroGroup',
+    }),
+    defineField({
       name: 'heroImage',
       type: 'accessibleImage',
       title: 'Hero Image',
@@ -56,9 +62,7 @@ export const homepage = defineType({
       title: 'Sponsors',
       description:
         'Add sponsors to the homepage. You can select any sponsor which has been created using the Sponsors interface. You can choose the order by reordering the list. Only published sponsors will show up in the list.',
-      // TODO:AP - Check with team which interface we prefer
-      // of: [{ type: 'reference', to: [{ type: 'sponsor' }] }],
-      of: [{ type: 'sponsor' }],
+      of: [{ type: 'reference', to: [{ type: 'sponsor' }] }],
       validation: (Rule) => Rule.unique().min(4),
       group: 'sponsorsGroup',
     }),

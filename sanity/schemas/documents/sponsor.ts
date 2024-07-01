@@ -31,4 +31,18 @@ export const sponsor = defineType({
       description: 'The logo or image of the sponsor.',
     }),
   ],
+  preview: {
+    select: {
+      title: 'sponsorName',
+      media: 'sponsorLogo',
+      subtitle: 'sponsorDescription',
+    },
+    prepare({ title, media, subtitle }) {
+      return {
+        title,
+        media: media.image,
+        subtitle,
+      };
+    },
+  },
 });

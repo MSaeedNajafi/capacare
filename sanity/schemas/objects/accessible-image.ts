@@ -1,8 +1,10 @@
+import { BsImage } from 'react-icons/bs';
 import { defineField, defineType } from 'sanity';
 
 export const accessibleImage = defineType({
   name: 'accessibleImage',
   type: 'object',
+  icon: BsImage,
   fields: [
     defineField({
       name: 'image',
@@ -27,4 +29,10 @@ export const accessibleImage = defineType({
       description: 'An optional caption to display below the image.',
     }),
   ],
+  preview: {
+    select: {
+      title: 'alt',
+      media: 'image',
+    },
+  },
 });
