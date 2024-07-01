@@ -14,7 +14,7 @@ import { navitems } from '../header';
 const Footer = () => {
   return (
     <footer className={styles.footerContainer}>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
         {/* Column 1 */}
         <div>
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
@@ -32,7 +32,7 @@ const Footer = () => {
         {/* Column 2 */}
         <div>
           <div className="flex flex-row items-center gap-2.5">
-            <Icon redirectUrl="https://www.facebook.com" size={20} Icon={MdLocationOn} />
+            <Icon redirectUrl="" size={20} Icon={MdLocationOn} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
               CapaCare International
             </Text>
@@ -63,7 +63,7 @@ const Footer = () => {
           <Divider className="mb-4 w-full bg-white" />
 
           <div className="flex flex-row items-center gap-2.5">
-            <Icon redirectUrl="https://www.facebook.com" size={20} Icon={LuMail} />
+            <Icon redirectUrl="" size={20} Icon={LuMail} />
             <Text variant="caption">
               <Link className="text-customTextColor" href="mailto:post@capacare.org">
                 post@capacare.org
@@ -75,7 +75,7 @@ const Footer = () => {
         {/* Column 3 */}
         <div>
           <div className="flex flex-row items-center gap-2.5">
-            <Icon redirectUrl="https://www.facebook.com" size={20} Icon={MdLocationOn} />
+            <Icon redirectUrl="" size={20} Icon={MdLocationOn} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
               CapaCare Netherlands
             </Text>
@@ -84,11 +84,15 @@ const Footer = () => {
             NSBI: 94996
           </Text>
           <Divider className="mb-4 w-full bg-white" />
-          <Text variant="caption">
-            <Link className="text-customTextColor" href="mailto:capacarenetherlands@capacare.org">
-              capacarenetherlands@capacare.org
-            </Link>
-          </Text>
+          <div className="flex flex-row items-center gap-2.5">
+            <Icon redirectUrl="" size={20} Icon={LuMail} />
+
+            <Text variant="caption">
+              <Link className="text-customTextColor" href="mailto:capacarenetherlands@capacare.org">
+                capacarenetherlands@capacare.org
+              </Link>
+            </Text>
+          </div>
         </div>
 
         {/* Column 4 */}
@@ -97,9 +101,9 @@ const Footer = () => {
             Navigation
           </Text>
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 ">
             {navitems.map((item, index) => (
-              <Text variant="body2" key={index}>
+              <Text variant="caption" key={index} additionalClasses="font-bold">
                 <Link key={index} href={item.url} className={styles.navLinks}>
                   {item.label.toUpperCase()}
                 </Link>
