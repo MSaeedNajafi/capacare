@@ -6,7 +6,7 @@ import { visionTool } from '@sanity/vision';
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 
-import { schema } from './sanity/schema';
+import { schemaTypes } from '@/sanity/schema-types';
 import { media } from 'sanity-plugin-media';
 import { structure } from '@/sanity/structure/structure';
 
@@ -15,7 +15,9 @@ export default defineConfig({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID as string,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET as string,
   // Add and edit the content schema in the './sanity/schema' folder
-  schema,
+  schema: {
+    types: schemaTypes,
+  },
   plugins: [
     structureTool({
       title: 'Content',
