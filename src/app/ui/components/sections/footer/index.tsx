@@ -14,7 +14,7 @@ import { navitems } from '../header';
 const Footer = () => {
   return (
     <footer className={styles.footerContainer}>
-      <div className={styles.footerContent}>
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
         {/* Column 1 */}
         <div>
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
@@ -93,20 +93,18 @@ const Footer = () => {
 
         {/* Column 4 */}
         <div>
-          <Text additionalClasses="text-customRed mb-2  font-bold" variant="h5">
+          <Text additionalClasses="text-customRed mb-2 font-bold" variant="h5">
             Navigation
           </Text>
 
           <div className="flex flex-col gap-5">
-            {navitems.map((item, index) => {
-              return (
-                <Text variant="body2" key={index}>
-                  <Link key={index} href={item.url} className={styles.navLinks}>
-                    {item.label.toUpperCase()}
-                  </Link>
-                </Text>
-              );
-            })}
+            {navitems.map((item, index) => (
+              <Text variant="body2" key={index}>
+                <Link key={index} href={item.url} className={styles.navLinks}>
+                  {item.label.toUpperCase()}
+                </Link>
+              </Text>
+            ))}
           </div>
         </div>
       </div>
