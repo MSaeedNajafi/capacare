@@ -1,0 +1,15 @@
+.icon {
+  @apply text-customGray;
+}
+
+.icon:hover {
+  @apply text-customRed;
+}
+
+.footerIcon {
+  @apply rounded-full border border-customGray p-2;
+}
+
+.footerIcon:hover {
+  @apply border-customGray bg-white;
+}

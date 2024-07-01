@@ -1,0 +1,19 @@
+.footerContainer {
+  @apply h-full bg-gray-800 px-8 py-8 text-white;
+}
+
+.footerContent {
+  @apply container mx-auto grid grid-cols-1 gap-8 px-4 md:grid-cols-4;
+}
+
+.socialIconContainer {
+  @apply flex space-x-4;
+}
+
+.navLinks {
+  @apply text-customTextColor no-underline;
+}
+
+.navLinks:hover {
+  @apply text-customRed no-underline;
+}
