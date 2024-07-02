@@ -63,7 +63,7 @@ const Footer = () => {
           <div className="flex flex-row items-center gap-2.5">
             <Icon redirectUrl="" size={20} Icon={LuMail} />
             <Text variant="caption">
-              <Link className="text-customTextColor" href="mailto:post@capacare.org">
+              <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
               </Link>
             </Text>
@@ -86,7 +86,7 @@ const Footer = () => {
             <Icon redirectUrl="" size={20} Icon={LuMail} />
 
             <Text variant="caption">
-              <Link className="text-customTextColor" href="mailto:capacarenetherlands@capacare.org">
+              <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>
