@@ -2,7 +2,7 @@ import { createClient } from 'next-sanity';
 
 export const client = createClient({
   apiVersion: '2024-04-02',
-  dataset: 'development',
-  projectId: 'hc65fbd9',
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   useCdn: false,
 });

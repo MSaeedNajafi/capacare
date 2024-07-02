@@ -1,4 +1,4 @@
-import { capitalize } from '@/utils/capitalize/capitalize';
+import { capitalize } from '@/lib/utils/capitalize/capitalize';
 import { BsStarFill } from 'react-icons/bs';
 import { defineField, defineType } from 'sanity';
 

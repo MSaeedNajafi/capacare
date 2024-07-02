@@ -1,4 +1,4 @@
-import { capitalize } from '@/utils/capitalize/capitalize';
+import { capitalize } from '@/lib/utils/capitalize/capitalize';
 import { IconType } from 'react-icons';
 import { StructureBuilder } from 'sanity/structure';
 
