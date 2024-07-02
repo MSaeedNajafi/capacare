@@ -16,13 +16,11 @@ const Footer = () => {
     <footer className={styles.footerContainer}>
       <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
         {/* Column 1 */}
-        <div>
+        <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-
           <Text additionalClasses="mb-4 text-customTextColor" variant="caption">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
-
           <div className={styles.socialIconContainer}>
             <Icon redirectUrl="https://www.facebook.com" size={20} Icon={TiSocialFacebook} />
             <Icon redirectUrl="https://www.instagram.com" size={20} Icon={BiLogoInstagram} />
@@ -30,7 +28,7 @@ const Footer = () => {
         </div>
 
         {/* Column 2 */}
-        <div>
+        <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <Icon redirectUrl="" size={20} Icon={MdLocationOn} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
@@ -73,7 +71,7 @@ const Footer = () => {
         </div>
 
         {/* Column 3 */}
-        <div>
+        <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <Icon redirectUrl="" size={20} Icon={MdLocationOn} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
@@ -96,7 +94,7 @@ const Footer = () => {
         </div>
 
         {/* Column 4 */}
-        <div>
+        <div className="min-w-[160px] flex-1">
           <Text additionalClasses="text-customRed mb-2 font-bold" variant="h5">
             Navigation
           </Text>
