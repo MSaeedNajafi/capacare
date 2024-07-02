@@ -1,8 +1,9 @@
-import Footer from '@/components/sections/footer';
-import Header from '@/components/sections/header';
+import '@/styles/globals.css';
+import Footer from '@/ui/components/sections/footer';
+import Header from '@/ui/components/sections/header';
+import { NextUIProvider } from '@nextui-org/react';
 import type { Metadata } from 'next';
 import { Khula } from 'next/font/google';
-import '@/styles/globals.css';
 
 const khula = Khula({
   weight: ['300', '400', '600', '700', '800'], // light, regular, semi-bold, bold, extra-bold
@@ -25,12 +26,14 @@ export default function RootLayout({
     // TODO: Fix the main layout here, i.e. max-width container, etc.
     <html lang="en">
       <body className={khula.className}>
-        <div className="box">
-          <Header />
-          {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main>{children || 'loading page content...(or something)'}</main>
-          <Footer />
-        </div>
+        <NextUIProvider>
+          <div className="box capacareTheme">
+            <Header />
+            {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
+            <main className="mt-24">{children || 'loading page content...(or something)'}</main>
+            <Footer />
+          </div>
+        </NextUIProvider>
       </body>
     </html>
   );

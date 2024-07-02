@@ -2,22 +2,26 @@ import './style.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { ParagraphRich } from '@/ui/components/elements/paragraph_rich';
 import { Image } from '@/ui/components/elements/image';
-import { Title } from '@/ui/components/elements/title'; // Import the Title component
+import { Title } from '@/ui/components/elements/title';
 
-export interface Props {
+export interface ContentProps {
   title?: string;
   description?: string;
   content?: string;
   imageURL?: string;
 }
 
-export const Content = (props: Props) => {
+export const Content: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps }) => {
   return (
-    <article>
-      {props.title ? <Title level={2} text={props.title} /> : ''}
-      {props.imageURL ? <Image url={props.imageURL} text="alternative text for image" /> : ''}
-      {props.description ? <ParagraphIntro text={props.description} /> : ''}
-      {props.content ? <ParagraphRich text={props.content} /> : ''}
-    </article>
+    <>
+      {contentProps.map((item, index) => (
+        <article key={index}>
+          {item.title ? <Title level={index === 0 ? 1 : 2} text={item.title} /> : null}
+          {item.description ? <ParagraphIntro text={item.description} /> : null}
+          {item.imageURL ? <Image url={item.imageURL} text="alternative text for image" /> : null}
+          {item.content ? <ParagraphRich text={item.content} /> : null}
+        </article>
+      ))}
+    </>
   );
 };

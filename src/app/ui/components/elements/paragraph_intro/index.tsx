@@ -1,4 +1,6 @@
 import './style.css';
+import { Text } from '@/ui/components/elements/Text';
+
 export interface Props {
   text: string;
 }

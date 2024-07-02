@@ -1,3 +1,7 @@
 .intro {
-  @apply font-bold;
+  @apply text-sm 
+  font-bold
+  subpixel-antialiased
+  md:text-base
+  lg:text-lg;
 }

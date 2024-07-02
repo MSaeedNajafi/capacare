@@ -18,8 +18,8 @@ describe('Nav component', () => {
 
     const { getByText } = render(<Nav navItems={navItems} />);
 
-    expect(getByText('Home').closest('a')).not.toHaveClass('active');
-    expect(getByText('About').closest('a')).not.toHaveClass('active');
-    expect(getByText('Active').closest('a')).toHaveClass('active');
+    expect(getByText('HOME').closest('a')).not.toHaveClass('activeItem');
+    expect(getByText('ABOUT').closest('a')).not.toHaveClass('activeItem');
+    expect(getByText('ACTIVE').closest('a')).toHaveClass('activeItem');
   });
 });

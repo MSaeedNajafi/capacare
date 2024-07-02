@@ -1,0 +1,119 @@
+.container {
+  @apply aspect-square overflow-hidden rounded-md border border-gray-300 bg-white p-7 transition-all duration-400 ease-in-out;
+}
+
+.icon {
+  color: #213047;
+  font-size: 60px;
+  line-height: inherit;
+  position: relative;
+  z-index: 5;
+  transition: all 0.4s ease;
+}
+
+.separator {
+  width: 10%;
+  border-top: 3px solid #bbb;
+  transition: all 0.4s ease;
+}
+
+.title {
+  transition: all 0.4s ease;
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hoverContent {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 40%;
+  transition: all 0.4s ease;
+  text-align: center;
+  width: '100%';
+}
+
+.hoverContent i {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.container:hover .icon {
+  transform: scale(0);
+}
+
+.container:hover .separator {
+  width: 0;
+  margin: 0;
+  border: none;
+}
+
+.container:hover .title {
+  transform: translateY(-100px);
+  color: #f13e4b;
+}
+
+.container:hover .hoverContent {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  gap: 20px;
+}
+
+.circleIcon {
+  color: #f13e4b;
+}
+
+.container:hover {
+  box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.1);
+}
+
+.redirect {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.redirect:hover {
+  text-decoration: none;
+}
+
+.text {
+  text-align: center;
+}
+
+.itemText {
+  text-decoration: none;
+}
+
+.itemText:hover {
+  text-decoration: none !important;
+}
+
+.circleIcon:hover {
+  color: #f13e4b;
+}
