@@ -18,6 +18,7 @@ export const getPageContent = async () => {
           sponsorLogo
         }
       }`);
+
     return data;
   } catch (error) {
     // TODO - Look into implementing better error handling.

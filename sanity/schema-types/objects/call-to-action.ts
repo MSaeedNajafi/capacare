@@ -49,7 +49,7 @@ export const callToAction = defineType({
       subtitle: 'buttonType',
       media: 'BsStarFill',
     },
-    prepare({ title, subtitle, media }) {
+    prepare({ title, subtitle }) {
       return {
         title,
         subtitle: `Button Type: ${capitalize(subtitle.replace('btn-', ''))}`,
