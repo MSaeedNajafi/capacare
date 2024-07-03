@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import styles from './index.module.css';
-import Nav from '../../parts/navigation';
+import { Nav } from '../../parts/navigation';
 import classNames from 'classnames';
 import { HamburgerMenu } from '../../parts/HamburgerMenu';
 import { Logo } from '../../elements/Logo';

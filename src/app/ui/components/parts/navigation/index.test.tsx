@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import Nav from './index';
+import { Nav } from './index';
 import { usePathname } from 'next/navigation';
 
 // Mocking usePathname hook

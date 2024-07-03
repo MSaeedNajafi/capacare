@@ -1,14 +1,11 @@
 'use client';
 import Link from 'next/link';
 import styles from './index.module.css';
-import { TiSocialFacebook } from 'react-icons/ti';
-import { BiLogoInstagram } from 'react-icons/bi';
-import { LuMail } from 'react-icons/lu';
+import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { Text } from '../../elements/Text';
 import { Divider } from '@nextui-org/divider';
 import { SocialIcon } from '../../elements/SocialIcon';
 import { Logo } from '../../elements/Logo';
-import { MdLocationOn } from 'react-icons/md';
 import { navitems } from '../header';
 
 export const Footer: React.FC = () => {
@@ -22,15 +19,15 @@ export const Footer: React.FC = () => {
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
           <div className={styles.socialIconContainer}>
-            <SocialIcon redirectUrl="https://www.facebook.com" size={20} Icon={TiSocialFacebook} />
-            <SocialIcon redirectUrl="https://www.instagram.com" size={20} Icon={BiLogoInstagram} />
+            <SocialIcon redirectUrl="https://www.facebook.com" size={20} Icon={FiFacebook} />
+            <SocialIcon redirectUrl="https://www.instagram.com" size={20} Icon={FiInstagram} />
           </div>
         </div>
 
         {/* Column 2 */}
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={MdLocationOn} />
+            <SocialIcon size={20} Icon={FiMapPin} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
               CapaCare International
             </Text>
@@ -61,7 +58,7 @@ export const Footer: React.FC = () => {
           <Divider className="mb-4 w-full bg-white" />
 
           <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={LuMail} />
+            <SocialIcon size={20} Icon={FiMail} />
             <Text variant="caption">
               <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
@@ -73,7 +70,7 @@ export const Footer: React.FC = () => {
         {/* Column 3 */}
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={MdLocationOn} />
+            <SocialIcon size={20} Icon={FiMapPin} />
             <Text additionalClasses="text-customRed font-bold" variant="body2">
               CapaCare Netherlands
             </Text>
@@ -83,7 +80,7 @@ export const Footer: React.FC = () => {
           </Text>
           <Divider className="mb-4 w-full bg-white" />
           <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={LuMail} />
+            <SocialIcon size={20} Icon={FiMail} />
 
             <Text variant="caption">
               <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:capacarenetherlands@capacare.org">

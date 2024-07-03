@@ -3,7 +3,7 @@
   @apply text-customGray;
 }
 
-.icon:hover {
+.footerIcon:hover .icon {
   @apply text-customRed;
 }
 
@@ -13,5 +13,5 @@
 }
 
 .footerIcon:hover {
-  @apply border-customGray bg-white;
+  @apply border-customGray bg-white text-customRed;
 }
