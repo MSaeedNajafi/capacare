@@ -5,7 +5,7 @@ import { BiLogoInstagram } from 'react-icons/bi';
 import { LuMail } from 'react-icons/lu';
 import { Text } from '../../elements/Text';
 import { Divider } from '@nextui-org/divider';
-import { SocialIcon } from '../../elements/Icon';
+import { SocialIcon } from '../../elements/SocialIcon';
 import Logo from '../../elements/Logo';
 import { MdLocationOn } from 'react-icons/md';
 import Link from 'next/link';

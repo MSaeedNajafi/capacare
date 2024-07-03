@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './nav.module.css';
+import styles from './index.module.css';
 import classNames from 'classnames';
 
 interface NavProp {
