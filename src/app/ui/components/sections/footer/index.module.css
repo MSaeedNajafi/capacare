@@ -15,5 +15,5 @@
 }
 
 .navLinks:hover {
-  @apply text-customRed no-underline;
+  @apply text-primary-400 no-underline;
 }

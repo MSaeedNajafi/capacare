@@ -4,7 +4,7 @@
 }
 
 .footerIcon:hover .icon {
-  @apply text-customRed;
+  @apply text-primary-400;
 }
 
 .footerIcon,
@@ -13,5 +13,5 @@
 }
 
 .footerIcon:hover {
-  @apply border-customGray bg-white text-customRed;
+  @apply border-customGray bg-white text-primary-400;
 }

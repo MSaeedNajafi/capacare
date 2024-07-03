@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-customRed font-bold" variant="body2">
+            <Text additionalClasses="text-primary-400 font-bold" variant="body2">
               CapaCare International
             </Text>
           </div>
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
             <Text variant="caption">
-              <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:post@capacare.org">
+              <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
               </Link>
             </Text>
@@ -71,7 +71,7 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-customRed font-bold" variant="body2">
+            <Text additionalClasses="text-primary-400 font-bold" variant="body2">
               CapaCare Netherlands
             </Text>
           </div>
@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
             <SocialIcon size={20} Icon={FiMail} />
 
             <Text variant="caption">
-              <Link className="text-customTextColor hover:text-customRed hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
+              <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          <Text additionalClasses="text-customRed mb-2 font-bold" variant="h5">
+          <Text additionalClasses="text-primary-400 mb-2 font-bold" variant="h5">
             Navigation
           </Text>
 
