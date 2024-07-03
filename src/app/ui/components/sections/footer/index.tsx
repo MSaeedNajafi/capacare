@@ -21,6 +21,9 @@ const Footer = () => {
           <Text additionalClasses="mb-4 text-customTextColor" variant="caption">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
+          <Text variant="h1" asSpan>
+            This is body text rendered as a span
+          </Text>
           <div className={styles.socialIconContainer}>
             <Icon redirectUrl="https://www.facebook.com" size={20} Icon={TiSocialFacebook} />
             <Icon redirectUrl="https://www.instagram.com" size={20} Icon={BiLogoInstagram} />
@@ -95,11 +98,11 @@ const Footer = () => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          <Text additionalClasses="text-customRed mb-2 font-bold" variant="h5">
+          <Text additionalClasses="text-customRed mb-2 font-bold" variant="body2">
             Navigation
           </Text>
 
-          <div className="flex flex-col gap-5 ">
+          <div className="my-6 flex flex-col gap-5">
             {navitems.map((item, index) => (
               <Text variant="caption" key={index} additionalClasses="font-bold">
                 <Link key={index} href={item.url} className={styles.navLinks}>
