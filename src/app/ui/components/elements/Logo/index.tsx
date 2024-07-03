@@ -9,7 +9,7 @@ interface LogoProps {
   src: string;
 }
 
-export default function Logo({ width, height, src }: LogoProps) {
+export const Logo: React.FC<LogoProps> = ({ width, height, src }: LogoProps) => {
   const router = useRouter();
   const redirect = () => {
     router.push('/');
@@ -19,4 +19,4 @@ export default function Logo({ width, height, src }: LogoProps) {
       <Image src={src} width={width} height={height} alt="capacare logo image" />
     </div>
   );
-}
+};

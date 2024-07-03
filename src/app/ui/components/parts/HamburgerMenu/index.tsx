@@ -1,11 +1,11 @@
 import styles from './index.module.css';
 
-type HamburgerMenu = {
+type HamburgerMenuProps = {
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
 };
 
-export const HamburgerMenu: React.FC<HamburgerMenu> = ({ mobileMenuOpen, setMobileMenuOpen }) => {
+export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ mobileMenuOpen, setMobileMenuOpen }) => {
   return (
     <div className={styles.hamburgerMenuContainer}>
       <button className={styles.hamburgerMenu} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>

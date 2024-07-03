@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
-import Logo from './index';
+import { Logo } from './index';
 import { useRouter } from 'next/navigation';
 
 jest.mock('next/navigation', () => ({

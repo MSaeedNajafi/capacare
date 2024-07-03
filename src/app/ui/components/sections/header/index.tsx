@@ -4,7 +4,7 @@ import styles from './index.module.css';
 import Nav from '../../parts/navigation';
 import classNames from 'classnames';
 import { HamburgerMenu } from '../../parts/HamburgerMenu';
-import Logo from '../../elements/Logo';
+import { Logo } from '../../elements/Logo';
 
 export const navitems = [
   { label: 'Home', url: '/' },
@@ -17,21 +17,25 @@ export const navitems = [
 
 const mobileSize = 768;
 
-export default function Header() {
+export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= mobileSize);
+  const [isMobileView, setIsMobileView] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => {
-      const isMobile = window.innerWidth <= mobileSize;
-      setIsMobileView(isMobile);
-      if (!isMobile) {
-        setMobileMenuOpen(false);
-      }
-    };
+    const isClient = typeof window !== 'undefined';
+    if (isClient) {
+      const handleResize = () => {
+        const isMobile = window.innerWidth <= mobileSize;
+        setIsMobileView(isMobile);
+        if (!isMobile) {
+          setMobileMenuOpen(false);
+        }
+      };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+      setIsMobileView(window.innerWidth <= mobileSize);
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }
   }, []);
 
   return (
@@ -45,4 +49,4 @@ export default function Header() {
       </div>
     </header>
   );
-}
+};

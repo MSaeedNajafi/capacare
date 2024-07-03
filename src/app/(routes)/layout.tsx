@@ -1,6 +1,6 @@
 import { NextUIProvider } from '@nextui-org/react';
-import Footer from '@/ui/components/sections/footer';
-import Header from '@/ui/components/sections/header';
+import { Footer } from '@/ui/components/sections/footer';
+import { Header } from '@/ui/components/sections/header';
 import type { Metadata } from 'next';
 import { Khula } from 'next/font/google';
 import '../../assets/styles/globals.css';

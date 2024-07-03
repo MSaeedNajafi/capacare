@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import styles from './index.module.css';
 import { TiSocialFacebook } from 'react-icons/ti';
 import { BiLogoInstagram } from 'react-icons/bi';
@@ -6,12 +7,11 @@ import { LuMail } from 'react-icons/lu';
 import { Text } from '../../elements/Text';
 import { Divider } from '@nextui-org/divider';
 import { SocialIcon } from '../../elements/SocialIcon';
-import Logo from '../../elements/Logo';
+import { Logo } from '../../elements/Logo';
 import { MdLocationOn } from 'react-icons/md';
-import Link from 'next/link';
 import { navitems } from '../header';
 
-const Footer = () => {
+export const Footer: React.FC = () => {
   return (
     <footer className={styles.footerContainer}>
       <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
@@ -113,5 +113,3 @@ const Footer = () => {
     </footer>
   );
 };
-
-export default Footer;
