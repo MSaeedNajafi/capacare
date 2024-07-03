@@ -11,14 +11,14 @@ type SocialIconProps = {
 export const SocialIcon: React.FC<SocialIconProps> = ({ Icon, size, redirectUrl }) => {
   if (redirectUrl) {
     return (
-      <Link href={redirectUrl} className={styles.footerIcon} passHref>
-        <Icon size={size} className={styles.icon} />
+      <Link href={redirectUrl} className={styles.footerIcon} passHref data-testid="social-icon-wrapper">
+        <Icon size={size} className={styles.icon} data-testid="social-icon" />
       </Link>
     );
   }
   return (
-    <div className={styles.footerIconNoHover}>
-      <Icon size={size} className={styles.iconNoHover} />
+    <div className={styles.footerIconNoHover} data-testid="social-icon-wrapper">
+      <Icon size={size} className={styles.iconNoHover} data-testid="social-icon" />
     </div>
   );
 };
