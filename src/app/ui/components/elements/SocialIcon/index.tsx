@@ -17,8 +17,8 @@ export const SocialIcon: React.FC<SocialIconProps> = ({ Icon, size, redirectUrl 
     );
   }
   return (
-    <div className={styles.footerIcon}>
-      <Icon size={size} className={styles.icon} />
+    <div className={styles.footerIconNoHover}>
+      <Icon size={size} className={styles.iconNoHover} />
     </div>
   );
 };

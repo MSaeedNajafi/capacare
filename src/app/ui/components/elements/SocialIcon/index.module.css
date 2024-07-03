@@ -1,4 +1,5 @@
-.icon {
+.icon,
+.iconNoHover {
   @apply text-customGray;
 }
 
@@ -6,7 +7,8 @@
   @apply text-customRed;
 }
 
-.footerIcon {
+.footerIcon,
+.footerIconNoHover {
   @apply rounded-full border border-customGray p-2;
 }
 
