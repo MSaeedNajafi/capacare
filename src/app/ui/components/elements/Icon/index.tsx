@@ -1,18 +1,24 @@
-import React from 'react';
 import { IconType } from 'react-icons';
 import Link from 'next/link';
 import styles from './index.module.css';
 
-type IconTypes = {
+type SocialIconProps = {
   Icon: IconType;
   size: number;
-  redirectUrl: string;
+  redirectUrl?: string;
 };
 
-export const Icon = ({ Icon, size, redirectUrl }: IconTypes) => {
+export const SocialIcon: React.FC<SocialIconProps> = ({ Icon, size, redirectUrl }) => {
+  if (redirectUrl) {
+    return (
+      <Link href={redirectUrl} className={styles.footerIcon} passHref>
+        <Icon size={size} className={styles.icon} />
+      </Link>
+    );
+  }
   return (
-    <Link href={redirectUrl} className={styles.footerIcon}>
+    <div className={styles.footerIcon}>
       <Icon size={size} className={styles.icon} />
-    </Link>
+    </div>
   );
 };
