@@ -1,10 +1,10 @@
 'use client';
 import { useState, useEffect } from 'react';
-import styles from './index.module.css';
-import { Nav } from '../../parts/navigation';
 import classNames from 'classnames';
-import { HamburgerMenu } from '../../parts/HamburgerMenu';
-import { Logo } from '../../elements/Logo';
+import styles from './index.module.css';
+import { Nav } from '@/ui/components/parts/navigation';
+import { HamburgerMenu } from '@/ui/components/parts/HamburgerMenu';
+import { Logo } from '@/ui/components/elements/Logo';
 
 export const navitems = [
   { label: 'Home', url: '/' },

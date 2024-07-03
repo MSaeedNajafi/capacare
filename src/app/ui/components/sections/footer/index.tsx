@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import styles from './index.module.css';
 import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
-import { Text } from '../../elements/Text';
+import { Text } from '@/ui/components/elements/Text';
 import { Divider } from '@nextui-org/divider';
-import { SocialIcon } from '../../elements/SocialIcon';
-import { Logo } from '../../elements/Logo';
-import { navitems } from '../header';
+import { Logo } from '@/ui/components/elements/Logo';
+import { navitems } from '@/ui/components/sections/header/index';
+import { SocialIcon } from '@/ui/components/elements/SocialIcon';
 
 export const Footer: React.FC = () => {
   return (
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
             Navigation
           </Text>
 
-          <div className="flex flex-col gap-5 ">
+          <div className="flex flex-col gap-5">
             {navitems.map((item, index) => (
               <Text variant="caption" key={index} additionalClasses="font-bold">
                 <Link key={index} href={item.url} className={styles.navLinks}>
