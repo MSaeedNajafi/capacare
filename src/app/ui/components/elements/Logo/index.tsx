@@ -16,7 +16,7 @@ export default function Logo({ width, height, src }: LogoProps) {
   };
   return (
     <div className={styles.logo} onClick={redirect}>
-      <Image src={src} width={width} height={height} alt="Picture of the author" />
+      <Image src={src} width={width} height={height} alt="capacare logo image" />
     </div>
   );
 }
