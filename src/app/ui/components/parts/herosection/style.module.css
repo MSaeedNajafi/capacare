@@ -25,5 +25,5 @@
   @apply absolute bottom-0 z-20 m-6 bg-white p-6 text-sm;
 }
 .image {
-  border-radius: 12px 0 0 12px;
+  @apply rounded-l-md;
 }

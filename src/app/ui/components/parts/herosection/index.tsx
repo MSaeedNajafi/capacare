@@ -4,7 +4,7 @@ import React from 'react';
 import { Tabs, Tab, Card, CardBody } from '@nextui-org/react';
 import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
-import { Image } from '@/ui/components/elements/image';
+// import { Image } from '@/ui/components/elements/image';
 import { Title } from '@/ui/components/elements/title';
 
 export interface ContentProps {
@@ -25,7 +25,7 @@ export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps 
               <CardBody>
                 <Title classnames={style.title} text={item.title} level={2} />
                 <ParagraphIntro classnames={style.intro} text={item.description} />
-                <Image classes={style.image} url={item.imageURL} text={item.description} />
+                <img className={style.image} src={item.imageURL} title={item.description} alt={item.description} />
               </CardBody>
             </Card>
           </Tab>
