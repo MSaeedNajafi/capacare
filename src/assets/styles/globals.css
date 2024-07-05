@@ -5,10 +5,6 @@
 /* TODO: Consider changing to SCSS. */
 
 :root {
-  --text-color__default: 0, 0, 0;
-  --background-color__body: #e6e6e6;
-  --background-color__main: #f4f4f4;
-  --background-color__header: #fff;
   --box-width: 1009px;
   --header-height: 140px;
   --footer-height: 90px;
@@ -20,8 +16,7 @@
 }
 
 body {
-  color: var(---text-color__default);
-  background: var(--background-color__body);
+  @apply bg-background text-foreground;
 }
 
 @layer utilities {
@@ -46,16 +41,18 @@ body {
 
 /* TODO: We can use a tailwind class instead of this. Checkout: https://tailwindcss.com/docs/container */
 .box {
-  @apply flex min-h-full flex-col drop-shadow-lg;
+  @apply flex min-h-full flex-col;
   max-width: var(--box-width);
   margin: 0;
 }
 
 main {
-  @apply flex-auto p-basic-padding;
-  background-color: var(--background-color__main);
+  @apply flex-auto bg-background p-basic-padding;
 }
 
-a {
-  @apply text-primary hover:underline;
+.w-divider {
+  @apply mx-6;
+}
+.h-divider {
+  @apply my-8;
 }

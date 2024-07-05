@@ -3,9 +3,25 @@ import type { Config } from 'tailwindcss';
 const { nextui } = require('@nextui-org/react');
 
 // import { theme } from './src/app/ui/theme.js';
-const TestToken = {};
-const CCdesignTokens: Config['theme'] = {
+
+interface NextUITypes {
+  fontSize: Record<string, [string, { letterSpacing: string; lineHeight: string }]>;
+  borderRadius: Record<string, string>;
+  borderWidth: Record<string, string>;
+  divideWidth: Record<string, string>;
+  colors: Record<string, string | Record<string, string>>;
+}
+const CCdesignTokens: NextUITypes & Config['theme'] = {
   colors: {
+    default: '#cf171b', // seems like stuff like default accent color (?)
+    background: 'white', // background of tabs...(?)
+    foreground: '#52525b', // text (?)
+    divider: 'rgba(17, 17, 17, 0.15)',
+    focus: 'pink',
+    content1: '#FFFFFF',
+    content2: '#f4f4f5',
+    content3: '#e4e4e7',
+    content4: '#d4d4d8',
     primary: {
       DEFAULT: '#cf171b',
       50: '#ffe4e6',
@@ -53,6 +69,36 @@ const CCdesignTokens: Config['theme'] = {
     '6': '16px',
     '7': '24px',
   },
+  borderRadius: {
+    none: '0',
+    sm: '8px',
+    DEFAULT: '12px',
+    md: '12px',
+    lg: '16px',
+    full: '999px',
+  },
+  borderWidth: {
+    '0': '0',
+    '2': '2px',
+    '3': '3px',
+    '4': '4px',
+    '6': '6px',
+    '8': '8px',
+    sm: '1px',
+    DEFAULT: '2px',
+    md: '2px',
+    lg: '3px',
+  },
+  divideWidth: {
+    DEFAULT: '1px',
+  },
+  screens: {
+    sm: '640px',
+    md: '768px',
+    lg: '1024px',
+    xl: '1280px',
+    '2xl': '1536px',
+  },
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -85,25 +131,33 @@ const config: Config = {
           extend: 'light', // <- inherit default values from dark theme
           colors: {
             ...CCdesignTokens.colors,
+            success: CCdesignTokens.colors.secondary,
+            danger: CCdesignTokens.colors.primary,
           },
           layout: {
             disabledOpacity: '0.3',
-            dividerWeight: '1px', // h-divider the default height applied to the divider component
             fontSize: {
-              tiny: CCdesignTokens.fontSize.xs, // text-tiny
-              small: CCdesignTokens.fontSize.sm, // text-small
-              medium: CCdesignTokens.fontSize.base, // text-medium
-              large: CCdesignTokens.fontSize.lg, // text-large
+              tiny: CCdesignTokens.fontSize.xs[0], // text-tiny
+              small: CCdesignTokens.fontSize.sm[0], // text-small
+              medium: CCdesignTokens.fontSize.base[0], // text-medium
+              large: CCdesignTokens.fontSize.lg[0], // text-large
             },
+            lineHeight: {
+              tiny: CCdesignTokens.fontSize.xs[1].lineHeight, // line-height for text-tiny
+              small: CCdesignTokens.fontSize.sm[1].lineHeight, // line-height for text-small
+              medium: CCdesignTokens.fontSize.base[1].lineHeight, // line-height for text-medium
+              large: CCdesignTokens.fontSize.lg[1].lineHeight, // line-height for text-large
+            },
+            dividerWeight: CCdesignTokens.divideWidth.DEFAULT,
             radius: {
-              small: '8px', // rounded-small
-              medium: '12px', // rounded-medium
-              large: '14px', // rounded-large
+              small: CCdesignTokens.borderRadius.sm, // rounded-small
+              medium: CCdesignTokens.borderRadius.DEFAULT, // rounded-medium
+              large: CCdesignTokens.borderRadius.lg, // rounded-large
             },
             borderWidth: {
-              small: '1px', // border-small
-              medium: '2px', // border-medium (default)
-              large: '3px', // border-large
+              small: CCdesignTokens.borderWidth.sm, // border-small
+              medium: CCdesignTokens.borderWidth.DEFAULT, // border-medium (default)
+              large: CCdesignTokens.borderWidth.lg, // border-large
             },
           },
         },
