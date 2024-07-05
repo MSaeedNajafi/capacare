@@ -1,11 +1,14 @@
+import { Text } from '@/ui/components/elements/Text';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
-import Image from 'next/image';
-import { Button } from '@nextui-org/react';
 import { Divider } from '@nextui-org/divider';
-import { Text } from '@/ui/components/elements/Text';
+import { Button } from '@nextui-org/react';
+import { getPageContent } from './get-page-content/get-page-content';
 
-export default function Home() {
+export default async function Home() {
+  const content = await getPageContent();
+  console.log('content :', content);
+
   const contentarray = [
     {
       id: 'A1',
