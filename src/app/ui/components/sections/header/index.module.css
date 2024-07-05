@@ -3,11 +3,11 @@
 }
 
 .headerItems {
-  @apply fixed left-0 top-0 z-50  w-full bg-white;
+  @apply left-0 top-0 z-50  w-full bg-white;
 }
 
 .navMenu {
-  @apply absolute left-0 top-full w-full bg-gray-900 text-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
+  @apply left-0 top-full w-full bg-gray-900 text-white lg:relative lg:flex lg:w-auto lg:bg-transparent lg:text-gray-900;
 }
 
 .headerContainer {

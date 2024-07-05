@@ -1,4 +1,4 @@
-import './style.css';
+import style from './style.module.css';
 
 export interface Props {
   text: string;
@@ -9,5 +9,5 @@ export const Title = (props: Props) => {
   const { text, level } = props;
   const H = `h${level || 1}` as keyof JSX.IntrinsicElements; // Determine the element type dynamically
 
-  return <H>{text}</H>; // Use JSX syntax to create the element dynamically
+  return <H className={style.h}>{text}</H>; // Use JSX syntax to create the element dynamically
 };

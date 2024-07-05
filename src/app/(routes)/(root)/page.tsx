@@ -1,11 +1,14 @@
+import { Text } from '@/ui/components/elements/Text';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
-import Image from 'next/image';
-import { Button } from '@nextui-org/react';
 import { Divider } from '@nextui-org/divider';
-import { Text } from '@/ui/components/elements/Text';
+import { Button } from '@nextui-org/react';
+import { getPageContent } from './get-page-content/get-page-content';
 
-export default function Home() {
+export default async function Home() {
+  const content = await getPageContent();
+  console.log('content :', content);
+
   const contentarray = [
     {
       id: 'A1',
@@ -26,14 +29,6 @@ export default function Home() {
       content:
         'Donec sed tristique lacus. Integer vitae suscipit nunc. Pellentesque porttitor leo ex, a pretium est feugiat nec. Nullam lectus augue, vestibulum id aliquam ac, posuere vel dui. Aliquam vestibulum consequat dignissim. Fusce tincidunt mollis risus, quis porta dui mollis id. Etiam consectetur elementum nisl sed mollis. Aenean at magna sed sem suscipit porttitor in eu metus. Morbi in est quis dolor aliquam pharetra. Quisque tristique arcu nec ornare consectetur. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Duis in auctor nisi, luctus tempus turpis. Donec consectetur pharetra tellus, nec pulvinar justo rhoncus quis. Donec eu felis feugiat, posuere enim id, scelerisque est. Proin sit amet purus sem. Proin neque elit, posuere et ante et, mattis imperdiet arcu.',
     },
-    {
-      id: 'C3',
-      title: '',
-      description: '',
-      imageURL: '',
-      content:
-        '<h3>Donec sed tristique lacus?</h3> <p>Integer vitae suscipit nunc. Pellentesque porttitor leo ex, a pretium est feugiat nec. Nullam lectus augue, vestibulum id aliquam ac, posuere vel dui.</p> <h4>Aliquam</h4> <p>vestibulum consequat dignissim. Fusce tincidunt mollis risus, quis porta dui mollis id. Etiam consectetur elementum nisl sed mollis. Aenean at magna sed sem suscipit porttitor in eu metus. Morbi in est quis dolor aliquam pharetra. Quisque tristique arcu nec ornare consectetur. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Duis in auctor nisi, luctus tempus turpis. Donec consectetur pharetra tellus, nec pulvinar justo rhoncus quis. Donec eu felis feugiat, posuere enim id, scelerisque est. Proin sit amet purus sem. Proin neque elit, posuere et ante et, mattis imperdiet arcu.</p>',
-    },
   ];
   // const props = { ...contentarray[0] };
   return (
@@ -45,7 +40,9 @@ export default function Home() {
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
       <Button color="primary">primary</Button>
-      <Button color="secondary">secondary</Button>
+      <Button color="default" radius="lg" variant="bordered">
+        default color
+      </Button>
     </div>
   );
 }

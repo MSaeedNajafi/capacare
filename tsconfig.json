@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "baseUrl": "./",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -18,8 +19,14 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/app/*"],
-      "@components/*": ["./src/app/ui/components/*"]
+      "@/*": ["src/app/*"],
+      "@/lib/*": ["src/lib/*"],
+      "@/components/*": ["src/app/ui/components/*"],
+      "@/utils/*": ["src/lib/utils/*"],
+      "@/hooks/*": ["src/app/hooks/*"],
+      "@/styles/*": ["src/assets/styles/*"],
+      "@/sanity/*": ["sanity/*"],
+      "@/sanity-utils/*": ["sanity/lib/utils/*"]
     },
     "target": "ES2017"
   },

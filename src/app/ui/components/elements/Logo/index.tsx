@@ -1,22 +1,22 @@
 'use client';
+import { Image } from '../image';
 import styles from './index.module.css';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 interface LogoProps {
-  width: number;
-  height: number;
+  width?: number | undefined;
+  height?: number | undefined;
   src: string;
 }
 
-export const Logo: React.FC<LogoProps> = ({ width, height, src }: LogoProps) => {
+export const Logo: React.FC<LogoProps> = ({ width = undefined, height = undefined, src }: LogoProps) => {
   const router = useRouter();
   const redirect = () => {
     router.push('/');
   };
   return (
     <div className={styles.logo} onClick={redirect}>
-      <Image src={src} width={width} height={height} alt="capacare logo image" />
+      <Image url={src} text="capacare logo image" width={width} height={height} />
     </div>
   );
 };
