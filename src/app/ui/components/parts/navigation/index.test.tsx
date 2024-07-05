@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import Nav from './index';
+import { Nav } from './index';
 import { usePathname } from 'next/navigation';
 
 // Mocking usePathname hook
@@ -16,7 +16,7 @@ describe('Nav component', () => {
       { label: 'Active', url: '/active-url' },
     ];
 
-    const { getByText } = render(<Nav navItems={navItems} />);
+    const { getByText } = render(<Nav navItems={navItems} isMobileMenuOpen={false} />);
 
     expect(getByText('HOME').closest('a')).not.toHaveClass('activeItem');
     expect(getByText('ABOUT').closest('a')).not.toHaveClass('activeItem');

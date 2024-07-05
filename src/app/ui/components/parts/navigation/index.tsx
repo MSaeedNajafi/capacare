@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './nav.module.css';
+import styles from './index.module.css';
 import classNames from 'classnames';
 
 interface NavProp {
@@ -11,7 +11,7 @@ interface NavProp {
   isMobileMenuOpen: boolean;
 }
 
-export default function Nav({ navItems, isMobileMenuOpen }: NavProp) {
+export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -39,4 +39,4 @@ export default function Nav({ navItems, isMobileMenuOpen }: NavProp) {
       </div>
     </nav>
   );
-}
+};

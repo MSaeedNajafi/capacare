@@ -1,6 +1,4 @@
 'use client';
-
-import React from 'react';
 import { Tabs, Tab, Card, CardBody } from '@nextui-org/react';
 import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';

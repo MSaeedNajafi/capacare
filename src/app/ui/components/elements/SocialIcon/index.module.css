@@ -1,0 +1,17 @@
+.icon,
+.iconNoHover {
+  @apply text-customGray;
+}
+
+.footerIcon:hover .icon {
+  @apply text-primary-400;
+}
+
+.footerIcon,
+.footerIconNoHover {
+  @apply rounded-full border border-customGray p-2;
+}
+
+.footerIcon:hover {
+  @apply border-customGray bg-white text-primary-400;
+}

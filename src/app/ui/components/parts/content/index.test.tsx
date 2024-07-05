@@ -1,6 +1,3 @@
-// Content.test.tsx
-
-import React from 'react';
 import { render } from '@testing-library/react';
 import { Content, ContentProps } from './index'; // Adjust the import path as per your project structure
 

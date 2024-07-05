@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import styles from './index.module.css';
+import { ReactNode } from 'react';
 import classNames from 'classnames';
+import styles from './index.module.css';
 
 export interface TextProps {
   children: ReactNode;

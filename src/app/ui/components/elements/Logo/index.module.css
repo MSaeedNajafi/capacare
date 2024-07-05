@@ -1,0 +1,3 @@
+.logo {
+  @apply flex cursor-pointer items-center;
+}
