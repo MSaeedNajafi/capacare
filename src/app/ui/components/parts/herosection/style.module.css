@@ -1,5 +1,5 @@
 .herowrapper {
-  @apply flex w-full flex-col border-1 shadow-sm;
+  @apply flex w-full flex-col border-0 shadow-sm;
 }
 
 .herotabs {
@@ -13,8 +13,17 @@
 }
 
 .herocard {
-  @apply pr-0;
+  @apply w-full pr-0;
 }
 .herocard > div {
   @apply border-none shadow-none;
+}
+.title {
+  @apply absolute z-20 bg-primary px-8 py-4 text-lg text-white;
+}
+.intro {
+  @apply absolute bottom-0 z-20 m-6 bg-white p-6 text-sm;
+}
+.image {
+  border-radius: 12px 0 0 12px;
 }

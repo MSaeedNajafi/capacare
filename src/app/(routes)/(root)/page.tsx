@@ -1,9 +1,8 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import Image from 'next/image';
-import { Button } from '@nextui-org/react';
-import { Divider } from '@nextui-org/divider';
-import { Text } from '@/ui/components/elements/Text';
+import { Button, Divider } from '@nextui-org/react';
+import { Title } from '@/ui/components/elements/title';
 
 export default function Home() {
   const contentarray = [
@@ -30,7 +29,7 @@ export default function Home() {
   // const props = { ...contentarray[0] };
   return (
     <div>
-      <Text variant="h1">Home Page</Text>
+      <Title text="Home Page" level={1} />
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />

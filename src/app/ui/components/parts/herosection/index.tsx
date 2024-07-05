@@ -5,6 +5,7 @@ import { Tabs, Tab, Card, CardBody } from '@nextui-org/react';
 import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { Image } from '@/ui/components/elements/image';
+import { Title } from '@/ui/components/elements/title';
 
 export interface ContentProps {
   id: string;
@@ -17,13 +18,14 @@ export interface ContentProps {
 export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps }) => {
   return (
     <div className={style.herowrapper}>
-      <Tabs size="lg" radius="none" className={style.herotabs} aria-label="Dynamic tabs" items={contentProps} placement="end" color="secondary">
+      <Tabs size="lg" radius="none" className={style.herotabs} aria-label="Dynamic tabs" items={contentProps} placement="end">
         {(item) => (
           <Tab key={item.id} title={item.title} className={style.herocard}>
             <Card radius="none">
               <CardBody>
-                <Image url={item.imageURL} text={item.description} />
-                <ParagraphIntro text={item.description} />
+                <Title classnames={style.title} text={item.title} level={2} />
+                <ParagraphIntro classnames={style.intro} text={item.description} />
+                <Image classes={style.image} url={item.imageURL} text={item.description} />
               </CardBody>
             </Card>
           </Tab>

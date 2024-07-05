@@ -1,7 +1,7 @@
 img.full,
 img.right,
 img.left {
-  @apply inline-block rounded-md;
+  @apply inline-block rounded-l-md;
 }
 img.full {
   @apply w-full;
