@@ -1,8 +1,7 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import Image from 'next/image';
-import { Button } from '@nextui-org/react';
-import { Divider } from '@nextui-org/divider';
+import { Button, Divider } from '@nextui-org/react';
 import { Text } from '@/ui/components/elements/Text';
 
 export default function Home() {
