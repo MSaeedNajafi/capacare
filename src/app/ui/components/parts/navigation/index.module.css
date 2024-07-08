@@ -23,7 +23,7 @@
 /* Mobile Menu Style */
 
 .mobileView {
-  @apply absolute left-0 top-full block w-1/2 bg-white;
+  @apply absolute left-0 top-28 block w-full bg-white;
 }
 
 .navLinkMobile {
