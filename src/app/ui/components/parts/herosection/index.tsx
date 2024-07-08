@@ -16,6 +16,7 @@ export interface ContentProps {
 export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps }) => {
   return (
     <div className={style.herowrapper}>
+      {/* TODO: making the tabs a seperate elements-component */}
       <Tabs size="lg" radius="none" className={style.herotabs} aria-label="Dynamic tabs" items={contentProps} placement="end">
         {(item) => (
           <Tab key={item.id} title={item.title} className={style.herocard}>

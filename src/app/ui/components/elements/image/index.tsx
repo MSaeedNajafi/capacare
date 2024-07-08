@@ -7,18 +7,8 @@ export interface Props {
   classes: string;
 }
 export const Image = (props: Props) => {
-  console.log(props.classes);
   return (
     <Img
-      className={style[props.styleType || 'full'] + (props.classes ? ' ' + props.classes : '')}
-      src={props.url}
-      alt={props.text}
-      title={props.text}
-      aria-label={props.text}
-    />
-  );
-  return (
-    <img
       className={style[props.styleType || 'full'] + (props.classes ? ' ' + props.classes : '')}
       src={props.url}
       alt={props.text}
