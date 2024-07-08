@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
             Navigation
           </Text>
 
-          <div className="flex flex-col gap-5">
+          <nav className="flex flex-col gap-5">
             {navitems.map((item, index) => (
               <Text variant="caption" key={index} additionalClasses="font-bold">
                 <Link key={index} href={item.url} className={styles.navLinks}>
@@ -104,7 +104,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </Text>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
