@@ -4,10 +4,10 @@ import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import { Button, Divider } from '@nextui-org/react';
 import { Title } from '@/ui/components/elements/title';
-import { TabsComponent } from '@/ui/components/elements/tabs';
+// import { TabsComponent } from '@/ui/components/elements/tabs';
 import { getPageContent } from './get-page-content/get-page-content';
 
-export default async function Home() {
+export default function Home() {
   interface ContentProps {
     id: string;
     title: string;
@@ -16,7 +16,13 @@ export default async function Home() {
     content?: string;
   }
 
-  const content = await getPageContent();
+  let content;
+  let loaded;
+  async () => {
+    loaded = false;
+    content = await getPageContent();
+    loaded = true;
+  };
 
   const contentarray: ContentProps[] = [
     {
@@ -62,7 +68,6 @@ export default async function Home() {
       <Button color="default" radius="lg" variant="bordered">
         default color
       </Button>
-      <TabsComponent items={contentarray} tabContent={generateTab} />
     </div>
   );
 }
