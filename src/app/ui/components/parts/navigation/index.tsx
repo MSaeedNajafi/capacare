@@ -9,9 +9,10 @@ interface NavProp {
     url: string;
   }[];
   isMobileMenuOpen: boolean;
+  setMobileMenuOpen: (value: boolean) => void;
 }
 
-export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen }: NavProp) => {
+export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -24,6 +25,12 @@ export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen }: NavProp) 
     [styles.desktopView]: !isMobileMenuOpen,
   });
 
+  const handleNavClick = () => {
+    if (isMobileMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+  };
+
   return (
     <nav className={classMobileOrDesktop}>
       <div className={styles.container}>
@@ -31,7 +38,7 @@ export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen }: NavProp) 
           const isActive = pathname === navItem.url;
           const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
           return (
-            <Link key={index} href={navItem.url} className={linkClassNames}>
+            <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick}>
               {navItem.label.toUpperCase()}
             </Link>
           );
