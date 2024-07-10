@@ -18,6 +18,7 @@ export const Footer: React.FC = () => {
           <Text additionalClasses="mb-4 text-customTextColor" variant="caption">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
+
           <div className={styles.socialIconContainer}>
             <SocialIcon redirectUrl="https://www.facebook.com" size={20} Icon={FiFacebook} />
             <SocialIcon redirectUrl="https://www.instagram.com" size={20} Icon={FiInstagram} />

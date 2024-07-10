@@ -1,9 +1,8 @@
-import { Text } from '@/ui/components/elements/Text';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import { Button, Divider } from '@nextui-org/react';
-import { Title } from '@/ui/components/elements/title';
 import { getPageContent } from './get-page-content/get-page-content';
+import { Text } from '@/ui/components/elements/Text';
 
 export default async function Home() {
   const content = await getPageContent();
@@ -33,7 +32,7 @@ export default async function Home() {
   // const props = { ...contentarray[0] };
   return (
     <div>
-      <Title text="Home Page" level={1} />
+      <Text variant="h1">Home Page</Text>
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />

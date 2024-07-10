@@ -24,6 +24,24 @@
 .intro {
   @apply absolute bottom-0 z-20 m-6 bg-white p-6 text-sm;
 }
+.paragraph {
+  /* @apply my-6 
+  text-sm
+  font-bold  
+  text-foreground
+  subpixel-antialiased
+  md:text-base
+  lg:text-lg; */
+  /* @apply my-6 
+  text-sm
+  font-bold  
+  text-foreground
+  subpixel-antialiased
+  md:text-base
+  lg:text-lg; */
+  @apply absolute bottom-0 z-20 m-6 bg-white p-6 text-sm font-bold;
+}
+
 .image {
   @apply rounded-l-md;
 }
