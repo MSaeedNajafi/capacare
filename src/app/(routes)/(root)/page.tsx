@@ -1,28 +1,33 @@
 'use client';
-import { Text } from '@/ui/components/elements/Text';
+import { useState, useEffect } from 'react';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import { Button, Divider } from '@nextui-org/react';
 import { Title } from '@/ui/components/elements/title';
-// import { TabsComponent } from '@/ui/components/elements/tabs';
 import { getPageContent } from './get-page-content/get-page-content';
 
-export default function Home() {
-  interface ContentProps {
-    id: string;
-    title: string;
-    description: string;
-    imageURL: string;
-    content?: string;
-  }
+interface ContentProps {
+  id: string;
+  title: string;
+  description: string;
+  imageURL: string;
+  content?: string;
+}
 
-  let content;
-  let loaded;
-  async () => {
-    loaded = false;
-    content = await getPageContent();
-    loaded = true;
-  };
+export default function Home() {
+  const [content, setContent] = useState(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const loadContent = async () => {
+      setLoaded(false);
+      const pageContent = await getPageContent();
+      setContent(pageContent);
+      setLoaded(true);
+    };
+
+    loadContent();
+  }, []);
 
   const contentarray: ContentProps[] = [
     {
@@ -46,15 +51,6 @@ export default function Home() {
     },
   ];
 
-  const generateTab = (item: ContentProps) => {
-    return (
-      <>
-        <h3>{item.title}</h3>
-        <p>{item.description}</p>
-        <img src={item.imageURL} />
-      </>
-    );
-  };
   // const props = { ...contentarray[0] };
   return (
     <div>
