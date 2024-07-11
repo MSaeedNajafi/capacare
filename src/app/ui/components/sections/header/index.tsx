@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
 
         {isMobileView && <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />}
 
-        <Nav navItems={navitems} isMobileMenuOpen={mobileMenuOpen} />
+        <Nav navItems={navitems} isMobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       </div>
     </header>
   );
