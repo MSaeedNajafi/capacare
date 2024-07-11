@@ -1,15 +1,35 @@
-import { Text } from '@/ui/components/elements/Text';
+'use client';
+import { useState, useEffect } from 'react';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/herosection';
 import { Button, Divider } from '@nextui-org/react';
 import { Title } from '@/ui/components/elements/title';
 import { getPageContent } from './get-page-content/get-page-content';
 
-export default async function Home() {
-  const content = await getPageContent();
-  console.log('content :', content);
+interface ContentProps {
+  id: string;
+  title: string;
+  description: string;
+  imageURL: string;
+  content?: string;
+}
 
-  const contentarray = [
+export default function Home() {
+  const [content, setContent] = useState(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const loadContent = async () => {
+      setLoaded(false);
+      const pageContent = await getPageContent();
+      setContent(pageContent);
+      setLoaded(true);
+    };
+
+    loadContent();
+  }, []);
+
+  const contentarray: ContentProps[] = [
     {
       id: 'A1',
       title: 'Cats Are The Royals',
@@ -30,6 +50,7 @@ export default async function Home() {
         'Donec sed tristique lacus. Integer vitae suscipit nunc. Pellentesque porttitor leo ex, a pretium est feugiat nec. Nullam lectus augue, vestibulum id aliquam ac, posuere vel dui. Aliquam vestibulum consequat dignissim. Fusce tincidunt mollis risus, quis porta dui mollis id. Etiam consectetur elementum nisl sed mollis. Aenean at magna sed sem suscipit porttitor in eu metus. Morbi in est quis dolor aliquam pharetra. Quisque tristique arcu nec ornare consectetur. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Duis in auctor nisi, luctus tempus turpis. Donec consectetur pharetra tellus, nec pulvinar justo rhoncus quis. Donec eu felis feugiat, posuere enim id, scelerisque est. Proin sit amet purus sem. Proin neque elit, posuere et ante et, mattis imperdiet arcu.',
     },
   ];
+
   // const props = { ...contentarray[0] };
   return (
     <div>
