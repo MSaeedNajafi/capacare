@@ -2,16 +2,6 @@
   @apply flex w-full flex-col border-0 shadow-sm;
 }
 
-.herotabs {
-  @apply bg-default-100;
-}
-.herotabs > div {
-  @apply p-0;
-}
-.herotabs > div > button {
-  @apply p-8;
-}
-
 .herocard {
   @apply w-full pr-0;
 }
