@@ -17,6 +17,7 @@ export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps 
     <>
       <Title classnames={style.title} text={item.title} level={2} />
       <ParagraphIntro classnames={style.intro} text={item.description} />
+      {/* TODO: This needs to make use of Next JS Image and sanity image url builder */}
       <img className={style.image} src={item.imageURL} title={item.description} alt={item.description} />
     </>
   );

@@ -6,20 +6,38 @@ import { groq } from 'next-sanity';
 export const getPageContent = async () => {
   const query = groq`
     *[_type == 'homepage' && !(_id in path('drafts.**'))][0]{
-      title,
-      subtitle,
-      heroCtas,
-      heroImage,
-      'sponsors': sponsors[]-> {
-        sponsorName,
-        sponsorDescription,
-        sponsorUrl,
-        sponsorLogo
-      }
-    }`;
+      // Reference projection
+      heroSection->{
+        // Array projection
+        heroSectionSlides[]{
+          title,
+          subtitle,
+          heroCtas[]{
+            label,
+            href,
+            buttonType
+          },
+          // Object projection
+          heroImage{
+            'image': image.asset,
+              alt
+          }
+        }
+      },
+        // Array of type reference projection
+        sponsors[]->{
+          sponsorName,
+          sponsorDescription,
+          sponsorUrl,
+          sponsorLogo{
+            'image': image.asset,
+            alt
+          }
+        }
+      }`;
 
   try {
-    const data = await client.fetch(query, {}, { tag: 'homepage-getPageContent' });
+    const data = await client.fetch(query, {}, { tag: 'homepage-getPageContent', next: { revalidate: 60 } });
 
     return data;
   } catch (error) {
