@@ -50,6 +50,7 @@ const CCdesignTokens: NextUITypes & Config['theme'] = {
     },
     customGray: '#999999',
     customTextColor: '#cecece',
+    customRed: '#f13e4b',
   },
   fontSize: {
     xs: ['0.8rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],

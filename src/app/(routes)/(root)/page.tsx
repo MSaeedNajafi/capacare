@@ -5,6 +5,8 @@ import { Hero } from '@/ui/components/parts/herosection';
 import { Button, Divider } from '@nextui-org/react';
 import { Title } from '@/ui/components/elements/title';
 import { getPageContent } from './get-page-content/get-page-content';
+import { CustomButtom } from '@/ui/components/elements/Button';
+import { Text } from '@/ui/components/elements/Text';
 
 interface ContentProps {
   id: string;
@@ -60,10 +62,25 @@ export default function Home() {
       <Divider className="horizontal" />
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
-      <Button color="primary">primary</Button>
-      <Button color="default" radius="lg" variant="bordered">
-        default color
-      </Button>
+
+      <div style={{ display: 'flex', gap: 10 }}>
+        <CustomButtom type={'primary'}>primary</CustomButtom>
+
+        <CustomButtom type={'secondary'}>secondary</CustomButtom>
+
+        <CustomButtom type={'donation'}>donation</CustomButtom>
+
+        <CustomButtom
+          type={'default'}
+          size="lg"
+          onClick={() => {
+            console.log('clciked on read more');
+          }}
+          radius="sm"
+        >
+          Read more
+        </CustomButtom>
+      </div>
     </div>
   );
 }

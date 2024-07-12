@@ -1,0 +1,28 @@
+.customButton {
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif !important;
+}
+
+.primary {
+  @apply border border-primary;
+}
+.primary:hover {
+  @apply bg-white text-primary;
+}
+
+.secondary {
+  @apply border border-primary;
+}
+.secondary:hover {
+  @apply border border-primary bg-primary text-white;
+}
+
+.donation {
+  @apply border border-primary;
+}
+.donation:hover {
+  @apply bg-white text-primary;
+}
+
+.default {
+  @apply border border-primary bg-primary text-white;
+}
