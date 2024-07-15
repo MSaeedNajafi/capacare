@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
-import classNames from 'classnames';
 import styles from './index.module.css';
+import classNames from 'classnames';
+import { Title } from '@/ui/components/elements/title';
 
 export interface TextProps {
   children: ReactNode;
@@ -43,6 +44,31 @@ export const Text: React.FC<TextProps> = ({ children, variant, asSpan = false, a
     }
   };
 
+  const getTag = (variant: TextProps['variant']) => {
+    if (asSpan) return 'span';
+    switch (variant) {
+      case 'h1':
+      case 'h2':
+      case 'h3':
+      case 'h4':
+      case 'h5':
+      case 'h6':
+        return variant;
+      default:
+        return 'p';
+    }
+  };
+
+  const Tag = getTag(variant) as keyof JSX.IntrinsicElements;
   const combinedClassNames = classNames(getClassNames(variant), additionalClasses);
-  return asSpan ? <span className={combinedClassNames}>{children}</span> : <div className={combinedClassNames}>{children}</div>;
+
+  if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(variant)) {
+    return <Title text={children as string} level={parseInt(variant[1]) as 1 | 2 | 3 | 4 | 5 | 6} classnames={combinedClassNames} />;
+  }
+
+  if (asSpan) {
+    return <span className={combinedClassNames}>{children}</span>;
+  }
+
+  return <Tag className={combinedClassNames}>{children}</Tag>;
 };
