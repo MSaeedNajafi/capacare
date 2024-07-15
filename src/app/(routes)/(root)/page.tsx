@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Content } from '@/ui/components/parts/content';
-import { Hero } from '@/ui/components/parts/herosection';
+import { Hero } from '@/ui/components/parts/hero-section';
 import { Button, Divider } from '@nextui-org/react';
 import { getPageContent } from './get-page-content/get-page-content';
 import { Text } from '@/ui/components/elements/Text';

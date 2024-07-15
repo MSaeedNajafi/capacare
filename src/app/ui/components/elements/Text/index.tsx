@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styles from './index.module.css';
 import classNames from 'classnames';
 import { Title } from '@/ui/components/elements/title';
