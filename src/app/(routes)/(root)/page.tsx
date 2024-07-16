@@ -1,9 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Content } from '@/ui/components/parts/content';
-import { Hero } from '@/ui/components/parts/herosection';
+import { Hero } from '@/ui/components/parts/hero-section';
 import { Button, Divider } from '@nextui-org/react';
-import { Title } from '@/ui/components/elements/title';
 import { getPageContent } from './get-page-content/get-page-content';
 import { CustomButtom } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
@@ -56,7 +55,7 @@ export default function Home() {
   // const props = { ...contentarray[0] };
   return (
     <div>
-      <Title text="Home Page" level={1} />
+      <Text variant="h1">Home Page</Text>
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />
