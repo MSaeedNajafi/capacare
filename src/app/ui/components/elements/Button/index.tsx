@@ -33,7 +33,7 @@ export const CustomButtom: React.FC<CustomButtomProps> = ({ type, children, onCl
       buttonVariant = 'solid';
       buttonClass = styles.donation;
       break;
-    case 'donation':
+    case 'default':
       buttonBGColor = 'default';
       buttonVariant = 'solid';
       buttonClass = styles.default;
