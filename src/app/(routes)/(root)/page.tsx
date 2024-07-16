@@ -7,7 +7,6 @@ import { Title } from '@/ui/components/elements/title';
 import { getPageContent } from './get-page-content/get-page-content';
 import { CustomButtom } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
-import { Blog } from '@/ui/components/parts/Blog';
 
 interface ContentProps {
   id: string;
@@ -81,10 +80,6 @@ export default function Home() {
         >
           Read more
         </CustomButtom>
-
-        <div>
-          <Blog image={''} title={'Saeed'} description={''} onClick={() => {}} />
-        </div>
       </div>
     </div>
   );
