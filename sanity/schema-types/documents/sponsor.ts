@@ -4,6 +4,7 @@ import { defineField, defineType } from 'sanity';
 export const sponsor = defineType({
   name: 'sponsor',
   type: 'document',
+  description: 'Use this fucntionality to create sponsors. The sponsors created here can be used on pages where a sponsor section is applicable.',
   icon: BsGem,
   fields: [
     defineField({

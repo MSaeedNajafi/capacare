@@ -3,9 +3,11 @@ import { accessibleImage } from '@/sanity/schema-types/objects/accessible-image'
 import { callToAction } from '@/sanity/schema-types/objects/call-to-action';
 import { about } from '@/sanity/schema-types/pages/about';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
+import { heroSection } from './documents/hero-section';
+import { heroSectionSlide } from './objects/hero-section-slide';
 
 const pages = [about, homepage];
-const objects = [accessibleImage, callToAction];
-const documents = [sponsor];
+const objects = [accessibleImage, callToAction, heroSectionSlide];
+const documents = [sponsor, heroSection];
 
 export const schemaTypes = [...pages, ...objects, ...documents];
