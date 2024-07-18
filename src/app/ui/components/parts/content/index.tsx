@@ -2,7 +2,7 @@ import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { ParagraphRich } from '@/ui/components/elements/paragraph_rich';
 import { Image } from '@/ui/components/elements/image';
-import { Title } from '@/ui/components/elements/title';
+import { Text } from '@/ui/components/elements/Text';
 
 export interface ContentProps {
   title?: string;
@@ -16,9 +16,9 @@ export const Content: React.FC<{ contentProps: ContentProps[] }> = ({ contentPro
     <>
       {contentProps.map((item, index) => (
         <article key={index} className={style.content}>
-          {item.title ? <Title level={index === 0 ? 1 : 2} text={item.title} /> : null}
+          {item.title ? <Text variant={index === 0 ? 'h1' : 'h2'}>{item.title}</Text> : null}
           {item.description ? <ParagraphIntro text={item.description} /> : null}
-          {item.imageURL ? <Image url={item.imageURL} text="alternative text for image" /> : null}
+          {item.imageURL ? <Image classes="" url={item.imageURL} text="alternative text for image" /> : null}
           {item.content ? <ParagraphRich text={item.content} /> : null}
         </article>
       ))}
