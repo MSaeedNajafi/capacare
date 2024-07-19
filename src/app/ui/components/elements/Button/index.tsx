@@ -1,59 +1,44 @@
 import React, { ReactNode } from 'react';
 import classNames from 'classnames';
-import { Button } from '@nextui-org/react';
-import { FaHeart, FaChevronRight } from 'react-icons/fa';
 import styles from './index.module.css';
 import { Text } from '@/ui/components/elements/Text';
 
-interface CustomButtomProps {
-  type: 'donation' | 'primary' | 'secondary' | 'default';
+interface ButtonProps {
+  type: 'primary' | 'secondary' | 'tertiary';
   children: ReactNode;
   onClick?: () => void;
-  size?: 'sm' | 'md' | 'lg';
-  radius?: 'full' | 'lg' | 'md' | 'sm' | 'none';
+  className?: string;
+  disabled?: boolean;
 }
 
-export const CustomButtom: React.FC<CustomButtomProps> = ({ type, children, onClick, size = 'lg', radius = 'md' }) => {
-  let buttonBGColor: CustomButtomProps['type'] = 'primary';
-  let buttonVariant: 'solid' | 'bordered';
-  let buttonClass: string = 'solid';
-  switch (type) {
-    case 'primary':
-      buttonBGColor = 'primary';
-      buttonVariant = 'solid';
-      buttonClass = styles.primary;
-      break;
-    case 'secondary':
-      buttonBGColor = 'primary';
-      buttonVariant = 'bordered';
-      buttonClass = styles.secondary;
-      break;
-    case 'donation':
-      buttonBGColor = 'primary';
-      buttonVariant = 'solid';
-      buttonClass = styles.donation;
-      break;
-    case 'default':
-      buttonBGColor = 'default';
-      buttonVariant = 'solid';
-      buttonClass = styles.default;
-      break;
-    default:
-      buttonBGColor = 'primary';
-      buttonVariant = 'solid';
-  }
+type ButtonType = {
+  class: string;
+};
+
+const buttonTypes: Record<ButtonProps['type'], ButtonType> = {
+  primary: {
+    class: styles.primary,
+  },
+  secondary: {
+    class: styles.secondary,
+  },
+  tertiary: {
+    class: styles.tertiary,
+  },
+};
+
+export const Button: React.FC<ButtonProps> = ({ type = 'primary', children, onClick, className, disabled = false }) => {
+  const buttonType = buttonTypes[type];
+
   return (
-    <Button
-      className={classNames(styles.customButton, buttonClass)}
-      color={buttonBGColor}
-      onClick={onClick}
-      size={size}
-      variant={buttonVariant}
-      radius={radius}
+    <button
+      className={classNames(!className && styles.button, !className && buttonType.class, className, { [styles.disabled]: disabled })}
+      onClick={disabled ? undefined : onClick}
+      disabled={disabled}
     >
-      <Text variant={'button'}>{children}</Text>
-      {type === 'donation' && <FaHeart />}
-      {type === 'default' && <FaChevronRight />}
-    </Button>
+      <Text variant={'p'} additionalClasses="flex flex-row justify-center items-center gap-2">
+        {children}
+      </Text>
+    </button>
   );
 };

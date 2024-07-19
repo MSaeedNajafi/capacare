@@ -1,28 +1,31 @@
-.customButton {
-  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif !important;
+.button {
+  @apply rounded px-7 py-5 font-custom;
 }
 
 .primary {
-  @apply border border-primary;
+  @apply border border-primary bg-primary  text-white;
 }
 .primary:hover {
-  @apply bg-white text-primary;
+  @apply border border-primary bg-primary-200 text-primary;
 }
 
 .secondary {
-  @apply border border-primary;
+  @apply border border-secondary bg-secondary text-white;
 }
 .secondary:hover {
-  @apply border border-primary bg-primary text-white;
+  @apply border border-secondary  bg-secondary-200 text-secondary;
 }
 
-.donation {
-  @apply border border-primary;
+.tertiary {
+  @apply border border-black bg-white text-black;
 }
-.donation:hover {
-  @apply bg-white text-primary;
+.tertiary:hover {
+  @apply border border-white  bg-gray-200 text-white;
 }
 
-.default {
-  @apply border border-primary bg-primary text-white;
+.disabled {
+  @apply cursor-not-allowed border border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled;
+}
+.disabled:disabled {
+  @apply pointer-events-none;
 }

@@ -51,6 +51,9 @@ const CCdesignTokens: NextUITypes & Config['theme'] = {
     customGray: '#999999',
     customTextColor: '#cecece',
     customRed: '#f13e4b',
+    customGreyBgDisabled: '#d3d3d3',
+    customGreyBorderDisabled: '#a0a0a0',
+    customGreyTextDisabled: '#7d7d7d',
   },
   fontSize: {
     xs: ['0.8rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
@@ -99,6 +102,9 @@ const CCdesignTokens: NextUITypes & Config['theme'] = {
     lg: '1024px',
     xl: '1280px',
     '2xl': '1536px',
+  },
+  fontFamily: {
+    custom: ['ui-sans-serif', 'system-ui', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', 'sans-serif'],
   },
 };
 

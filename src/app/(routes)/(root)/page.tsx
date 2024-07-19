@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react';
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
-import { Button, Divider } from '@nextui-org/react';
+import { Divider } from '@nextui-org/react';
 import { getPageContent } from './get-page-content/get-page-content';
-import { CustomButtom } from '@/ui/components/elements/Button';
+import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 
 interface ContentProps {
@@ -52,7 +52,6 @@ export default function Home() {
     },
   ];
 
-  // const props = { ...contentarray[0] };
   return (
     <div>
       <Text variant="h1">Home Page</Text>
@@ -62,23 +61,43 @@ export default function Home() {
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
 
-      <div style={{ display: 'flex', gap: 10 }}>
-        <CustomButtom type={'primary'}>primary</CustomButtom>
-
-        <CustomButtom type={'secondary'}>secondary</CustomButtom>
-
-        <CustomButtom type={'donation'}>donation</CustomButtom>
-
-        <CustomButtom
-          type={'default'}
-          size="lg"
+      <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
+        <Button type={'primary'}>Primary</Button>
+        <Button type={'secondary'}>Secondary</Button>
+        <Button type={'tertiary'}>Tertiary</Button>
+        <Button
+          type={'primary'}
           onClick={() => {
             console.log('clciked on read more');
           }}
-          radius="sm"
+          className="items-center justify-center rounded-full border border-white bg-blue-400 px-7 py-5 font-custom text-white hover:border-green-500 hover:bg-white hover:text-green-500"
         >
-          Read more
-        </CustomButtom>
+          Custom
+        </Button>
+      </div>
+      <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
+        <Button disabled type={'primary'}>
+          Primary
+        </Button>
+
+        <Button disabled type={'secondary'}>
+          Secondary
+        </Button>
+
+        <Button disabled type={'tertiary'}>
+          Tertiary
+        </Button>
+
+        <Button
+          type={'primary'}
+          onClick={() => {
+            console.log('clciked on read more');
+          }}
+          disabled
+          className="items-center justify-center rounded-full border px-7 py-5 font-custom"
+        >
+          Custom
+        </Button>
       </div>
     </div>
   );

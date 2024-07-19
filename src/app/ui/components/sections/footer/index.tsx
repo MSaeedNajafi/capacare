@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text additionalClasses="mb-4 text-customTextColor" variant="caption">
+          <Text additionalClasses="mb-4 text-customTextColor" variant="p">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -29,29 +29,29 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold" variant="body2">
+            <Text additionalClasses="text-primary-400 font-bold" variant="p">
               CapaCare International
             </Text>
           </div>
 
           <div className="flex flex-row items-center gap-2.5">
             <address className="mb-4 mt-4 not-italic">
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 c/o Dr. Håkon Bolkan
               </Text>
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 St. Olavs Hospital
               </Text>
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 Kirurgisk Avdeling
               </Text>
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 Postboks 3250 Sluppen
               </Text>
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 N-7006 Trondheim
               </Text>
-              <Text additionalClasses="text-customTextColor" variant="caption">
+              <Text additionalClasses="text-customTextColor" variant="p">
                 Norge
               </Text>
             </address>
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
 
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
-            <Text variant="caption">
+            <Text variant="p">
               <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
               </Link>
@@ -72,19 +72,19 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold" variant="body2">
+            <Text additionalClasses="text-primary-400 font-bold" variant="p">
               CapaCare Netherlands
             </Text>
           </div>
-          <Text additionalClasses="mb-4 mt-4" variant="caption">
+          <Text additionalClasses="mb-4 mt-4" variant="p">
             NSBI: 94996
           </Text>
           <Divider className="mb-4 w-full bg-white" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
 
-            <Text variant="caption">
-              <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
+            <Text variant="p">
+              <Link className="text-xs text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>
@@ -93,13 +93,13 @@ export const Footer: React.FC = () => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          <Text additionalClasses="text-primary-400 mb-2 font-bold" variant="h5">
+          <Text additionalClasses="text-primary-400 font-bold mb-5" variant="p">
             Navigation
           </Text>
 
           <nav className="flex flex-col gap-5">
             {navitems.map((item, index) => (
-              <Text variant="caption" key={index} additionalClasses="font-bold">
+              <Text variant="p" key={index} additionalClasses="text-xs font-bold">
                 <Link key={index} href={item.url} className={styles.navLinks}>
                   {item.label.toUpperCase()}
                 </Link>
