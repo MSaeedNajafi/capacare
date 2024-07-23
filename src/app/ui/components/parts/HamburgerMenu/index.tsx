@@ -5,7 +5,7 @@ type HamburgerMenuProps = {
   setMobileMenuOpen: (value: boolean) => void;
 };
 
-export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ mobileMenuOpen, setMobileMenuOpen }) => {
+export const HamburgerMenu = ({ mobileMenuOpen, setMobileMenuOpen }: HamburgerMenuProps) => {
   return (
     <div className={styles.hamburgerMenuContainer}>
       <button

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import classNames from 'classnames';
 import styles from './index.module.css';
 import { Text } from '@/ui/components/elements/Text';
@@ -27,7 +27,7 @@ const buttonTypes: Record<ButtonProps['type'], ButtonType> = {
   },
 };
 
-export const Button: React.FC<ButtonProps> = ({ type = 'primary', children, onClick, className, disabled = false }) => {
+export const Button = ({ type = 'primary', children, onClick, className, disabled = false }: ButtonProps) => {
   const buttonType = buttonTypes[type];
 
   return (
@@ -36,7 +36,7 @@ export const Button: React.FC<ButtonProps> = ({ type = 'primary', children, onCl
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
     >
-      <Text variant={'p'} additionalClasses="flex flex-row justify-center items-center gap-2">
+      <Text variant={'span'} additionalClasses="flex flex-row justify-center items-center gap-2">
         {children}
       </Text>
     </button>

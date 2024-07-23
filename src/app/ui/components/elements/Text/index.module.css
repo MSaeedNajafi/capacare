@@ -23,6 +23,15 @@
   @apply text-xs font-bold;
 }
 
+/* Paragraph styling */
+.p {
+  @apply text-base;
+}
+
+.span {
+  @apply text-base;
+}
+
 /* For screens ≥ 641px and < 768px */
 @media (max-width: 767px) {
   .h1 {
@@ -42,6 +51,12 @@
   }
   .h6 {
     @apply text-sm;
+  }
+  .p {
+    @apply text-xs;
+  }
+  .span {
+    @apply text-xs;
   }
 }
 
@@ -63,6 +78,12 @@
     @apply text-lg;
   }
   .h6 {
+    @apply text-base;
+  }
+  .p {
+    @apply text-base;
+  }
+  .span {
     @apply text-base;
   }
 }
@@ -87,9 +108,10 @@
   .h6 {
     @apply text-lg;
   }
-}
-
-/* Paragraph styling */
-.p {
-  @apply text-base;
+  .p {
+    @apply text-base;
+  }
+  .span {
+    @apply text-base;
+  }
 }

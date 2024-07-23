@@ -4,8 +4,7 @@ import classNames from 'classnames';
 
 export interface TextProps {
   children: ReactNode;
-  variant: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
-  asSpan?: boolean;
+  variant: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span';
   additionalClasses?: string;
 }
 
@@ -16,11 +15,12 @@ const variantClassMap: Record<TextProps['variant'], string> = {
   h4: styles.h4,
   h5: styles.h5,
   h6: styles.h6,
-  p: '',
+  p: styles.p,
+  span: styles.span,
 };
 
-export const Text: React.FC<TextProps> = ({ children, variant, asSpan = false, additionalClasses }) => {
-  const Tag = asSpan ? 'span' : variant === 'p' ? 'p' : (variant as keyof JSX.IntrinsicElements);
+export const Text = ({ children, variant = 'p', additionalClasses }: TextProps) => {
+  const Tag = variant as keyof JSX.IntrinsicElements;
   const combinedClassNames = classNames(variantClassMap[variant], additionalClasses);
 
   return <Tag className={combinedClassNames}>{children}</Tag>;
