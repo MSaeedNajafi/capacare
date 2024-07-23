@@ -61,7 +61,10 @@ const CCdesignTokens: NextUITypes & Config['theme'] = {
     base: ['1.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
     lg: ['1.4rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
     xl: ['2rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    '2xl': ['3rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
+    '2xl': ['2.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
+    '3xl': ['2.4rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
+    '4xl': ['3rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
+    '5xl': ['3.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
   },
   spacing: {
     'basic-padding': '24px',

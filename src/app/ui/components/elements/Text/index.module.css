@@ -1,35 +1,31 @@
 /* Base styles for headings */
 .h1 {
-  @apply text-2xl font-bold;
+  @apply font-bold;
 }
 
 .h2 {
-  @apply text-xl font-bold;
+  @apply font-bold;
 }
 
 .h3 {
-  @apply text-lg font-bold;
+  @apply font-bold;
 }
 
 .h4 {
-  @apply text-base font-bold;
+  @apply font-bold;
 }
 
 .h5 {
-  @apply text-sm font-bold;
+  @apply font-bold;
 }
 
 .h6 {
-  @apply text-xs font-bold;
+  @apply font-bold;
 }
 
 /* Paragraph styling */
 .p {
-  @apply text-base;
-}
-
-.span {
-  @apply text-base;
+  @apply font-bold;
 }
 
 /* For screens ≥ 641px and < 768px */
@@ -81,10 +77,10 @@
     @apply text-base;
   }
   .p {
-    @apply text-base;
+    @apply text-sm;
   }
   .span {
-    @apply text-base;
+    @apply text-sm;
   }
 }
 

@@ -29,7 +29,6 @@ export default function About() {
           ))}
         </div>
       </div>
-      <Text variant="h6">blabka</Text>
 
       <Text variant="p">{random}</Text>
     </div>
