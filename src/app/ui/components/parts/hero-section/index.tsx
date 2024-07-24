@@ -3,6 +3,7 @@ import style from './style.module.css';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { Title } from '@/ui/components/elements/title';
 import { TabsComponent } from '@/ui/components/elements/tabs'; // Adjust path as necessary
+import { Text } from '@/ui/components/elements/Text';
 
 export interface ContentProps {
   id: string;
@@ -15,8 +16,12 @@ export interface ContentProps {
 export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps }) => {
   const renderTabContent = (item: ContentProps) => (
     <>
-      <Title classnames={style.title} text={item.title} level={2} />
-      <ParagraphIntro classnames={style.intro} text={item.description} />
+      <Text variant="h4" additionalClasses={style.title}>
+        {item.title}
+      </Text>
+      <Text variant="p" additionalClasses={style.intro}>
+        {item.description}
+      </Text>
       <img className={style.image} src={item.imageURL} title={item.description} alt={item.description} />
     </>
   );
