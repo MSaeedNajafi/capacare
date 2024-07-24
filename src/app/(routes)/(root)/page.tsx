@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
@@ -15,20 +15,8 @@ interface ContentProps {
   content?: string;
 }
 
-export default function Home() {
-  const [content, setContent] = useState(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const loadContent = async () => {
-      setLoaded(false);
-      const pageContent = await getPageContent();
-      setContent(pageContent);
-      setLoaded(true);
-    };
-
-    loadContent();
-  }, []);
+export default async function Home() {
+  const pageContent = await getPageContent();
 
   const contentarray: ContentProps[] = [
     {

@@ -1,7 +1,5 @@
 'use client';
 import style from './style.module.css';
-import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
-import { Title } from '@/ui/components/elements/title';
 import { TabsComponent } from '@/ui/components/elements/tabs'; // Adjust path as necessary
 import { Text } from '@/ui/components/elements/Text';
 
