@@ -1,29 +1,29 @@
 .button {
-  @apply rounded p-5;
+  @apply flex items-center justify-center gap-3  p-5;
 }
 
 .primary {
-  @apply border border-primary bg-primary  text-white;
+  @apply rounded border border-primary bg-primary  text-white;
 }
 .primary:hover {
-  @apply border border-primary bg-primary-200 text-primary;
+  @apply rounded border border-primary bg-primary-200 text-primary;
 }
 
 .secondary {
-  @apply border border-secondary bg-secondary text-white;
+  @apply rounded border border-secondary bg-secondary text-white;
 }
 .secondary:hover {
-  @apply border border-secondary  bg-secondary-200 text-secondary;
+  @apply rounded border border-secondary  bg-secondary-200 text-secondary;
 }
 
 .tertiary {
-  @apply border border-black bg-white text-black;
+  @apply rounded border border-black bg-white text-black;
 }
 .tertiary:hover {
-  @apply border border-white  bg-gray-200 text-white;
+  @apply rounded border border-white  bg-gray-200 text-white;
 }
 
 .disabled,
 .disabled:hover {
-  @apply cursor-not-allowed border border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled;
+  @apply cursor-not-allowed border border-customGreyBorderDisabled bg-customGreyBgDisabled  text-customGreyTextDisabled;
 }

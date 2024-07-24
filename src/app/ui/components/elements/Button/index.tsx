@@ -32,7 +32,7 @@ export const Button = ({ type = 'primary', children, onClick, className, disable
 
   return (
     <button
-      className={classNames(!className && styles.button, !className && buttonType.class, className, { [styles.disabled]: disabled })}
+      className={classNames(styles.button, !className && buttonType.class, className, { [styles.disabled]: disabled })}
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
     >

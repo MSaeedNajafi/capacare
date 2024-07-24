@@ -3,9 +3,10 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
-import { getPageContent } from './get-page-content/get-page-content';
 import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
+import { FaHeart } from 'react-icons/fa6';
+import { FaInfoCircle } from 'react-icons/fa';
 
 interface ContentProps {
   id: string;
@@ -52,7 +53,10 @@ export default function Home() {
           <Text>Primary</Text>
         </Button>
         <Button type={'secondary'}>
-          <Text>Secondary</Text>
+          <Text>
+            <FaHeart />
+            Secondary
+          </Text>
         </Button>
         <Button type={'tertiary'}>
           <Text>Tertiary</Text>
@@ -80,7 +84,6 @@ export default function Home() {
         </Button>
 
         <Button
-          type={'primary'}
           onClick={() => {
             console.log('clciked on read more');
           }}

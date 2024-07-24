@@ -21,7 +21,7 @@ const variantClassMap: Record<NonNullable<TextProps['variant']>, string> = {
 
 export const Text = ({ children, variant = 'p', additionalClasses }: TextProps) => {
   const Tag = variant as keyof JSX.IntrinsicElements;
-  const combinedClassNames = classNames(variantClassMap[variant], additionalClasses);
+  const combinedClassNames = classNames(styles.container, variantClassMap[variant], additionalClasses);
 
   return <Tag className={combinedClassNames}>{children}</Tag>;
 };
