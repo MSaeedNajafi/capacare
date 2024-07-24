@@ -30,7 +30,7 @@ export default function About() {
         </div>
       </div>
 
-      <Text variant="p">{random}</Text>
+      <Text>{random}</Text>
     </div>
   );
 }

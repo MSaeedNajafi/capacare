@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text additionalClasses="mb-4 text-customTextColor text-xs" variant="p">
+          <Text additionalClasses="mb-4 text-customTextColor text-xs">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -30,37 +30,23 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold" variant="p">
-              CapaCare International
-            </Text>
+            <Text additionalClasses="text-primary-400 font-bold">CapaCare International</Text>
           </div>
 
           <div className="flex flex-row items-center gap-2.5">
             <address className="mb-4 mt-4 not-italic">
-              <Text additionalClasses="text-customTextColor" variant="p">
-                c/o Dr. Håkon Bolkan
-              </Text>
-              <Text additionalClasses="text-customTextColor" variant="p">
-                St. Olavs Hospital
-              </Text>
-              <Text additionalClasses="text-customTextColor" variant="p">
-                Kirurgisk Avdeling
-              </Text>
-              <Text additionalClasses="text-customTextColor" variant="p">
-                Postboks 3250 Sluppen
-              </Text>
-              <Text additionalClasses="text-customTextColor" variant="p">
-                N-7006 Trondheim
-              </Text>
-              <Text additionalClasses="text-customTextColor" variant="p">
-                Norge
-              </Text>
+              <Text additionalClasses="text-customTextColor">c/o Dr. Håkon Bolkan</Text>
+              <Text additionalClasses="text-customTextColor">St. Olavs Hospital</Text>
+              <Text additionalClasses="text-customTextColor">Kirurgisk Avdeling</Text>
+              <Text additionalClasses="text-customTextColor">Postboks 3250 Sluppen</Text>
+              <Text additionalClasses="text-customTextColor">N-7006 Trondheim</Text>
+              <Text additionalClasses="text-customTextColor">Norge</Text>
             </address>
           </div>
           <Divider additionalClasses="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
-            <Text variant="p">
+            <Text>
               <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
               </Link>
@@ -72,18 +58,14 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold" variant="p">
-              CapaCare Netherlands
-            </Text>
+            <Text additionalClasses="text-primary-400 font-bold">CapaCare Netherlands</Text>
           </div>
-          <Text additionalClasses="mb-4 mt-4" variant="p">
-            NSBI: 94996
-          </Text>
+          <Text additionalClasses="mb-4 mt-4">NSBI: 94996</Text>
           <Divider additionalClasses="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
 
-            <Text variant="p">
+            <Text>
               <Link className="text-xs text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
@@ -93,13 +75,11 @@ export const Footer: React.FC = () => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          <Text additionalClasses="text-primary-400 font-bold mb-5" variant="p">
-            Navigation
-          </Text>
+          <Text additionalClasses="text-primary-400 font-bold mb-5">Navigation</Text>
 
           <nav className="flex flex-col gap-5 ">
             {navitems.map((item, index) => (
-              <Text variant="p" key={index} additionalClasses="font-bold ">
+              <Text key={index} additionalClasses="font-bold ">
                 <Link key={index} href={item.url} className={styles.navLinks}>
                   {item.label.toUpperCase()}
                 </Link>

@@ -1,5 +1,5 @@
 .button {
-  @apply rounded px-7 py-5 font-custom;
+  @apply rounded p-5;
 }
 
 .primary {
@@ -23,9 +23,7 @@
   @apply border border-white  bg-gray-200 text-white;
 }
 
-.disabled {
+.disabled,
+.disabled:hover {
   @apply cursor-not-allowed border border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled;
-}
-.disabled:disabled {
-  @apply pointer-events-none;
 }

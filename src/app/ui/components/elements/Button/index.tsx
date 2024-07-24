@@ -2,10 +2,9 @@
 import { ReactNode } from 'react';
 import classNames from 'classnames';
 import styles from './index.module.css';
-import { Text } from '@/ui/components/elements/Text';
 
 interface ButtonProps {
-  type: 'primary' | 'secondary' | 'tertiary';
+  type?: 'primary' | 'secondary' | 'tertiary';
   children: ReactNode;
   onClick?: () => void;
   className?: string;
@@ -16,7 +15,7 @@ type ButtonType = {
   class: string;
 };
 
-const buttonTypes: Record<ButtonProps['type'], ButtonType> = {
+const buttonTypes: Record<NonNullable<ButtonProps['type']>, ButtonType> = {
   primary: {
     class: styles.primary,
   },
@@ -37,9 +36,7 @@ export const Button = ({ type = 'primary', children, onClick, className, disable
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
     >
-      <Text variant={'span'} additionalClasses="flex flex-row justify-center items-center gap-2">
-        {children}
-      </Text>
+      {children}
     </button>
   );
 };

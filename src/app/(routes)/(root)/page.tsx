@@ -15,9 +15,7 @@ interface ContentProps {
   content?: string;
 }
 
-export default async function Home() {
-  const pageContent = await getPageContent();
-
+export default function Home() {
   const contentarray: ContentProps[] = [
     {
       id: 'A1',
@@ -50,22 +48,27 @@ export default async function Home() {
       <Divider className="horizontal" />
 
       <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button type={'primary'}>Primary</Button>
-        <Button type={'secondary'}>Secondary</Button>
-        <Button type={'tertiary'}>Tertiary</Button>
+        <Button>
+          <Text>Primary</Text>
+        </Button>
+        <Button type={'secondary'}>
+          <Text>Secondary</Text>
+        </Button>
+        <Button type={'tertiary'}>
+          <Text>Tertiary</Text>
+        </Button>
         <Button
-          type={'primary'}
           onClick={() => {
             console.log('clciked on read more');
           }}
-          className="items-center justify-center rounded-full border border-white bg-blue-400 px-7 py-5 font-custom text-white hover:border-green-500 hover:bg-white hover:text-green-500"
+          className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
         >
           Custom
         </Button>
       </div>
       <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button disabled type={'primary'}>
-          Primary
+        <Button disabled>
+          <Text>Primary</Text>
         </Button>
 
         <Button disabled type={'secondary'}>
@@ -82,7 +85,7 @@ export default async function Home() {
             console.log('clciked on read more');
           }}
           disabled
-          className="items-center justify-center rounded-full border px-7 py-5 font-custom"
+          className="rounded-full border"
         >
           Custom
         </Button>

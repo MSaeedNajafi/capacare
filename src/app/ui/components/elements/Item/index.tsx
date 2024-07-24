@@ -27,9 +27,7 @@ const IconLinkCard = ({ icon: Icon, title, text, redirectUrl }: IconLinkCardProp
         </div>
         <div className={styles.hoverContent}>
           <Link href={redirectUrl} className={styles.redirect}>
-            <Text variant="p" additionalClasses={styles.itemText}>
-              {text}
-            </Text>
+            <Text additionalClasses={styles.itemText}>{text}</Text>
             <Icon style={{ fontSize: 20 }} />
           </Link>
         </div>

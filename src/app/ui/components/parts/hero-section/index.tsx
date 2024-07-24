@@ -17,9 +17,7 @@ export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps 
       <Text variant="h4" additionalClasses={style.title}>
         {item.title}
       </Text>
-      <Text variant="p" additionalClasses={style.intro}>
-        {item.description}
-      </Text>
+      <Text additionalClasses={style.intro}>{item.description}</Text>
       <img className={style.image} src={item.imageURL} title={item.description} alt={item.description} />
     </>
   );
