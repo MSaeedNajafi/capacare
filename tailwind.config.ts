@@ -106,9 +106,6 @@ const CCdesignTokens: NextUITypes & Config['theme'] = {
     xl: '1280px',
     '2xl': '1536px',
   },
-  fontFamily: {
-    custom: ['ui-sans-serif', 'system-ui', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', 'sans-serif'],
-  },
 };
 
 /** @type {import('tailwindcss').Config} */

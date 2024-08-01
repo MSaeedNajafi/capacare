@@ -67,7 +67,7 @@ export default function Home() {
           }}
           className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
         >
-          Custom
+          Custom ss
         </Button>
       </div>
       <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
