@@ -21,13 +21,13 @@ const IconLinkCard = ({ icon: Icon, title, text, redirectUrl }: IconLinkCardProp
         <Divider className={styles.separator} />
 
         <div className={styles.title}>
-          <Text variant="h6" additionalClasses={styles.text}>
+          <Text variant="h6" className={styles.text}>
             {title}
           </Text>
         </div>
         <div className={styles.hoverContent}>
           <Link href={redirectUrl} className={styles.redirect}>
-            <Text additionalClasses={styles.itemText}>{text}</Text>
+            <Text className={styles.itemText}>{text}</Text>
             <Icon style={{ fontSize: 20 }} />
           </Link>
         </div>

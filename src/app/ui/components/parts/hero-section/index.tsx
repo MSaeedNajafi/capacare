@@ -14,10 +14,10 @@ export interface ContentProps {
 export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps }) => {
   const renderTabContent = (item: ContentProps) => (
     <>
-      <Text variant="h4" additionalClasses={style.title}>
+      <Text variant="h4" className={style.title}>
         {item.title}
       </Text>
-      <Text additionalClasses={style.intro}>{item.description}</Text>
+      <Text className={style.intro}>{item.description}</Text>
       <img className={style.image} src={item.imageURL} title={item.description} alt={item.description} />
     </>
   );

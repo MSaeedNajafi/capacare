@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text additionalClasses="mb-4 text-customTextColor text-xs">
+          <Text className="mb-4 text-xs text-customTextColor">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -30,20 +30,20 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold">CapaCare International</Text>
+            <Text className="font-bold text-primary-400">CapaCare International</Text>
           </div>
 
           <div className="flex flex-row items-center gap-2.5">
             <address className="mb-4 mt-4 not-italic">
-              <Text additionalClasses="text-customTextColor">c/o Dr. Håkon Bolkan</Text>
-              <Text additionalClasses="text-customTextColor">St. Olavs Hospital</Text>
-              <Text additionalClasses="text-customTextColor">Kirurgisk Avdeling</Text>
-              <Text additionalClasses="text-customTextColor">Postboks 3250 Sluppen</Text>
-              <Text additionalClasses="text-customTextColor">N-7006 Trondheim</Text>
-              <Text additionalClasses="text-customTextColor">Norge</Text>
+              <Text className="text-customTextColor">c/o Dr. Håkon Bolkan</Text>
+              <Text className="text-customTextColor">St. Olavs Hospital</Text>
+              <Text className="text-customTextColor">Kirurgisk Avdeling</Text>
+              <Text className="text-customTextColor">Postboks 3250 Sluppen</Text>
+              <Text className="text-customTextColor">N-7006 Trondheim</Text>
+              <Text className="text-customTextColor">Norge</Text>
             </address>
           </div>
-          <Divider additionalClasses="mb-6" />
+          <Divider className="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
             <Text>
@@ -58,10 +58,10 @@ export const Footer: React.FC = () => {
         <div className="min-w-[240px] flex-1">
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMapPin} />
-            <Text additionalClasses="text-primary-400 font-bold">CapaCare Netherlands</Text>
+            <Text className="font-bold text-primary-400">CapaCare Netherlands</Text>
           </div>
-          <Text additionalClasses="mb-4 mt-4">NSBI: 94996</Text>
-          <Divider additionalClasses="mb-6" />
+          <Text className="mb-4 mt-4">NSBI: 94996</Text>
+          <Divider className="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
 
@@ -75,11 +75,11 @@ export const Footer: React.FC = () => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          <Text additionalClasses="text-primary-400 font-bold mb-5">Navigation</Text>
+          <Text className="mb-5 font-bold text-primary-400">Navigation</Text>
 
           <nav className="flex flex-col gap-5 ">
             {navitems.map((item, index) => (
-              <Text key={index} additionalClasses="font-bold ">
+              <Text key={index} className="font-bold ">
                 <Link key={index} href={item.url} className={styles.navLinks}>
                   {item.label.toUpperCase()}
                 </Link>
