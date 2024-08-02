@@ -1,5 +1,5 @@
 .container {
-  @apply flex items-center justify-center gap-3;
+  @apply flex items-center gap-3;
 }
 
 .h1,
@@ -12,7 +12,7 @@
 }
 
 .p {
-  @apply text-xs md:text-sm lg:text-base;
+  @apply text-xs md:text-sm;
 }
 
 .h1 {
