@@ -9,7 +9,7 @@ interface LogoProps {
   src: string;
 }
 
-export const Logo: React.FC<LogoProps> = ({ width, height, src }: LogoProps) => {
+export const Logo = ({ width, height, src }: LogoProps) => {
   const router = useRouter();
   const redirect = () => {
     router.push('/');

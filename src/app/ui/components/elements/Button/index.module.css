@@ -1,0 +1,29 @@
+.button {
+  @apply flex items-center justify-center gap-3  p-5;
+}
+
+.primary {
+  @apply rounded border border-primary bg-primary  text-white;
+}
+.primary:hover {
+  @apply rounded border border-primary bg-primary-200 text-primary;
+}
+
+.secondary {
+  @apply rounded border border-secondary bg-secondary text-white;
+}
+.secondary:hover {
+  @apply rounded border border-secondary  bg-secondary-200 text-secondary;
+}
+
+.tertiary {
+  @apply rounded border border-black bg-white text-black;
+}
+.tertiary:hover {
+  @apply rounded border border-white  bg-gray-200 text-white;
+}
+
+.disabled,
+.disabled:hover {
+  @apply border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled cursor-not-allowed  border;
+}

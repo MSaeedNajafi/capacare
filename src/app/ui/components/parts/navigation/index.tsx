@@ -12,7 +12,7 @@ interface NavProp {
   setMobileMenuOpen: (value: boolean) => void;
 }
 
-export const Nav: React.FC<NavProp> = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
+export const Nav = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;

@@ -17,7 +17,7 @@ export const navitems = [
 
 const mobileSize = 768;
 
-export const Header: React.FC = () => {
+export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
 

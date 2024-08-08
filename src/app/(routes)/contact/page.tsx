@@ -10,7 +10,7 @@ export default function Contact() {
   return (
     <div className=" z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <Text variant="h1">Contact Page</Text>
-      <Text variant="body1">{random}</Text>
+      <Text>{random}</Text>
     </div>
   );
 }
