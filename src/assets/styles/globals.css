@@ -4,26 +4,16 @@
 
 /* TODO: Consider changing to SCSS. */
 
-:root {
+/* :root {
   --box-width: 1009px;
   --header-height: 140px;
   --footer-height: 90px;
-}
+} */
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
   }
-}
-
-body {
-  @apply bg-background text-foreground;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
+} */
 
 * {
   margin: 0;
@@ -35,24 +25,27 @@ html,
 body {
   overflow: auto;
 }
-body {
-  @apply flex justify-center align-middle;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-heading font-black;
 }
 
-/* TODO: We can use a tailwind class instead of this. Checkout: https://tailwindcss.com/docs/container */
-.box {
-  @apply flex min-h-full flex-col;
-  max-width: var(--box-width);
-  margin: 0;
+p,
+span {
+  @apply font-body font-normal;
 }
 
-main {
-  @apply flex-auto bg-background p-basic-padding;
+button {
+  @apply font-body font-medium;
 }
 
-.w-divider {
-  @apply mx-6;
-}
-.h-divider {
-  @apply my-8;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
