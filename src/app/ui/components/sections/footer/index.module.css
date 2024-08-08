@@ -11,7 +11,8 @@
 }
 
 .navLinks {
-  @apply text-customTextColor no-underline;
+  @apply text-sm  no-underline;
+  /* text-customTextColor */
 }
 
 .navLinks:hover {
