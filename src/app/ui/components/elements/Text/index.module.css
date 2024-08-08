@@ -12,7 +12,7 @@
 }
 
 .p {
-  @apply text-xs md:text-sm;
+  @apply text-base;
 }
 
 .h1 {

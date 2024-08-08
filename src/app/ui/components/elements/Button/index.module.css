@@ -25,5 +25,6 @@
 
 .disabled,
 .disabled:hover {
-  @apply border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled cursor-not-allowed  border;
+  @apply cursor-not-allowed  border;
+  /* border-customGreyBorderDisabled bg-customGreyBgDisabled text-customGreyTextDisabled */
 }
