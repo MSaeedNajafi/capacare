@@ -1,9 +1,5 @@
 .intro {
   @apply my-6 
-  text-sm
-  font-bold  
   text-foreground
-  subpixel-antialiased
-  md:text-base
-  lg:text-lg;
+  subpixel-antialiased;
 }
