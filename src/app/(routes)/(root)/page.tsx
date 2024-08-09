@@ -1,8 +1,12 @@
+'use client';
+
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
-import { Button, Divider } from '@nextui-org/react';
-import { getPageContent } from './get-page-content/get-page-content';
+import { Divider } from '@nextui-org/react';
+import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
+import { FaHeart } from 'react-icons/fa6';
+import { FaInfoCircle } from 'react-icons/fa';
 
 interface ContentProps {
   id: string;
@@ -12,9 +16,7 @@ interface ContentProps {
   content?: string;
 }
 
-export default async function Home() {
-  const pageContent = await getPageContent();
-
+export default function Home() {
   const contentarray: ContentProps[] = [
     {
       id: 'A1',
@@ -37,7 +39,6 @@ export default async function Home() {
     },
   ];
 
-  // const props = { ...contentarray[0] };
   return (
     <div>
       <Text variant="h1">Home Page</Text>
@@ -46,10 +47,52 @@ export default async function Home() {
       <Divider className="horizontal" />
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
-      <Button color="primary">primary</Button>
-      <Button color="default" radius="lg" variant="bordered">
-        default color
-      </Button>
+
+      <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
+        <Button>
+          <Text>Primary</Text>
+        </Button>
+        <Button type={'secondary'}>
+          <Text>
+            <FaHeart />
+            Secondary
+          </Text>
+        </Button>
+        <Button type={'tertiary'}>
+          <Text>Tertiary</Text>
+        </Button>
+        <Button
+          onClick={() => {
+            console.log('clciked on read more');
+          }}
+          className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
+        >
+          Custom ss
+        </Button>
+      </div>
+      <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
+        <Button disabled>
+          <Text>Primary</Text>
+        </Button>
+
+        <Button disabled type={'secondary'}>
+          Secondary
+        </Button>
+
+        <Button disabled type={'tertiary'}>
+          Tertiary
+        </Button>
+
+        <Button
+          onClick={() => {
+            console.log('clciked on read more');
+          }}
+          disabled
+          className="rounded-full border"
+        >
+          Custom
+        </Button>
+      </div>
     </div>
   );
 }

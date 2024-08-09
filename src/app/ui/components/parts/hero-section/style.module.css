@@ -9,10 +9,10 @@
   @apply border-none shadow-none;
 }
 .title {
-  @apply absolute z-20 bg-primary px-8 py-4 text-lg text-white;
+  @apply absolute z-20 bg-primary px-8 py-4  text-white;
 }
 .intro {
-  @apply absolute bottom-0 z-20 m-6 bg-white p-6 text-sm;
+  @apply absolute bottom-0 z-20 m-6 bg-white p-6;
 }
 .paragraph {
   /* @apply my-6 

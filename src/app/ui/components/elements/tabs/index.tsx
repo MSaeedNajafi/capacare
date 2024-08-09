@@ -16,7 +16,7 @@ interface TabsComponentProps {
   orientation?: 'top' | 'bottom' | 'start' | 'end';
 }
 
-export const TabsComponent: React.FC<TabsComponentProps> = ({ items, tabContent, tabClassName, cardClassName, orientation }) => {
+export const TabsComponent = ({ items, tabContent, tabClassName, cardClassName, orientation }: TabsComponentProps) => {
   return (
     <Tabs size="lg" radius="none" className={style.herotabs} aria-label="Dynamic tabs" items={items} placement={orientation || 'top'}>
       {(item) => (

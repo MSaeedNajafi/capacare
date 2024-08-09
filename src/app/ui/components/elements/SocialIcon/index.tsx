@@ -8,7 +8,7 @@ type SocialIconProps = {
   redirectUrl?: string;
 };
 
-export const SocialIcon: React.FC<SocialIconProps> = ({ Icon, size, redirectUrl }) => {
+export const SocialIcon = ({ Icon, size, redirectUrl }: SocialIconProps) => {
   if (redirectUrl) {
     return (
       <Link href={redirectUrl} className={styles.footerIcon} passHref data-testid="social-icon-wrapper">
