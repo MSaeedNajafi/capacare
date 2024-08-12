@@ -33,12 +33,12 @@ export default function RootLayout({
   return (
     // TODO: Fix the main layout here, i.e. max-width container, etc.
     <html lang="en">
-      <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground light')}>
+      <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
         <NextUIProvider>
-          <Header />
+          <Header className="header-container" />
           {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main>{children}</main>
-          <Footer />
+          <main className="main-container">{children}</main>
+          <Footer className="footer-container" />
         </NextUIProvider>
       </body>
     </html>

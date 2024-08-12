@@ -8,10 +8,13 @@ import { Logo } from '@/ui/components/elements/Logo';
 import { navitems } from '@/ui/components/sections/header/index';
 import { SocialIcon } from '@/ui/components/elements/SocialIcon';
 import Divider from '@/ui/components/elements/Divider';
+import classNames from 'classnames';
 
-export const Footer: React.FC = () => {
+export const Footer = ({ ...restProps }) => {
+  const { className } = restProps;
+
   return (
-    <footer className={styles.footerContainer}>
+    <footer className={classNames(className, styles.footerContainer)}>
       <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">

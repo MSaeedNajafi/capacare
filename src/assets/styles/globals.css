@@ -2,18 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@import './typography.css';
+@import './containers.css';
+
 /* TODO: Consider changing to SCSS. */
-
-/* :root {
-  --box-width: 1009px;
-  --header-height: 140px;
-  --footer-height: 90px;
-} */
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-  }
-} */
 
 * {
   margin: 0;
@@ -24,24 +16,6 @@
 html,
 body {
   overflow: auto;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-heading font-black;
-}
-
-p,
-span {
-  @apply font-body font-normal;
-}
-
-button {
-  @apply font-body font-medium;
 }
 
 @layer utilities {

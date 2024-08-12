@@ -1,5 +1,5 @@
 .footerContainer {
-  @apply h-full bg-gray-800 px-8 py-8 text-white;
+  @apply h-full bg-gray-800 text-white;
 }
 
 .footerContent {
@@ -11,8 +11,7 @@
 }
 
 .navLinks {
-  @apply text-sm  no-underline;
-  /* text-customTextColor */
+  @apply text-sm no-underline;
 }
 
 .navLinks:hover {
