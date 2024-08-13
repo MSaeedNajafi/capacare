@@ -2,8 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-@import './typography.css';
-@import './containers.css';
+@layer base {
+  @import './typography.css';
+}
+
+@layer components {
+  @import './containers.css';
+}
 
 /* TODO: Consider changing to SCSS. */
 
