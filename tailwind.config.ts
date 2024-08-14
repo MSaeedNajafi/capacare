@@ -1,112 +1,6 @@
 import type { Config } from 'tailwindcss';
-// tailwind.config.js
+
 const { nextui } = require('@nextui-org/react');
-
-// import { theme } from './src/app/ui/theme.js';
-
-interface NextUITypes {
-  fontSize: Record<string, [string, { letterSpacing: string; lineHeight: string }]>;
-  borderRadius: Record<string, string>;
-  borderWidth: Record<string, string>;
-  divideWidth: Record<string, string>;
-  colors: Record<string, string | Record<string, string>>;
-}
-const CCdesignTokens: NextUITypes & Config['theme'] = {
-  colors: {
-    default: '#cf171b', // seems like stuff like default accent color (?)
-    background: 'white', // background of tabs...(?)
-    foreground: '#52525b', // text (?)
-    divider: 'rgba(17, 17, 17, 0.15)',
-    focus: 'pink',
-    content1: '#FFFFFF',
-    content2: '#f4f4f5',
-    content3: '#e4e4e7',
-    content4: '#d4d4d8',
-    primary: {
-      DEFAULT: '#cf171b',
-      50: '#ffe4e6',
-      100: '#fcb8ba',
-      200: '#f48b8e',
-      300: '#ee5d62',
-      400: '#e83035',
-      500: '#cf171b',
-      600: '#a21014',
-      700: '#74090e',
-      800: '#480406',
-      900: '#1f0000',
-    },
-    secondary: {
-      DEFAULT: '#7dae38',
-      50: '#f0fbe3',
-      100: '#daedc0',
-      200: '#c4e09d',
-      300: '#aed377',
-      400: '#96c751',
-      500: '#7dae38',
-      600: '#60872b',
-      700: '#44601c',
-      800: '#283a0e',
-      900: '#0b1400',
-    },
-    customGray: '#999999',
-    customTextColor: '#cecece',
-    customRed: '#f13e4b',
-    customGreyBgDisabled: '#d3d3d3',
-    customGreyBorderDisabled: '#a0a0a0',
-    customGreyTextDisabled: '#7d7d7d',
-  },
-  fontSize: {
-    xs: ['0.8rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    sm: ['1rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    base: ['1.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    lg: ['1.4rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    xl: ['2rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    '2xl': ['2.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    '3xl': ['2.4rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    '4xl': ['3rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-    '5xl': ['3.18rem', { letterSpacing: '0.02em', lineHeight: '1.3em' }],
-  },
-  spacing: {
-    'basic-padding': '24px',
-    '1': '3px',
-    '2': '4px',
-    '3': '6px',
-    '4': '8px',
-    '5': '12px',
-    '6': '16px',
-    '7': '24px',
-  },
-  borderRadius: {
-    none: '0',
-    sm: '8px',
-    DEFAULT: '12px',
-    md: '12px',
-    lg: '16px',
-    full: '999px',
-  },
-  borderWidth: {
-    '0': '0',
-    '2': '2px',
-    '3': '3px',
-    '4': '4px',
-    '6': '6px',
-    '8': '8px',
-    sm: '1px',
-    DEFAULT: '2px',
-    md: '2px',
-    lg: '3px',
-  },
-  divideWidth: {
-    DEFAULT: '1px',
-  },
-  screens: {
-    sm: '640px',
-    md: '768px',
-    lg: '1024px',
-    xl: '1280px',
-    '2xl': '1536px',
-  },
-};
 
 /** @type {import('tailwindcss').Config} */
 const config: Config = {
@@ -117,59 +11,293 @@ const config: Config = {
     './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
-    // Anything placed directly under extend will add to the default.
     extend: {
-      ...CCdesignTokens,
+      fontFamily: {
+        heading: 'var(--font-nunito-sans)',
+        body: 'var(--font-raleway)',
+      },
     },
   },
   darkMode: 'class',
   plugins: [
     nextui({
+      addCommonColors: false,
+      defaultTheme: 'light',
       themes: {
         light: {
-          layout: {},
-          colors: {},
+          colors: {
+            default: {
+              '50': '#fefdfb',
+              '100': '#fcfbf5',
+              '200': '#faf8ef',
+              '300': '#f8f6ea',
+              '400': '#f6f3e4',
+              '500': '#f4f1de',
+              '600': '#c9c7b7',
+              '700': '#9f9d90',
+              '800': '#747269',
+              '900': '#494843',
+              foreground: '#28262A',
+              DEFAULT: '#f4f1de',
+            },
+            primary: {
+              '50': '#f9e2e3',
+              '100': '#f1b9bb',
+              '200': '#e89193',
+              '300': '#e0686b',
+              '400': '#d74043',
+              '500': '#cf171b',
+              '600': '#ab1316',
+              '700': '#870f12',
+              '800': '#620b0d',
+              '900': '#3e0708',
+              foreground: '#F4F1DE',
+              DEFAULT: '#cf171b',
+            },
+            secondary: {
+              '50': '#fefdfb',
+              '100': '#fcfbf5',
+              '200': '#faf8ef',
+              '300': '#f8f6ea',
+              '400': '#f6f3e4',
+              '500': '#f4f1de',
+              '600': '#c9c7b7',
+              '700': '#9f9d90',
+              '800': '#747269',
+              '900': '#494843',
+              foreground: '#28262A',
+              DEFAULT: '#f4f1de',
+            },
+            success: {
+              '50': '#f2f8ea',
+              '100': '#e0efcc',
+              '200': '#cee5af',
+              '300': '#bcdb91',
+              '400': '#aad274',
+              '500': '#98c856',
+              '600': '#7da547',
+              '700': '#638238',
+              '800': '#485f29',
+              '900': '#2e3c1a',
+              foreground: '#28262A',
+              DEFAULT: '#98c856',
+            },
+            warning: {
+              '50': '#e0e4e7',
+              '100': '#b6bdc6',
+              '200': '#8b97a5',
+              '300': '#607084',
+              '400': '#354a63',
+              '500': '#0a2342',
+              '600': '#081d36',
+              '700': '#07172b',
+              '800': '#05111f',
+              '900': '#030b14',
+              foreground: '#F4F1DE',
+              DEFAULT: '#0a2342',
+            },
+            danger: {
+              '50': '#e4e4e4',
+              '100': '#bfbebf',
+              '200': '#99989a',
+              '300': '#737275',
+              '400': '#4e4c4f',
+              '500': '#28262a',
+              '600': '#211f23',
+              '700': '#1a191b',
+              '800': '#131214',
+              '900': '#0c0b0d',
+              foreground: '#F4F1DE',
+              DEFAULT: '#28262a',
+            },
+            background: '#ffffff',
+            foreground: {
+              '50': '#e4e4e4',
+              '100': '#bfbebf',
+              '200': '#99989a',
+              '300': '#737275',
+              '400': '#4e4c4f',
+              '500': '#28262a',
+              '600': '#211f23',
+              '700': '#1a191b',
+              '800': '#131214',
+              '900': '#0c0b0d',
+              foreground: '#F4F1DE',
+              DEFAULT: '#28262a',
+            },
+            content1: {
+              DEFAULT: '#F4F1DE',
+              foreground: '#28262A',
+            },
+            content2: {
+              DEFAULT: '#F4F1DE',
+              foreground: '#28262A',
+            },
+            content3: {
+              DEFAULT: '#0A2342',
+              foreground: '#F4F1DE',
+            },
+            content4: {
+              DEFAULT: '#28262A',
+              foreground: '#F4F1DE',
+            },
+            focus: '#cf171b',
+            overlay: '#000000',
+            divider: '#bfbebf',
+          },
         },
         dark: {
-          layout: {},
-          colors: {},
-        },
-        capacareTheme: {
-          extend: 'light', // <- inherit default values from dark theme
           colors: {
-            ...CCdesignTokens.colors,
-            success: CCdesignTokens.colors.secondary,
-            danger: CCdesignTokens.colors.primary,
-          },
-          layout: {
-            disabledOpacity: '0.3',
-            fontSize: {
-              tiny: CCdesignTokens.fontSize.xs[0], // text-tiny
-              small: CCdesignTokens.fontSize.sm[0], // text-small
-              medium: CCdesignTokens.fontSize.base[0], // text-medium
-              large: CCdesignTokens.fontSize.lg[0], // text-large
+            default: {
+              '50': '#0c0b0d',
+              '100': '#131214',
+              '200': '#1a191b',
+              '300': '#211f23',
+              '400': '#28262a',
+              '500': '#4e4c4f',
+              '600': '#737275',
+              '700': '#99989a',
+              '800': '#bfbebf',
+              '900': '#e4e4e4',
+              foreground: '#F4F1DE',
+              DEFAULT: '#28262a',
             },
-            lineHeight: {
-              tiny: CCdesignTokens.fontSize.xs[1].lineHeight, // line-height for text-tiny
-              small: CCdesignTokens.fontSize.sm[1].lineHeight, // line-height for text-small
-              medium: CCdesignTokens.fontSize.base[1].lineHeight, // line-height for text-medium
-              large: CCdesignTokens.fontSize.lg[1].lineHeight, // line-height for text-large
+            primary: {
+              '50': '#3e0708',
+              '100': '#620b0d',
+              '200': '#870f12',
+              '300': '#ab1316',
+              '400': '#cf171b',
+              '500': '#d74043',
+              '600': '#e0686b',
+              '700': '#e89193',
+              '800': '#f1b9bb',
+              '900': '#f9e2e3',
+              foreground: '#F4F1DE',
+              DEFAULT: '#cf171b',
             },
-            dividerWeight: CCdesignTokens.divideWidth.DEFAULT,
-            radius: {
-              small: CCdesignTokens.borderRadius.sm, // rounded-small
-              medium: CCdesignTokens.borderRadius.DEFAULT, // rounded-medium
-              large: CCdesignTokens.borderRadius.lg, // rounded-large
+            secondary: {
+              '50': '#494843',
+              '100': '#747269',
+              '200': '#9f9d90',
+              '300': '#c9c7b7',
+              '400': '#f4f1de',
+              '500': '#f6f3e4',
+              '600': '#f8f6ea',
+              '700': '#faf8ef',
+              '800': '#fcfbf5',
+              '900': '#fefdfb',
+              foreground: '#000',
+              DEFAULT: '#f4f1de',
             },
-            borderWidth: {
-              small: CCdesignTokens.borderWidth.sm, // border-small
-              medium: CCdesignTokens.borderWidth.DEFAULT, // border-medium (default)
-              large: CCdesignTokens.borderWidth.lg, // border-large
+            success: {
+              '50': '#2e3c1a',
+              '100': '#485f29',
+              '200': '#638238',
+              '300': '#7da547',
+              '400': '#98c856',
+              '500': '#aad274',
+              '600': '#bcdb91',
+              '700': '#cee5af',
+              '800': '#e0efcc',
+              '900': '#f2f8ea',
+              foreground: '#000',
+              DEFAULT: '#98c856',
             },
+            warning: {
+              '50': '#030b14',
+              '100': '#05111f',
+              '200': '#07172b',
+              '300': '#081d36',
+              '400': '#0a2342',
+              '500': '#354a63',
+              '600': '#607084',
+              '700': '#8b97a5',
+              '800': '#b6bdc6',
+              '900': '#e0e4e7',
+              foreground: '#F4F1DE',
+              DEFAULT: '#0a2342',
+            },
+            danger: {
+              '50': '#0c0b0d',
+              '100': '#131214',
+              '200': '#1a191b',
+              '300': '#211f23',
+              '400': '#28262a',
+              '500': '#4e4c4f',
+              '600': '#737275',
+              '700': '#99989a',
+              '800': '#bfbebf',
+              '900': '#e4e4e4',
+              foreground: '#F4F1DE',
+              DEFAULT: '#28262a',
+            },
+            background: '#28262a',
+            foreground: {
+              '50': '#4d4d4d',
+              '100': '#797979',
+              '200': '#a6a6a6',
+              '300': '#d2d2d2',
+              '400': '#ffffff',
+              '500': '#ffffff',
+              '600': '#ffffff',
+              '700': '#ffffff',
+              '800': '#ffffff',
+              '900': '#ffffff',
+              foreground: '#28262a',
+              DEFAULT: '#F4F1DE',
+            },
+            content1: {
+              DEFAULT: '#3f3f46',
+              foreground: '#F4F1DE',
+            },
+            content2: {
+              DEFAULT: '#27272a',
+              foreground: '#F4F1DE',
+            },
+            content3: {
+              DEFAULT: '#3f3f46',
+              foreground: '#F4F1DE',
+            },
+            content4: {
+              DEFAULT: '#52525b',
+              foreground: '#F4F1DE',
+            },
+            focus: '#cf171b',
+            overlay: '#ddfff7',
+            divider: '#F4F1DE',
           },
         },
+      },
+      layout: {
+        fontSize: {
+          tiny: '0.75rem',
+          small: '0.875rem',
+          medium: '1rem',
+          large: '1.125rem',
+        },
+        lineHeight: {
+          tiny: '1rem',
+          small: '1.25rem',
+          medium: '1.5rem',
+          large: '1.75rem',
+        },
+        radius: {
+          small: '0.5rem',
+          medium: '0.75rem',
+          large: '0.875rem',
+        },
+        borderWidth: {
+          small: '1px',
+          medium: '2px',
+          large: '3px',
+        },
+        disabledOpacity: '0.5',
+        dividerWeight: '2px',
+        hoverOpacity: '0.8',
       },
     }),
   ],
 };
+
 export default config;

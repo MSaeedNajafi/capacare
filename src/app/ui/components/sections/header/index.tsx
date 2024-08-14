@@ -17,9 +17,10 @@ export const navitems = [
 
 const mobileSize = 768;
 
-export const Header = () => {
+export const Header = ({ ...restProps }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
+  const { className } = restProps;
 
   useEffect(() => {
     const isClient = typeof window !== 'undefined';
@@ -39,7 +40,7 @@ export const Header = () => {
   }, []);
 
   return (
-    <header className={classNames(styles.header, styles.headerItems)}>
+    <header className={classNames(className, styles.header, styles.headerItems)}>
       <div className={styles.headerContainer}>
         <Logo src="/static/capacare_original-1.png" width={150} height={150} />
 

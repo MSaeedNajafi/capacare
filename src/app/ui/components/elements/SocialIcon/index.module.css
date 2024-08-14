@@ -1,6 +1,6 @@
 .icon,
 .iconNoHover {
-  @apply text-customGray;
+  @apply text-default;
 }
 
 .footerIcon:hover .icon {
@@ -9,9 +9,9 @@
 
 .footerIcon,
 .footerIconNoHover {
-  @apply rounded-full border border-customGray p-2;
+  @apply rounded-full border p-2;
 }
 
 .footerIcon:hover {
-  @apply border-customGray bg-white text-primary-400;
+  @apply bg-white text-primary-400;
 }

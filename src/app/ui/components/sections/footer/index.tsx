@@ -8,15 +8,18 @@ import { Logo } from '@/ui/components/elements/Logo';
 import { navitems } from '@/ui/components/sections/header/index';
 import { SocialIcon } from '@/ui/components/elements/SocialIcon';
 import Divider from '@/ui/components/elements/Divider';
+import classNames from 'classnames';
 
-export const Footer: React.FC = () => {
+export const Footer = ({ ...restProps }) => {
+  const { className } = restProps;
+
   return (
-    <footer className={styles.footerContainer}>
+    <footer className={classNames(className, styles.footerContainer)}>
       <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text className="mb-4 text-xs text-customTextColor">
+          <Text className="text-customTextColor mb-4 text-xs">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -66,7 +69,7 @@ export const Footer: React.FC = () => {
             <SocialIcon size={20} Icon={FiMail} />
 
             <Text>
-              <Link className="text-xs text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
+              <Link className="text-customTextColor text-xs hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>
