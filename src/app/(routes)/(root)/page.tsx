@@ -96,7 +96,7 @@ export default function Home() {
       </div>
       <div>
         <GradientText variant="h1" gradientColors={['green', '#1e90ff']}>
-          Good Morning everyone
+          Hello World
         </GradientText>
 
         <GradientText variant="h1" gradientColors={['#ff7f50', '#1e90ff']}>
@@ -104,11 +104,7 @@ export default function Home() {
         </GradientText>
 
         <GradientText variant="h1" gradientColors={['tomato', 'aqua']}>
-          This is a test text with gradient.
-        </GradientText>
-
-        <GradientText variant="h1" gradientColors={['#1e90ff', '#ff7f50']}>
-          Hello I am here to help
+          This is a another test text with gradient.
         </GradientText>
 
         <br />
