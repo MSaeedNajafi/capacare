@@ -1,0 +1,65 @@
+/* index.module.css */
+
+.container {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.firstWord,
+.secondWord {
+  /* margin-right: 0.25em; */
+}
+
+/* .gradientText {
+  background: linear-gradient(45deg, var(--start-color), var(--end-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+} */
+
+/* .gradientText {
+  background: linear-gradient(45deg, var(--start-color), var(--end-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+ display: inline-block; 
+  width: 100%;
+  text-align: center;
+  background-size: 100%;
+  background-repeat: no-repeat;
+} */
+/* 
+.gradientText {
+  background: linear-gradient(45deg, var(--start-color), var(--end-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  white-space: nowrap; 
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+} */
+
+.gradientText {
+  /* background: linear-gradient(45deg, var(--start-color), var(--end-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  white-space: nowrap; 
+  background-size: 100%; */
+
+  /* background: linear-gradient(var(--start-color), var(--end-color));
+  font-size: 40px;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; */
+  /* background-size: '100%'; */
+
+  /* background: linear-gradient(to right, var(--start-color), var(--end-color)); */
+  background: linear-gradient(to right, var(--start-color), var(--end-color));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+  /* background-size: 100%; */
+}
