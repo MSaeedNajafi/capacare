@@ -7,6 +7,7 @@ import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 import { FaHeart } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
+import { Carousel } from '@elements/carousel/Carousel';
 
 interface ContentProps {
   id: string;
@@ -42,6 +43,7 @@ export default function Home() {
   return (
     <div>
       <Text variant="h1">Home Page</Text>
+      <Carousel />
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />
