@@ -95,36 +95,44 @@ export default function Home() {
         </Button>
       </div>
       <div>
+        <Text variant="h1">H1 Header</Text>
+        <Text variant="h2">H2 Header</Text>
+        <Text variant="h3">H3 Header</Text>
+        <Text variant="h4">H4 Header</Text>
+        <Text variant="h5">H5 Header</Text>
+        <Text variant="h6">H6 Header</Text>
+
+        <Text>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
+          fringilla. Ut sit amet sollicitudin leo. Sed libero metus, porta sed varius sit amet, eleifend a ex. Proin elementum vel elit id auctor. In
+          sagittis commodo lorem eu condimentum. Cras turpis ante, elementum et finibus id, volutpat non ante.
+        </Text>
+        <Text variant="subtitle">Subtitle Text</Text>
+
         <GradientText variant="h1" gradientColors={['green', '#1e90ff']}>
-          Hello World
+          H1 - Gradient Header
         </GradientText>
-
-        <GradientText variant="h1" gradientColors={['#ff7f50', '#1e90ff']}>
-          This is a test text with gradient.
+        <br />
+        <GradientText variant="h2" gradientColors={['#ff7f50', '#1e90ff']}>
+          H2 - This is a test text with gradient.
         </GradientText>
-
-        <GradientText variant="h1" gradientColors={['tomato', 'aqua']}>
-          This is a another test text with gradient.
-        </GradientText>
-
         <br />
         <GradientText variant="h3" gradientColors={['#1e90ff', '#ff7f50']}>
-          I am an example of longer text, a very long text.
+          H3 - I am an example of longer header.
         </GradientText>
-
-        <GradientText variant="h1" gradientColors={['blue', 'tomato']}>
-          I am an example of longer text 2.
-        </GradientText>
-
-        <GradientText variant="h1" gradientColors={['red', 'blue']}>
-          Capacera
-        </GradientText>
-
         <br />
-
-        <GradientText variant="h1" gradientColors={['red', 'blue']}>
-          Our Sponsors
+        <GradientText variant="h4" gradientColors={['blue', 'tomato']}>
+          H4 - I am an example of longer text 2.
         </GradientText>
+        <br />
+        <GradientText variant="h5" gradientColors={['red', 'blue']}>
+          H5 - Capacera
+        </GradientText>
+        <br />
+        <GradientText variant="h6" gradientColors={['red', 'blue']}>
+          H6 - Our Sponsors
+        </GradientText>
+        <br />
       </div>
     </div>
   );

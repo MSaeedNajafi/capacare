@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 export interface TextProps {
   children: ReactNode;
-  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span';
+  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'subtitle' | 'button';
   className?: string;
   style?: CSSProperties;
 }
@@ -18,6 +18,8 @@ const variantClassMap: Record<NonNullable<TextProps['variant']>, string> = {
   h6: styles.h6,
   p: styles.p,
   span: styles.span,
+  subtitle: styles.subtitle,
+  button: styles.button,
 };
 
 export const Text = ({ children, variant = 'p', className, style }: TextProps) => {
