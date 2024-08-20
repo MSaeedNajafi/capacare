@@ -7,6 +7,7 @@ import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 import { FaHeart } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
+import { GradientText } from '@/ui/components/parts/GradientText';
 
 interface ContentProps {
   id: string;
@@ -92,6 +93,38 @@ export default function Home() {
         >
           Custom
         </Button>
+      </div>
+      <div>
+        <GradientText variant="h1" gradientColors={['green', '#1e90ff']}>
+          Hello World
+        </GradientText>
+
+        <GradientText variant="h1" gradientColors={['#ff7f50', '#1e90ff']}>
+          This is a test text with gradient.
+        </GradientText>
+
+        <GradientText variant="h1" gradientColors={['tomato', 'aqua']}>
+          This is a another test text with gradient.
+        </GradientText>
+
+        <br />
+        <GradientText variant="h3" gradientColors={['#1e90ff', '#ff7f50']}>
+          I am an example of longer text, a very long text.
+        </GradientText>
+
+        <GradientText variant="h1" gradientColors={['blue', 'tomato']}>
+          I am an example of longer text 2.
+        </GradientText>
+
+        <GradientText variant="h1" gradientColors={['red', 'blue']}>
+          Capacera
+        </GradientText>
+
+        <br />
+
+        <GradientText variant="h1" gradientColors={['red', 'blue']}>
+          Our Sponsors
+        </GradientText>
       </div>
     </div>
   );
