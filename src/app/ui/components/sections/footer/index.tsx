@@ -81,10 +81,6 @@ export const Footer = ({ ...restProps }) => {
 
         {/* Column 4 */}
         <div className="min-w-[160px] flex-1">
-          {/* <Text className="mb-5 font-bold text-primary-400" variant="h6">
-            Navigation
-          </Text> */}
-
           <div className="mb-5 flex h-10 flex-row items-center gap-2.5">
             <Text className="font-bold text-primary-400" variant="h6">
               Navigation
