@@ -1,6 +1,6 @@
 .container {
-  display: inline-flex;
-  gap: 3px;
+  /* display: inline-flex; */
+  /* gap: 3px; */
 }
 
 .firstWord,
@@ -13,5 +13,5 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  white-space: nowrap;
+  /* white-space: nowrap; */
 }
