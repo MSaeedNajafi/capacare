@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 export interface TextProps {
   children: ReactNode;
-  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'subtitle' | 'button';
+  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'subText' | 'btnText';
   className?: string;
   style?: CSSProperties;
 }
@@ -18,12 +18,13 @@ const variantClassMap: Record<NonNullable<TextProps['variant']>, string> = {
   h6: styles.h6,
   p: styles.p,
   span: styles.span,
-  subtitle: styles.subtitle,
-  button: styles.button,
+  subText: styles.subtitle,
+  btnText: styles.button,
 };
 
 export const Text = ({ children, variant = 'p', className, style }: TextProps) => {
-  const Tag = variant as keyof JSX.IntrinsicElements;
+  // const Tag = variant as keyof JSX.IntrinsicElements;
+  const Tag = variant === 'subText' || variant === 'btnText' ? 'p' : (variant as keyof JSX.IntrinsicElements);
   const combinedClassNames = classNames(styles.container, variantClassMap[variant], className);
 
   return (

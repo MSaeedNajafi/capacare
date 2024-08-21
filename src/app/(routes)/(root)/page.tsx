@@ -49,9 +49,9 @@ export default function Home() {
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
 
-      <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
+      {/* <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
         <Button>
-          <Text>Primary</Text>
+          <Text variant="button">Primary</Text>
         </Button>
         <Button type={'secondary'}>
           <Text>
@@ -70,10 +70,10 @@ export default function Home() {
         >
           Custom ss
         </Button>
-      </div>
-      <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
+      </div> */}
+      {/* <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
         <Button disabled>
-          <Text>Primary</Text>
+          <Text variant="button">Primary</Text>
         </Button>
 
         <Button disabled type={'secondary'}>
@@ -93,7 +93,7 @@ export default function Home() {
         >
           Custom
         </Button>
-      </div>
+      </div> */}
       <div>
         <Text variant="h1">H1 Header</Text>
         <Text variant="h2">H2 Header</Text>
@@ -107,7 +107,8 @@ export default function Home() {
           fringilla. Ut sit amet sollicitudin leo. Sed libero metus, porta sed varius sit amet, eleifend a ex. Proin elementum vel elit id auctor. In
           sagittis commodo lorem eu condimentum. Cras turpis ante, elementum et finibus id, volutpat non ante.
         </Text>
-        <Text variant="subtitle">Subtitle Text</Text>
+        <Text variant="subText">Subtitle Text</Text>
+        <Text variant="btnText">Button Text</Text>
 
         <GradientText variant="h1" gradientColors={['green', '#1e90ff']}>
           H1 - Gradient Header
@@ -131,6 +132,17 @@ export default function Home() {
         <br />
         <GradientText variant="h6" gradientColors={['red', 'blue']}>
           H6 - Our Sponsors
+        </GradientText>
+        <br />
+
+        <GradientText gradientColors={['red', '#1e90ff']} variant="subText">
+          subText - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
+          fringilla.
+        </GradientText>
+
+        <GradientText gradientColors={['red', '#1e90ff']}>
+          p - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
+          fringilla.
         </GradientText>
         <br />
       </div>
