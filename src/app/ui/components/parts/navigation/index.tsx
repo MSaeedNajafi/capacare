@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './index.module.css';
 import classNames from 'classnames';
+import { Text } from '../../elements/Text';
 
 interface NavProp {
   navItems: {
@@ -39,7 +40,7 @@ export const Nav = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) 
           const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
           return (
             <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick}>
-              {navItem.label.toUpperCase()}
+              <Text variant="btnText">{navItem.label.toUpperCase()}</Text>
             </Link>
           );
         })}

@@ -8,9 +8,11 @@ import { navitems } from '@/ui/components/sections/header/index';
 import { SocialIcon } from '@/ui/components/elements/SocialIcon';
 import Divider from '@/ui/components/elements/Divider';
 import classNames from 'classnames';
+import { usePathname } from 'next/navigation';
 
 export const Footer = ({ ...restProps }) => {
   const { className } = restProps;
+  const pathname = usePathname();
 
   return (
     <footer className={classNames(className, styles.footerContainer)}>
@@ -88,13 +90,15 @@ export const Footer = ({ ...restProps }) => {
           </div>
 
           <nav className="flex flex-col gap-5 ">
-            {navitems.map((item, index) => (
-              <Text key={index} variant="subText">
+            {navitems.map((item, index) => {
+              return (
                 <Link key={index} href={item.url} className={styles.navLinks}>
-                  {item.label.toUpperCase()}
+                  <Text key={index} variant="btnText">
+                    {item.label.toUpperCase()}
+                  </Text>
                 </Link>
-              </Text>
-            ))}
+              );
+            })}
           </nav>
         </div>
       </div>
