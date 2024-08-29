@@ -23,6 +23,29 @@ const raleway = Raleway({
 export const metadata: Metadata = {
   title: 'Capacare',
   description: 'Capacare is a non-profit organization that provides healthcare services in rural areas of Africa.',
+  openGraph: {
+    images: [
+      {
+        url: '/public/logos/apple-touch-icon.png',
+        width: 1200,
+        height: 630,
+        alt: 'An example image',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image', // Ensures Twitter uses large image format
+    images: [
+      {
+        url: '/public/logos/apple-touch-icon.png',
+        width: 1200,
+        height: 630,
+        alt: 'An example Twitter image',
+        type: 'image/png',
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
