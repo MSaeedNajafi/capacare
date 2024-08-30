@@ -3,11 +3,12 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
-import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
-import { FaHeart } from 'react-icons/fa6';
+import { FaHeart, FaAngleRight } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
 import { GradientText } from '@/ui/components/parts/GradientText';
+// import { MyButton } from '@/ui/components/elements/Button/MyButton';
+import Button from '@/ui/components/elements/Button';
 
 interface ContentProps {
   id: string;
@@ -49,51 +50,6 @@ export default function Home() {
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
 
-      {/* <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button>
-          <Text variant="button">Primary</Text>
-        </Button>
-        <Button type={'secondary'}>
-          <Text>
-            <FaHeart />
-            Secondary
-          </Text>
-        </Button>
-        <Button type={'tertiary'}>
-          <Text>Tertiary</Text>
-        </Button>
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
-        >
-          Custom ss
-        </Button>
-      </div> */}
-      {/* <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button disabled>
-          <Text variant="button">Primary</Text>
-        </Button>
-
-        <Button disabled type={'secondary'}>
-          Secondary
-        </Button>
-
-        <Button disabled type={'tertiary'}>
-          Tertiary
-        </Button>
-
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          disabled
-          className="rounded-full border"
-        >
-          Custom
-        </Button>
-      </div> */}
       <div>
         <Text variant="h1">H1 Header</Text>
         <Text variant="h2">H2 Header</Text>
@@ -147,6 +103,543 @@ export default function Home() {
           fringilla.
         </GradientText>
         <br />
+      </div>
+
+      <div style={{ backgroundColor: 'Teal', padding: 20, display: 'flex', gap: 10, justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
+          <div>
+            <GradientText variant="h1" gradientColors={['blue', 'red']}>
+              Primary
+            </GradientText>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="sm">
+                  primary - sm
+                </Button>
+                <Button color={'primary'} size="md" radius="sm">
+                  primary - md
+                </Button>
+                <Button color={'primary'} size="lg" radius="sm">
+                  primary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm">
+                  primary - sm
+                </Button>
+
+                <Button color={'primary'} size="md">
+                  primary - mg
+                </Button>
+
+                <Button color={'primary'} size="lg">
+                  primary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="lg">
+                  primary - sm
+                </Button>
+
+                <Button color={'primary'} size="md" radius="lg">
+                  primary - mg
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="lg">
+                  primary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="full">
+                  primary - sm
+                </Button>
+
+                <Button color={'primary'} size="md" radius="full">
+                  primary - mg
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="full">
+                  primary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="none">
+                  primary - sm
+                </Button>
+
+                <Button color={'primary'} size="md" radius="none">
+                  primary - mg
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="none">
+                  primary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
+          <div>
+            <GradientText variant="h1" gradientColors={['blue', 'red']}>
+              Secondary
+            </GradientText>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="sm">
+                  secondary - sm
+                </Button>
+                <Button color={'secondary'} size="md" radius="sm">
+                  secondary - md
+                </Button>
+                <Button color={'secondary'} size="lg" radius="sm">
+                  secondary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm">
+                  secondary - sm
+                </Button>
+
+                <Button color={'secondary'} size="md">
+                  secondary - mg
+                </Button>
+
+                <Button color={'secondary'} size="lg">
+                  secondary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="md" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="lg">
+                  secondary - sm
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="lg">
+                  secondary - mg
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="lg">
+                  secondary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="full">
+                  secondary - sm
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="full">
+                  secondary - mg
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="full">
+                  secondary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="none">
+                  secondary - sm
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="none">
+                  secondary - mg
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="none">
+                  secondary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
+          <div>
+            <GradientText variant="h1" gradientColors={['blue', 'red']}>
+              Tertiary
+            </GradientText>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="sm">
+                  tertiary - sm
+                </Button>
+                <Button color={'tertiary'} size="md" radius="sm">
+                  tertiary - md
+                </Button>
+                <Button color={'tertiary'} size="lg" radius="sm">
+                  tertiary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="sm" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm">
+                  tertiary - sm
+                </Button>
+
+                <Button color={'tertiary'} size="md">
+                  tertiary - mg
+                </Button>
+
+                <Button color={'tertiary'} size="lg">
+                  tertiary - lg
+                </Button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" isDisabled={true}>
+                  tertiary
+                </Button>
+
+                <Button color={'tertiary'} size="md" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="lg">
+                  tertiary - sm
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="lg">
+                  tertiary - mg
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="lg">
+                  tertiary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="lg" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="full">
+                  tertiary - sm
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="full">
+                  tertiary - mg
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="full">
+                  tertiary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="full" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="none">
+                  tertiary - sm
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="none">
+                  tertiary - mg
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="none">
+                  tertiary - lg
+                </Button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'tertiary'} size="sm" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="md" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'tertiary'} size="lg" radius="none" isDisabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaHeart />}>
+          Donate Now
+        </Button>
+
+        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaHeart />}>
+          Donate Now
+        </Button>
+
+        <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
+          What we do
+        </Button>
+
+        <Button color="tertiary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
+          What we do
+        </Button>
+
+        <Button color="primary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaHeart />
+        </Button>
+
+        <Button color="primary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaHeart />
+        </Button>
+
+        <Button color="primary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaHeart />
+        </Button>
+
+        <Button color="secondary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="secondary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="secondary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="tertiary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="tertiary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaAngleRight />}>
+          What we do
+        </Button>
+
+        <Button color="primary" size="md" radius="sm" isLoading={true}>
+          Loading....
+        </Button>
+
+        <Button className={'rounded-none bg-blue-400 text-black'}>Custom Button</Button>
+        <Button isDisabled={true} className={'rounded-none bg-blue-400 text-black'}>
+          Disabled Custom Button
+        </Button>
       </div>
     </div>
   );

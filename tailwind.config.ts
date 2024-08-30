@@ -144,6 +144,9 @@ const config: Config = {
             focus: '#cf171b',
             overlay: '#000000',
             divider: '#bfbebf',
+            customGrey: '#999999',
+            Gray80: '#cccccc',
+            customTextColor: '#666666',
           },
         },
         dark: {
