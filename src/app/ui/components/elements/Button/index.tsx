@@ -51,7 +51,7 @@ const Button: React.FC<CustomButtonProps> = ({
   isLoading = false,
   ...restProps
 }) => {
-  const spinner = <span>{children}</span>; // Replace with your spinner component
+  const spinner = isIconOnly ? null : <span>{children}</span>; // Replace with your spinner component
 
   const getIconOnlyStyles = (size: string) => {
     switch (size) {
@@ -92,9 +92,9 @@ const Button: React.FC<CustomButtonProps> = ({
         children
       ) : (
         <>
-          {startContent && startContentIcon && <span className="start-icon">{startContentIcon}</span>}
+          {startContent && startContentIcon && <span>{startContentIcon}</span>}
           {children}
-          {endContent && endContentIcon && <span className="end-icon">{endContentIcon}</span>}
+          {endContent && endContentIcon && <span>{endContentIcon}</span>}
         </>
       )}
     </MyButton>

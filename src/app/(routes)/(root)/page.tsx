@@ -640,6 +640,14 @@ export default function Home() {
         <Button isDisabled={true} className={'rounded-none bg-blue-400 text-black'}>
           Disabled Custom Button
         </Button>
+
+        <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} isDisabled>
+          <FaAngleRight />
+        </Button>
+
+        <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} isLoading>
+          <FaAngleRight />
+        </Button>
       </div>
     </div>
   );
