@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './index.module.css';
+import styles from './index.module.scss';
 import classNames from 'classnames';
 import { Text } from '../../elements/Text';
 

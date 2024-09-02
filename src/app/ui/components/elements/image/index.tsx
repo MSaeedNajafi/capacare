@@ -1,4 +1,4 @@
-import style from './style.module.css';
+import style from './style.module.scss';
 import { Image as Img } from '@nextui-org/react';
 export interface Props {
   url: string;

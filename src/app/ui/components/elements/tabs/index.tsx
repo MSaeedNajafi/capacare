@@ -1,7 +1,7 @@
 'use client';
 import { Tabs, Tab, Card, CardBody } from '@nextui-org/react';
 import classNames from 'classnames';
-import style from './style.module.css';
+import style from './style.module.scss';
 
 interface Item {
   id: string;

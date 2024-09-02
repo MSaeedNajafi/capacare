@@ -1,5 +1,5 @@
 import { ReactNode, CSSProperties } from 'react';
-import styles from './index.module.css';
+import styles from './index.module.scss';
 import classNames from 'classnames';
 
 export interface TextProps {
