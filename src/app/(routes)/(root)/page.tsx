@@ -650,6 +650,7 @@ export default function Home() {
         <DonateButton size="lg" />
         <DonateButton size="md" />
         <DonateButton size="sm" />
+        <DonateButton size="md" radius="full" />
       </div>
     </div>
   );
