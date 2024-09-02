@@ -6,7 +6,7 @@ export const MyButton = extendVariants(NextUIButton, {
   variants: {
     color: {
       primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700',
-      secondary: 'bg-transparent border border-white text-white hover:bg-white hover:text-black',
+      secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-700',
       tertiary: 'bg-success-500 text-white shadow-lg hover:bg-success-600',
     },
     isDisabled: {
@@ -14,9 +14,9 @@ export const MyButton = extendVariants(NextUIButton, {
       false: 'cursor-pointer',
     },
     size: {
-      sm: 'px-2 min-w-10 h-8 text-tiny gap-1', // Extra small size
-      md: 'px-4 min-w-12 h-10 text-small gap-2', // Medium size
-      lg: 'px-4 min-w-14 h-12 text-medium gap-4', // Extra large size
+      sm: 'px-2 min-w-10 h-8 font-medium gap-1', // Extra small size
+      md: 'px-4 min-w-12 h-10 font-medium gap-2', // Medium size
+      lg: 'px-4 min-w-14 h-12 font-medium gap-4', // Extra large size
     },
   },
 });
