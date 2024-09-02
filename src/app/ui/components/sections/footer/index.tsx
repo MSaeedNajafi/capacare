@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import styles from './index.module.css';
+import styles from './index.module.scss';
 import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { Text } from '@/ui/components/elements/Text';
 import { Logo } from '@/ui/components/elements/Logo';

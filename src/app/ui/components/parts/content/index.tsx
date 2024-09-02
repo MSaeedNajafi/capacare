@@ -1,4 +1,4 @@
-import style from './style.module.css';
+import style from './style.module.scss';
 import { ParagraphIntro } from '@/ui/components/elements/paragraph_intro';
 import { ParagraphRich } from '@/ui/components/elements/paragraph_rich';
 import { Image } from '@/ui/components/elements/image';

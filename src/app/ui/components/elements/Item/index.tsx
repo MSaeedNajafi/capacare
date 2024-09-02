@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styles from './index.module.css';
+import styles from './index.module.scss';
 import { IconType } from 'react-icons';
 import { Divider } from '@nextui-org/react';
 import { Text } from '@/ui/components/elements/Text';
