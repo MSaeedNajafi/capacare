@@ -10,7 +10,7 @@ export const MyButton = extendVariants(NextUIButton, {
       tertiary: 'bg-success-500 text-white shadow-lg hover:bg-success-600',
     },
     isDisabled: {
-      true: 'pointer-events-auto cursor-not-allowed bg-[#eaeaea] border-[#eaeaea] text-[#000] opacity-50', // Disabled state
+      true: 'pointer-events-auto cursor-not-allowed bg-disabledButtonBg border-disabledButtonBorder text-customTextColor opacity-50 hover:bg-disabledButtonBg hover:border-disabledButtonBorder hover:text-customTextColor',
       false: 'cursor-pointer',
     },
     size: {
@@ -51,7 +51,7 @@ const Button: React.FC<CustomButtonProps> = ({
   isLoading = false,
   ...restProps
 }) => {
-  const spinner = isIconOnly ? null : <span>{children}</span>; // Replace with your spinner component
+  const spinner = isIconOnly ? null : <span>{children}</span>;
 
   const getIconOnlyStyles = (size: string) => {
     switch (size) {

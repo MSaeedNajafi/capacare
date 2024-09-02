@@ -637,7 +637,10 @@ export default function Home() {
           Loading....
         </Button>
         <Button className={'rounded-none bg-blue-400 text-black'}>Custom Button</Button>
-        <Button isDisabled={true} className={'rounded-none bg-blue-400 text-black'}>
+        <Button
+          isDisabled={true}
+          className={'rounded-none  bg-disabledButtonBg text-customTextColor hover:bg-disabledButtonBg hover:text-customTextColor'}
+        >
           Disabled Custom Button
         </Button>
         <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} isDisabled>
