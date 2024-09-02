@@ -5,9 +5,9 @@ import { extendVariants, Button as NextUIButton, ButtonProps as NextUIButtonProp
 export const MyButton = extendVariants(NextUIButton, {
   variants: {
     color: {
-      primary: 'bg-primary-500 text-white',
-      secondary: 'bg-transparent border border-white text-white',
-      tertiary: 'bg-success-500 text-white shadow-lg',
+      primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700',
+      secondary: 'bg-transparent border border-white text-white hover:bg-white hover:text-black',
+      tertiary: 'bg-success-500 text-white shadow-lg hover:bg-success-600',
     },
     isDisabled: {
       true: 'pointer-events-auto cursor-not-allowed bg-[#eaeaea] border-[#eaeaea] text-[#000] opacity-50', // Disabled state

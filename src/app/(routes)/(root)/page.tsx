@@ -9,6 +9,7 @@ import { FaInfoCircle } from 'react-icons/fa';
 import { GradientText } from '@/ui/components/parts/GradientText';
 // import { MyButton } from '@/ui/components/elements/Button/MyButton';
 import Button from '@/ui/components/elements/Button';
+import DonateButton from '@/ui/components/parts/DonateButton';
 
 interface ContentProps {
   id: string;
@@ -576,78 +577,79 @@ export default function Home() {
       </div>
 
       <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaHeart />}>
-          Donate Now
+        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaInfoCircle />}>
+          What we do
         </Button>
-
-        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaHeart />}>
-          Donate Now
-        </Button>
-
         <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
           What we do
         </Button>
-
         <Button color="tertiary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
           What we do
         </Button>
-
         <Button color="primary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaHeart />
         </Button>
-
         <Button color="primary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaHeart />
         </Button>
-
         <Button color="primary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaHeart />
         </Button>
-
         <Button color="secondary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="secondary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="secondary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="tertiary" size="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="tertiary" size="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
           <FaAngleRight />
         </Button>
-
         <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaAngleRight />}>
           What we do
         </Button>
-
+        <Button color="primary" size="sm" radius="sm" isLoading={true}>
+          Loading....
+        </Button>
         <Button color="primary" size="md" radius="sm" isLoading={true}>
           Loading....
         </Button>
-
+        <Button color="primary" size="lg" radius="sm" isLoading={true}>
+          Loading....
+        </Button>
+        <Button color="primary" size="lg" radius="none" isLoading={true}>
+          Loading....
+        </Button>
+        <Button color="primary" size="lg" radius="full" isLoading={true}>
+          Loading....
+        </Button>
+        <Button color="secondary" size="md" radius="sm" isLoading={true}>
+          Loading....
+        </Button>
+        <Button color="tertiary" size="md" radius="sm" isLoading={true}>
+          Loading....
+        </Button>
         <Button className={'rounded-none bg-blue-400 text-black'}>Custom Button</Button>
         <Button isDisabled={true} className={'rounded-none bg-blue-400 text-black'}>
           Disabled Custom Button
         </Button>
-
         <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} isDisabled>
           <FaAngleRight />
         </Button>
-
         <Button color="tertiary" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} isLoading>
           <FaAngleRight />
         </Button>
+        <DonateButton size="lg" />
+        <DonateButton size="md" />
+        <DonateButton size="sm" />
       </div>
     </div>
   );

@@ -1,0 +1,22 @@
+.donateIcon {
+  stroke-width: 2px;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s ease-in-out;
+}
+
+button:hover .donateIcon {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
