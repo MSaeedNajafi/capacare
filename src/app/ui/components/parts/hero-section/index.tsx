@@ -2,7 +2,7 @@
 import style from './style.module.css';
 import { TabsComponent } from '@/ui/components/elements/tabs'; // Adjust path as necessary
 import { Text } from '@/ui/components/elements/Text';
-import { Carousel } from '@/components/elements/carousel/Carousel';
+import { Carousel } from '@elements/carousel/carousel';
 
 export interface ContentProps {
   id: string;

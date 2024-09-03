@@ -7,7 +7,8 @@ import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 import { FaHeart } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
-import { Carousel } from '@elements/carousel/Carousel';
+import { Carousel } from '@elements/carousel/carousel';
+import { useSliderState } from '@react-stately/slider';
 
 interface ContentProps {
   id: string;
@@ -43,7 +44,19 @@ export default function Home() {
   return (
     <div>
       <Text variant="h1">Home Page</Text>
-      <Carousel />
+      <Carousel
+        slides={[
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/nature-images-6.jpg' },
+          { imageUrl: 'https://www.architectdirect.nl/wp-content/uploads/2020/02/anwb-w760.jpeg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
+        ]}
+      />
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />
