@@ -3,11 +3,12 @@ import React from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
 import Button from '@/ui/components/elements/Button';
+import { Text } from '@/ui/components/elements/Text';
 
 export default function page() {
   return (
     <div>
-      <div style={{ backgroundColor: 'Teal', padding: 20, display: 'flex', gap: 10, justifyContent: 'space-between' }}>
+      <div style={{ backgroundColor: 'Teal', padding: 20, display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
           <div>
             <GradientText variant="h1" gradientColors={['blue', 'red']}>
@@ -16,29 +17,31 @@ export default function page() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="none">
+                  primary
+                </Button>
+
+                <Button color={'primary'} size="md" radius="none">
+                  primary
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="none">
+                  primary
+                </Button>
+              </div>
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'primary'} size="sm" radius="sm">
-                  primary - sm
+                  primary
                 </Button>
                 <Button color={'primary'} size="md" radius="sm">
-                  primary - md
+                  primary
                 </Button>
                 <Button color={'primary'} size="lg" radius="sm">
-                  primary - lg
-                </Button>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" radius="sm" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="md" radius="sm" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="lg" radius="sm" disabled={true}>
-                  disabled
+                  primary
                 </Button>
               </div>
             </div>
@@ -46,28 +49,15 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'primary'} size="sm">
-                  primary - sm
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="md">
-                  primary - mg
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="lg">
-                  primary - lg
-                </Button>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="md" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="lg" disabled={true}>
-                  disabled
+                  primary
                 </Button>
               </div>
             </div>
@@ -75,29 +65,15 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'primary'} size="sm" radius="lg">
-                  primary - sm
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="md" radius="lg">
-                  primary - mg
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="lg" radius="lg">
-                  primary - lg
-                </Button>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" radius="lg" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="md" radius="lg" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="lg" radius="lg" disabled={true}>
-                  disabled
+                  primary
                 </Button>
               </div>
             </div>
@@ -105,59 +81,15 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'primary'} size="sm" radius="full">
-                  primary - sm
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="md" radius="full">
-                  primary - mg
+                  primary
                 </Button>
 
                 <Button color={'primary'} size="lg" radius="full">
-                  primary - lg
-                </Button>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" radius="full" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="md" radius="full" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="lg" radius="full" disabled={true}>
-                  disabled
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" radius="none">
-                  primary - sm
-                </Button>
-
-                <Button color={'primary'} size="md" radius="none">
-                  primary - mg
-                </Button>
-
-                <Button color={'primary'} size="lg" radius="none">
-                  primary - lg
-                </Button>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'primary'} size="sm" radius="none" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="md" radius="none" disabled={true}>
-                  disabled
-                </Button>
-
-                <Button color={'primary'} size="lg" radius="none" disabled={true}>
-                  disabled
+                  primary
                 </Button>
               </div>
             </div>
@@ -172,80 +104,76 @@ export default function page() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'secondary'} size="sm" radius="sm">
-                  secondary - sm
-                </Button>
-                <Button color={'secondary'} size="md" radius="sm">
-                  secondary - md
-                </Button>
-                <Button color={'secondary'} size="lg" radius="sm">
-                  secondary - lg
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'secondary'} size="sm">
-                  secondary - sm
-                </Button>
-
-                <Button color={'secondary'} size="md">
-                  secondary - mg
-                </Button>
-
-                <Button color={'secondary'} size="lg">
-                  secondary - lg
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'secondary'} size="sm" radius="lg">
-                  secondary - sm
-                </Button>
-
-                <Button color={'secondary'} size="md" radius="lg">
-                  secondary - mg
-                </Button>
-
-                <Button color={'secondary'} size="lg" radius="lg">
-                  secondary - lg
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'secondary'} size="sm" radius="full">
-                  secondary - sm
-                </Button>
-
-                <Button color={'secondary'} size="md" radius="full">
-                  secondary - mg
-                </Button>
-
-                <Button color={'secondary'} size="lg" radius="full">
-                  secondary - lg
-                </Button>
-              </div>
-            </div>
-
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'secondary'} size="sm" radius="none">
-                  secondary - sm
+                  secondary
                 </Button>
 
                 <Button color={'secondary'} size="md" radius="none">
-                  secondary - mg
+                  secondary
                 </Button>
 
                 <Button color={'secondary'} size="lg" radius="none">
-                  secondary - lg
+                  secondary
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="sm">
+                  secondary
+                </Button>
+                <Button color={'secondary'} size="md" radius="sm">
+                  secondary
+                </Button>
+                <Button color={'secondary'} size="lg" radius="sm">
+                  secondary
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="md">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="lg">
+                  secondary
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="lg">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="lg">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="lg">
+                  secondary
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'secondary'} size="sm" radius="full">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="md" radius="full">
+                  secondary
+                </Button>
+
+                <Button color={'secondary'} size="lg" radius="full">
+                  secondary
                 </Button>
               </div>
             </div>
@@ -255,21 +183,36 @@ export default function page() {
         <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
           <div>
             <GradientText variant="h1" gradientColors={['blue', 'red']}>
-              success
+              Success
             </GradientText>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'success'} size="sm" radius="none">
+                  success
+                </Button>
+
+                <Button color={'success'} size="md" radius="none">
+                  success
+                </Button>
+
+                <Button color={'success'} size="lg" radius="none">
+                  success
+                </Button>
+              </div>
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'success'} size="sm" radius="sm">
-                  success - sm
+                  success
                 </Button>
                 <Button color={'success'} size="md" radius="sm">
-                  success - md
+                  success
                 </Button>
                 <Button color={'success'} size="lg" radius="sm">
-                  success - lg
+                  success
                 </Button>
               </div>
             </div>
@@ -277,15 +220,15 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'success'} size="sm">
-                  success - sm
+                  success
                 </Button>
 
                 <Button color={'success'} size="md">
-                  success - mg
+                  success
                 </Button>
 
                 <Button color={'success'} size="lg">
-                  success - lg
+                  success
                 </Button>
               </div>
             </div>
@@ -293,15 +236,15 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'success'} size="sm" radius="lg">
-                  success - sm
+                  success
                 </Button>
 
                 <Button color={'success'} size="md" radius="lg">
-                  success - mg
+                  success
                 </Button>
 
                 <Button color={'success'} size="lg" radius="lg">
-                  success - lg
+                  success
                 </Button>
               </div>
             </div>
@@ -309,140 +252,296 @@ export default function page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
                 <Button color={'success'} size="sm" radius="full">
-                  success - sm
+                  success
                 </Button>
 
                 <Button color={'success'} size="md" radius="full">
-                  success - mg
+                  success
                 </Button>
 
                 <Button color={'success'} size="lg" radius="full">
-                  success - lg
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={'success'} size="sm" radius="none">
-                  success - sm
-                </Button>
-
-                <Button color={'success'} size="md" radius="none">
-                  success - mg
-                </Button>
-
-                <Button color={'success'} size="lg" radius="none">
-                  success - lg
+                  success
                 </Button>
               </div>
             </div>
           </div>
         </div>
+
+        <div style={{ display: 'flex', gap: 5, flexDirection: 'column' }}>
+          <div>
+            <GradientText variant="h1" gradientColors={['blue', 'red']}>
+              Disabled
+            </GradientText>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={'primary'} size="sm" radius="none" disabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="md" radius="none" disabled={true}>
+                  disabled
+                </Button>
+
+                <Button color={'primary'} size="lg" radius="none" disabled={true}>
+                  disabled
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+              <Button color={'primary'} size="sm" disabled={true} radius="sm">
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="md" disabled={true} radius="sm">
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="lg" disabled={true} radius="sm">
+                disabled
+              </Button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+              <Button color={'primary'} size="sm" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="md" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="lg" disabled={true}>
+                disabled
+              </Button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+              <Button color={'primary'} size="sm" radius="lg" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="md" radius="lg" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="lg" radius="lg" disabled={true}>
+                disabled
+              </Button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+              <Button color={'primary'} size="sm" radius="full" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="md" radius="full" disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={'primary'} size="lg" radius="full" disabled={true}>
+                disabled
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaInfoCircle />}>
-          What we do
-        </Button>
-        <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
-          What we do
-        </Button>
-        <Button color="success" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
-          What we do
-        </Button>
+      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'column' }}>
+        <div>
+          <Text variant="h3">Button with icon</Text>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
+            <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaInfoCircle />}>
+              What we do
+            </Button>
+            <Button
+              color="secondary"
+              size="lg"
+              radius="sm"
+              isIconOnly={false}
+              startContent={false}
+              endContent={true}
+              endContentIcon={<FaAngleRight />}
+            >
+              What we do
+            </Button>
+            <Button color="success" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
+              What we do
+            </Button>
+            <Button
+              color="secondary"
+              size="lg"
+              radius="sm"
+              isIconOnly={false}
+              startContent={true}
+              endContent={false}
+              startContentIcon={<FaAngleRight />}
+            >
+              What we do
+            </Button>
 
-        <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaAngleRight />}>
-          What we do
-        </Button>
-        <Button color="primary" size="sm" radius="sm" isLoading={true}>
-          Loading....
-        </Button>
-        <Button color="primary" size="md" radius="sm" isLoading={true}>
-          Loading....
-        </Button>
-        <Button color="primary" size="lg" radius="sm" isLoading={true}>
-          Loading....
-        </Button>
+            <Button
+              color="success"
+              size="lg"
+              radius="sm"
+              isIconOnly={false}
+              startContent={true}
+              endContent={false}
+              startContentIcon={<FaAngleRight />}
+            >
+              What we do
+            </Button>
 
-        <Button color="primary" size="lg" radius="full" isLoading={true}>
-          Loading....
-        </Button>
-        <Button color="secondary" size="md" radius="sm" isLoading={true}>
-          Loading....
-        </Button>
-        <Button color="success" size="md" radius="sm" isLoading={true}>
-          Loading....
-        </Button>
-        <Button className={'rounded-none bg-blue-400 text-black shadow-lg hover:bg-blue-700'}>Custom Button</Button>
-        <Button
-          disabled={true}
-          className={'rounded-none  bg-disabledButtonBg text-customTextColor hover:bg-disabledButtonBg hover:text-customTextColor'}
-        >
-          Disabled Custom Button
-        </Button>
-        <Button color="success" size="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
-          <FaAngleRight />
-        </Button>
+            <Button size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaInfoCircle />}>
+              What we do
+            </Button>
+          </div>
+        </div>
 
-        <Button color="primary" iconSize="sm" radius="full" isIconOnly>
-          <FaHeart />
-        </Button>
+        <div>
+          <Text variant="h3">Loading button</Text>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
+            <Button color="primary" size="sm" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="primary" size="md" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="primary" size="lg" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="secondary" size="sm" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="secondary" size="md" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="secondary" size="lg" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="success" size="sm" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="success" size="md" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
+            <Button color="success" size="lg" radius="sm" isLoading={true}>
+              Loading....
+            </Button>
 
-        <Button color="primary" iconSize="md" radius="full" isIconOnly>
-          <FaHeart />
-        </Button>
+            <Button className={'rounded-none bg-warning-300 text-black shadow-lg hover:bg-warning-500 '} isLoading>
+              Custom Loading button ...
+            </Button>
+          </div>
+        </div>
 
-        <Button color="primary" iconSize="lg" radius="full" isIconOnly>
-          <FaHeart />
-        </Button>
+        <div>
+          <Text variant="h3">Icon button</Text>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
+            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+              <FaAngleRight />
+            </Button>
 
-        <Button color="primary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaHeart />
-        </Button>
-        <Button color="primary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaHeart />
-        </Button>
-        <Button color="primary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaHeart />
-        </Button>
-        <Button color="secondary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
-        <Button color="secondary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
-        <Button color="secondary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
-        <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
-        <Button color="success" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
-        <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
-          <FaAngleRight />
-        </Button>
+            <Button color="success" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+              <FaAngleRight />
+            </Button>
 
-        <Button color="primary" isDonateButton endContentIcon={<FaHeart />}>
-          Donate me
-        </Button>
+            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+              <FaAngleRight />
+            </Button>
 
-        <Button color="primary" isDonateButton isIconOnly>
-          <FaHeart />
-        </Button>
+            <Button color="primary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaHeart />
+            </Button>
+            <Button color="primary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaHeart />
+            </Button>
+            <Button color="primary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaHeart />
+            </Button>
+            <Button color="secondary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="secondary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="secondary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="success" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+              <FaAngleRight />
+            </Button>
+            <Button color="primary" iconSize="sm" radius="full" isIconOnly>
+              <FaHeart />
+            </Button>
 
-        <Button color="secondary" isDonateButton isIconOnly>
-          <FaHeart />
-        </Button>
+            <Button color="primary" iconSize="md" radius="full" isIconOnly>
+              <FaHeart />
+            </Button>
 
-        <Button color="success" isDonateButton isIconOnly>
-          <FaHeart />
-        </Button>
+            <Button color="primary" iconSize="lg" radius="full" isIconOnly>
+              <FaHeart />
+            </Button>
 
-        <Button color="success" isDonateButton isIconOnly disabled>
-          <FaHeart />
-        </Button>
+            <Button color="primary" iconSize="sm" radius="full" isIconOnly className={'bg-warning-300 hover:bg-warning-400'}>
+              <FaAngleRight />
+            </Button>
+
+            <Button color="primary" iconSize="md" radius="full" isIconOnly className={'bg-warning-400  hover:bg-warning-500'}>
+              <FaInfoCircle />
+            </Button>
+
+            <Button color="primary" iconSize="lg" radius="full" isIconOnly className={'bg-warning-500  hover:bg-primary-100 hover:text-success-200'}>
+              <FaHeart />
+            </Button>
+          </div>
+
+          <div>
+            <Text variant="h3">Donate button</Text>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
+              <Button color="primary" isDonateButton endContentIcon={<FaHeart />}>
+                Donate me
+              </Button>
+
+              <Button color="primary" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="secondary" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" isDonateButton isIconOnly disabled>
+                <FaHeart />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <Text variant="h3">Custom button</Text>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
+            <Button className={'rounded-lg bg-success-200  text-success-900 shadow-lg hover:bg-success-700 hover:text-warning-50'}>
+              Custom Button
+            </Button>
+            <Button
+              disabled={true}
+              className={'rounded-none  bg-disabledButtonBg text-customTextColor hover:bg-disabledButtonBg hover:text-customTextColor'}
+            >
+              Disabled Custom Button
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );
