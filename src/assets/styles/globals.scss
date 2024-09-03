@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  @import './typography.css';
+  @import './typography.scss';
 }
 
 @layer components {

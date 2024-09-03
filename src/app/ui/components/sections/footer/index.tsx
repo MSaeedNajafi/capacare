@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import styles from './index.module.css';
+import styles from './index.module.scss';
 import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
 import { Text } from '@/ui/components/elements/Text';
 import { Logo } from '@/ui/components/elements/Logo';
@@ -20,7 +20,7 @@ export const Footer = ({ ...restProps }) => {
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text className="text-customTextColor mb-4 text-xs">
+          <Text className="mb-4 text-xs text-customTextColor">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -74,7 +74,7 @@ export const Footer = ({ ...restProps }) => {
             <SocialIcon size={20} Icon={FiMail} />
 
             <Text>
-              <Link className="text-customTextColor text-xs hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
+              <Link className="text-xs text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>
