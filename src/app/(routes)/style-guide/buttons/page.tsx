@@ -427,6 +427,22 @@ export default function page() {
         <Button color="primary" isDonateButton endContentIcon={<FaHeart />}>
           Donate me
         </Button>
+
+        <Button color="primary" isDonateButton isIconOnly>
+          <FaHeart />
+        </Button>
+
+        <Button color="secondary" isDonateButton isIconOnly>
+          <FaHeart />
+        </Button>
+
+        <Button color="success" isDonateButton isIconOnly>
+          <FaHeart />
+        </Button>
+
+        <Button color="success" isDonateButton isIconOnly disabled>
+          <FaHeart />
+        </Button>
       </div>
     </div>
   );

@@ -7,8 +7,8 @@
 }
 
 @layer components {
-  @import './containers.css';
-  @import './donate-button.css';
+  @import './containers.scss';
+  @import './donate-button.scss';
 }
 
 /* TODO: Consider changing to SCSS. */
