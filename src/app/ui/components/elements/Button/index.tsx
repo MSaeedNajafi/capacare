@@ -1,38 +1,60 @@
 'use client';
 import React from 'react';
-import { extendVariants, Button as NextUIButton, ButtonProps as NextUIButtonProps } from '@nextui-org/react';
+import { ButtonProps as NextUIButtonProps } from '@nextui-org/react';
+import { tv } from 'tailwind-variants';
+import classNames from 'classnames';
 
-export const MyButton = extendVariants(NextUIButton, {
+export const CustomBtn = tv({
+  // these are the options you have for the button and base on this you wil get different buttons.
+  base: 'font-medium flex flex-row items-center justify-center',
   variants: {
     color: {
       primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700',
       secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-700',
-      tertiary: 'bg-success-500 text-white shadow-lg hover:bg-success-600',
+      success: 'bg-success-500 text-white hover:bg-success-600',
     },
-    isDisabled: {
+    disabled: {
       true: 'pointer-events-auto cursor-not-allowed bg-disabledButtonBg border-disabledButtonBorder text-customTextColor opacity-50 hover:bg-disabledButtonBg hover:border-disabledButtonBorder hover:text-customTextColor',
       false: 'cursor-pointer',
     },
+    isDonateButton: {
+      true: 'btn-donate',
+    },
+    isIconOnly: {
+      true: 'items-center justify-center',
+    },
+    iconSize: {
+      sm: 'px-2 min-w-10 h-10',
+      md: 'px-4 min-w-12 h-12',
+      lg: 'px-4 min-w-14 h-14',
+    },
     size: {
-      sm: 'px-2 min-w-10 h-8 font-medium gap-1', // Extra small size
-      md: 'px-4 min-w-12 h-10 font-medium gap-2', // Medium size
-      lg: 'px-4 min-w-14 h-12 font-medium gap-4', // Extra large size
+      sm: 'px-2 min-w-10 h-8  gap-1',
+      md: 'px-4 min-w-12 h-10  gap-2',
+      lg: 'px-4 min-w-14 h-12  gap-4',
+    },
+    radius: {
+      none: 'rounded-none',
+      sm: 'rounded-sm',
+      md: 'rounded-md',
+      lg: 'rounded-lg',
+      full: 'rounded-full',
     },
   },
 });
 
 interface CustomButtonProps extends Omit<NextUIButtonProps, 'size' | 'rounded' | 'color'> {
-  color?: 'primary' | 'secondary' | 'tertiary';
+  color?: 'primary' | 'secondary' | 'success';
   size?: 'sm' | 'md' | 'lg';
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
   disabled?: boolean;
   onClick?: () => void;
   isIconOnly?: boolean;
-  startContent?: boolean;
-  endContent?: boolean;
   startContentIcon?: React.ReactNode;
   endContentIcon?: React.ReactNode;
-  isLoading?: boolean;
+  isDonateButton?: boolean;
+  children: React.ReactNode;
+  iconSize?: 'sm' | 'md' | 'lg';
 }
 
 const Button: React.FC<CustomButtonProps> = ({
@@ -43,61 +65,38 @@ const Button: React.FC<CustomButtonProps> = ({
   disabled = false,
   onClick,
   isIconOnly = false,
-  startContent = false,
-  endContent = false,
   color = 'primary',
   startContentIcon,
   endContentIcon,
-  isLoading = false,
-  ...restProps
+  iconSize = 'md',
+  isDonateButton = false,
 }) => {
-  const spinner = isIconOnly ? null : <span>{children}</span>;
-
-  const getIconOnlyStyles = (size: string) => {
-    switch (size) {
-      case 'sm':
-        return { width: '2.5rem', height: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-      case 'md':
-        return { width: '3rem', height: '3rem', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-      case 'lg':
-        return {
-          width: '3.5rem',
-          height: '3.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        };
-      default:
-        return {};
-    }
-  };
-
-  const iconOnlyStyles = isIconOnly ? getIconOnlyStyles(size) : {};
-
   return (
-    <MyButton
-      className={className}
-      color={color}
-      size={size}
-      radius={radius}
-      isDisabled={disabled}
+    <button
+      className={classNames(
+        className,
+        CustomBtn({
+          color,
+          size: !isIconOnly ? size : undefined,
+          radius,
+          disabled,
+          isIconOnly,
+          iconSize: isIconOnly ? iconSize : undefined,
+          isDonateButton,
+        }),
+      )}
       onClick={onClick}
-      style={iconOnlyStyles}
-      {...restProps}
-      isLoading={isLoading}
     >
-      {isLoading ? (
-        spinner
-      ) : isIconOnly ? (
+      {isIconOnly ? (
         children
       ) : (
         <>
-          {startContent && startContentIcon && <span>{startContentIcon}</span>}
+          {startContentIcon && <span>{startContentIcon}</span>}
           {children}
-          {endContent && endContentIcon && <span>{endContentIcon}</span>}
+          {endContentIcon && <span>{endContentIcon}</span>}
         </>
       )}
-    </MyButton>
+    </button>
   );
 };
 
