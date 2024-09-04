@@ -3,11 +3,11 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
-import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
-import { FaHeart } from 'react-icons/fa6';
+import { FaHeart, FaAngleRight } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
 import { GradientText } from '@/ui/components/parts/GradientText';
+import Button from '@/ui/components/elements/Button';
 
 interface ContentProps {
   id: string;
@@ -48,106 +48,6 @@ export default function Home() {
       <Divider className="horizontal" />
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
-
-      {/* <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button>
-          <Text variant="button">Primary</Text>
-        </Button>
-        <Button type={'secondary'}>
-          <Text>
-            <FaHeart />
-            Secondary
-          </Text>
-        </Button>
-        <Button type={'tertiary'}>
-          <Text>Tertiary</Text>
-        </Button>
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
-        >
-          Custom ss
-        </Button>
-      </div> */}
-      {/* <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button disabled>
-          <Text variant="button">Primary</Text>
-        </Button>
-
-        <Button disabled type={'secondary'}>
-          Secondary
-        </Button>
-
-        <Button disabled type={'tertiary'}>
-          Tertiary
-        </Button>
-
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          disabled
-          className="rounded-full border"
-        >
-          Custom
-        </Button>
-      </div> */}
-      <div>
-        <Text variant="h1">H1 Header</Text>
-        <Text variant="h2">H2 Header</Text>
-        <Text variant="h3">H3 Header</Text>
-        <Text variant="h4">H4 Header</Text>
-        <Text variant="h5">H5 Header</Text>
-        <Text variant="h6">H6 Header</Text>
-
-        <Text>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
-          fringilla. Ut sit amet sollicitudin leo. Sed libero metus, porta sed varius sit amet, eleifend a ex. Proin elementum vel elit id auctor. In
-          sagittis commodo lorem eu condimentum. Cras turpis ante, elementum et finibus id, volutpat non ante.
-        </Text>
-
-        <Text variant="subText">Subtitle Text</Text>
-
-        <Text variant="btnText">Button Text</Text>
-
-        <GradientText variant="h1" gradientColors={['green', '#1e90ff']}>
-          H1 - Gradient Header
-        </GradientText>
-        <br />
-        <GradientText variant="h2" gradientColors={['#ff7f50', '#1e90ff']}>
-          H2 - This is a test text with gradient.
-        </GradientText>
-        <br />
-        <GradientText variant="h3" gradientColors={['#1e90ff', '#ff7f50']}>
-          H3 - I am an example of longer header.
-        </GradientText>
-        <br />
-        <GradientText variant="h4" gradientColors={['blue', 'tomato']}>
-          H4 - I am an example of longer text 2.
-        </GradientText>
-        <br />
-        <GradientText variant="h5" gradientColors={['red', 'blue']}>
-          H5 - Capacera
-        </GradientText>
-        <br />
-        <GradientText variant="h6" gradientColors={['red', 'blue']}>
-          H6 - Our Sponsors
-        </GradientText>
-        <br />
-
-        <GradientText gradientColors={['red', '#1e90ff']} variant="subText">
-          subText - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
-          fringilla.
-        </GradientText>
-
-        <GradientText gradientColors={['red', '#1e90ff']}>
-          p - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eleifend eu ligula nec feugiat. Proin efficitur sed purus sed
-          fringilla.
-        </GradientText>
-        <br />
-      </div>
     </div>
   );
 }
