@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties } from 'react';
+import { CSSProperties } from 'react';
 import classNames from 'classnames';
 import styles from './index.module.scss';
 import { Text, TextProps } from '../../elements/Text';

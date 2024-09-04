@@ -1,11 +1,10 @@
 import { GradientText } from '@/ui/components/parts/GradientText';
-import React from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
 import Button from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 
-export default function page() {
+export default function Page() {
   return (
     <div>
       <div style={{ backgroundColor: 'Teal', padding: 20, display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap' }}>
@@ -351,48 +350,24 @@ export default function page() {
         <div>
           <Text variant="h3">Button with icon</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color="primary" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaInfoCircle />}>
+            <Button color="primary" size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaInfoCircle />}>
               What we do
             </Button>
-            <Button
-              color="secondary"
-              size="lg"
-              radius="sm"
-              isIconOnly={false}
-              startContent={false}
-              endContent={true}
-              endContentIcon={<FaAngleRight />}
-            >
+            <Button color="secondary" size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaAngleRight />}>
               What we do
             </Button>
-            <Button color="success" size="lg" radius="sm" isIconOnly={false} startContent={false} endContent={true} endContentIcon={<FaAngleRight />}>
+            <Button color="success" size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaAngleRight />}>
               What we do
             </Button>
-            <Button
-              color="secondary"
-              size="lg"
-              radius="sm"
-              isIconOnly={false}
-              startContent={true}
-              endContent={false}
-              startContentIcon={<FaAngleRight />}
-            >
+            <Button color="secondary" size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaAngleRight />}>
               What we do
             </Button>
 
-            <Button
-              color="success"
-              size="lg"
-              radius="sm"
-              isIconOnly={false}
-              startContent={true}
-              endContent={false}
-              startContentIcon={<FaAngleRight />}
-            >
+            <Button color="success" size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaAngleRight />}>
               What we do
             </Button>
 
-            <Button size="lg" radius="sm" isIconOnly={false} startContent={true} endContent={false} startContentIcon={<FaInfoCircle />}>
+            <Button size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaInfoCircle />}>
               What we do
             </Button>
           </div>
@@ -401,35 +376,38 @@ export default function page() {
         <div>
           <Text variant="h3">Loading button</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color="primary" size="sm" radius="sm" isLoading={true}>
+            <Button color="primary" size="sm" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="primary" size="md" radius="sm" isLoading={true}>
+            <Button color="primary" size="md" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="primary" size="lg" radius="sm" isLoading={true}>
+            <Button color="primary" size="lg" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="secondary" size="sm" radius="sm" isLoading={true}>
+            <Button color="secondary" size="sm" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="secondary" size="md" radius="sm" isLoading={true}>
+            <Button color="secondary" size="md" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="secondary" size="lg" radius="sm" isLoading={true}>
+            <Button color="secondary" size="lg" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="success" size="sm" radius="sm" isLoading={true}>
+            <Button color="success" size="sm" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="success" size="md" radius="sm" isLoading={true}>
+            <Button color="success" size="md" radius="sm" isLoading>
               Loading....
             </Button>
-            <Button color="success" size="lg" radius="sm" isLoading={true}>
+            <Button color="success" size="lg" radius="sm" isLoading>
+              Loading....
+            </Button>
+            <Button color="success" size="lg" radius="full" disabled isLoading>
               Loading....
             </Button>
 
-            <Button className={'rounded-none bg-warning-300 text-black shadow-lg hover:bg-warning-500 '} isLoading>
+            <Button className={'rounded-none bg-warning-300 text-black shadow-lg hover:bg-warning-300 '} isLoading>
               Custom Loading button ...
             </Button>
           </div>
@@ -438,43 +416,43 @@ export default function page() {
         <div>
           <Text variant="h3">Icon button</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color="success" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+            <Button color="success" iconSize="md" radius="sm" isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false} disabled>
+            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color="primary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="primary" iconSize="sm" radius="sm" isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color="primary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="primary" iconSize="md" radius="sm" isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color="primary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="primary" iconSize="lg" radius="sm" isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color="secondary" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="secondary" iconSize="sm" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color="secondary" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="secondary" iconSize="md" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color="secondary" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="secondary" iconSize="lg" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="success" iconSize="sm" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color="success" iconSize="md" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="success" iconSize="md" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true} startContent={false} endContent={false}>
+            <Button color="success" iconSize="lg" radius="sm" isIconOnly={true}>
               <FaAngleRight />
             </Button>
             <Button color="primary" iconSize="sm" radius="full" isIconOnly>
@@ -531,12 +509,12 @@ export default function page() {
         <div>
           <Text variant="h3">Custom button</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button className={'rounded-lg bg-success-200  text-success-900 shadow-lg hover:bg-success-700 hover:text-warning-50'}>
+            <Button className={'rounded-lg bg-success-500  text-success-900 shadow-lg hover:bg-success-700 hover:text-warning-50'}>
               Custom Button
             </Button>
             <Button
               disabled={true}
-              className={'rounded-none  bg-disabledButtonBg text-customTextColor hover:bg-disabledButtonBg hover:text-customTextColor'}
+              className={'rounded-none bg-danger-50  text-customTextColor shadow-lg hover:bg-danger-50 hover:text-customTextColor'}
             >
               Disabled Custom Button
             </Button>

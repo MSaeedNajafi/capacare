@@ -1,8 +1,7 @@
 import { Text } from '@/ui/components/elements/Text';
 import { GradientText } from '@/ui/components/parts/GradientText';
-import React from 'react';
 
-export default function page() {
+export default function Page() {
   return (
     <div>
       <div>

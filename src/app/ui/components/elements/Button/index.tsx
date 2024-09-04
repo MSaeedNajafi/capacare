@@ -1,11 +1,9 @@
 'use client';
-import React from 'react';
-import { ButtonProps as NextUIButtonProps } from '@nextui-org/react';
 import { tv } from 'tailwind-variants';
 import classNames from 'classnames';
 
-export const CustomBtn = tv({
-  // these are the options you have for the button and base on this you wil get different buttons.
+const CustomBtn = tv({
+  // these are the options you have for the button and basef on this you will get different buttons.
   base: 'font-medium flex flex-row items-center justify-center',
   variants: {
     color: {
@@ -14,7 +12,7 @@ export const CustomBtn = tv({
       success: 'bg-success-500 text-white hover:bg-success-600',
     },
     disabled: {
-      true: 'pointer-events-auto cursor-not-allowed bg-disabledButtonBg border-disabledButtonBorder text-customTextColor opacity-50 hover:bg-disabledButtonBg hover:border-disabledButtonBorder hover:text-customTextColor',
+      true: 'pointer-events-auto cursor-not-allowed bg-danger-50 border-danger-50 text-customTextColor opacity-50 hover:bg-danger-50 hover:border-danger-50 hover:text-customTextColor',
       false: 'cursor-pointer',
     },
     isDonateButton: {
@@ -43,21 +41,7 @@ export const CustomBtn = tv({
   },
 });
 
-interface CustomButtonProps extends Omit<NextUIButtonProps, 'size' | 'rounded' | 'color'> {
-  color?: 'primary' | 'secondary' | 'success';
-  size?: 'sm' | 'md' | 'lg';
-  radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
-  disabled?: boolean;
-  onClick?: () => void;
-  isIconOnly?: boolean;
-  startContentIcon?: React.ReactNode;
-  endContentIcon?: React.ReactNode;
-  isDonateButton?: boolean;
-  children: React.ReactNode;
-  iconSize?: 'sm' | 'md' | 'lg';
-}
-
-const Button: React.FC<CustomButtonProps> = ({
+export default function Button({
   className = '',
   children,
   size = 'md',
@@ -70,7 +54,22 @@ const Button: React.FC<CustomButtonProps> = ({
   endContentIcon,
   iconSize = 'md',
   isDonateButton = false,
-}) => {
+  isLoading = false,
+}: {
+  color?: 'primary' | 'secondary' | 'success';
+  size?: 'sm' | 'md' | 'lg';
+  radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
+  disabled?: boolean;
+  onClick?: () => void;
+  isIconOnly?: boolean;
+  startContentIcon?: React.ReactNode;
+  endContentIcon?: React.ReactNode;
+  isDonateButton?: boolean;
+  children: React.ReactNode;
+  iconSize?: 'sm' | 'md' | 'lg';
+  className?: string;
+  isLoading?: boolean;
+}) {
   return (
     <button
       className={classNames(
@@ -87,7 +86,13 @@ const Button: React.FC<CustomButtonProps> = ({
       )}
       onClick={onClick}
     >
-      {isIconOnly ? (
+      {isLoading ? (
+        // Spinner and Loading Text when isLoading is true
+        <div className="flex items-center gap-2">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+          Loading...
+        </div>
+      ) : isIconOnly ? (
         children
       ) : (
         <>
@@ -96,8 +101,15 @@ const Button: React.FC<CustomButtonProps> = ({
           {endContentIcon && <span>{endContentIcon}</span>}
         </>
       )}
+      {/* {isIconOnly ? (
+        children
+      ) : (
+        <>
+          {startContentIcon && <span>{startContentIcon}</span>}
+          {children}
+          {endContentIcon && <span>{endContentIcon}</span>}
+        </>
+      )} */}
     </button>
   );
-};
-
-export default Button;
+}

@@ -144,8 +144,6 @@ const config: Config = {
             focus: '#cf171b',
             overlay: '#000000',
             divider: '#bfbebf',
-            disabledButtonBorder: '#999999',
-            disabledButtonBg: '#cccccc',
             customTextColor: '#666666',
           },
         },
