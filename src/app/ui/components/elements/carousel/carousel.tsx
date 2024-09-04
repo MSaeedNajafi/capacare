@@ -20,7 +20,10 @@ interface CarouselSlide {
 }
 
 interface CarouselOptions {
-  showDotButtons: boolean;
+  visibleSlides?: number;
+  showDotButtons?: boolean;
+  showButtonsOutsideFrame?: boolean;
+  imageCss?: string;
 }
 
 interface CarouselProps {
@@ -28,7 +31,7 @@ interface CarouselProps {
   options?: CarouselOptions;
 }
 
-export const Carousel = ({ slides = [], options = { showDotButtons: true } }: CarouselProps) => {
+export const Carousel = ({ slides = [], options = { showDotButtons: true, showButtonsOutsideFrame: false } }: CarouselProps) => {
   const [currentSlide, setCurrentSlide] = React.useState(0);
   const [loaded, setLoaded] = useState(false);
   const [buttonsVisible, setButtonsVisible] = useState(false);
@@ -37,26 +40,26 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true } }: Ca
   };
   const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
     initial: 0,
-    slides: { perView: 1, spacing: 20 },
+    vertical: false,
+    slides: { perView: options?.visibleSlides ?? 1, spacing: 20 },
     breakpoints: {
       '(min-width: 600px)': {
-        vertical: true,
-        slides: { perView: 1, spacing: 20 },
+        vertical: false,
+        slides: { perView: options?.visibleSlides ?? 1, spacing: 20 },
       },
       '(min-width: 768px)': {
         vertical: false,
-        slides: { perView: 2, spacing: 20 },
+        slides: { perView: options?.visibleSlides ?? 2, spacing: 20 },
       },
       '(min-width: 992px)': {
         vertical: false,
-        slides: { perView: 3, spacing: 20 },
+        slides: { perView: options?.visibleSlides ?? 3, spacing: 20 },
       },
       '(min-width: 1200px)': {
         vertical: false,
-        slides: { perView: 5, spacing: 20 },
+        slides: { perView: options?.visibleSlides ?? 5, spacing: 20 },
       },
     },
-    vertical: false,
     slideChanged(slider) {
       setCurrentSlide(slider.track.details.rel);
     },
@@ -69,16 +72,34 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true } }: Ca
     },
   });
 
+  function handleHover(index: number) {
+    const text = slides[index].text;
+    const handler = slides[index].displayCallback;
+    if (handler && text) {
+      handler(text);
+    }
+  }
+
+  function handleHoverEnd(index: number) {
+    const handler = slides[index].displayCallback;
+    if (handler) {
+      handler('');
+    }
+  }
+
   return (
     <>
-      <span>Buttons visible: {buttonsVisible ? 'true' : 'false'}</span>
-      <span>Current Slide: {currentSlide}</span>
-      <div className="navigation-wrapper">
+      <div className={`navigation-wrapper ${options?.showButtonsOutsideFrame ? 'navigation-outside' : ''}`}>
         <div ref={sliderRef} className="keen-slider">
           {slides.map((slide, index) => (
             <div className="keen-slider__slide" key={index}>
-              {index}
-              <img alt="slide-image" className="slide-image" src={slide.imageUrl} />
+              <img
+                alt="slide-image"
+                className={`slide-image ${options?.imageCss}`}
+                src={slide.imageUrl}
+                onMouseOver={() => handleHover(index)}
+                onMouseOut={() => handleHoverEnd(index)}
+              />
             </div>
           ))}
         </div>
@@ -86,31 +107,15 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true } }: Ca
           <>
             {buttonsVisible && !instanceRef.current.options.vertical ? (
               <div>
-                <b>is this showing aaa?</b>
                 <Arrow
                   arrowType={ArrowType.left}
+                  arrowDark={options?.showButtonsOutsideFrame}
                   onClick={(e: any) => e.stopPropagation() || instanceRef.current?.prev()}
                   disabled={currentSlide === 0}
                 />
                 <Arrow
                   arrowType={ArrowType.right}
-                  onClick={(e: any) => e.stopPropagation() || instanceRef.current?.next()}
-                  disabled={currentSlide === instanceRef.current.track.details.slides.length - 1}
-                />
-              </div>
-            ) : (
-              <></>
-            )}
-            <b>is this showing?</b>
-            {buttonsVisible && instanceRef.current.options.vertical ? (
-              <div>
-                <Arrow
-                  arrowType={ArrowType.up}
-                  onClick={(e: any) => e.stopPropagation() || instanceRef.current?.next()}
-                  disabled={currentSlide === instanceRef.current.track.details.slides.length - 1}
-                />
-                <Arrow
-                  arrowType={ArrowType.down}
+                  arrowDark={options?.showButtonsOutsideFrame}
                   onClick={(e: any) => e.stopPropagation() || instanceRef.current?.next()}
                   disabled={currentSlide === instanceRef.current.track.details.slides.length - 1}
                 />
@@ -140,13 +145,14 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true } }: Ca
   );
 };
 
-function Arrow(props: { disabled: boolean; arrowType: ArrowType; onClick: (e: any) => void }) {
+function Arrow(props: { disabled: boolean; arrowType: ArrowType; arrowDark?: boolean; onClick: (e: any) => void }) {
   const disabled = props.disabled ? ' arrow--disabled' : '';
+  const arrowDark = props.arrowDark ? ' arrow-dark' : '';
   const arrowPath = 'M16.67 0l2.83 2.829-9.339 9.175 9.339 9.167-2.83 2.829-12.17-11.996z';
   return (
     <svg
       onClick={props.onClick}
-      className={`arrow arrow--${props.arrowType.valueOf()} ${disabled}`}
+      className={`arrow arrow--${props.arrowType.valueOf()} ${disabled} ${arrowDark}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
     >
