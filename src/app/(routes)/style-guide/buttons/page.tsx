@@ -1,7 +1,7 @@
 import { GradientText } from '@/ui/components/parts/GradientText';
 import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
-import Button from '@/ui/components/elements/Button';
+import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
 
 export default function Page() {
@@ -512,10 +512,7 @@ export default function Page() {
             <Button className={'rounded-lg bg-success-500  text-success-900 shadow-lg hover:bg-success-700 hover:text-warning-50'}>
               Custom Button
             </Button>
-            <Button
-              disabled={true}
-              className={'rounded-none bg-danger-50  text-customTextColor shadow-lg hover:bg-danger-50 hover:text-customTextColor'}
-            >
+            <Button disabled={true} className={'rounded-none bg-danger-50  text-default-700 shadow-lg hover:bg-danger-50 hover:text-default-700'}>
               Disabled Custom Button
             </Button>
           </div>

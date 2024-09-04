@@ -1,15 +1,14 @@
 .header-container {
-  @apply container p-6;
+  @apply container p-6 md:px-8 xl:px-16;
 }
 
 .main-container,
 .footer-container {
-  @apply container px-6;
+  @apply container px-6 md:px-16 lg:px-28 xl:px-40;
 }
 
-/* Potentially needs to be adjusted on smaller screens */
 .footer-container {
-  @apply mt-40 py-10 md:px-16;
+  @apply mt-40 py-10;
 }
 
 .header-container,

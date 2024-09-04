@@ -20,7 +20,7 @@ export const Footer = ({ ...restProps }) => {
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
           <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
-          <Text className="mb-4 text-xs text-customTextColor">
+          <Text className="mb-4 text-xs text-default-700">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
 
@@ -41,19 +41,19 @@ export const Footer = ({ ...restProps }) => {
 
           <div className="flex flex-row items-center gap-2.5">
             <address className="mb-4 mt-4 not-italic">
-              <Text className="text-customTextColor">c/o Dr. Håkon Bolkan</Text>
-              <Text className="text-customTextColor">St. Olavs Hospital</Text>
-              <Text className="text-customTextColor">Kirurgisk Avdeling</Text>
-              <Text className="text-customTextColor">Postboks 3250 Sluppen</Text>
-              <Text className="text-customTextColor">N-7006 Trondheim</Text>
-              <Text className="text-customTextColor">Norge</Text>
+              <Text className="text-default-700">c/o Dr. Håkon Bolkan</Text>
+              <Text className="text-default-700">St. Olavs Hospital</Text>
+              <Text className="text-default-700">Kirurgisk Avdeling</Text>
+              <Text className="text-default-700">Postboks 3250 Sluppen</Text>
+              <Text className="text-default-700">N-7006 Trondheim</Text>
+              <Text className="text-default-700">Norge</Text>
             </address>
           </div>
           <Divider className="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
             <Text>
-              <Link className="text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
+              <Link className="text-default-700 hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
                 post@capacare.org
               </Link>
             </Text>
@@ -74,7 +74,7 @@ export const Footer = ({ ...restProps }) => {
             <SocialIcon size={20} Icon={FiMail} />
 
             <Text>
-              <Link className="text-xs text-customTextColor hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
+              <Link className="text-xs text-default-700 hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
                 capacarenetherlands@capacare.org
               </Link>
             </Text>

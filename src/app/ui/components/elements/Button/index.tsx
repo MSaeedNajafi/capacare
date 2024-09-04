@@ -12,7 +12,7 @@ const CustomBtn = tv({
       success: 'bg-success-500 text-white hover:bg-success-600',
     },
     disabled: {
-      true: 'pointer-events-auto cursor-not-allowed bg-danger-50 border-danger-50 text-customTextColor opacity-50 hover:bg-danger-50 hover:border-danger-50 hover:text-customTextColor',
+      true: 'pointer-events-auto cursor-not-allowed bg-danger-50 border-danger-50 text-default-700 opacity-50 hover:bg-danger-50 hover:border-danger-50 hover:text-default-700',
       false: 'cursor-pointer',
     },
     isDonateButton: {
@@ -41,21 +41,7 @@ const CustomBtn = tv({
   },
 });
 
-export default function Button({
-  className = '',
-  children,
-  size = 'md',
-  radius = 'md',
-  disabled = false,
-  onClick,
-  isIconOnly = false,
-  color = 'primary',
-  startContentIcon,
-  endContentIcon,
-  iconSize = 'md',
-  isDonateButton = false,
-  isLoading = false,
-}: {
+interface CustomButtonProps {
   color?: 'primary' | 'secondary' | 'success';
   size?: 'sm' | 'md' | 'lg';
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
@@ -69,7 +55,23 @@ export default function Button({
   iconSize?: 'sm' | 'md' | 'lg';
   className?: string;
   isLoading?: boolean;
-}) {
+}
+
+export function Button({
+  className = '',
+  children,
+  size = 'md',
+  radius = 'md',
+  disabled = false,
+  onClick,
+  isIconOnly = false,
+  color = 'primary',
+  startContentIcon,
+  endContentIcon,
+  iconSize = 'md',
+  isDonateButton = false,
+  isLoading = false,
+}: CustomButtonProps) {
   return (
     <button
       className={classNames(
@@ -101,15 +103,6 @@ export default function Button({
           {endContentIcon && <span>{endContentIcon}</span>}
         </>
       )}
-      {/* {isIconOnly ? (
-        children
-      ) : (
-        <>
-          {startContentIcon && <span>{startContentIcon}</span>}
-          {children}
-          {endContentIcon && <span>{endContentIcon}</span>}
-        </>
-      )} */}
     </button>
   );
 }
