@@ -4,10 +4,6 @@ import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
 import { Text } from '@/ui/components/elements/Text';
-import { FaHeart, FaAngleRight } from 'react-icons/fa6';
-import { FaInfoCircle } from 'react-icons/fa';
-import { GradientText } from '@/ui/components/parts/GradientText';
-import Button from '@/ui/components/elements/Button';
 
 interface ContentProps {
   id: string;
