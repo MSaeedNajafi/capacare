@@ -1,4 +1,3 @@
-import IconLinkCard from '@/components/item';
 import { Text } from '@/components/common/text';
 import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
 
@@ -22,14 +21,6 @@ export default function About() {
   return (
     <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <Text variant="h1">About Page</Text>
-      <div className="w-full items-center lg:flex lg:flex-col">
-        <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-2.5">
-          {items.map((item) => (
-            <IconLinkCard key={item.title} icon={item.icon} title={item.title} text={item.text} redirectUrl={item.url} />
-          ))}
-        </div>
-      </div>
-
       <Text>{random}</Text>
     </div>
   );
