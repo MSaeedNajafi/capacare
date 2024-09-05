@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { Nav } from './index';
+import { Navigation } from './index';
 import { usePathname } from 'next/navigation';
 
 // Mocking usePathname hook
@@ -7,7 +7,7 @@ jest.mock('next/navigation', () => ({
   usePathname: jest.fn(),
 }));
 
-describe('Nav component', () => {
+describe('Navigation component', () => {
   it('renders nav items and highlights the active one', () => {
     (usePathname as jest.Mock).mockReturnValue('/active-url');
     const navItems = [
@@ -16,7 +16,7 @@ describe('Nav component', () => {
       { label: 'Active', url: '/active-url' },
     ];
 
-    const { getByText } = render(<Nav navItems={navItems} isMobileMenuOpen={false} setMobileMenuOpen={() => {}} />);
+    const { getByText } = render(<Navigation navItems={navItems} isMobileMenuOpen={false} setMobileMenuOpen={() => {}} />);
 
     expect(getByText('HOME').closest('a')).not.toHaveClass('activeItem');
     expect(getByText('ABOUT').closest('a')).not.toHaveClass('activeItem');

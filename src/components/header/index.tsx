@@ -1,8 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
 import classNames from 'classnames';
-import styles from './index.module.scss';
-import { Nav } from '@/components/navigation';
+import styles from './header.module.scss';
+import { Navigation } from '@/components/navigation';
 import { HamburgerMenu } from '@/components/hamburger-menu';
 import { Logo } from '@/components/common/logo';
 
@@ -46,7 +46,7 @@ export const Header = ({ ...restProps }) => {
 
         {isMobileView && <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />}
 
-        <Nav navItems={navitems} isMobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+        <Navigation navItems={navitems} isMobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       </div>
     </header>
   );

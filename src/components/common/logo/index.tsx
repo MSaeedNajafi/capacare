@@ -1,5 +1,5 @@
 'use client';
-import styles from './index.module.scss';
+import styles from './logo.module.scss';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 

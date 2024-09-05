@@ -1,4 +1,4 @@
-import styles from './index.module.scss';
+import styles from './hamburger-menu.module.scss';
 
 type HamburgerMenuProps = {
   mobileMenuOpen: boolean;

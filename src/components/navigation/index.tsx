@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './index.module.scss';
+import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Text } from '@/components/common/text';
 
@@ -13,7 +13,7 @@ interface NavProp {
   setMobileMenuOpen: (value: boolean) => void;
 }
 
-export const Nav = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
+export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;

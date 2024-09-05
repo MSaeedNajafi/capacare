@@ -1,14 +1,14 @@
 'use client';
-import Link from 'next/link';
-import styles from './index.module.scss';
-import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
-import { Text } from '@/components/common/text';
+import { Divider } from '@/components/common/divider';
 import { Logo } from '@/components/common/logo';
-import { navitems } from '@/components/header/index';
 import { SocialIcon } from '@/components/common/social-icon';
-import Divider from '@/components/common/divider';
+import { Text } from '@/components/common/text';
+import { navitems } from '@/components/header/index';
 import classNames from 'classnames';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { FiFacebook, FiInstagram, FiMail, FiMapPin } from 'react-icons/fi';
+import styles from './footer.module.scss';
 
 export const Footer = ({ ...restProps }) => {
   const { className } = restProps;

@@ -1,6 +1,6 @@
 import { IconType } from 'react-icons';
 import Link from 'next/link';
-import styles from './index.module.scss';
+import styles from './social-icon.module.scss';
 
 type SocialIconProps = {
   Icon: IconType;
