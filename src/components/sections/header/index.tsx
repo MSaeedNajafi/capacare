@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react';
 import classNames from 'classnames';
 import styles from './index.module.scss';
-import { Nav } from '@/ui/components/parts/navigation';
-import { HamburgerMenu } from '@/ui/components/parts/hamburgerMenu';
-import { Logo } from '@/ui/components/elements/Logo';
+import { Nav } from '@/components/parts/navigation';
+import { HamburgerMenu } from '@/components/parts/hamburgerMenu';
+import { Logo } from '@/components/elements/Logo';
 
 export const navitems = [
   { label: 'Home', url: '/' },

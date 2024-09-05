@@ -1,5 +1,5 @@
-import { Text } from '@/ui/components/elements/Text';
-import { GradientText } from '@/ui/components/parts/GradientText';
+import { Text } from '@/components/elements/Text';
+import { GradientText } from '@/components/parts/GradientText';
 
 export default function Page() {
   return (

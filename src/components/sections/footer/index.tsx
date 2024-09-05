@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import styles from './index.module.scss';
 import { FiMapPin, FiMail, FiFacebook, FiInstagram } from 'react-icons/fi';
-import { Text } from '@/ui/components/elements/Text';
-import { Logo } from '@/ui/components/elements/Logo';
-import { navitems } from '@/ui/components/sections/header/index';
-import { SocialIcon } from '@/ui/components/elements/SocialIcon';
-import Divider from '@/ui/components/elements/Divider';
+import { Text } from '@/components/elements/Text';
+import { Logo } from '@/components/elements/Logo';
+import { navitems } from '@/components/sections/header/index';
+import { SocialIcon } from '@/components/elements/SocialIcon';
+import Divider from '@/components/elements/Divider';
 import classNames from 'classnames';
 import { usePathname } from 'next/navigation';
 

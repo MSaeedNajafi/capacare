@@ -1,5 +1,5 @@
-import IconLinkCard from '@/ui/components/elements/Item';
-import { Text } from '@/ui/components/elements/Text';
+import IconLinkCard from '@/components/elements/Item';
+import { Text } from '@/components/elements/Text';
 import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
 
 const random = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since

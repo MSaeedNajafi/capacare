@@ -1,4 +1,4 @@
-import { Text } from '@/ui/components/elements/Text';
+import { Text } from '@/components/elements/Text';
 
 export default function Home() {
   return (
