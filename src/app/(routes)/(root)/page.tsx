@@ -62,7 +62,7 @@ export default function Home() {
           { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
           { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
         ]}
-        options={{ showDotButtons: true, showButtonsOutsideFrame: false, imageCss: 'demo-image1' }}
+        options={{ showDotButtons: true, showButtonsOutsideFrame: true, imageCss: 'demo-image1' }}
       />
       <div className="p-4">
         <div className="h-16">

@@ -3,14 +3,15 @@
 import React, { ReactNode, useState } from 'react';
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
+import styles from './carousel.module.css';
 
 type DisplayCallback = (text: string) => void;
 
 enum ArrowType {
-  left = 'left',
-  right = 'right',
-  up = 'up',
-  down = 'down',
+  left = 'Left',
+  right = 'Right',
+  up = 'Up',
+  down = 'Down',
 }
 
 interface CarouselSlide {
@@ -89,13 +90,16 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
 
   return (
     <>
-      <div className={`navigation-wrapper ${options?.showButtonsOutsideFrame ? 'navigation-outside' : ''}`}>
+      <div
+        className={`${styles.sliderNavigationWrapper} 
+        ${options?.showButtonsOutsideFrame ? styles.sliderNavigationOutside : ''}`}
+      >
         <div ref={sliderRef} className="keen-slider">
           {slides.map((slide, index) => (
             <div className="keen-slider__slide" key={index}>
               <img
                 alt="slide-image"
-                className={`slide-image ${options?.imageCss}`}
+                className={`${styles.slideImage} ${options?.imageCss}`}
                 src={slide.imageUrl}
                 onMouseOver={() => handleHover(index)}
                 onMouseOut={() => handleHoverEnd(index)}
@@ -127,7 +131,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
         )}
       </div>
       {loaded && instanceRef.current && buttonsVisible && options?.showDotButtons && (
-        <div className="dots">
+        <div className={styles.dots}>
           {[...Array(instanceRef.current.track.details.slides.length).keys()].map((idx) => {
             return (
               <button
@@ -135,7 +139,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
                 onClick={() => {
                   instanceRef.current?.moveToIdx(idx);
                 }}
-                className={'dot' + (currentSlide === idx ? ' active' : '')}
+                className={`${styles.dot}  ${currentSlide === idx ? styles.dotActive : ''}`}
               ></button>
             );
           })}
@@ -146,13 +150,14 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
 };
 
 function Arrow(props: { disabled: boolean; arrowType: ArrowType; arrowDark?: boolean; onClick: (e: any) => void }) {
-  const disabled = props.disabled ? ' arrow--disabled' : '';
-  const arrowDark = props.arrowDark ? ' arrow-dark' : '';
   const arrowPath = 'M16.67 0l2.83 2.829-9.339 9.175 9.339 9.167-2.83 2.829-12.17-11.996z';
+  const disabled = props.disabled ? styles.arrowDisabled : '';
+  const arrowDark = props.arrowDark ? styles.arrowDark : '';
+  const arrowTypeName = `arrow${props.arrowType.valueOf()}`;
   return (
     <svg
       onClick={props.onClick}
-      className={`arrow arrow--${props.arrowType.valueOf()} ${disabled} ${arrowDark}`}
+      className={`${styles.arrow} ${styles[arrowTypeName]} ${disabled} ${arrowDark}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
     >

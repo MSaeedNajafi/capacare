@@ -1,0 +1,79 @@
+/* Navigation */
+.sliderNavigationWrapper {
+  position: relative;
+}
+
+.sliderNavigationOutside {
+  padding-left: 36px;
+  padding-right: 36px;
+}
+
+/* Slide Images */
+.slideImage {
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Dot buttons */
+.dots {
+  display: flex;
+  padding: 10px 0;
+  justify-content: center;
+}
+
+.dot {
+  border: none;
+  width: 10px;
+  height: 10px;
+  background: #c5c5c5;
+  border-radius: 50%;
+  margin: 0 5px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.dotActive {
+  background: #000;
+}
+
+/* Arrows */
+.arrow {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  transform: translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  fill: #fff;
+  cursor: pointer;
+}
+
+.arrowDark {
+  fill: darkgray !important;
+}
+
+.arrowDisabled {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.arrowLeft {
+  left: 5px;
+  top: 50%;
+}
+
+.arrowRight {
+  left: auto;
+  right: 5px;
+  top: 50%;
+}
+
+.arrowUp {
+  left: 48%;
+  top: 14%;
+}
+
+.arrowDown {
+  left: 48%;
+  bottom: -5%;
+}
