@@ -1,6 +1,6 @@
 import '@/styles/globals.scss';
-import { Footer } from '@/components/sections/footer';
-import { Header } from '@/components/sections/header';
+import { Footer } from '@/components/footer';
+import { Header } from '@/components/header';
 import { NextUIProvider } from '@nextui-org/react';
 import classNames from 'classnames';
 import type { Metadata } from 'next';

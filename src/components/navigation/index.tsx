@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './index.module.scss';
 import classNames from 'classnames';
-import { Text } from '../../elements/Text';
+import { Text } from '@/components/common/text';
 
 interface NavProp {
   navItems: {

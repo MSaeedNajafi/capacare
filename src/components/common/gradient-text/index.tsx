@@ -1,7 +1,7 @@
 import { CSSProperties } from 'react';
 import classNames from 'classnames';
 import styles from './index.module.scss';
-import { Text, TextProps } from '../../elements/Text';
+import { Text, TextProps } from '../text';
 
 interface GradientTextProps extends TextProps {
   gradientColors: [string, string];
