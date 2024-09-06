@@ -3,11 +3,12 @@
 @tailwind utilities;
 
 @layer base {
-  @import './typography.css';
+  @import './typography.scss';
 }
 
 @layer components {
-  @import './containers.css';
+  @import './containers.scss';
+  @import './donate-button.scss';
 }
 
 /* TODO: Consider changing to SCSS. */

@@ -3,13 +3,11 @@
 import { Content } from '@/ui/components/parts/content';
 import { Hero } from '@/ui/components/parts/hero-section';
 import { Divider } from '@nextui-org/react';
-import { Button } from '@/ui/components/elements/Button';
 import { Text } from '@/ui/components/elements/Text';
-import { FaHeart } from 'react-icons/fa6';
+import { FaHeart, FaAngleRight } from 'react-icons/fa6';
 import { FaInfoCircle } from 'react-icons/fa';
-import { Carousel } from '@elements/carousel/carousel';
-import { useSliderState } from '@react-stately/slider';
-import { useState } from 'react';
+import { GradientText } from '@/ui/components/parts/GradientText';
+import Button from '@/ui/components/elements/Button';
 
 interface ContentProps {
   id: string;
@@ -20,7 +18,6 @@ interface ContentProps {
 }
 
 export default function Home() {
-  const [sectionText, setSectionText] = useState('This is the initial section text');
   const contentarray: ContentProps[] = [
     {
       id: 'A1',
@@ -46,80 +43,11 @@ export default function Home() {
   return (
     <div>
       <Text variant="h1">Home Page</Text>
-      <Carousel
-        slides={[
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/nature-images-6.jpg', text: 'Image 1', displayCallback: setSectionText },
-          { imageUrl: 'https://www.architectdirect.nl/wp-content/uploads/2020/02/anwb-w760.jpeg', text: 'Image 2', displayCallback: setSectionText },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg', text: 'Image 3', displayCallback: setSectionText },
-          {
-            imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg',
-            text: 'This is some text',
-            displayCallback: setSectionText,
-          },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
-          { imageUrl: 'https://thewowstyle.com/wp-content/uploads/2015/01/images-of-nature-4.jpg' },
-        ]}
-        options={{ showDotButtons: true, showButtonsOutsideFrame: true, imageCss: 'demo-image1' }}
-      />
-      <div className="p-4">
-        <div className="h-16">
-          <div className="... my-4">{sectionText}</div>
-        </div>
-      </div>
       <Divider className="horizontal" />
       <Content contentProps={contentarray} />
       <Divider className="horizontal" />
       <Hero contentProps={contentarray} />
       <Divider className="horizontal" />
-
-      <div className=" grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button>
-          <Text>Primary</Text>
-        </Button>
-        <Button type={'secondary'}>
-          <Text>
-            <FaHeart />
-            Secondary
-          </Text>
-        </Button>
-        <Button type={'tertiary'}>
-          <Text>Tertiary</Text>
-        </Button>
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          className="rounded-full border border-white bg-blue-400 text-white hover:border-green-500 hover:bg-white hover:text-green-500"
-        >
-          Custom ss
-        </Button>
-      </div>
-      <div className="mt-5 grid grid-cols-4 gap-4 bg-slate-400 p-5">
-        <Button disabled>
-          <Text>Primary</Text>
-        </Button>
-
-        <Button disabled type={'secondary'}>
-          Secondary
-        </Button>
-
-        <Button disabled type={'tertiary'}>
-          Tertiary
-        </Button>
-
-        <Button
-          onClick={() => {
-            console.log('clciked on read more');
-          }}
-          disabled
-          className="rounded-full border"
-        >
-          Custom
-        </Button>
-      </div>
     </div>
   );
 }

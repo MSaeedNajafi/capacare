@@ -20,45 +20,49 @@ interface CarouselSlide {
   displayCallback?: DisplayCallback;
 }
 
-interface CarouselOptions {
+export interface CarouselOptions {
   visibleSlides?: number;
   showDotButtons?: boolean;
-  showButtonsOutsideFrame?: boolean;
+  showArrowsOutsideFrame?: boolean;
   imageCss?: string;
 }
 
-interface CarouselProps {
+export interface CarouselProps {
   slides: Array<CarouselSlide>;
   options?: CarouselOptions;
 }
 
-export const Carousel = ({ slides = [], options = { showDotButtons: true, showButtonsOutsideFrame: false } }: CarouselProps) => {
+export const Carousel = ({ slides = [], options = { showDotButtons: true, showArrowsOutsideFrame: false } }: CarouselProps) => {
   const [currentSlide, setCurrentSlide] = React.useState(0);
   const [loaded, setLoaded] = useState(false);
   const [buttonsVisible, setButtonsVisible] = useState(false);
   const setButtons = (slidesLength: number, slidesPerView: number) => {
     setButtonsVisible(slidesPerView < slidesLength);
   };
+  if (options?.visibleSlides && options.visibleSlides == 0) {
+    options.visibleSlides = undefined;
+  }
+  const visibleSlides = !!options?.visibleSlides ? options?.visibleSlides : undefined;
   const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
     initial: 0,
     vertical: false,
-    slides: { perView: options?.visibleSlides ?? 1, spacing: 20 },
+    slides: { perView: visibleSlides ?? 1, spacing: 20 },
     breakpoints: {
       '(min-width: 600px)': {
         vertical: false,
-        slides: { perView: options?.visibleSlides ?? 1, spacing: 20 },
+        slides: { perView: visibleSlides ?? 1, spacing: 20 },
       },
       '(min-width: 768px)': {
         vertical: false,
-        slides: { perView: options?.visibleSlides ?? 2, spacing: 20 },
+        slides: { perView: visibleSlides ?? 2, spacing: 20 },
       },
       '(min-width: 992px)': {
         vertical: false,
-        slides: { perView: options?.visibleSlides ?? 3, spacing: 20 },
+        slides: { perView: visibleSlides ?? 3, spacing: 20 },
       },
       '(min-width: 1200px)': {
         vertical: false,
-        slides: { perView: options?.visibleSlides ?? 5, spacing: 20 },
+        slides: { perView: visibleSlides ?? 5, spacing: 20 },
       },
     },
     slideChanged(slider) {
@@ -92,7 +96,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
     <>
       <div
         className={`${styles.sliderNavigationWrapper} 
-        ${options?.showButtonsOutsideFrame ? styles.sliderNavigationOutside : ''}`}
+        ${options?.showArrowsOutsideFrame ? styles.sliderNavigationOutside : ''}`}
       >
         <div ref={sliderRef} className="keen-slider">
           {slides.map((slide, index) => (
@@ -113,13 +117,13 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
               <div>
                 <Arrow
                   arrowType={ArrowType.left}
-                  arrowDark={options?.showButtonsOutsideFrame}
+                  arrowDark={options?.showArrowsOutsideFrame}
                   onClick={(e: any) => e.stopPropagation() || instanceRef.current?.prev()}
                   disabled={currentSlide === 0}
                 />
                 <Arrow
                   arrowType={ArrowType.right}
-                  arrowDark={options?.showButtonsOutsideFrame}
+                  arrowDark={options?.showArrowsOutsideFrame}
                   onClick={(e: any) => e.stopPropagation() || instanceRef.current?.next()}
                   disabled={currentSlide === instanceRef.current.track.details.slides.length - 1}
                 />
@@ -131,7 +135,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showBu
         )}
       </div>
       {loaded && instanceRef.current && buttonsVisible && options?.showDotButtons && (
-        <div className={styles.dots}>
+        <div role="dots" className={styles.dots}>
           {[...Array(instanceRef.current.track.details.slides.length).keys()].map((idx) => {
             return (
               <button
@@ -156,11 +160,13 @@ function Arrow(props: { disabled: boolean; arrowType: ArrowType; arrowDark?: boo
   const arrowTypeName = `arrow${props.arrowType.valueOf()}`;
   return (
     <svg
+      role="img"
       onClick={props.onClick}
       className={`${styles.arrow} ${styles[arrowTypeName]} ${disabled} ${arrowDark}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
     >
+      <title>{props.arrowType}Arrow</title>
       {props.arrowType == ArrowType.left && <path d={arrowPath} />}
       {props.arrowType == ArrowType.right && <path d={arrowPath} transform="rotate(180 12 12)" />}
       {props.arrowType == ArrowType.up && <path d={arrowPath} transform="rotate(90 12 12)" />}

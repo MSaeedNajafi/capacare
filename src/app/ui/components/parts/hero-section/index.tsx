@@ -1,5 +1,5 @@
 'use client';
-import style from './style.module.css';
+import style from './style.module.scss';
 import { TabsComponent } from '@/ui/components/elements/tabs'; // Adjust path as necessary
 import { Text } from '@/ui/components/elements/Text';
 import { Carousel } from '@elements/carousel/carousel';
