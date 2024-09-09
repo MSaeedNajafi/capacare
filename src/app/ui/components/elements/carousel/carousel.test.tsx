@@ -1,19 +1,7 @@
-// import { Carousel } from './carousel';
-// import { render } from '@testing-library/react';
-// import styles from './carousel.module.css'
-//
-// fdescribe('Carousel', () => {
-//   it('should have dot buttons if showDotButtons is true', () => {
-//     const { container } = render(<Carousel slides={[]} />);
-//     const dots = container.querySelectorAll(styles.dots);
-//     expect(true).toBe(false);
-//   });
-// });
-
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Carousel, CarouselProps } from '@elements/carousel/carousel';
-import styles from './carousel.module.css';
+import styles from './carousel.module.scss';
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -42,11 +30,6 @@ const renderCarousel = (props: Partial<CarouselProps> = {}) => {
 };
 
 describe('Carousel Component', () => {
-  // xtest('renders without crashing', () => {
-  //   renderCarousel();
-  //   expect(screen.getByText('Slide 1')).toBeInTheDocument();
-  // });
-
   test('displays the correct number of slides', () => {
     const { container } = renderCarousel();
     const slideImages = container.getElementsByClassName('keen-slider__slide');

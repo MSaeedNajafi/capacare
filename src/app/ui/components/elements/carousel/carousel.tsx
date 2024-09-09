@@ -1,9 +1,10 @@
 'use client';
 
-import React, { ReactNode, useState } from 'react';
+import React, { useState } from 'react';
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
-import styles from './carousel.module.css';
+import styles from './carousel.module.scss';
+import classNames from 'classnames';
 
 type DisplayCallback = (text: string) => void;
 
@@ -33,13 +34,13 @@ export interface CarouselProps {
 }
 
 export const Carousel = ({ slides = [], options = { showDotButtons: true, showArrowsOutsideFrame: false } }: CarouselProps) => {
-  const [currentSlide, setCurrentSlide] = React.useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [buttonsVisible, setButtonsVisible] = useState(false);
   const setButtons = (slidesLength: number, slidesPerView: number) => {
     setButtonsVisible(slidesPerView < slidesLength);
   };
-  if (options?.visibleSlides && options.visibleSlides == 0) {
+  if (options?.visibleSlides && options.visibleSlides === 0) {
     options.visibleSlides = undefined;
   }
   const visibleSlides = !!options?.visibleSlides ? options?.visibleSlides : undefined;
@@ -94,10 +95,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
 
   return (
     <>
-      <div
-        className={`${styles.sliderNavigationWrapper} 
-        ${options?.showArrowsOutsideFrame ? styles.sliderNavigationOutside : ''}`}
-      >
+      <div className={classNames(styles.sliderNavigationWrapper, { [styles.sliderNavigationOutside]: options?.showArrowsOutsideFrame })}>
         <div ref={sliderRef} className="keen-slider">
           {slides.map((slide, index) => (
             <div className="keen-slider__slide" key={index}>
@@ -113,7 +111,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
         </div>
         {loaded && instanceRef.current && (
           <>
-            {buttonsVisible && !instanceRef.current.options.vertical ? (
+            {buttonsVisible && !instanceRef.current.options.vertical && (
               <div>
                 <Arrow
                   arrowType={ArrowType.left}
@@ -128,8 +126,6 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
                   disabled={currentSlide === instanceRef.current.track.details.slides.length - 1}
                 />
               </div>
-            ) : (
-              <></>
             )}
           </>
         )}
@@ -143,7 +139,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
                 onClick={() => {
                   instanceRef.current?.moveToIdx(idx);
                 }}
-                className={`${styles.dot}  ${currentSlide === idx ? styles.dotActive : ''}`}
+                className={classNames(styles.dot, { [styles.dotActive]: currentSlide === idx })}
               ></button>
             );
           })}
@@ -153,7 +149,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
   );
 };
 
-function Arrow(props: { disabled: boolean; arrowType: ArrowType; arrowDark?: boolean; onClick: (e: any) => void }) {
+function Arrow(props: { disabled: boolean; arrowType: ArrowType; arrowDark?: boolean; onClick: (e: React.MouseEvent<HTMLOrSVGElement>) => void }) {
   const arrowPath = 'M16.67 0l2.83 2.829-9.339 9.175 9.339 9.167-2.83 2.829-12.17-11.996z';
   const disabled = props.disabled ? styles.arrowDisabled : '';
   const arrowDark = props.arrowDark ? styles.arrowDark : '';

@@ -23,7 +23,7 @@ export default function Page() {
   });
   const [pageState, setPageState] = useState<PageState>();
 
-  const handleButtonsCheckboxChange = (event: any) => {
+  const handleButtonsCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setCarouselOptions({
       ...carouselOptions,
       showDotButtons: event.target.checked,
