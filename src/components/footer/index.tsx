@@ -68,7 +68,7 @@ export const Footer = ({ ...restProps }) => {
               CapaCare Netherlands
             </Text>
           </div>
-          <Text className="mb-4 mt-4">NSBI: 94996</Text>
+          <Text className="mb-4 mt-4 text-default-700">NSBI: 94996</Text>
           <Divider className="mb-6" />
           <div className="flex flex-row items-center gap-2.5">
             <SocialIcon size={20} Icon={FiMail} />
@@ -93,7 +93,7 @@ export const Footer = ({ ...restProps }) => {
             {navitems.map((item, index) => {
               return (
                 <Link key={index} href={item.url} className={styles.navLinks}>
-                  <Text key={index} variant="btnText">
+                  <Text key={index} variant="btnText" className="text-default-700 hover:text-primary-400">
                     {item.label.toUpperCase()}
                   </Text>
                 </Link>

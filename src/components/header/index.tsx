@@ -8,11 +8,11 @@ import { Logo } from '@/components/common/logo';
 
 export const navitems = [
   { label: 'Home', url: '/' },
-  { label: 'About', url: '/about' },
-  { label: 'News', url: '/news' },
+  { label: 'What We Do', url: '/about' },
+  { label: 'Blog', url: '/news' },
   { label: 'Gallery', url: '/gallery' },
-  { label: 'Join us', url: '/join-us' },
-  { label: 'Contact', url: '/contact' },
+  { label: 'Support Us', url: '/join-us' },
+  { label: 'Get In Touch', url: '/contact' },
 ];
 
 const mobileSize = 768;
