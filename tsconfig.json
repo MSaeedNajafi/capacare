@@ -19,13 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["src/app/*"],
-      "@/ui/*": ["src/app/ui/*"],
+      "@/*": ["src/*"],
       "@/lib/*": ["src/lib/*"],
-      "@/components/*": ["src/app/ui/components/*"],
-      "@elements/*": ["src/app/ui/components/elements/*"],
+      "@/components/*": ["src/components/*"],
       "@/utils/*": ["src/lib/utils/*"],
-      "@/hooks/*": ["src/app/hooks/*"],
+      "@/hooks/*": ["src/hooks/*"],
       "@/styles/*": ["src/assets/styles/*"],
       "@/sanity/*": ["sanity/*"],
       "@/sanity-utils/*": ["sanity/lib/utils/*"]

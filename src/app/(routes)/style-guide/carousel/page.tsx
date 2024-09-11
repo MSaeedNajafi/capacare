@@ -1,13 +1,14 @@
 'use client';
 
-import { Carousel, CarouselOptions } from '@elements/carousel/carousel';
-import React, { useState } from 'react';
+import { Carousel, CarouselOptions } from '@/components/carousel';
 import { Checkbox } from '@nextui-org/checkbox';
-import './page.scss';
 import { Slider, SliderValue } from '@nextui-org/react';
 import { DOMAttributes } from '@nextui-org/system';
+import React, { useState } from 'react';
+import './page.scss';
 
 interface PageState {}
+
 export default function Page() {
   const initialText = 'This is the initial section text';
   const [sectionText, setSectionText] = useState(initialText);

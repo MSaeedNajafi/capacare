@@ -1,8 +1,8 @@
-import { GradientText } from '@/ui/components/parts/GradientText';
+import { GradientText } from '@/components/common/gradient-text';
 import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
-import { Button } from '@/ui/components/elements/Button';
-import { Text } from '@/ui/components/elements/Text';
+import { Button } from '@/components/common/button';
+import { Text } from '@/components/common/text';
 
 export default function Page() {
   return (
