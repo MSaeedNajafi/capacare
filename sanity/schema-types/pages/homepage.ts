@@ -35,5 +35,11 @@ export const homepage = defineType({
       validation: (Rule) => Rule.unique().min(2),
       group: 'sponsorsGroup',
     }),
+    defineField({
+      name: 'portableTextTest',
+      title: 'Portable Text Test',
+      type: 'portableTextEditor',
+      description: 'This is a test of the portable text editor.',
+    }),
   ],
 });

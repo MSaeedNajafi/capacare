@@ -1,13 +1,14 @@
 import { sponsor } from '@/sanity/schema-types/documents/sponsor';
-import { accessibleImage } from '@/sanity/schema-types/objects/accessible-image';
-import { callToAction } from '@/sanity/schema-types/objects/call-to-action';
+import { accessibleImage } from '@/sanity/schema-types/fields/accessible-image';
+import { callToAction } from '@/sanity/schema-types/fields/call-to-action';
 import { about } from '@/sanity/schema-types/pages/about';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
-import { heroSection } from './documents/hero-section';
-import { heroSectionSlide } from './objects/hero-section-slide';
+import { heroSection } from '@/sanity/schema-types/documents/hero-section';
+import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slide';
+import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-editor';
 
 const pages = [about, homepage];
-const objects = [accessibleImage, callToAction, heroSectionSlide];
+const fields = [accessibleImage, callToAction, heroSectionSlide, portableTextEditor];
 const documents = [sponsor, heroSection];
 
-export const schemaTypes = [...pages, ...objects, ...documents];
+export const schemaTypes = [...pages, ...fields, ...documents];
