@@ -2,6 +2,7 @@
 import style from './style.module.scss';
 import { TabsComponent } from '@/ui/components/elements/tabs'; // Adjust path as necessary
 import { Text } from '@/ui/components/elements/Text';
+import { Carousel } from '@elements/carousel/carousel';
 
 export interface ContentProps {
   id: string;
@@ -23,6 +24,8 @@ export const Hero: React.FC<{ contentProps: ContentProps[] }> = ({ contentProps 
   );
   return (
     <div className={style.herowrapper}>
+      <b>Hero section</b>
+
       <TabsComponent items={contentProps} orientation="end" tabContent={renderTabContent} tabClassName={style.herocard} />
     </div>
   );

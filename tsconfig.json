@@ -20,8 +20,10 @@
     ],
     "paths": {
       "@/*": ["src/app/*"],
+      "@/ui/*": ["src/app/ui/*"],
       "@/lib/*": ["src/lib/*"],
       "@/components/*": ["src/app/ui/components/*"],
+      "@elements/*": ["src/app/ui/components/elements/*"],
       "@/utils/*": ["src/lib/utils/*"],
       "@/hooks/*": ["src/app/hooks/*"],
       "@/styles/*": ["src/assets/styles/*"],
