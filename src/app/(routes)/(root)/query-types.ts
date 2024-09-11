@@ -1,3 +1,5 @@
+import { PortableTextBlock } from '@portabletext/react';
+
 export type HomepageContent = {
   heroSection: {
     heroSectionSlides: {
@@ -23,4 +25,5 @@ export type HomepageContent = {
       alt: string;
     };
   }[];
+  portableTextTest: PortableTextBlock[];
 };

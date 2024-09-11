@@ -6,37 +6,43 @@ import { HomepageContent } from '../query-types';
 // TODO:AP - Look into Zod to type the responses from Sanity.
 // TODO:AP - Look into typeGen for Sanity.
 export const getPageContent = async (): Promise<HomepageContent | Record<string, string>> => {
+  // const query = groq`
+  //   *[_type == 'homepage' && !(_id in path('drafts.**'))][0]{
+  //     // Reference projection
+  //     heroSection->{
+  //       // Array projection
+  //       heroSectionSlides[]{
+  //         title,
+  //         subtitle,
+  //         heroCtas[]{
+  //           label,
+  //           href,
+  //           buttonType
+  //         },
+  //         // Object projection
+  //         heroImage{
+  //           'image': image.asset,
+  //             alt
+  //         }
+  //       }
+  //     },
+  //       // Array of type reference projection
+  //       sponsors[]->{
+  //         sponsorName,
+  //         sponsorDescription,
+  //         sponsorUrl,
+  //         sponsorLogo{
+  //           'image': image.asset,
+  //           alt
+  //         }
+  //       }
+  //     }`;
+
   const query = groq`
-    *[_type == 'homepage' && !(_id in path('drafts.**'))][0]{
-      // Reference projection
-      heroSection->{
-        // Array projection
-        heroSectionSlides[]{
-          title,
-          subtitle,
-          heroCtas[]{
-            label,
-            href,
-            buttonType
-          },
-          // Object projection
-          heroImage{
-            'image': image.asset,
-              alt
-          }
-        }
-      },
-        // Array of type reference projection
-        sponsors[]->{
-          sponsorName,
-          sponsorDescription,
-          sponsorUrl,
-          sponsorLogo{
-            'image': image.asset,
-            alt
-          }
-        }
-      }`;
+    *[_type == 'homepage' && !(_id in path('drafts.**'))][0] {
+      portableTextTest
+    }
+  `;
 
   try {
     const data = await client.fetch(query, {}, { tag: 'homepage-getPageContent', next: { revalidate: 60 } });
