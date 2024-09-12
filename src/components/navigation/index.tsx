@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@nextui-org/react';
 import { usePathname } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
@@ -42,8 +42,8 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: Na
             const isActive = pathname === navItem.url;
             const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
             return (
-              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick}>
-                <Text variant="btnText">{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</Text>
+              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size="lg" color="primary">
+                {navItem.label[0].toUpperCase() + navItem.label.slice(1)}
               </Link>
             );
           })}
@@ -60,6 +60,15 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: Na
         >
           Donate
         </Button>
+        <Link href="#" size="sm">
+          Test
+        </Link>
+        <Link href="#" size="md">
+          Test
+        </Link>
+        <Link href="#" size="lg">
+          Test
+        </Link>
       </div>
     </nav>
   );

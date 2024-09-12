@@ -19,7 +19,7 @@ export const Footer = ({ ...restProps }) => {
       <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
         {/* Column 1 */}
         <div className="min-w-[200px] flex-1">
-          <Logo src="/static/capacare_logo_footer.png" width={150} height={150} />
+          <Logo src="/static/capacare_logo_footer.png" width={150} />
           <Text className="mb-4 text-xs text-default-700">
             CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
           </Text>
