@@ -13,9 +13,10 @@ interface NavProp {
   }[];
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
+  size?: 'sm' | 'md' | 'lg';
 }
 
-export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
+export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -42,8 +43,8 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: Na
             const isActive = pathname === navItem.url;
             const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
             return (
-              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size="lg" color="primary">
-                {navItem.label[0].toUpperCase() + navItem.label.slice(1)}
+              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size={size}>
+                <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
               </Link>
             );
           })}
@@ -60,15 +61,6 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: Na
         >
           Donate
         </Button>
-        <Link href="#" size="sm">
-          Test
-        </Link>
-        <Link href="#" size="md">
-          Test
-        </Link>
-        <Link href="#" size="lg">
-          Test
-        </Link>
       </div>
     </nav>
   );

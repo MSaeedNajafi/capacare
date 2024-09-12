@@ -1,6 +1,6 @@
 'use client';
 import styles from './logo.module.scss';
-import { Image } from '@nextui-org/image';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 interface LogoProps {
@@ -15,7 +15,7 @@ export const Logo = ({ width, src }: LogoProps) => {
   };
   return (
     <div className={styles.logo} onClick={redirect}>
-      <Image src={src} width={width} alt="capacare logo image" />
+      <Image src={src} width={width} height={width} alt="capacare logo image" />
     </div>
   );
 };

@@ -1,43 +1,82 @@
-/* nav.module.css */
-
 .desktopView {
   @apply hidden md:relative md:flex md:w-auto md:bg-transparent md:text-gray-900;
 }
 
 .container {
-  @apply flex flex-col items-center gap-8  text-gray-900 md:flex-row;
+  @apply flex flex-col items-center gap-8 text-gray-900 md:flex-row;
 }
 
 .linkContainer {
-  @apply flex flex-col items-center gap-2  text-gray-900 md:flex-row;
+  @apply flex flex-col items-center gap-2 text-gray-900 md:flex-row;
 }
 
 .navLink {
-  @apply px-3 hover:no-underline;
+  @apply relative px-3;
 }
 
 .activeItem {
-  @apply self-center rounded-xl  bg-success-50  py-1 font-bold text-success-500;
+  @apply self-center rounded-xl bg-success-50 py-1 text-success-500;
+
+  &:hover {
+    @apply text-success-500 opacity-100;
+  }
+  &::after {
+    display: none;
+  }
 }
 
 .inactiveItem {
-  @apply font-bold text-gray-900  hover:text-success-500;
+  @apply text-gray-900 hover:text-success-500;
+
+  &:hover .linkText::after {
+    width: 100%;
+    left: 0;
+  }
+}
+
+.linkText {
+  position: relative;
+
+  &::after {
+    @apply bg-success-500;
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    transition:
+      width 0.3s ease,
+      left 0.3s ease;
+  }
 }
 
 /* Mobile Menu Style */
+
+.navLinkMobile {
+  @apply relative px-3 py-2;
+}
 
 .mobileView {
   @apply absolute left-0 top-28 z-20 block w-full bg-white py-6;
 }
 
-.navLinkMobile {
-  @apply px-3 py-2 hover:no-underline;
-}
-
 .activeItemMobile {
-  @apply self-center rounded-xl bg-success-50  font-bold text-success-500;
+  @apply self-center rounded-xl bg-success-50 font-bold text-success-500;
+
+  &:hover {
+    @apply text-success-500;
+  }
+  &::after {
+    display: none;
+  }
 }
 
 .inactiveItemMobile {
-  @apply font-bold text-gray-900  hover:text-success-500;
+  @apply font-bold text-gray-900 hover:text-success-500;
+
+  &:hover .linkText::after {
+    width: 100%;
+    left: 0;
+  }
 }
