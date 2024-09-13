@@ -4,7 +4,7 @@ import { getPageContent } from './get-page-content/get-page-content';
 import { PortableTextBlock } from '@portabletext/react';
 
 export default async function Home() {
-  const content = await getPageContent();
+  // const content = await getPageContent();
 
   return (
     <div>

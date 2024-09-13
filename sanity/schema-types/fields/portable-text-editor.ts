@@ -11,5 +11,8 @@ export const portableTextEditor = defineType({
     defineArrayMember({
       type: 'block',
     }),
+    defineArrayMember({
+      type: 'accessibleImage',
+    }),
   ],
 });
