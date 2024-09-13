@@ -5,8 +5,9 @@ import { about } from '@/sanity/schema-types/pages/about';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { heroSection } from './documents/hero-section';
 import { heroSectionSlide } from './objects/hero-section-slide';
+import { news } from '@/sanity/schema-types/pages/news';
 
-const pages = [about, homepage];
+const pages = [about, homepage, news];
 const objects = [accessibleImage, callToAction, heroSectionSlide];
 const documents = [sponsor, heroSection];
 
