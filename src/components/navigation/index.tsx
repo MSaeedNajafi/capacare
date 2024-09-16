@@ -1,3 +1,4 @@
+// import { Link } from '@nextui-org/react';
 import { Link } from '@nextui-org/react';
 import { usePathname } from 'next/navigation';
 import styles from './navigation.module.scss';
@@ -57,7 +58,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
           onClick={() => {
             console.log('redirect to donate button.');
           }}
-          className={classNames(isMobileMenuOpen ? 'w-full' : '')}
+          className={classNames(isMobileMenuOpen ? 'w-full' : '', 'shadow-lg')}
         >
           Donate
         </Button>

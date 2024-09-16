@@ -15,7 +15,7 @@
 }
 
 .activeItem {
-  @apply self-center rounded-xl bg-success-50 py-1 text-success-500;
+  @apply self-center rounded-xl  bg-success-50  py-1 text-success-500;
 
   &:hover {
     @apply text-success-500 opacity-100;
