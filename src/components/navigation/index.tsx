@@ -1,9 +1,7 @@
-// import { Link } from '@nextui-org/react';
 import { Link } from '@nextui-org/react';
 import { usePathname } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
-import { Text } from '@/components/common/text';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
 
