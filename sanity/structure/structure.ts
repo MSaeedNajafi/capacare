@@ -1,6 +1,6 @@
 import { addDocumentTypeListItem } from '@/sanity-utils/add-document-type-list-item';
 import { pagesStructureItems } from '@/sanity/structure/pages/pages-structure-items';
-import { BsGem, BsImage } from 'react-icons/bs';
+import { BsGem, BsImage, BsNewspaper } from 'react-icons/bs';
 import { StructureBuilder } from 'sanity/structure';
 
 export const structure = (S: StructureBuilder) =>
@@ -10,4 +10,5 @@ export const structure = (S: StructureBuilder) =>
       pagesStructureItems(S),
       addDocumentTypeListItem(S, 'sponsor', 'sponsors', BsGem),
       addDocumentTypeListItem(S, 'heroSection', 'Hero Sections', BsImage),
+      addDocumentTypeListItem(S, 'newsArticlesSection', 'News Articles', BsNewspaper),
     ]);

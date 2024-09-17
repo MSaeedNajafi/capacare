@@ -1,0 +1,48 @@
+import { defineArrayMember, defineField, defineType } from 'sanity';
+
+export const newsArticles = defineType({
+  name: 'newsArticlesSection',
+  type: 'document',
+  title: 'News Articles',
+  description: 'Use this functionality to create news articles which will be displayed on the website on the news page.',
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'string',
+      title: 'Article Title',
+      description: 'The title of the news article.',
+      validation: (Rule) => Rule.required().error('You must provide a title for the news article.'),
+    }),
+    defineField({
+      name: 'description',
+      type: 'string',
+      title: 'Description',
+      description: 'A brief description of the news article. This will show up just below the title.',
+      validation: (Rule) => Rule.required().error('You must provide a description for the news article.'),
+    }),
+    defineField({
+      name: 'authorName',
+      type: 'string',
+      title: 'Author Name',
+      description: 'The name of the author of the news article. If left empty, "Capacare" be used as the author name.',
+      initialValue: 'Capacare',
+    }),
+    defineField({
+      name: 'authorAvatar',
+      type: 'string',
+      title: 'Author Avatar',
+      description: 'The name of the author of the news article. If left empty, a default avatar icon will be used.',
+    }),
+    // TODO: Implement block content field
+    defineField({
+      name: 'portableTextEditor',
+      title: 'Article Content',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'block',
+        }),
+      ],
+    }),
+  ],
+});
