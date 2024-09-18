@@ -7,6 +7,7 @@ export default function Home() {
       <Text variant="h2" className="mt-12">
         Under Construction
       </Text>
+      <div style={{ height: '100vw', backgroundColor: 'ButtonShadow' }}></div>
     </div>
   );
 }
