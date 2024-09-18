@@ -10,5 +10,5 @@ export const structure = (S: StructureBuilder) =>
       pagesStructureItems(S),
       addDocumentTypeListItem(S, 'sponsor', 'sponsors', BsGem),
       addDocumentTypeListItem(S, 'heroSection', 'Hero Sections', BsImage),
-      addDocumentTypeListItem(S, 'newsArticlesSection', 'News Articles', BsNewspaper),
+      addDocumentTypeListItem(S, 'newsArticle', 'News Articles', BsNewspaper),
     ]);

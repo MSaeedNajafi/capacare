@@ -1,9 +1,9 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-export const newsArticles = defineType({
-  name: 'newsArticlesSection',
+export const newsArticle = defineType({
+  name: 'newsArticle',
   type: 'document',
-  title: 'News Articles',
+  title: 'News Article',
   description: 'Use this functionality to create news articles which will be displayed on the website on the news page.',
   fields: [
     defineField({
@@ -29,9 +29,20 @@ export const newsArticles = defineType({
     }),
     defineField({
       name: 'authorAvatar',
-      type: 'string',
+      type: 'image',
       title: 'Author Avatar',
       description: 'The name of the author of the news article. If left empty, a default avatar icon will be used.',
+    }),
+    // TODO:AP -  Make this required
+    defineField({
+      name: 'articleSlug',
+      type: 'slug',
+      title: 'Slug',
+      description:
+        'This is what will be used in the URL to identify the news article. It should be unique. By default it will be the title separated by hyphens.',
+      options: {
+        source: 'title',
+      },
     }),
     // TODO: Implement block content field
     defineField({
