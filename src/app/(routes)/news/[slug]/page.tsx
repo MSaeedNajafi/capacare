@@ -23,7 +23,6 @@ export default async function Page({ params }: PageProps) {
       }
     `;
   const article = await client.fetch(QUERY, params);
-  console.log('article :', article);
 
   // TODO: Article content rendering needs to be handled here.
   return <div>Article title: {article.title}</div>;
