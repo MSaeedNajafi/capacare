@@ -1,5 +1,4 @@
 import { Text } from '@/components/common/text';
-import { Section } from '@/components/section';
 
 export default function Home() {
   return (
