@@ -18,7 +18,7 @@ type PageProps = {
 
 export default async function Page({ params }: PageProps) {
   const QUERY = groq`
-      *[_type == 'newsArticle' && slug.current == ${params.slug}][0] {
+      *[_type == 'newsArticle' && slug.current == $slug][0] {
         ...
       }
     `;
