@@ -9,7 +9,7 @@ import { Logo } from '@/components/common/logo';
 export const navitems = [
   { label: 'Home', url: '/' },
   { label: 'What We Do', url: '/about' },
-  { label: 'Blog', url: '/news' },
+  { label: 'News', url: '/news' },
   { label: 'Gallery', url: '/gallery' },
   { label: 'Support Us', url: '/join-us' },
   { label: 'Get In Touch', url: '/contact' },

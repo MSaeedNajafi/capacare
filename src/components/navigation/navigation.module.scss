@@ -21,7 +21,7 @@
     @apply text-success-500 opacity-100;
   }
   &::after {
-    display: none;
+    @apply hidden;
   }
 }
 
@@ -29,8 +29,7 @@
   @apply text-gray-900 hover:text-success-500;
 
   &:hover .linkText::after {
-    width: 100%;
-    left: 0;
+    @apply left-0 w-full;
   }
 }
 
