@@ -3,18 +3,27 @@ import { groq } from 'next-sanity';
 
 export async function generateStaticParams() {
   const params = await client.fetch(groq`
-    *[_type == "newsArticle"]{articleSlug}
+    *[_type == "newsArticle"]{slug}
   `);
 
-  return params.map(({ articleSlug }: { articleSlug: Record<string, string> }) => ({ articleSlug: articleSlug?.current }));
+  const mappedParams = params.map(({ slug }: { slug: Record<string, string> }) => ({ slug: slug?.current }));
+  return mappedParams;
 }
 
-export default async function Page({ params }: { params: { slug: string } }) {
-  const article = await client.fetch(groq`
-    *[_type == "newsArticle" && articleSlug.current == "test-article"][0]{
-      ...
-    }
-  `);
+type PageProps = {
+  params: {
+    slug: string;
+  };
+};
+
+export default async function Page({ params }: PageProps) {
+  const QUERY = groq`
+      *[_type == 'newsArticle' && slug.current == ${params.slug}][0] {
+        ...
+      }
+    `;
+  const article = await client.fetch(QUERY, params);
+  console.log('article :', article);
 
   // TODO: Article content rendering needs to be handled here.
   return <div>Article title: {article.title}</div>;

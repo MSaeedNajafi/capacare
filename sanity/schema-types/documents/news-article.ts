@@ -34,7 +34,7 @@ export const newsArticle = defineType({
       description: 'The name of the author of the news article. If left empty, a default avatar icon will be used.',
     }),
     defineField({
-      name: 'articleSlug',
+      name: 'slug',
       type: 'slug',
       title: 'Slug',
       description:
