@@ -43,7 +43,6 @@ export const heroSectionSlide = defineArrayMember({
       subtitle: 'subtitle',
       media: 'heroImage',
     },
-    // TODO:AP - see if we can also display the CTA with its styling in the preview.
     prepare({ title, subtitle, media }) {
       return {
         title,

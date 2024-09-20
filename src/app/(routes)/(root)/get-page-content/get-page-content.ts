@@ -3,7 +3,6 @@ import { client } from '../../../../lib/sanity/client';
 import { HomepageContent } from '../query-types';
 
 // TODO:AP - Consider extracting query to a queries.ts file.
-// TODO:AP - Look into Zod to type the responses from Sanity.
 // TODO:AP - Look into typeGen for Sanity.
 export const getPageContent = async (): Promise<HomepageContent | Record<string, string>> => {
   const query = groq`

@@ -54,7 +54,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // TODO: Fix the main layout here, i.e. max-width container, etc.
     <html lang="en">
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
         <NextUIProvider>

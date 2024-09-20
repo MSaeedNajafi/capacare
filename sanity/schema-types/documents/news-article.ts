@@ -33,7 +33,6 @@ export const newsArticle = defineType({
       title: 'Author Avatar',
       description: 'The name of the author of the news article. If left empty, a default avatar icon will be used.',
     }),
-    // TODO:AP -  Make this required
     defineField({
       name: 'articleSlug',
       type: 'slug',
@@ -43,8 +42,9 @@ export const newsArticle = defineType({
       options: {
         source: 'title',
       },
+      validation: (Rule) => Rule.required().error('You must generate a slug for the news article.'),
     }),
-    // TODO: Implement block content field
+    // TODO: Implement block content field after working on block content ticket
     defineField({
       name: 'portableTextEditor',
       title: 'Article Content',

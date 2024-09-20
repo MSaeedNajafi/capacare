@@ -2,8 +2,6 @@ import { capitalize } from '@/lib/utils/capitalize/capitalize';
 import { BsStarFill } from 'react-icons/bs';
 import { defineArrayMember, defineField } from 'sanity';
 
-// TODO:AP - Consider adding a visual to the button preview which shows what the button type selected will look like. Maybe don't do this if we have live preview functionality.
-
 export const callToAction = defineArrayMember({
   name: 'callToAction',
   type: 'object',

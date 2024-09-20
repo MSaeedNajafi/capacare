@@ -1,7 +1,5 @@
-import { BsImage } from 'react-icons/bs';
 import { defineField, defineType } from 'sanity';
 
-// TODO:AP - Find a way to display the description of the hero section in the Sanity Studio.
 export const heroSection = defineType({
   name: 'heroSection',
   title: 'Hero Sections',
