@@ -34,7 +34,7 @@
 }
 
 .linkText {
-  position: relative;
+  @apply relative;
 
   &::after {
     @apply bg-success-500;
