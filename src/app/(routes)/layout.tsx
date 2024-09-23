@@ -59,7 +59,7 @@ export default function RootLayout({
         <NextUIProvider>
           <Header className="header-container" />
           {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
-          <main className="main-container mt-32">{children}</main>
+          <main className="main-container">{children}</main>
           <Footer className="footer-container" />
         </NextUIProvider>
       </body>

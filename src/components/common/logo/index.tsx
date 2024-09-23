@@ -15,7 +15,7 @@ export const Logo = ({ width, src }: LogoProps) => {
   };
   return (
     <div className={styles.logo} onClick={redirect}>
-      <Image src={src} width={width} height={width} alt="capacare logo image" />
+      <Image src={src} width={width} height={0} alt="capacare logo image" />
     </div>
   );
 };

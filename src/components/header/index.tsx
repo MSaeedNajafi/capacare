@@ -41,9 +41,9 @@ export const Header = ({ ...restProps }) => {
   }, []);
 
   return (
-    <header className={classNames(className, styles.header, styles.headerItems)}>
+    <header className={classNames(className, styles.header)}>
       <div className={styles.headerContainer}>
-        <Logo src="/static/capacare_original-1.png" width={200} />
+        <Logo src="/static/capacare_original-1.png" width={100} />
 
         {isMobileView && <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />}
 
