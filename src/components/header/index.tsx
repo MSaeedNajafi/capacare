@@ -5,6 +5,7 @@ import styles from './header.module.scss';
 import { Navigation } from '@/components/navigation';
 import { HamburgerMenu } from '@/components/hamburger-menu';
 import { Logo } from '@/components/common/logo';
+import { getBreakpoint } from '@/lib/utils/get-break-point/get-break-point';
 
 export const navitems = [
   { label: 'Home', url: '/' },
@@ -15,7 +16,7 @@ export const navitems = [
   { label: 'Get In Touch', url: '/contact' },
 ];
 
-const mobileSize = 768;
+const mobileSize = getBreakpoint('md');
 
 export const Header = ({ ...restProps }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
