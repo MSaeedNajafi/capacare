@@ -20,7 +20,6 @@ export default defineConfig({
   },
   plugins: [
     structureTool({
-      title: 'Content',
       structure,
     }),
     // Vision is a tool that lets you query your content with GROQ in the studio
