@@ -24,6 +24,18 @@ export default async function Home() {
     <div>
       <Text variant="h1">Image Component</Text>
       <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} width="800px" height="500px" />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} width="100px" />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} height="250px" />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} width="500px" height="800px" />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} width="auto" height="auto" />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} />
+      <br></br>
+      <ImageComponent imageAsset={imageAsset} imageAlt={imageAlt} width="100%" height="100%" />
     </div>
   );
 }

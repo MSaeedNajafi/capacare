@@ -13,8 +13,8 @@ type ImageComponentProps = {
   height?: string;
 };
 
-export const ImageComponent = ({ imageAsset, imageAlt, width, height }: ImageComponentProps) => {
-  const imageProps = useNextSanityImage(client, imageAsset) as never as UseNextSanityImageProps;
+export const ImageComponent = ({ imageAsset, imageAlt = 'image_caption', width = 'auto', height = 'auto' }: ImageComponentProps) => {
+  const imageProps = useNextSanityImage(client, imageAsset) as UseNextSanityImageProps;
 
   if (!imageProps) return null;
 
@@ -25,7 +25,6 @@ export const ImageComponent = ({ imageAsset, imageAlt, width, height }: ImageCom
       height={imageProps.height}
       alt={imageAlt}
       style={{ width: width, height: height }} // layout="responsive" prior to Next 13.0.0
-      sizes="(max-width: 800px) 100vw, 800px"
     />
   );
 };
