@@ -37,16 +37,7 @@
   @apply relative;
 
   &::after {
-    @apply bg-success-500;
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 50%;
-    transition:
-      width 0.3s ease,
-      left 0.3s ease;
+    @apply absolute bottom-[-5px] left-1/2 h-[2px] w-0 bg-success-500 transition-all duration-300 ease-in-out content-[''];
   }
 }
 
@@ -67,7 +58,7 @@
     @apply text-success-500;
   }
   &::after {
-    display: none;
+    @apply hidden;
   }
 }
 

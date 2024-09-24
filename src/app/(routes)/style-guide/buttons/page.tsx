@@ -346,7 +346,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'column' }}>
+      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'column', marginBottom: 40 }}>
         <div>
           <Text variant="h3">Button with icon</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
