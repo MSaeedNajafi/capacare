@@ -15,6 +15,12 @@ export const Logo = ({ width, src }: LogoProps) => {
   };
   return (
     <div className={styles.logo} onClick={redirect}>
+      {/*  
+      The <Image /> component from Next.js requires both width and height to be provided,
+      even if we only want to control the width. Setting `height` to `undefined` causes 
+      the component to not work properly. As a workaround, we set the height to `0` 
+      so that we can still dynamically control the width without affecting the layout.
+      */}
       <Image src={src} width={width} height={0} alt="capacare logo image" />
     </div>
   );
