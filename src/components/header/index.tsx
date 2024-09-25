@@ -9,11 +9,11 @@ import { getBreakpoint } from '@/lib/utils/get-break-point/get-break-point';
 
 export const navitems = [
   { label: 'Home', url: '/' },
-  { label: 'About', url: '/about' },
+  { label: 'What We Do', url: '/about' },
   { label: 'News', url: '/news' },
   { label: 'Gallery', url: '/gallery' },
-  { label: 'Join us', url: '/join-us' },
-  { label: 'Contact', url: '/contact' },
+  { label: 'Support Us', url: '/join-us' },
+  { label: 'Get In Touch', url: '/contact' },
 ];
 
 const mobileSize = getBreakpoint('md');
@@ -41,9 +41,9 @@ export const Header = ({ ...restProps }) => {
   }, []);
 
   return (
-    <header className={classNames(className, styles.header, styles.headerItems)}>
+    <header className={classNames(className, styles.header)}>
       <div className={styles.headerContainer}>
-        <Logo src="/static/capacare_original-1.png" width={150} height={150} />
+        <Logo src="/static/capacare_original-1.png" width={100} />
 
         {isMobileView && <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />}
 

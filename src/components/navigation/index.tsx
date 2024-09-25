@@ -1,8 +1,9 @@
-import Link from 'next/link';
+import { Link } from '@nextui-org/react';
 import { usePathname } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
-import { Text } from '@/components/common/text';
+import { Button } from '../common/button';
+import { FaHeart } from 'react-icons/fa6';
 
 interface NavProp {
   navItems: {
@@ -11,9 +12,10 @@ interface NavProp {
   }[];
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
+  size?: 'sm' | 'md' | 'lg';
 }
 
-export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: NavProp) => {
+export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -34,16 +36,30 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen }: Na
 
   return (
     <nav className={classMobileOrDesktop}>
-      <div className={styles.container}>
-        {navItems.map((navItem, index) => {
-          const isActive = pathname === navItem.url;
-          const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
-          return (
-            <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick}>
-              <Text variant="btnText">{navItem.label.toUpperCase()}</Text>
-            </Link>
-          );
-        })}
+      <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
+        <div className={styles.linkContainer}>
+          {navItems.map((navItem, index) => {
+            const isActive = pathname === navItem.url;
+            const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
+            return (
+              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size={size}>
+                <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
+              </Link>
+            );
+          })}
+        </div>
+        <Button
+          color="primary"
+          size="md"
+          isDonateButton
+          endContentIcon={<FaHeart />}
+          onClick={() => {
+            console.log('redirect to donate button.');
+          }}
+          className={classNames(isMobileMenuOpen ? 'w-full' : '', 'shadow-lg')}
+        >
+          Donate
+        </Button>
       </div>
     </nav>
   );

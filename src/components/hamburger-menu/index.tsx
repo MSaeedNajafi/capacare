@@ -14,13 +14,9 @@ export const HamburgerMenu = ({ mobileMenuOpen, setMobileMenuOpen }: HamburgerMe
           setMobileMenuOpen(!mobileMenuOpen);
         }}
       >
-        <svg className={styles.svg} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          {mobileMenuOpen ? (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          ) : (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          )}
-        </svg>
+        <div className={`${styles.bar} ${mobileMenuOpen ? styles.bar1Open : ''}`}></div>
+        <div className={`${styles.bar} ${mobileMenuOpen ? styles.bar2Open : ''}`}></div>
+        <div className={`${styles.bar} ${mobileMenuOpen ? styles.bar3Open : ''}`}></div>
       </button>
     </div>
   );

@@ -346,7 +346,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'column' }}>
+      <div style={{ backgroundColor: 'tomato', padding: 20, display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'column', marginBottom: 40 }}>
         <div>
           <Text variant="h3">Button with icon</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
@@ -483,23 +483,63 @@ export default function Page() {
           <div>
             <Text variant="h3">Donate button</Text>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-              <Button color="primary" isDonateButton endContentIcon={<FaHeart />}>
+              <Button color="primary" size="sm" isDonateButton endContentIcon={<FaHeart />}>
                 Donate me
               </Button>
 
-              <Button color="primary" isDonateButton isIconOnly>
+              <Button color="primary" size="md" isDonateButton endContentIcon={<FaHeart />}>
+                Donate me
+              </Button>
+
+              <Button color="primary" size="lg" isDonateButton endContentIcon={<FaHeart />}>
+                Donate me
+              </Button>
+
+              <Button color="primary" iconSize="sm" isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color="secondary" isDonateButton isIconOnly>
+              <Button color="primary" iconSize="md" isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color="success" isDonateButton isIconOnly>
+              <Button color="primary" iconSize="lg" isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color="success" isDonateButton isIconOnly disabled>
+              <Button color="secondary" iconSize="sm" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="secondary" iconSize="md" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="secondary" iconSize="lg" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="sm" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="md" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="lg" isDonateButton isIconOnly>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="sm" isDonateButton isIconOnly disabled>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="md" isDonateButton isIconOnly disabled>
+                <FaHeart />
+              </Button>
+
+              <Button color="success" iconSize="lg" isDonateButton isIconOnly disabled>
                 <FaHeart />
               </Button>
             </div>
