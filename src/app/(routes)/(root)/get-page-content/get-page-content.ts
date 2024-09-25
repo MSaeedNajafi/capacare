@@ -34,7 +34,17 @@ export const getPageContent = async (): Promise<HomepageContent | Record<string,
             'image': image.asset,
             alt
           }
-        }
+        },
+        news[]->{
+          'newsImage': featuredImage{
+            'image': image.asset,
+            alt
+          },
+          authorName,
+            title,
+            portableTextEditor,
+            'publishedDate': _createdAt,
+          }
       }`;
 
   try {

@@ -21,6 +21,13 @@ export const newsArticle = defineType({
       validation: (Rule) => Rule.required().error('You must provide a description for the news article.'),
     }),
     defineField({
+      name: 'featuredImage',
+      type: 'accessibleImage',
+      title: 'Featured Image',
+      description: 'Select featured image for this article.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'authorName',
       type: 'string',
       title: 'Author Name',
