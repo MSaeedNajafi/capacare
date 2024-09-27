@@ -63,7 +63,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
       },
       '(min-width: 1200px)': {
         vertical: false,
-        slides: { perView: visibleSlides ?? 5, spacing: 20 },
+        slides: { perView: visibleSlides ?? 4, spacing: 20 },
       },
     },
     slideChanged(slider) {
@@ -93,6 +93,14 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
     }
   }
 
+  function handleClick(index: number) {
+    const text = slides[index].text;
+    const handler = slides[index].displayCallback;
+    if (handler && text) {
+      handler(text); // Trigger the displayCallback with the image text
+    }
+  }
+
   return (
     <>
       <div className={classNames(styles.sliderNavigationWrapper, { [styles.sliderNavigationOutside]: options?.showArrowsOutsideFrame })}>
@@ -105,6 +113,7 @@ export const Carousel = ({ slides = [], options = { showDotButtons: true, showAr
                 src={slide.imageUrl}
                 onMouseOver={() => handleHover(index)}
                 onMouseOut={() => handleHoverEnd(index)}
+                // onClick={() => handleClick(index)}
               />
             </div>
           ))}
