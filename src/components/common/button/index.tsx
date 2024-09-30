@@ -7,9 +7,9 @@ const CustomBtn = tv({
   base: 'font-medium flex flex-row items-center justify-center',
   variants: {
     color: {
-      primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700',
-      secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-700',
-      success: 'bg-success-500 text-white hover:bg-success-600',
+      primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700 transition-all',
+      secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-700 transition-all',
+      success: 'bg-success-500 text-white hover:bg-success-600 transition-all',
     },
     disabled: {
       true: 'pointer-events-auto cursor-not-allowed bg-danger-50 border-danger-50 text-default-700 opacity-50 hover:bg-danger-50 hover:border-danger-50 hover:text-default-700',
