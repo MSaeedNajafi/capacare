@@ -7,12 +7,12 @@ const CustomBtn = tv({
   base: 'font-medium flex flex-row items-center justify-center',
   variants: {
     color: {
-      primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:bg-primary-700 transition-all',
-      secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-700 transition-all',
+      primary: 'bg-primary-500 text-white hover:bg-primary-600 transition-all',
+      secondary: 'bg-transparent border border-secondary text-secondary hover:bg-secondary-600 transition-all',
       success: 'bg-success-500 text-white hover:bg-success-600 transition-all',
     },
     disabled: {
-      true: 'pointer-events-auto cursor-not-allowed bg-danger-50 border-danger-50 text-default-700 opacity-50 hover:bg-danger-50 hover:border-danger-50 hover:text-default-700',
+      true: 'pointer-events-none cursor-not-allowed bg-danger-50 border-danger-50 text-default-700 opacity-50',
       false: 'cursor-pointer',
     },
     isDonateButton: {
@@ -72,22 +72,18 @@ export function Button({
   isDonateButton = false,
   isLoading = false,
 }: CustomButtonProps) {
+  const buttonClasses = CustomBtn({
+    color,
+    size: !isIconOnly ? size : undefined,
+    radius,
+    disabled,
+    isIconOnly,
+    iconSize: isIconOnly ? iconSize : undefined,
+    isDonateButton,
+  });
+
   return (
-    <button
-      className={classNames(
-        className,
-        CustomBtn({
-          color,
-          size: !isIconOnly ? size : undefined,
-          radius,
-          disabled,
-          isIconOnly,
-          iconSize: isIconOnly ? iconSize : undefined,
-          isDonateButton,
-        }),
-      )}
-      onClick={onClick}
-    >
+    <button className={classNames(buttonClasses, className)} onClick={onClick} disabled={disabled}>
       {isLoading ? (
         // Spinner and Loading Text when isLoading is true
         <div className="flex items-center gap-2">
