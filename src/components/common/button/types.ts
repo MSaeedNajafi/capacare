@@ -17,7 +17,7 @@ interface BaseButtonProps {
 interface LinkButtonProps extends BaseButtonProps {
   href: string;
   isLinkButton: true;
-  target: '_blank' | '_self' | '_parent' | '_top';
+  target?: '_blank' | '_self' | '_parent' | '_top';
 }
 
 interface NonLinkButtonProps extends BaseButtonProps {

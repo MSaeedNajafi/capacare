@@ -46,11 +46,11 @@ const ButtonVariants = tv({
 export const Button = ({
   children,
   href,
-  target,
   startContentIcon,
   endContentIcon,
   className,
   onClick,
+  target = '_self',
   size = 'md',
   radius = 'md',
   color = 'primary',
