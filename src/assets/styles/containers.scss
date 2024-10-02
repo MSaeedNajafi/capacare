@@ -1,18 +1,17 @@
 .header-container {
-  @apply container mb-20 p-6 md:px-8 xl:px-16;
+  @apply container mb-20 max-w-full p-6 xl:px-16 2xl:px-28;
 }
 
-.main-container,
-.footer-container {
-  @apply container px-6 md:px-16 lg:px-28 xl:px-40;
+.main-container {
+  @apply container mx-auto max-w-6xl p-6 xl:p-0;
 }
 
 .footer-container {
-  @apply py-10;
+  @apply container max-w-full px-6 py-10 xl:px-16 2xl:px-28;
 }
 
 .header-container,
 .main-container,
 .footer-container {
-  @apply mx-auto min-w-full transition-[padding];
+  @apply transition-[padding];
 }
