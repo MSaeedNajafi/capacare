@@ -9,15 +9,16 @@ export default function Home() {
       <Text variant="h2" className="mt-12">
         Under Construction
       </Text>
-      {/* Start her */}
+
       <Section sectionTitle="The Latest News" sectionTitleVariant="h2" sectionSubtitle="Catch up on the latest news" sectionSubtitleVariant="p">
-        <div className="flex gap-4">
-          <div className="flex basis-3/4 flex-col gap-4">
+        <div className="flex h-full gap-4">
+          <div className="flex flex-grow basis-3/4 flex-col gap-4">
             <NewsCard orientation="landscape" />
             <NewsCard orientation="landscape" />
           </div>
-          <div className="h-full basis-1/4">
-            <NewsCard orientation="portrait" />
+
+          <div className="flex h-auto flex-grow basis-1/4 flex-col">
+            <NewsCard className="flex-grow" orientation="portrait" />
           </div>
         </div>
       </Section>

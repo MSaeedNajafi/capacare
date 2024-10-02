@@ -22,29 +22,37 @@ type NewsCardProps = {
     portableTextEditor: string;
   };
   orientation: 'portrait' | 'landscape';
+  className?: string;
 };
 
-export const NewsCard = ({ content, orientation }: NewsCardProps) => {
-  const commonOrientationStyles = 'w-min-content';
+export const NewsCard = ({ content, orientation, className }: NewsCardProps) => {
+  const commonOrientationBaseStyles = 'flex items-center gap-6 p-6';
+  const commonOrientationHeaderStyles = 'p-0 flex-grow place-items-start justify-start items-start';
+  const commonOrientationBodyStyles = 'px-0 pt-3 pb-4 flex-grow-0';
+  const commonOrientationFooterStyles = 'flex gap-4 p-0 overflow-visible';
+
   return (
     <Card
+      className={className}
       classNames={
         orientation === 'landscape'
           ? {
-              base: `flex flex-row items-center gap-6 p-6 ${commonOrientationStyles}`,
-              header: 'p-0',
-              body: 'px-0 pt-3 pb-4 max-w-[calc(100%-80px)]',
-              footer: 'flex align-middle gap-4 p-0 overflow-visible',
+              base: `${commonOrientationBaseStyles} flex-row`,
+              header: `${commonOrientationHeaderStyles}`,
+              body: `${commonOrientationBodyStyles} xl:max-w-[calc(100%-80px)]`,
+              footer: `${commonOrientationFooterStyles}`,
             }
           : {
-              base: `flex flex-col items-center gap-6 p-6 ${commonOrientationStyles}`,
-              header: 'p-0',
-              body: 'px-0 pt-3 pb-4',
-              footer: 'flex align-middle gap-4 p-0 overflow-visible',
+              base: `${commonOrientationBaseStyles} flex-col`,
+              header: `${commonOrientationHeaderStyles}`,
+              body: `${commonOrientationBodyStyles}`,
+              footer: `${commonOrientationFooterStyles} flex-col items-start`,
             }
       }
     >
-      <div className="relative aspect-square w-full max-w-[150px] overflow-hidden rounded-lg">
+      <div
+        className={`relative aspect-video h-auto w-full ${orientation === 'landscape' ? 'max-w-[350px]' : 'max-w-[100%]'} max-h-[250px] flex-shrink-0 basis-[40%] overflow-hidden rounded-lg`}
+      >
         {/* TODO:AP - Replace with Sanity image*/}
         <Image
           src="https://images.unsplash.com/photo-1727707185480-a50e6090b58c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8"
@@ -55,14 +63,15 @@ export const NewsCard = ({ content, orientation }: NewsCardProps) => {
         />
       </div>
 
-      <section className="w-full">
+      <section className="flex h-full flex-grow basis-[60%] flex-col">
         <CardHeader>
           <Text variant="h5">Card Title</Text>
         </CardHeader>
 
         <CardBody>
           <Text variant="p">
-            The Wellington fire disaster on November 5th 2021, that claimed more than 100 lives, highlighted the need for skills in the...
+            The Wellington fire disaster on November 5th 2021, that claimed more than 100 lives, highlighted the need for skills in the. The
+            Wellington...
           </Text>
         </CardBody>
 
@@ -73,25 +82,26 @@ export const NewsCard = ({ content, orientation }: NewsCardProps) => {
             </Text>
           </Chip>
 
-          <div className="flex items-center gap-4">
-            <Avatar
-              classNames={{
-                base: 'bg-danger-100 border-solid border-2 border-danger',
-                icon: 'text-danger-200',
-              }}
-              showFallback
-              size="sm"
-              // TODO:AP - Add correct source
-              src=""
-            />
+          <div className="flex w-full">
+            <div className="flex items-center gap-4">
+              <Avatar
+                classNames={{
+                  base: 'bg-danger-100 border-solid border-2 border-danger',
+                  icon: 'text-danger-200',
+                }}
+                showFallback
+                size="sm"
+                // TODO:AP - Add correct source
+                src=""
+              />
+              <Text variant="span">Author Name</Text>
+            </div>
 
-            <Text variant="span">Author Name</Text>
+            {/* TODO:AP - pass slug from content fetched from sanity */}
+            <Button className={styles.cardButton} isIconOnly iconSize="sm" radius="lg" isLinkButton href={`/news/test-one`}>
+              <FaAngleRight />
+            </Button>
           </div>
-
-          {/* TODO:AP - pass slug from content fetched from sanity */}
-          <Button className={styles.cardButton} isIconOnly iconSize="sm" radius="lg" isLinkButton href={`/news/test-one`}>
-            <FaAngleRight />
-          </Button>
         </CardFooter>
       </section>
     </Card>
