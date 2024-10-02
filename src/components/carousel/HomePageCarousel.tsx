@@ -12,7 +12,7 @@ const subTitle =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ';
 
 export default function HomePageCarousel() {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const [isMobileView, setIsMobileView] = useState(false);
 
   const [sectionImageUrl, setSectionImageUrl] = useState('');
@@ -29,6 +29,13 @@ export default function HomePageCarousel() {
     setImageLocation(location);
     setImageDescription(description);
     setSectionImageUrl(imageUrl);
+  };
+
+  const handleImageLeave = () => {
+    // Close the modal when the mouse leaves the image area
+    if (isOpen) {
+      onClose();
+    }
   };
 
   const mobileSize = getBreakpoint('md');
@@ -211,13 +218,13 @@ export default function HomePageCarousel() {
         />
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="3xl" className="z-1000 self-center bg-warning text-warning-foreground">
           <ModalContent>
-            <ModalHeader className="flex flex-col gap-1">
+            {/* <ModalHeader className="flex flex-col gap-1">
               {imageName} - {sectionText}
-            </ModalHeader>
+            </ModalHeader> */}
             <ModalBody>
               <ModalBody>
                 <div className="h-full items-start md:flex">
-                  <div className="flex-shrink-0 md:w-1/2">{sectionImageUrl && <img src={sectionImageUrl} alt={sectionText} className="mb-4" />}</div>
+                  <div className="flex-shrink-0 md:w-1/2">{sectionImageUrl && <img src={sectionImageUrl} alt={sectionText} />}</div>
 
                   <Divider orientation="vertical" className="mx-4 h-full" />
 
