@@ -4,6 +4,7 @@ import { Avatar, Card, CardBody, CardFooter, CardHeader, Chip } from '@nextui-or
 import Image from 'next/image';
 import { FaAngleRight } from 'react-icons/fa6';
 import styles from './news-card.module.scss';
+import classNames from 'classnames';
 
 // TODO:AP - Interpolate sanity content
 // TODO:AP - Add correct source for Avatar
@@ -26,20 +27,20 @@ type NewsCardProps = {
 };
 
 export const NewsCard = ({ content, orientation, className }: NewsCardProps) => {
-  const commonOrientationBaseStyles = 'flex items-center gap-6 p-6';
-  const commonOrientationHeaderStyles = 'p-0 flex-grow place-items-start justify-start items-start';
-  const commonOrientationBodyStyles = 'px-0 pt-3 pb-4 flex-grow-0';
+  const commonOrientationBaseStyles = 'flex items-center gap-6 p-6 shadow-md';
+  const commonOrientationHeaderStyles = 'p-0';
+  const commonOrientationBodyStyles = 'px-0 pt-3 pb-4 flex-grow';
   const commonOrientationFooterStyles = 'flex gap-4 p-0 overflow-visible';
 
   return (
     <Card
-      className={className}
+      className={classNames(className, styles.newsCard)}
       classNames={
         orientation === 'landscape'
           ? {
               base: `${commonOrientationBaseStyles} flex-row`,
               header: `${commonOrientationHeaderStyles}`,
-              body: `${commonOrientationBodyStyles} xl:max-w-[calc(100%-80px)]`,
+              body: `${commonOrientationBodyStyles}`,
               footer: `${commonOrientationFooterStyles}`,
             }
           : {
@@ -51,7 +52,7 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
       }
     >
       <div
-        className={`relative aspect-video h-auto w-full ${orientation === 'landscape' ? 'max-w-[350px]' : 'max-w-[100%]'} max-h-[250px] flex-shrink-0 basis-[40%] overflow-hidden rounded-lg`}
+        className={`relative aspect-video h-full w-full ${orientation === 'landscape' ? 'max-w-[350px]' : 'max-w-[100%]'} max-h-[250px] flex-shrink-0 basis-[40%] overflow-hidden rounded-lg`}
       >
         {/* TODO:AP - Replace with Sanity image*/}
         <Image

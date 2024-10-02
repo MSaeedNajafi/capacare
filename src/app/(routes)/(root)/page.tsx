@@ -11,14 +11,15 @@ export default function Home() {
       </Text>
 
       <Section sectionTitle="The Latest News" sectionTitleVariant="h2" sectionSubtitle="Catch up on the latest news" sectionSubtitleVariant="p">
-        <div className="flex h-full gap-4">
-          <div className="flex flex-grow basis-3/4 flex-col gap-4">
-            <NewsCard orientation="landscape" />
-            <NewsCard orientation="landscape" />
+        <div className="flex h-full gap-6">
+          <div className="hidden flex-grow basis-[70%] flex-col gap-6 sm:flex">
+            <NewsCard className="basis-1/2" orientation="landscape" />
+            <NewsCard className="basis-1/2" orientation="landscape" />
           </div>
 
-          <div className="flex h-auto flex-grow basis-1/4 flex-col">
+          <div className="flex h-auto flex-grow basis-[30%] flex-col gap-6 sm:hidden lg:flex">
             <NewsCard className="flex-grow" orientation="portrait" />
+            <NewsCard className="flex-grow lg:hidden" orientation="portrait" />
           </div>
         </div>
       </Section>
