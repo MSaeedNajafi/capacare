@@ -1,11 +1,11 @@
-import { HeadingLevels } from '@/lib/common-types/text';
+import { TextVariants } from '@/lib/common-types/text';
 import classNames from 'classnames';
 import { CSSProperties, ReactNode } from 'react';
 import styles from './text.module.scss';
 
 export interface TextProps {
   children: ReactNode;
-  variant?: HeadingLevels | 'p' | 'span' | 'subText' | 'btnText';
+  variant?: TextVariants;
   className?: string;
   style?: CSSProperties;
 }
