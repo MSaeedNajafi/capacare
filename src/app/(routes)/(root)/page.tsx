@@ -17,7 +17,6 @@ export default function Home() {
         sectionTitle="The Latest News"
         sectionTitleVariant="h2"
         sectionSubtitle="Catch up on the latest news"
-        sectionSubtitleVariant="p"
       >
         <div className="flex h-full gap-6">
           <div className="hidden flex-grow basis-[70%] flex-col gap-6 sm:flex">
@@ -31,7 +30,7 @@ export default function Home() {
           </div>
         </div>
 
-        <Button isLinkButton href="/news" className="mt-24 w-fit" color="success">
+        <Button isLinkButton href="/news" className="mt-16 w-fit md:mt-24" color="success">
           See more
         </Button>
       </Section>

@@ -26,13 +26,13 @@ export const Section = ({
     >
       <div className="px-6 md:px-16 lg:px-28 xl:px-40">
         <hgroup>
-          <Text variant={sectionTitleVariant} className="mb-8">
+          <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
             {sectionTitle}
           </Text>
           <Text variant="p">{sectionSubtitle}</Text>
         </hgroup>
 
-        <div className={classNames(childrenClassName, 'mt-24')}>{children}</div>
+        <div className={classNames(childrenClassName, 'mt-8 transition-[margin-top] lg:mt-24')}>{children}</div>
       </div>
     </section>
   );
