@@ -1,8 +1,7 @@
-import { ReactNode, CSSProperties } from 'react';
-import styles from './text.module.scss';
+import { HeadingLevels } from '@/lib/common-types/text';
 import classNames from 'classnames';
-
-export type HeadingLevels = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+import { CSSProperties, ReactNode } from 'react';
+import styles from './text.module.scss';
 
 export interface TextProps {
   children: ReactNode;

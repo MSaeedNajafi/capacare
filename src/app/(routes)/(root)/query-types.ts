@@ -1,3 +1,5 @@
+import { NewsArticle } from '@/lib/common-types/news';
+
 export type HomepageContent = {
   heroSection: {
     heroSectionSlides: {
@@ -23,14 +25,5 @@ export type HomepageContent = {
       alt: string;
     };
   }[];
-  news: {
-    title: string;
-    description: string;
-    authorName: string;
-    newImage: {
-      image: string;
-      alt: string;
-    };
-    portableTextEditor: string;
-  }[];
+  news: NewsArticle[];
 };

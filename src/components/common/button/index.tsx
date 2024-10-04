@@ -2,6 +2,7 @@
 
 import classNames from 'classnames';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { tv } from 'tailwind-variants';
 import { ButtonProps } from './types';
 
@@ -74,7 +75,7 @@ export const Button = ({
   const classes = classNames(buttonClasses, className);
 
   const commonMarkup = (
-    <>
+    <Fragment>
       {isLoading ? (
         // Spinner and Loading Text when isLoading is true
         <div className="flex items-center gap-2" aria-hidden="true">
@@ -84,13 +85,13 @@ export const Button = ({
       ) : isIconOnly ? (
         children
       ) : (
-        <>
+        <Fragment>
           {startContentIcon && <span>{startContentIcon}</span>}
           {children}
           {endContentIcon && <span>{endContentIcon}</span>}
-        </>
+        </Fragment>
       )}
-    </>
+    </Fragment>
   );
 
   const buttonMarkup = (
