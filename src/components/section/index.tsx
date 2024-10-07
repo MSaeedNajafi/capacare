@@ -32,7 +32,7 @@ export const Section = ({
           <Text variant="p">{sectionSubtitle}</Text>
         </hgroup>
 
-        <div className={classNames(childrenClassName, 'mt-8 transition-[margin-top] lg:mt-24')}>{children}</div>
+        <div className={classNames(childrenClassName, 'mt-8 w-full transition-[margin-top] lg:mt-24')}>{children}</div>
       </div>
     </section>
   );

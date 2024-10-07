@@ -23,8 +23,8 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
   const commonOrientationFooterStyles = 'flex gap-4 p-0 overflow-visible';
 
   const getAvatarSource = () => {
-    const avatarSourceObject = getUrlForSanityImage(content.authorAvatar?.image);
-    const avatarSource = avatarSourceObject ? avatarSourceObject.url() : '';
+    const avatarImageBuilder = getUrlForSanityImage(content.authorAvatar?.image);
+    const avatarSource = avatarImageBuilder ? avatarImageBuilder.url() : '';
     const hasAvatarSource = avatarSource !== '';
 
     return { avatarSource, hasAvatarSource };
