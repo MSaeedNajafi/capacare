@@ -1,27 +1,17 @@
 import { Button } from '@/components/common/button';
+import { EllipsizedText } from '@/components/common/ellipsized-text/ellipsized-text';
 import { Text } from '@/components/common/text';
+import { SanityImage } from '@/components/sanity-image';
+import { NewsArticle } from '@/lib/common-types/news';
+import { formatDate } from '@/lib/utils/format-date/format-date';
+import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
 import { Avatar, Card, CardBody, CardFooter, CardHeader, Chip } from '@nextui-org/react';
-import Image from 'next/image';
+import classNames from 'classnames';
 import { FaAngleRight } from 'react-icons/fa6';
 import styles from './news-card.module.scss';
-import classNames from 'classnames';
 
-// TODO:AP - Interpolate sanity content
-// TODO:AP - Add correct source for Avatar
-// TODO:AP - Add correct source for Image and use correct component
-// TODO:AP - Add correct link for button
 type NewsCardProps = {
-  // TODO:AP - Change to required
-  content?: {
-    title: string;
-    description: string;
-    authorName: string;
-    newImage: {
-      image: string;
-      alt: string;
-    };
-    portableTextEditor: string;
-  };
+  content: NewsArticle;
   orientation: 'portrait' | 'landscape';
   className?: string;
 };
@@ -31,6 +21,14 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
   const commonOrientationHeaderStyles = 'p-0';
   const commonOrientationBodyStyles = 'px-0 pt-3 pb-4 flex-grow';
   const commonOrientationFooterStyles = 'flex gap-4 p-0 overflow-visible';
+
+  const getAvatarSource = () => {
+    const avatarSourceObject = getUrlForSanityImage(content.authorAvatar?.image);
+    const avatarSource = avatarSourceObject ? avatarSourceObject.url() : '';
+    const hasAvatarSource = avatarSource !== '';
+
+    return { avatarSource, hasAvatarSource };
+  };
 
   return (
     <Card
@@ -54,32 +52,27 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
       <div
         className={`relative aspect-video h-full w-full ${orientation === 'landscape' ? 'max-w-[350px]' : 'max-w-[100%]'} max-h-[250px] flex-shrink-0 basis-[40%] overflow-hidden rounded-lg`}
       >
-        {/* TODO:AP - Replace with Sanity image*/}
-        <Image
-          src="https://images.unsplash.com/photo-1727707185480-a50e6090b58c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8"
-          alt="placeholder"
-          layout="fill"
-          objectFit="cover"
-          className="absolute inset-0 h-full w-full"
+        <SanityImage
+          imageAsset={content.featuredImage.image}
+          imageAlt={content.featuredImage.alt}
+          fill
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
 
-      <section className="flex h-full flex-grow basis-[60%] flex-col">
+      <section className="flex h-full w-full flex-grow basis-[60%] flex-col">
         <CardHeader>
-          <Text variant="h5">Card Title</Text>
+          <Text variant="h5">{content.title}</Text>
         </CardHeader>
 
         <CardBody>
-          <Text variant="p">
-            The Wellington fire disaster on November 5th 2021, that claimed more than 100 lives, highlighted the need for skills in the. The
-            Wellington...
-          </Text>
+          <EllipsizedText linesToClamp={3}>{content.description}</EllipsizedText>
         </CardBody>
 
         <CardFooter>
           <Chip variant="flat" color="success" radius="sm">
             <Text variant="span" className="text-sm font-bold">
-              November 7th, 2023
+              {formatDate(content.publishedDate)}
             </Text>
           </Chip>
 
@@ -90,16 +83,16 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
                   base: 'bg-danger-100 border-solid border-2 border-danger',
                   icon: 'text-danger-200',
                 }}
-                showFallback
+                showFallback={!getAvatarSource().hasAvatarSource}
                 size="sm"
-                // TODO:AP - Add correct source
-                src=""
+                alt="Author Avatar"
+                src={getAvatarSource().avatarSource}
               />
-              <Text variant="span">Author Name</Text>
+
+              <Text variant="span">{content.authorName || 'Capacare'}</Text>
             </div>
 
-            {/* TODO:AP - pass slug from content fetched from sanity */}
-            <Button className={styles.cardButton} isIconOnly iconSize="sm" radius="lg" isLinkButton href={`/news/test-one`}>
+            <Button className={styles.cardButton} isIconOnly iconSize="sm" radius="lg" isLinkButton href={`/news/${content.slug.current}`}>
               <FaAngleRight />
             </Button>
           </div>
