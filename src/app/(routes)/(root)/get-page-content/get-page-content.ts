@@ -25,27 +25,35 @@ export const getPageContent = async (): Promise<HomepageContent | Record<string,
           }
         }
       },
-        // Array of type reference projection
-        sponsors[]->{
-          sponsorName,
-          sponsorDescription,
-          sponsorUrl,
-          sponsorLogo{
-            'image': image.asset,
-            alt
-          }
+      // Array of type reference projection
+      sponsors[]->{
+        sponsorName,
+        sponsorDescription,
+        sponsorUrl,
+        sponsorLogo{
+          'image': image.asset,
+          alt
+        }
+      },
+      news[]->{
+        'id': _id,
+        'publishedDate': _createdAt,
+        title,
+        description,
+        featuredImage{
+          'image': image.asset,
+          alt
         },
-        news[]->{
-          'newsImage': featuredImage{
-            'image': image.asset,
-            alt
-          },
-          authorName,
-            title,
-            portableTextEditor,
-            'publishedDate': _createdAt,
-          }
-      }`;
+        authorName,
+        authorAvatar{
+          'image': asset,
+        },
+        slug {
+          current
+        },
+        portableTextEditor,
+      }
+    }`;
 
   try {
     const data = await client.fetch(query, {}, { tag: 'homepage-getPageContent', next: { revalidate: 60 } });
