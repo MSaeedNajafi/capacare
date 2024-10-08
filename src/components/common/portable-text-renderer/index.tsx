@@ -1,24 +1,45 @@
 'use client';
 
-import { PortableText, type PortableTextBlock } from '@portabletext/react';
-import urlBuilder from '@sanity/image-url';
-import { getImageDimensions } from '@sanity/asset-utils';
-import Image from 'next/image';
+import { PortableText, PortableTextComponentProps, type PortableTextBlock } from '@portabletext/react';
+import { ImageComponent } from '@/components/image';
+import { Text } from '@/components/common/text';
+
+// TODO:AP - Make sure block quotes is styled properly in sanity editor
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
   className?: string;
 };
 
+type AccessibleImageProps = {
+  value: {
+    alt: string;
+    caption?: string;
+    image: {
+      asset: {
+        _ref: string;
+        _type: string;
+      };
+    };
+  };
+};
+
+interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
+
 const components = {
+  block: {
+    normal: ({ children }: BlockProps) => <Text>{children}</Text>,
+    h1: ({ children }: BlockProps) => <Text variant="h1">{children}</Text>,
+    h2: ({ children }: BlockProps) => <Text variant="h2">{children}</Text>,
+    h3: ({ children }: BlockProps) => <Text variant="h3">{children}</Text>,
+    h4: ({ children }: BlockProps) => <Text variant="h4">{children}</Text>,
+    h5: ({ children }: BlockProps) => <Text variant="h5">{children}</Text>,
+    h6: ({ children }: BlockProps) => <Text variant="h6">{children}</Text>,
+    blockquote: ({ children }: BlockProps) => <Text variant="blockquote">{children}</Text>,
+  },
   types: {
-    accessibleImage: ({ value, isInline }) => {
-      console.log('isInline :', isInline);
-      console.log('value: ', value);
-      const { width, height } = getImageDimensions(value.image);
-      console.log('height :', height);
-      console.log('width :', width);
-      return <Image src={urlBuilder().image(value.image).width(width).height(height).fit('max').auto('format').url()} alt={value.alt} fill />;
+    accessibleImage: ({ value }: AccessibleImageProps) => {
+      return <ImageComponent imageAsset={value.image.asset} imageAlt={value.alt} />;
     },
   },
 };
