@@ -43,3 +43,7 @@
 .p {
   @apply font-body text-base font-normal;
 }
+
+.blockquote {
+  @apply my-4 rounded-lg border-l-5 border-secondary-600 bg-secondary p-6 font-body text-lg;
+}

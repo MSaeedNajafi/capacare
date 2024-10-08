@@ -6,7 +6,7 @@ export type HeadingLevels = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 export interface TextProps {
   children: ReactNode;
-  variant?: HeadingLevels | 'p' | 'span' | 'subText' | 'btnText';
+  variant?: HeadingLevels | 'p' | 'span' | 'subText' | 'btnText' | 'blockquote';
   className?: string;
   style?: CSSProperties;
 }
@@ -22,6 +22,7 @@ const variantClassMap: Record<NonNullable<TextProps['variant']>, string> = {
   span: styles.span,
   subText: styles.subtitle,
   btnText: styles.button,
+  blockquote: styles.blockquote,
 };
 
 export const Text = ({ children, variant = 'p', className, style }: TextProps) => {
