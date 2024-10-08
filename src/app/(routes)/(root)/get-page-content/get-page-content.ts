@@ -3,7 +3,6 @@ import { client } from '../../../../lib/sanity/client';
 import { HomepageContent } from '../query-types';
 
 // TODO:AP - Consider extracting query to a queries.ts file.
-// TODO:AP - Look into Zod to type the responses from Sanity.
 // TODO:AP - Look into typeGen for Sanity.
 export const getPageContent = async (): Promise<HomepageContent | Record<string, string>> => {
   // const query = groq`
@@ -35,14 +34,23 @@ export const getPageContent = async (): Promise<HomepageContent | Record<string,
   //           'image': image.asset,
   //           alt
   //         }
-  //       }
+  //       },
+  //       news[]->{
+  //         'newsImage': featuredImage{
+  //           'image': image.asset,
+  //           alt
+  //         },
+  //         authorName,
+  //           title,
+  //           portableTextEditor,
+  //           'publishedDate': _createdAt,
+  //         }
   //     }`;
 
   const query = groq`
     *[_type == 'homepage' && !(_id in path('drafts.**'))][0] {
-      portableTextTest
-    }
-  `;
+        portableTextTest
+    }`;
 
   try {
     const data = await client.fetch(query, {}, { tag: 'homepage-getPageContent', next: { revalidate: 60 } });

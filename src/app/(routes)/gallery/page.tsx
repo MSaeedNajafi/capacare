@@ -11,6 +11,11 @@ export default function Gallery() {
     <div className="z-10 w-full items-center justify-between lg:flex lg:flex-col">
       <Text variant="h1">Gallery Page</Text>
       <Text>{random} </Text>
+      <Text>{random} </Text>
+      <Text>{random} </Text>
+      <Text>{random} </Text>
+      <Text>{random} </Text>
+      <Text>{random} </Text>
     </div>
   );
 }

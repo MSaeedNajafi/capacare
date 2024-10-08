@@ -9,6 +9,7 @@ export const homepage = defineType({
   groups: [
     { title: 'Hero Section', name: 'heroGroup' },
     { title: 'Sponsors Section', name: 'sponsorsGroup' },
+    { title: 'News Article Section', name: 'newsGroup' },
   ],
   fields: [
     defineField({
@@ -34,6 +35,35 @@ export const homepage = defineType({
       },
       validation: (Rule) => Rule.unique().min(2),
       group: 'sponsorsGroup',
+    }),
+    defineField({
+      type: 'string',
+      name: 'newsSectionTitle',
+      title: 'News Section Title',
+      description: 'Here comes the title for the News Section.',
+      validation: (Rule) => Rule.required(),
+      group: 'newsGroup',
+    }),
+    defineField({
+      type: 'string',
+      name: 'newsSectionSubtitle',
+      title: 'News Section Subtitle',
+      description: 'Here comes the subtitle for the News Section.',
+      validation: (Rule) => Rule.required(),
+      group: 'newsGroup',
+    }),
+    defineField({
+      name: 'news',
+      type: 'array',
+      title: 'News',
+      description:
+        'Add News articles to the homepage. You can select any news article which has been created using the News article interface. You can choose the order by reordering the list. Only published news articles will show up in the list.',
+      of: [{ type: 'reference', to: [{ type: 'newsArticle' }] }],
+      options: {
+        sortable: true,
+      },
+      validation: (Rule) => Rule.required().unique().length(3),
+      group: 'newsGroup',
     }),
     defineField({
       name: 'portableTextTest',

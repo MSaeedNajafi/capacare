@@ -25,5 +25,15 @@ export type HomepageContent = {
       alt: string;
     };
   }[];
+  news: {
+    title: string;
+    description: string;
+    authorName: string;
+    newImage: {
+      image: string;
+      alt: string;
+    };
+    portableTextEditor: string;
+  }[];
   portableTextTest: PortableTextBlock[];
 };

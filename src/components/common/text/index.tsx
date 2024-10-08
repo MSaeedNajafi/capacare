@@ -2,9 +2,11 @@ import { ReactNode, CSSProperties } from 'react';
 import styles from './text.module.scss';
 import classNames from 'classnames';
 
+export type HeadingLevels = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
 export interface TextProps {
   children: ReactNode;
-  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'subText' | 'btnText';
+  variant?: HeadingLevels | 'p' | 'span' | 'subText' | 'btnText';
   className?: string;
   style?: CSSProperties;
 }

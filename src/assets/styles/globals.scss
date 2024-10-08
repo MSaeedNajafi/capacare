@@ -11,8 +11,6 @@
   @import './donate-button.scss';
 }
 
-/* TODO: Consider changing to SCSS. */
-
 * {
   margin: 0;
   padding: 0;
@@ -21,6 +19,8 @@
 
 html,
 body {
+  // height is required for the sticky positioning of the header to work properly
+  height: 100%;
   overflow: auto;
 }
 

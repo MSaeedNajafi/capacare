@@ -16,6 +16,9 @@ const config: Config = {
         heading: 'var(--font-nunito-sans)',
         body: 'var(--font-raleway)',
       },
+      zIndex: {
+        '1000': '1000',
+      },
     },
   },
   darkMode: 'class',

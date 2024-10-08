@@ -5,18 +5,23 @@ import { useRouter } from 'next/navigation';
 
 interface LogoProps {
   width: number;
-  height: number;
   src: string;
 }
 
-export const Logo = ({ width, height, src }: LogoProps) => {
+export const Logo = ({ width, src }: LogoProps) => {
   const router = useRouter();
   const redirect = () => {
     router.push('/');
   };
   return (
     <div className={styles.logo} onClick={redirect}>
-      <Image src={src} width={width} height={height} alt="capacare logo image" />
+      {/*  
+      The <Image /> component from Next.js requires both width and height to be provided,
+      even if we only want to control the width. Setting `height` to `undefined` causes 
+      the component to not work properly. As a workaround, we set the height to `0` 
+      so that we can still dynamically control the width without affecting the layout.
+      */}
+      <Image src={src} width={width} height={0} alt="capacare logo image" />
     </div>
   );
 };

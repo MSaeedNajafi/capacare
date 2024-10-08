@@ -18,8 +18,8 @@ describe('Navigation component', () => {
 
     const { getByText } = render(<Navigation navItems={navItems} isMobileMenuOpen={false} setMobileMenuOpen={() => {}} />);
 
-    expect(getByText('HOME').closest('a')).not.toHaveClass('activeItem');
-    expect(getByText('ABOUT').closest('a')).not.toHaveClass('activeItem');
-    expect(getByText('ACTIVE').closest('a')).toHaveClass('activeItem');
+    expect(getByText('Home').closest('a')).not.toHaveClass('activeItem');
+    expect(getByText('About').closest('a')).not.toHaveClass('activeItem');
+    expect(getByText('Active').closest('a')).toHaveClass('activeItem');
   });
 });
