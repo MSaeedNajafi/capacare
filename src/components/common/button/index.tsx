@@ -1,6 +1,7 @@
 'use client';
 import { tv } from 'tailwind-variants';
 import classNames from 'classnames';
+import { CustomButtonColor } from '@/components/common/button/enums';
 
 const CustomBtn = tv({
   // these are the options you have for the button and basef on this you will get different buttons.
@@ -42,7 +43,7 @@ const CustomBtn = tv({
 });
 
 interface CustomButtonProps {
-  color?: 'primary' | 'secondary' | 'success';
+  color?: CustomButtonColor;
   size?: 'sm' | 'md' | 'lg';
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
   disabled?: boolean;
@@ -65,7 +66,7 @@ export function Button({
   disabled = false,
   onClick,
   isIconOnly = false,
-  color = 'primary',
+  color = CustomButtonColor.Primary,
   startContentIcon,
   endContentIcon,
   iconSize = 'md',

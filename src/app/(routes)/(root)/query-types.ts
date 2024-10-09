@@ -1,8 +1,9 @@
 export type HomepageContent = {
   heroSection: {
     heroSectionSlides: {
-      title: string;
-      subtitle: string;
+      topTitle: string;
+      mainTitle: string;
+      subTitle: string;
       heroCtas: {
         label: string;
         href: string;
@@ -14,12 +15,18 @@ export type HomepageContent = {
       };
     }[];
   };
+  sponsorSectionTitle: string;
+  sponsorSectionSubtitle: string;
   sponsors: {
     sponsorName: string;
+    sponsorLocation: string;
     sponsorDescription: string;
     sponsorUrl: string;
     sponsorLogo: {
-      image: string;
+      image: {
+        _ref: string;
+        _type: string;
+      };
       alt: string;
     };
   }[];

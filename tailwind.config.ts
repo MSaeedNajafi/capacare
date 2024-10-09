@@ -19,6 +19,9 @@ const config: Config = {
       zIndex: {
         '1000': '1000',
       },
+      screens: {
+        '3xl': '1800px',
+      },
     },
   },
   darkMode: 'class',

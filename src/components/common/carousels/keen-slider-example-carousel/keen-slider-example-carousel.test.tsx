@@ -1,7 +1,6 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
-import styles from './carousel.module.scss';
-import { Carousel, CarouselProps } from './index';
+import styles from '../carousel.module.scss';
+import { KeenSliderExampleCarousel, CarouselProps } from './index';
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -26,7 +25,7 @@ const slides = [
 ];
 
 const renderCarousel = (props: Partial<CarouselProps> = {}) => {
-  return render(<Carousel slides={slides} {...props} />);
+  return render(<KeenSliderExampleCarousel slides={slides} {...props} />);
 };
 
 describe('Carousel Component', () => {
