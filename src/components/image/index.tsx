@@ -11,9 +11,12 @@ type ImageComponentProps = {
   imageAlt: string;
   width?: string;
   height?: string;
+  className?: string;
+  fill?: boolean;
 };
 
-export const ImageComponent = ({ imageAsset, imageAlt = 'image_caption', width = 'auto', height = 'auto' }: ImageComponentProps) => {
+// TODO: Add functionality to render a caption below the image
+export const ImageComponent = ({ imageAsset, imageAlt = 'image_caption', width = 'auto', height = 'auto', ...restProps }: ImageComponentProps) => {
   const imageProps = useNextSanityImage(client, imageAsset) as UseNextSanityImageProps;
 
   if (!imageProps) return null;
@@ -21,10 +24,11 @@ export const ImageComponent = ({ imageAsset, imageAlt = 'image_caption', width =
   return (
     <Image
       src={imageProps.src}
-      width={imageProps.width}
-      height={imageProps.height}
+      width={!restProps.fill ? imageProps.width : undefined}
+      height={!restProps.fill ? imageProps.height : undefined}
       alt={imageAlt}
-      style={{ width: width, height: height }} // layout="responsive" prior to Next 13.0.0
+      style={!restProps.fill ? { width: width, height: height } : {}} // layout="responsive" prior to Next 13.0.0
+      {...restProps}
     />
   );
 };

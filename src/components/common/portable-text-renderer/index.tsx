@@ -41,8 +41,18 @@ const components = {
     blockquote: ({ children }: BlockProps) => <Text variant="blockquote">{children}</Text>,
   },
   types: {
+    // TODO:AP - figure out max height for images
     accessibleImage: ({ value }: AccessibleImageProps) => {
-      return <ImageComponent imageAsset={value.image.asset} imageAlt={value.alt} />;
+      return (
+        <div className="relative my-6 aspect-video h-full w-full">
+          <ImageComponent
+            imageAsset={value.image.asset}
+            imageAlt={value.alt}
+            fill
+            className="absolute inset-0 mx-auto h-auto w-full rounded-lg object-cover object-center"
+          />
+        </div>
+      );
     },
   },
 };
