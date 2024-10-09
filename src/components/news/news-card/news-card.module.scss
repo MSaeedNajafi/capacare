@@ -1,0 +1,24 @@
+// These transition styles have been added here in order to overwrite some styles from NextUI.
+.newsCard {
+  @apply transition-shadow;
+
+  img {
+    @apply transition-transform;
+  }
+
+  &:hover {
+    @apply lg:shadow-lg;
+
+    img {
+      @apply lg:scale-105 lg:transform;
+    }
+  }
+
+  /**
+    * The background styles need to be set here. If they are added to the component inline, they get overridden by some default
+    * styles in the parent component. Weirdly, this ONLY happens with bg-primary-100. 
+  */
+  .cardButton {
+    @apply ml-auto bg-primary-100 text-primary hover:bg-primary-300;
+  }
+}

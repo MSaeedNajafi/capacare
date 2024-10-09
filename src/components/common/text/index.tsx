@@ -1,19 +1,18 @@
+import { TextVariants } from '@/lib/common-types/text';
+import classNames from 'classnames';
 import { ReactNode } from 'react';
 import styles from './text.module.scss';
-import classNames from 'classnames';
 
-export type HeadingLevels = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-export type TextVariant = HeadingLevels | 'p' | 'span' | 'subText' | 'btnText';
 export type LineClamp = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface TextProps {
   children: ReactNode;
-  variant?: TextVariant;
   className?: string;
   lineClamp?: LineClamp;
+  variant?: TextVariants;
 }
 
-const variantClassMap: Record<TextVariant, string> = {
+const variantClassMap: Record<TextVariants, string> = {
   h1: styles.h1,
   h2: styles.h2,
   h3: styles.h3,

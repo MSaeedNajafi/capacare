@@ -1,25 +1,26 @@
-import { ReactNode } from 'react';
+import { Text } from '@/components/common/text';
+import { HeadingLevels } from '@/lib/common-types/text';
 import classNames from 'classnames';
-import { HeadingLevels, Text } from '@/components/common/text';
+import { ReactNode } from 'react';
 
 export interface SectionProps {
   children: ReactNode;
-  backGroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
   sectionTitle?: string;
   sectionTitleVariant?: HeadingLevels;
   sectionSubtitle?: string;
-  sectionSubtitleVariant?: 'p';
+  backgroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
+  childrenClassName?: string;
   verticalPadding?: boolean;
   horizontalPadding?: boolean;
 }
 
 export const Section = ({
   children,
-  backGroundColor = 'background',
+  backgroundColor = 'background',
   sectionTitle,
   sectionTitleVariant,
   sectionSubtitle,
-  sectionSubtitleVariant,
+  childrenClassName,
   verticalPadding = true,
   horizontalPadding = true,
 }: SectionProps) => {
@@ -31,21 +32,23 @@ export const Section = ({
     <section
       className={classNames(
         { [verticalPaddingClasses]: verticalPadding },
-        `full-width-section overflow-hidden bg-${backGroundColor} -mx-6 gap-4 md:-mx-16 lg:-mx-28 xl:-mx-40 text-${backGroundColor}-foreground`,
+        `overflow-hidden bg-${backgroundColor} -mx-6 gap-4 md:-mx-16 lg:-mx-28 xl:-mx-40 text-${backgroundColor}-foreground`,
       )}
     >
       <div className={classNames({ [horizontalPaddingClasses]: horizontalPadding })}>
         {hasTitle && (
           <hgroup>
             {sectionTitle && (
-              <Text variant={sectionTitleVariant} className="mb-8">
+              <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
                 {sectionTitle}
               </Text>
             )}
-            {sectionSubtitle && <Text variant={sectionSubtitleVariant}>{sectionSubtitle}</Text>}
+
+            {sectionSubtitle && <Text variant="p">{sectionSubtitle}</Text>}
           </hgroup>
         )}
-        <div className={classNames({ 'mt-24': hasTitle })}>{children}</div>
+
+        <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
       </div>
     </section>
   );

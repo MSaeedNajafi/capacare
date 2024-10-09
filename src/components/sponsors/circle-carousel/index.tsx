@@ -1,14 +1,14 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
-import { useKeenSlider, KeenSliderPlugin, KeenSliderInstance } from 'keen-slider/react';
-import { SponsorSlide } from '@/components/sponsors/types';
-import { DetailItem } from '@/components/sponsors/detail-item';
-import './styles.css';
-import 'keen-slider/keen-slider.min.css';
-import { ImageComponent } from '@/components/image';
 import { Button } from '@/components/common/button';
-import { FaAngleRight, FaAngleLeft, FaChevronUp, FaChevronDown } from 'react-icons/fa6';
+import { SanityImage } from '@/components/sanity-image';
+import { DetailItem } from '@/components/sponsors/detail-item';
+import { SponsorSlide } from '@/components/sponsors/types';
+import 'keen-slider/keen-slider.min.css';
+import { KeenSliderInstance, KeenSliderPlugin, useKeenSlider } from 'keen-slider/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FaAngleLeft, FaAngleRight, FaChevronDown, FaChevronUp } from 'react-icons/fa6';
+import './styles.css';
 
 const ROTATION_ANGLE = 360;
 const Z_TRANSLATION = 300;
@@ -147,7 +147,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
           <div className="carousel keen-slider rounded-lg" ref={sliderRef}>
             {sponsorSlides.map((slide, index) => (
               <div key={index} className={`carousel__cell number-slide${index}`}>
-                <ImageComponent imageAsset={slide.sponsorLogo.image} imageAlt={`${slide.sponsorDescription} logo`} priority={false} />
+                <SanityImage imageAsset={slide.sponsorLogo.image} imageAlt={`${slide.sponsorDescription} logo`} priority={false} />
               </div>
             ))}
           </div>

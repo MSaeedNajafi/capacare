@@ -1,7 +1,7 @@
-import { Text } from '@/components/common/text';
-import { ImageComponent } from '@/components/image';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import { Text } from '@/components/common/text';
+import { SanityImage } from '@/components/sanity-image';
 
 // Todo Eemeli: Define interfaces based on Sanity schema
 interface CallToAction {
@@ -30,7 +30,7 @@ export const HeroSlide = ({ ...content }: HeroSlideProps) => {
 
   return (
     <div className="relative h-[calc(100vh_-_5.75rem)] w-full">
-      <ImageComponent imageAsset={heroImage.image} imageAlt={heroImage.alt} priority fill={true} />
+      <SanityImage imageAsset={heroImage.image} imageAlt={heroImage.alt} priority fill={true} className="object-cover object-center" />
       <div className="absolute inset-0 z-10 bg-black bg-opacity-40" />
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center text-secondary-400">
         {topTitle && (

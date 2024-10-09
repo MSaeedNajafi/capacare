@@ -27,30 +27,40 @@ export const getPageContent = async (): Promise<HomepageContent> => {
           }
         }
       },
-        // Array of type reference projection
-        sponsorSectionTitle,
-        sponsorSectionSubtitle,
-        sponsors[]->{
-          sponsorName,
-          sponsorLocation,
-          sponsorDescription,
-          sponsorUrl,
-          sponsorLogo{
-            'image': image.asset,
-            alt
-          }
+      // Array of type reference projection
+      sponsorSectionTitle,
+      sponsorSectionSubtitle,
+      sponsors[]->{
+        sponsorName,
+        sponsorLocation,
+        sponsorDescription,
+        sponsorUrl,
+        sponsorLogo{
+          'image': image.asset,
+          alt
+        }
+      },
+      newsSectionTitle,
+      newsSectionSubtitle,
+      news[]->{
+        'id': _id,
+        'publishedDate': _createdAt,
+        title,
+        description,
+        featuredImage{
+          'image': image.asset,
+          alt
         },
-        news[]->{
-          'newsImage': featuredImage{
-            'image': image.asset,
-            alt
-          },
-          authorName,
-            title,
-            portableTextEditor,
-            'publishedDate': _createdAt,
-          }
-      }`;
+        authorName,
+        authorAvatar{
+          'image': asset,
+        },
+        slug {
+          current
+        },
+        portableTextEditor,
+      }
+    }`;
 
   try {
     return await client.fetch(query, {}, { tag: 'homepage-getPageContent', next: { revalidate: 60 } });

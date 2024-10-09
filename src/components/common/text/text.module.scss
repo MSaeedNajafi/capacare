@@ -8,7 +8,7 @@
 .h4,
 .h5,
 .h6 {
-  @apply font-heading font-black;
+  @apply font-heading font-black transition-[font-size];
 }
 
 .h1 {
@@ -37,11 +37,11 @@
 
 .button,
 .subtitle {
-  @apply text-base font-medium;
+  @apply text-base font-medium transition-[font-size];
 }
 
 .p {
-  @apply font-body text-base font-normal;
+  @apply font-body text-base font-normal transition-[font-size];
 }
 
 .lineClamp1 {
