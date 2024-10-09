@@ -5,6 +5,9 @@ import { ImageComponent } from '@/components/image';
 import { Text } from '@/components/common/text';
 
 // TODO:AP - Make sure block quotes is styled properly in sanity editor
+// TODO:AP - handle various lists: bullet, number, etc
+// TODO:AP - handle links, with internal and external icon maybe
+// TODO:AP - handle marks like bold, italic, underline, etc
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
