@@ -32,5 +32,5 @@
 }
 
 .carousel__cell {
-  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-md border-2 border-warning-500 bg-white;
+  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-large border-2 border-warning-500 bg-white;
 }

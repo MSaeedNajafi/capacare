@@ -144,7 +144,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
       {/* Carousel Section */}
       <div className="relative flex w-full justify-center 2xl:w-3/4">
         <div className="scene">
-          <div className="carousel keen-slider rounded-lg" ref={sliderRef}>
+          <div className="carousel keen-slider" ref={sliderRef}>
             {sponsorSlides.map((slide, index) => (
               <div key={index} className={`carousel__cell number-slide${index}`}>
                 <SanityImage imageAsset={slide.sponsorLogo.image} imageAlt={`${slide.sponsorDescription} logo`} priority={false} />
@@ -164,7 +164,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         className={`mt-8 w-full max-w-md transition-all duration-500 ease-in-out 3xl:-ml-72 ${isExpanded ? '' : 'h-80 md:h-96'}`}
         style={{ opacity }}
       >
-        <div className="flex h-full flex-col rounded-lg bg-warning-500 p-8 text-white shadow-lg sm:p-8">
+        <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 text-white shadow-md sm:p-8">
           <div className="flex-grow space-y-4 transition-all duration-500 ease-in-out">
             <DetailItem inline={false} label="Name" value={displayedSlideData.sponsorName} />
             <DetailItem inline={false} label="Location" value={displayedSlideData.sponsorLocation} />
