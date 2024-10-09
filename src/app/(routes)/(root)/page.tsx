@@ -1,28 +1,37 @@
-import { Text } from '@/components/common/text';
-import { NewsSection } from '@/components/news/news-section';
+import { Hero } from '@/components/hero';
+import { Sponsors } from '@/components/sponsors';
 import { Section } from '@/components/section';
+import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-content';
+import { NewsSection } from '@/components/news/news-section';
 import { NewsArticle } from '@/lib/common-types/news';
-import { getPageContent } from './get-page-content/get-page-content';
 
 export default async function Home() {
-  const content = await getPageContent();
-  const { news } = content;
+  const result = await getPageContent();
+  const { sponsorSectionTitle, sponsorSectionSubtitle, heroSection, sponsors, newsSectionTitle, newsSectionSubtitle, news } = result;
 
   return (
-    <div>
-      <Text variant="h1">Home Page</Text>
+    <>
+      {/* Hero section */}
+      <Section backgroundColor="secondary" verticalPadding={false} horizontalPadding={false}>
+        <Hero heroSectionSlides={heroSection.heroSectionSlides} />
+      </Section>
+
+      {/* Sponsors section */}
+      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h1">
+        <Sponsors sponsors={sponsors} />
+      </Section>
 
       {/* News section */}
       {news && news.length && (
         <Section
           childrenClassName="flex flex-col items-center"
-          sectionTitle="The Latest News"
+          sectionTitle={newsSectionTitle}
+          sectionSubtitle={newsSectionSubtitle}
           sectionTitleVariant="h2"
-          sectionSubtitle="Catch up on the latest news"
         >
           <NewsSection newsArticles={news as NewsArticle[]} />
         </Section>
       )}
-    </div>
+    </>
   );
 }

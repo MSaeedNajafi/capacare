@@ -8,13 +8,24 @@ import Image from 'next/image';
 type SanityImageProps = {
   imageAsset: SanityImageType;
   imageAlt: string;
-  width?: string;
-  height?: string;
-  className?: string;
   fill?: boolean;
+  height?: string;
+  priority?: boolean;
+  quality?: number;
+  sizes?: string;
+  width?: string;
+  className?: string;
 };
 
-export const SanityImage = ({ imageAsset, imageAlt, width = 'auto', height = 'auto', ...restProps }: SanityImageProps) => {
+export const SanityImage = ({
+  imageAsset,
+  imageAlt,
+  width = 'auto',
+  height = 'auto',
+  sizes = '100vw',
+  quality = 100,
+  ...restProps
+}: SanityImageProps) => {
   const imageProps = useNextSanityImage(client, imageAsset) as UseNextSanityImageProps;
 
   if (!imageProps) return null;
@@ -26,6 +37,8 @@ export const SanityImage = ({ imageAsset, imageAlt, width = 'auto', height = 'au
       height={!restProps.fill ? imageProps.height : undefined}
       alt={imageAlt}
       style={!restProps.fill ? { width: width, height: height } : undefined} // layout="responsive" prior to Next 13.0.0
+      sizes={sizes}
+      quality={quality}
       {...restProps}
     />
   );

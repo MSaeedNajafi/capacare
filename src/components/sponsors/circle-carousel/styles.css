@@ -1,0 +1,36 @@
+[class^='number-slide'],
+[class*=' number-slide'] {
+  @apply flex h-[12.5rem] max-h-screen items-center justify-center text-[3.125rem] font-medium;
+}
+
+.wrapper {
+  @apply flex justify-center;
+}
+
+.scene {
+  @apply relative h-[12.5rem] w-[16.25rem];
+  perspective: 62.5rem;
+  transform: scale(0.95);
+}
+
+@screen xl {
+  .scene {
+    transform: scale(1.2);
+  }
+}
+
+@screen 2xl {
+  .scene {
+    transform: scale(1.5);
+  }
+}
+
+.scene .carousel.keen-slider {
+  @apply absolute h-full w-full overflow-visible;
+  transform: translateZ(-18rem);
+  transform-style: preserve-3d;
+}
+
+.carousel__cell {
+  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-md border-2 border-warning-500 bg-white;
+}

@@ -4,6 +4,7 @@ import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
+import { CustomButtonColor } from '@/components/common/button/enums';
 
 interface NavProp {
   navItems: {
@@ -49,7 +50,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
           })}
         </div>
         <Button
-          color="primary"
+          color={CustomButtonColor.Primary}
           size="md"
           isDonateButton
           endContentIcon={<FaHeart />}

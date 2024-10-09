@@ -1,7 +1,9 @@
+import { CustomButtonColor } from './enums';
+
 interface BaseButtonProps {
   children: React.ReactNode;
   className?: string;
-  color?: 'primary' | 'secondary' | 'success';
+  color?: CustomButtonColor;
   disabled?: boolean;
   endContentIcon?: React.ReactNode;
   iconSize?: 'sm' | 'md' | 'lg';

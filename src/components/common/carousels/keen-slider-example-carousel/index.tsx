@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
-import styles from './carousel.module.scss';
+import styles from './keen-slider-example-carousel.module.scss';
 import classNames from 'classnames';
 
 type DisplayCallback = (text: string) => void;
@@ -33,7 +33,7 @@ export interface CarouselProps {
   options?: CarouselOptions;
 }
 
-export const Carousel = ({ slides = [], options = { showDotButtons: true, showArrowsOutsideFrame: false } }: CarouselProps) => {
+export const KeenSliderExampleCarousel = ({ slides = [], options = { showDotButtons: true, showArrowsOutsideFrame: false } }: CarouselProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [buttonsVisible, setButtonsVisible] = useState(false);

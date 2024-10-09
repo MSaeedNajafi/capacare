@@ -43,3 +43,27 @@
 .p {
   @apply font-body text-base font-normal transition-[font-size];
 }
+
+.lineClamp1 {
+  @apply line-clamp-1;
+}
+
+.lineClamp2 {
+  @apply line-clamp-2;
+}
+
+.lineClamp3 {
+  @apply line-clamp-3;
+}
+
+.lineClamp4 {
+  @apply line-clamp-4;
+}
+
+.lineClamp5 {
+  @apply line-clamp-5;
+}
+
+.lineClamp6 {
+  @apply line-clamp-6;
+}

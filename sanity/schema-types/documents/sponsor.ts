@@ -14,6 +14,12 @@ export const sponsor = defineType({
       description: 'The name of the sponsor.',
     }),
     defineField({
+      name: 'sponsorLocation',
+      type: 'string',
+      title: 'Sponsor Location',
+      description: 'The location of the sponsor.',
+    }),
+    defineField({
       name: 'sponsorDescription',
       type: 'text',
       title: 'Sponsor Description',
