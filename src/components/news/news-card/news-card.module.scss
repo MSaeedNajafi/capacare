@@ -7,10 +7,10 @@
   }
 
   &:hover {
-    @apply shadow-lg;
+    @apply lg:shadow-lg;
 
     img {
-      @apply scale-105 transform;
+      @apply lg:scale-105 lg:transform;
     }
   }
 
