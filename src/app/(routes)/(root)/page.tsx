@@ -4,7 +4,6 @@ import { Section } from '@/components/section';
 import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-content';
 import { NewsSection } from '@/components/news/news-section';
 import { NewsArticle } from '@/lib/common-types/news';
-import { FullScreenSection } from '@/components/full-screen-section';
 
 export default async function Home() {
   const result = await getPageContent();
@@ -12,23 +11,13 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero section */}
-      <FullScreenSection backgroundColor="secondary" verticalPadding={false} horizontalPadding={false}>
-        <Hero heroSectionSlides={heroSection.heroSectionSlides} />
-      </FullScreenSection>
-
-      {/*<Section backgroundColor="secondary" verticalPadding={false} horizontalPadding={false}>*/}
-      {/*  <Hero heroSectionSlides={heroSection.heroSectionSlides} />*/}
-      {/*</Section>*/}
+      {/* Hero section. This section is full page width. So no section wrapper is used. */}
+      <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
       {/* Sponsors section */}
       <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
         <Sponsors sponsors={sponsors} />
       </Section>
-
-      {/*<Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h1">*/}
-      {/*  <Sponsors sponsors={sponsors} />*/}
-      {/*</Section>*/}
 
       {/* News section */}
       {news && news.length && (
