@@ -49,7 +49,7 @@ export const ClientCarousel = ({
       initial: 0,
       loop: true,
       renderMode: 'performance',
-      slides: { perView: options?.visibleSlides ?? 1, spacing: 10 },
+      slides: { perView: options?.visibleSlides ?? 1, spacing: 0 },
       breakpoints: options?.breakpoints,
       slideChanged(slider) {
         setCurrentSlide(slider.track.details.rel);
