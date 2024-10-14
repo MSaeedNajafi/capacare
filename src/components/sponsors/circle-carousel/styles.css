@@ -26,5 +26,10 @@
 }
 
 .carousel__cell {
-  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-large border-2 border-warning-500 bg-white;
+  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-lg bg-white shadow-lg transition-shadow duration-300 ease-in-out;
+}
+
+/* Apply blur to non-active slides */
+.blur-slide {
+  @apply shadow-none blur-[2px];
 }

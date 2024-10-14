@@ -37,9 +37,9 @@ interface CircleCarouselProps {
 
 export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [displayedSlide, setDisplayedSlide] = useState(0); // Slide displayed in details
-  const [opacity, setOpacity] = useState(1);
-  const [targetSlide, setTargetSlide] = useState<number | null>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [blurredSlides, setBlurredSlides] = useState<Set<number>>(new Set());
+  const [isDetailsVisible, setIsDetailsVisible] = useState(true);
   const isAnimatingRef = useRef(false);
 
   const handleAnimationToggle = useCallback((isStarting: boolean) => {
@@ -49,7 +49,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
   }, []);
 
   const toggleExpand = () => {
-    setIsExpanded(!isExpanded);
+    setIsExpanded((prev) => !prev);
   };
 
   const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>(
@@ -60,7 +60,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
       mode: 'free-snap',
       slideChanged: (slider: KeenSliderInstance) => {
         const newSlide = slider.track.details.rel;
-        setTargetSlide(newSlide);
+        handleSlideChange(newSlide);
         handleAnimationToggle(true);
       },
       animationEnded: () => handleAnimationToggle(false),
@@ -69,25 +69,37 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     [carouselPlugin],
   );
 
-  const displayedSlideData = sponsorSlides[displayedSlide];
+  const handleSlideChange = useCallback(
+    (newSlide: number) => {
+      setIsDetailsVisible(false);
+      setBlurredSlides(() => {
+        const newBlurred = new Set<number>();
+        sponsorSlides.forEach((_, index) => {
+          if (index !== newSlide) newBlurred.add(index);
+        });
+        return newBlurred;
+      });
 
-  useEffect(() => {
-    if (targetSlide !== null) {
-      setOpacity(0);
-
+      // Update the current slide after a short delay to allow details to hide
       const timeoutId = setTimeout(() => {
-        setDisplayedSlide(targetSlide);
-        setOpacity(1);
-        setTargetSlide(null);
-      }, 500);
+        setCurrentSlide(newSlide);
+        setIsDetailsVisible(true);
+      }, 400);
 
       return () => clearTimeout(timeoutId);
-    }
-  }, [targetSlide]);
+    },
+    [sponsorSlides],
+  );
 
-  const handleSlideChange = useCallback(
+  const displayedSlideData = sponsorSlides[currentSlide];
+
+  const handleNavigation = useCallback(
     (direction: 'next' | 'prev') => {
-      instanceRef.current?.[direction]();
+      if (direction === 'next') {
+        instanceRef.current?.next();
+      } else {
+        instanceRef.current?.prev();
+      }
     },
     [instanceRef],
   );
@@ -114,7 +126,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         radius="full"
         size="xs"
         color={CustomButtonColor.Success}
-        onClick={() => handleSlideChange(direction)}
+        onClick={() => handleNavigation(direction)}
         className={`
           pointer-events-auto 
           absolute 
@@ -132,14 +144,22 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     );
   };
 
+  useEffect(() => {
+    const initialBlurred = new Set<number>();
+    sponsorSlides.forEach((_, index) => {
+      if (index !== currentSlide) initialBlurred.add(index);
+    });
+    setBlurredSlides(initialBlurred);
+  }, [sponsorSlides, currentSlide]);
+
   return (
     <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 xl:flex-row xl:gap-x-28 3xl:gap-x-96">
       {/* Carousel Section */}
-      <div className="relative flex w-full justify-center 2xl:w-3/4">
+      <div className="relative flex w-full justify-center">
         <div className="scene">
           <div className="carousel keen-slider" ref={sliderRef}>
             {sponsorSlides.map((slide, index) => (
-              <div key={index} className={`carousel__cell number-slide${index}`}>
+              <div key={index} className={`carousel__cell number-slide${index} ${blurredSlides.has(index) ? 'blur-slide' : ''}`}>
                 <SanityImage imageAsset={slide.sponsorLogo.image} imageAlt={`${slide.sponsorDescription} logo`} priority={false} />
               </div>
             ))}
@@ -152,10 +172,12 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         </div>
       </div>
 
-      {/*Details Section*/}
+      {/* Details Section */}
       <div
-        className={`mt-8 w-full max-w-md transition-all duration-500 ease-in-out 3xl:-ml-72 ${isExpanded ? '' : 'h-80 md:h-96'}`}
-        style={{ opacity }}
+        className={`mt-8 w-full max-w-md transition-all duration-500 ease-in-out 3xl:-ml-72
+          ${isDetailsVisible ? 'opacity-100' : 'opacity-0'}
+          ${isExpanded ? '' : 'h-80 md:h-96'}
+        `}
       >
         <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 text-white shadow-md sm:p-8">
           <div className="flex-grow space-y-4 transition-all duration-500 ease-in-out">
