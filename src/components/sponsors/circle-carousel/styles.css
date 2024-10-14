@@ -19,12 +19,6 @@
   }
 }
 
-@screen 2xl {
-  .scene {
-    transform: scale(1.5);
-  }
-}
-
 .scene .carousel.keen-slider {
   @apply absolute h-full w-full overflow-visible;
   transform: translateZ(-18rem);

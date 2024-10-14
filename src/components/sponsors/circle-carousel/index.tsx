@@ -140,7 +140,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
   };
 
   return (
-    <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 xl:flex-row xl:gap-x-28 3xl:-ml-48">
+    <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 xl:flex-row xl:gap-x-28 3xl:gap-x-96">
       {/* Carousel Section */}
       <div className="relative flex w-full justify-center 2xl:w-3/4">
         <div className="scene">
@@ -159,7 +159,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         </div>
       </div>
 
-      {/* Details Section */}
+      {/*Details Section*/}
       <div
         className={`mt-8 w-full max-w-md transition-all duration-500 ease-in-out 3xl:-ml-72 ${isExpanded ? '' : 'h-80 md:h-96'}`}
         style={{ opacity }}

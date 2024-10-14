@@ -22,34 +22,30 @@ export const Section = ({
   sectionSubtitle,
   childrenClassName,
   verticalPadding = true,
-  horizontalPadding = true,
 }: SectionProps) => {
   const verticalPaddingClasses = 'py-16 md:py-40';
-  const horizontalPaddingClasses = 'px-6 md:px-16 lg:px-28 xl:px-40';
   const hasTitle = sectionTitle || sectionSubtitle;
 
   return (
-    <section
-      className={classNames(
-        { [verticalPaddingClasses]: verticalPadding },
-        `overflow-hidden bg-${backgroundColor} -mx-6 gap-4 md:-mx-16 lg:-mx-28 xl:-mx-40 text-${backgroundColor}-foreground`,
-      )}
-    >
-      <div className={classNames({ [horizontalPaddingClasses]: horizontalPadding })}>
-        {hasTitle && (
-          <hgroup>
-            {sectionTitle && (
-              <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
-                {sectionTitle}
-              </Text>
+    <div className={`overflow-hidden bg-${backgroundColor}`}>
+      <div className="container mx-auto max-w-6xl p-6 xl:p-0">
+        <section className={classNames({ [verticalPaddingClasses]: verticalPadding }, `text-${backgroundColor}-foreground`)}>
+          <div>
+            {hasTitle && (
+              <hgroup>
+                {sectionTitle && (
+                  <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
+                    {sectionTitle}
+                  </Text>
+                )}
+
+                {sectionSubtitle && <Text variant="p">{sectionSubtitle}</Text>}
+              </hgroup>
             )}
-
-            {sectionSubtitle && <Text variant="p">{sectionSubtitle}</Text>}
-          </hgroup>
-        )}
-
-        <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
+            <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 };
