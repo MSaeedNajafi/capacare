@@ -31,6 +31,7 @@ const ButtonVariants = tv({
       lg: 'px-4 min-w-14 h-14',
     },
     size: {
+      xs: 'px-1 min-w-6 h-6 gap-1',
       sm: 'px-2 min-w-10 h-8  gap-1',
       md: 'px-4 min-w-12 h-10  gap-2',
       lg: 'px-4 min-w-14 h-12  gap-4',

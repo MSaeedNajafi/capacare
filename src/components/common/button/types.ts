@@ -12,7 +12,7 @@ interface BaseButtonProps {
   isLoading?: boolean;
   onClick?: () => void;
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   startContentIcon?: React.ReactNode;
 }
 
