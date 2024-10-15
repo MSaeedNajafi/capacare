@@ -40,13 +40,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [blurredSlides, setBlurredSlides] = useState<Set<number>>(new Set());
   const [isDetailsVisible, setIsDetailsVisible] = useState(true);
-  const isAnimatingRef = useRef(false);
-
-  const handleAnimationToggle = useCallback((isStarting: boolean) => {
-    if (isAnimatingRef.current !== isStarting) {
-      isAnimatingRef.current = isStarting;
-    }
-  }, []);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const toggleExpand = () => {
     setIsExpanded((prev) => !prev);
@@ -61,10 +55,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
       slideChanged: (slider: KeenSliderInstance) => {
         const newSlide = slider.track.details.rel;
         handleSlideChange(newSlide);
-        handleAnimationToggle(true);
       },
-      animationEnded: () => handleAnimationToggle(false),
-      animationStarted: () => handleAnimationToggle(true),
     },
     [carouselPlugin],
   );
@@ -72,6 +63,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
   const handleSlideChange = useCallback(
     (newSlide: number) => {
       setIsDetailsVisible(false);
+
       setBlurredSlides(() => {
         const newBlurred = new Set<number>();
         sponsorSlides.forEach((_, index) => {
@@ -80,13 +72,15 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         return newBlurred;
       });
 
-      // Update the current slide after a short delay to allow details to hide
-      const timeoutId = setTimeout(() => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+
+      timeoutRef.current = setTimeout(() => {
         setCurrentSlide(newSlide);
         setIsDetailsVisible(true);
-      }, 400);
-
-      return () => clearTimeout(timeoutId);
+        timeoutRef.current = null;
+      }, 500);
     },
     [sponsorSlides],
   );
@@ -151,6 +145,14 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     });
     setBlurredSlides(initialBlurred);
   }, [sponsorSlides, currentSlide]);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 xl:flex-row xl:gap-x-28 3xl:gap-x-96">
