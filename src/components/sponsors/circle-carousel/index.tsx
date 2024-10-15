@@ -158,7 +158,11 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 xl:flex-row xl:gap-x-28 3xl:gap-x-96">
       {/* Carousel Section */}
       <div className="relative flex w-full justify-center">
-        <div className="scene">
+        {/* Hide left side slide on desktop */}
+        <div className="absolute -left-6 -top-10 bottom-0 z-1000 hidden h-[130%] w-20 bg-default-500 xl:block"></div>
+        {/* Hide right side slide on desktop */}
+        <div className="absolute -right-6 -top-10 bottom-0 z-1000 hidden h-[130%] w-20 bg-default-500 xl:block"></div>
+        <div className="scene w-full">
           <div className="carousel keen-slider" ref={sliderRef}>
             {sponsorSlides.map((slide, index) => (
               <div key={index} className={`carousel__cell number-slide${index} ${blurredSlides.has(index) ? 'blur-slide' : ''}`}>
@@ -166,8 +170,9 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
               </div>
             ))}
           </div>
+
           {/* Navigation Buttons */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-between">
             {renderNavigationButton('prev')}
             {renderNavigationButton('next')}
           </div>
