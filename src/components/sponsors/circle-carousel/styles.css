@@ -31,5 +31,5 @@
 
 /* Apply blur to non-active slides */
 .blur-slide {
-  @apply shadow-none blur-[2px];
+  @apply shadow-none blur-[1px];
 }
