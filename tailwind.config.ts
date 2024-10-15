@@ -289,9 +289,9 @@ const config: Config = {
           large: '1.75rem',
         },
         radius: {
-          small: '0.5rem',
-          medium: '0.75rem',
-          large: '0.875rem',
+          small: '0.125rem',
+          medium: '0.25rem',
+          large: '0.5rem',
         },
         borderWidth: {
           small: '1px',
