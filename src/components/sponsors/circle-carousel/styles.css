@@ -1,3 +1,4 @@
+/* Existing styles */
 [class^='number-slide'],
 [class*=' number-slide'] {
   @apply flex h-[12.5rem] max-h-screen items-center justify-center text-[3.125rem] font-medium;
@@ -26,7 +27,8 @@
 }
 
 .carousel__cell {
-  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-lg bg-white shadow-lg transition-shadow duration-300 ease-in-out;
+  @apply absolute left-2.5 h-[12.5rem] w-60 overflow-hidden rounded-lg bg-white shadow-md transition-all duration-300 ease-in-out;
+  filter: blur(0);
 }
 
 /* Apply blur to non-active slides */

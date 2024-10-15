@@ -176,13 +176,13 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
 
       {/* Details Section */}
       <div
-        className={`mt-8 w-full max-w-md transition-all duration-500 ease-in-out 3xl:-ml-72
+        className={`mt-8 w-full max-w-md transition-all duration-300 ease-in-out 3xl:-ml-72
           ${isDetailsVisible ? 'opacity-100' : 'opacity-0'}
           ${isExpanded ? '' : 'h-80 md:h-96'}
         `}
       >
         <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 text-white shadow-md sm:p-8">
-          <div className="flex-grow space-y-4 transition-all duration-500 ease-in-out">
+          <div className="flex-grow space-y-4 transition-all duration-300 ease-in-out">
             <DetailItem inline={false} label="Name" value={displayedSlideData.sponsorName} />
             <DetailItem inline={false} label="Location" value={displayedSlideData.sponsorLocation} />
             <div className="hidden md:block">
