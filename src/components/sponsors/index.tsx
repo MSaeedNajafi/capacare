@@ -7,7 +7,7 @@ interface SponsorsSectionProps {
 
 export const Sponsors = ({ sponsors }: SponsorsSectionProps) => {
   return (
-    <div className="md:mt-20 lg:mt-0">
+    <div className="mt-8 md:mt-20 lg:-mt-16">
       <CircleCarousel sponsorSlides={sponsors} />
     </div>
   );
