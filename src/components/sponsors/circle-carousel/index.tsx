@@ -154,14 +154,24 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     };
   }, []);
 
+  const renderHiderDiv = (position: 'left' | 'right') => {
+    /**
+     * Return nothing if slides length is not 5.
+     * This is because 5 slides causes issues with the quality of sideways image.
+     */
+    if (sponsorSlides.length !== 5) return null;
+
+    const isLeft = position === 'left';
+    return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-1000 hidden h-[130%] w-20 bg-default-500 xl:block`} />;
+  };
+
   return (
     <div className="flex flex-col items-center gap-y-3 sm:gap-y-6 lg:flex-row xl:gap-x-28 3xl:gap-x-96">
       {/* Carousel Section */}
       <div className="relative flex w-full justify-center">
-        {/* Hide previous slide on desktop */}
-        <div className="absolute -left-6 -top-10 bottom-0 z-1000 hidden h-[130%] w-20 bg-default-500 xl:block"></div>
-        {/* Hide next side slide on desktop */}
-        <div className="absolute -right-6 -top-10 bottom-0 z-1000 hidden h-[130%] w-20 bg-default-500 xl:block"></div>
+        {/* Hide previous and next slide on desktop when 5 slides displayed */}
+        {renderHiderDiv('left')}
+        {renderHiderDiv('right')}
         <div className="scene w-full">
           <div className="carousel keen-slider" ref={sliderRef}>
             {sponsorSlides.map((slide, index) => (
