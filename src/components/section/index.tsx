@@ -27,25 +27,32 @@ export const Section = ({
   const hasTitle = sectionTitle || sectionSubtitle;
 
   return (
-    <div className={`overflow-hidden bg-${backgroundColor}`}>
+    <section
+      className={classNames(
+        { [verticalPaddingClasses]: verticalPadding },
+        `text-${backgroundColor}-foreground overflow-hidden bg-${backgroundColor}`,
+      )}
+    >
       <div className="container mx-auto max-w-6xl p-6 xl:p-0">
-        <section className={classNames({ [verticalPaddingClasses]: verticalPadding }, `text-${backgroundColor}-foreground`)}>
-          <div>
-            {hasTitle && (
-              <hgroup>
-                {sectionTitle && (
-                  <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
-                    {sectionTitle}
-                  </Text>
-                )}
+        <div>
+          {hasTitle && (
+            <hgroup>
+              {sectionTitle && (
+                <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
+                  {sectionTitle}
+                </Text>
+              )}
 
-                {sectionSubtitle && <Text variant="p">{sectionSubtitle}</Text>}
-              </hgroup>
-            )}
-            <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
-          </div>
-        </section>
+              {sectionSubtitle && (
+                <Text className="max-w-[60%]" variant="p">
+                  {sectionSubtitle}
+                </Text>
+              )}
+            </hgroup>
+          )}
+          <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

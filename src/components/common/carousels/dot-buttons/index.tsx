@@ -9,7 +9,7 @@ interface DotButtonsProps {
 
 export const DotButtons = ({ currentSlide, totalSlides, onDotClick, position = 'bottom-4' }: DotButtonsProps) => {
   return (
-    <div role="navigation" aria-label="Carousel navigation" className={classNames('absolute left-0 right-0 z-10 flex justify-center', position)}>
+    <div role="navigation" aria-label="Carousel navigation" className={classNames('absolute left-0 right-0 z-10 mb-8 flex justify-center', position)}>
       {[...Array(totalSlides).keys()].map((index) => (
         <button
           key={index}
