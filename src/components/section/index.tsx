@@ -44,7 +44,7 @@ export const Section = ({
               )}
 
               {sectionSubtitle && (
-                <Text className="max-w-[60%]" variant="p">
+                <Text className="lg:max-w-[60%]" variant="p">
                   {sectionSubtitle}
                 </Text>
               )}
