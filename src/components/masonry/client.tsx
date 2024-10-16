@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Masonry } from 'masonic';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
+import { GalleryItem } from '@/lib/common-types/gallery-item';
 
 const images = [
   '/placeholders/dummy-hero-5.jpg',
@@ -29,7 +30,11 @@ const masonryItems = images.map((url, index) => ({
   description: `Description ${index}`,
 }));
 
-export const EasyMasonryComponent = () => {
+interface MasonryComponentProps {
+  galleryItems: GalleryItem[];
+}
+
+export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 

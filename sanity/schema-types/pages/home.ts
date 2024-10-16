@@ -1,7 +1,7 @@
 // TODO:AP - Investigate how to convert the home page into an array with references to heroSection, sponsorsSection, blogSection, etc.
 import { defineField, defineType } from 'sanity';
 
-export const homepage = defineType({
+export const home = defineType({
   name: 'homepage',
   type: 'document',
   title: 'Homepage',
