@@ -6,7 +6,6 @@ import { SanityFetchError } from '@/lib/common-types/fetch-error';
 // TODO:AP - Consider extracting query to a queries.ts file.
 // TODO:AP - Look into typeGen for Sanity.
 export const getPageContent = async (): Promise<GalleryContent> => {
-  // *[_type == 'gallery' && !(_id in path('drafts.**'))][0]{
   const query = groq`
     *[_type == 'gallery' && !(_id in path('drafts.**'))][0]{
       _id,
