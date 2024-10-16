@@ -26,7 +26,7 @@ const images = [
 const masonryItems = images.map((url, index) => ({
   id: index,
   url: url,
-  description: `Description ${index}`, // Adding description
+  description: `Description ${index}`,
 }));
 
 export const EasyMasonryComponent = () => {
