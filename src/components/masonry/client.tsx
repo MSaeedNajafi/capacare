@@ -57,51 +57,11 @@ export const EasyMasonryComponent = () => {
   );
 };
 
-const MasonryCard = ({ data, onClick }: { data: { id: number; url: string; description: string }; onClick: (index: number) => void }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <div
-      key={data.id}
-      style={cardContainerStyle}
-      onClick={() => onClick(data.id)}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <img src={data.url} alt={`Placeholder image ${data.id}`} style={{ cursor: 'pointer', width: '100%' }} />
-      <div style={{ ...overlayStyle, opacity: isHovered ? 1 : 0 }}>
-        <p style={overlayTextStyle}>{data.description}</p>
-      </div>
+const MasonryCard = ({ data, onClick }: { data: { id: number; url: string; description: string }; onClick: (index: number) => void }) => (
+  <div key={data.id} className="relative cursor-pointer overflow-hidden rounded-lg shadow-lg" onClick={() => onClick(data.id)}>
+    <img src={data.url} alt={`Placeholder image ${data.id}`} className="w-full" />
+    <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-60 opacity-0 transition-opacity duration-300 hover:opacity-100 md:hover:opacity-100">
+      <p className="px-4 text-center font-bold text-white">{data.description}</p>
     </div>
-  );
-};
-
-const cardContainerStyle = {
-  position: 'relative' as 'relative',
-  borderRadius: '8px',
-  overflow: 'hidden',
-  boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-  cursor: 'pointer',
-};
-
-const overlayStyle = {
-  position: 'absolute' as 'absolute',
-  top: 0,
-  left: 0,
-  width: '100%',
-  height: '100%',
-  backgroundColor: 'rgba(0, 0, 0, 0.6)',
-  color: 'white',
-  opacity: 0,
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  transition: 'opacity 0.3s ease',
-};
-
-const overlayTextStyle = {
-  fontSize: '16px',
-  fontWeight: 'bold',
-  textAlign: 'center' as 'center',
-  padding: '0 10px',
-};
+  </div>
+);
