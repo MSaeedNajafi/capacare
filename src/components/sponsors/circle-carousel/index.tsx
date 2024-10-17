@@ -162,7 +162,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     if (sponsorSlides.length !== 5) return null;
 
     const isLeft = position === 'left';
-    return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-10 hidden h-[130%] w-[7.5rem] bg-default-500 xl:block`} />;
+    return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-10 hidden h-[130%] w-20 bg-default-500 xl:block`} />;
   };
 
   return (
