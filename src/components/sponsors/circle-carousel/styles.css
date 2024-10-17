@@ -32,3 +32,8 @@
 .blur-slide {
   @apply shadow-none blur-[2px];
 }
+
+.max-h-full {
+  max-height: 100rem;
+  overflow: hidden;
+}
