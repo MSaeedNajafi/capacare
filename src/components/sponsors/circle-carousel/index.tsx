@@ -196,7 +196,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         ${isExpanded ? 'max-h-full' : 'max-h-96 md:h-96'}
       `}
       >
-        <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 text-white shadow-md transition-all duration-300 sm:p-8">
+        <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 pb-4 text-white shadow-md transition-all duration-300 md:pb-8">
           <div className="flex-grow space-y-4 transition-all duration-300 ease-in-out">
             <DetailItem inline={false} label="Name" value={displayedSlideData.sponsorName} />
             <DetailItem inline={false} label="Location" value={displayedSlideData.sponsorLocation} />
