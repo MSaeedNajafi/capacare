@@ -1,20 +1,35 @@
-import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
-import { Text } from '@/components/common/text';
-import { getPageContent } from './get-page-content/get-page-content';
-import { PortableTextBlock } from '@portabletext/react';
+import { Hero } from '@/components/hero';
+import { Sponsors } from '@/components/sponsors';
+import { Section } from '@/components/section';
+import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-content';
+import { NewsSection } from '@/components/news/news-section';
+import { NewsArticle } from '@/lib/common-types/news';
 
 export default async function Home() {
-  const content = await getPageContent();
-  console.log('content :', content);
+  const result = await getPageContent();
+  const { sponsorSectionTitle, sponsorSectionSubtitle, heroSection, sponsors, newsSectionTitle, newsSectionSubtitle, news } = result;
 
   return (
-    <div>
-      <Text variant="h1">Home Page</Text>
-      <Text variant="h2" className="mt-12">
-        Under Construction
-      </Text>
+    <>
+      {/* Hero section. This section is full page width. So no section wrapper is used. */}
+      <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
-      <PortableTextRenderer value={content.portableTextTest as PortableTextBlock[]} />
-    </div>
+      {/* Sponsors section */}
+      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
+        <Sponsors sponsors={sponsors} />
+      </Section>
+
+      {/* News section */}
+      {news && news.length && (
+        <Section
+          childrenClassName="flex flex-col items-center"
+          sectionTitle={newsSectionTitle}
+          sectionSubtitle={newsSectionSubtitle}
+          sectionTitleVariant="h2"
+        >
+          <NewsSection newsArticles={news as NewsArticle[]} />
+        </Section>
+      )}
+    </>
   );
 }

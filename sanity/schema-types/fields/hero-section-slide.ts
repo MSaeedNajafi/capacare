@@ -7,16 +7,22 @@ export const heroSectionSlide = defineArrayMember({
   description: 'Slide for a hero section containing an image, a title, a subtitle, and a call to action.',
   fields: [
     defineField({
-      name: 'title',
+      name: 'topTitle',
       type: 'string',
-      title: 'Title',
+      title: 'TopTitle',
+      description: 'The top title for this slide. This is displayed as an overlay on the image selected on this slide.',
+    }),
+    defineField({
+      name: 'mainTitle',
+      type: 'string',
+      title: 'MainTitle',
       description: 'The title for this slide. This is displayed as an overlay on the image selected on this slide.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'subtitle',
+      name: 'subTitle',
       type: 'text',
-      title: 'Subtitle',
+      title: 'SubTitle',
       description: 'The subtitle for this slide. This is displayed as an overlay on the image selected on this slide.',
       validation: (Rule) => Rule.required(),
     }),
@@ -39,15 +45,15 @@ export const heroSectionSlide = defineArrayMember({
   ],
   preview: {
     select: {
-      title: 'title',
-      subtitle: 'subtitle',
+      mainTitle: 'mainTitle',
+      subTitle: 'subTitle',
       media: 'heroImage',
     },
-    prepare({ title, subtitle, media }) {
+    prepare({ mainTitle, subTitle, media }) {
       return {
-        title,
-        subtitle,
-        media: media.image,
+        title: mainTitle,
+        subtitle: subTitle,
+        media,
       };
     },
   },

@@ -1,6 +1,6 @@
 'use client';
 
-import { Carousel, CarouselOptions } from '@/components/carousel';
+import { KeenSliderExampleCarousel, CarouselOptions } from '@/components/common/carousels/keen-slider-example-carousel';
 import { Checkbox } from '@nextui-org/checkbox';
 import { Slider, SliderValue } from '@nextui-org/react';
 import { DOMAttributes } from '@nextui-org/system';
@@ -92,7 +92,7 @@ export default function Page() {
 
       <section>
         <h2></h2>
-        <Carousel
+        <KeenSliderExampleCarousel
           slides={[
             {
               imageUrl: 'https://www.architectdirect.nl/wp-content/uploads/2020/02/anwb-w760.jpeg',

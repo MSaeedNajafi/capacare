@@ -24,6 +24,22 @@ export const homepage = defineType({
       group: 'heroGroup',
     }),
     defineField({
+      type: 'string',
+      name: 'sponsorSectionTitle',
+      title: 'Sponsor Section title',
+      description: 'Here comes the title for the Sponsors Section.',
+      validation: (Rule) => Rule.required(),
+      group: 'sponsorsGroup',
+    }),
+    defineField({
+      type: 'string',
+      name: 'sponsorSectionSubtitle',
+      title: 'Sponsor Section Subtitle',
+      description: 'Here comes the subtitle for the Sponsors Section.',
+      validation: (Rule) => Rule.required(),
+      group: 'sponsorsGroup',
+    }),
+    defineField({
       name: 'sponsors',
       type: 'array',
       title: 'Sponsors',

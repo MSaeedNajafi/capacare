@@ -1,39 +1,57 @@
-import { ReactNode } from 'react';
+import { Text } from '@/components/common/text';
+import { HeadingLevels } from '@/lib/common-types/text';
 import classNames from 'classnames';
-import { HeadingLevels, Text } from '@/components/common/text';
+import { ReactNode } from 'react';
 
 export interface SectionProps {
   children: ReactNode;
-  backGroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
-  sectionTitle: string;
-  sectionTitleVariant: HeadingLevels;
-  sectionSubtitle: string;
-  sectionSubtitleVariant: 'p';
+  sectionTitle?: string;
+  sectionTitleVariant?: HeadingLevels;
+  sectionSubtitle?: string;
+  backgroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
+  childrenClassName?: string;
+  verticalPadding?: boolean;
+  horizontalPadding?: boolean;
 }
 
 export const Section = ({
   children,
-  backGroundColor = 'background', // background is the default white color
+  backgroundColor = 'background',
   sectionTitle,
   sectionTitleVariant,
   sectionSubtitle,
-  sectionSubtitleVariant,
+  childrenClassName,
+  verticalPadding = true,
 }: SectionProps) => {
+  const verticalPaddingClasses = 'py-16 md:py-40';
+  const hasTitle = sectionTitle || sectionSubtitle;
+
   return (
     <section
       className={classNames(
-        `full-width-section bg-${backGroundColor} -mx-6 gap-4 py-16 md:-mx-16 md:py-40 lg:-mx-28 xl:-mx-40 text-${backGroundColor}-foreground`,
+        { [verticalPaddingClasses]: verticalPadding },
+        `text-${backgroundColor}-foreground overflow-hidden bg-${backgroundColor}`,
       )}
     >
-      <div className="px-6 md:px-16 lg:px-28 xl:px-40">
-        <hgroup>
-          <Text variant={sectionTitleVariant} className="mb-8">
-            {sectionTitle}
-          </Text>
-          <Text variant={sectionSubtitleVariant}>{sectionSubtitle}</Text>
-        </hgroup>
+      <div className="container mx-auto max-w-6xl p-6 xl:p-0">
+        <div>
+          {hasTitle && (
+            <hgroup>
+              {sectionTitle && (
+                <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
+                  {sectionTitle}
+                </Text>
+              )}
 
-        <div className="mt-24">{children}</div>
+              {sectionSubtitle && (
+                <Text className="lg:max-w-[60%]" variant="p">
+                  {sectionSubtitle}
+                </Text>
+              )}
+            </hgroup>
+          )}
+          <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
+        </div>
       </div>
     </section>
   );

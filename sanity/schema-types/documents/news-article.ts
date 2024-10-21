@@ -15,10 +15,16 @@ export const newsArticle = defineType({
     }),
     defineField({
       name: 'description',
-      type: 'string',
+      type: 'text',
       title: 'Description',
-      description: 'A brief description of the news article. This will show up just below the title.',
-      validation: (Rule) => Rule.required().error('You must provide a description for the news article.'),
+      description:
+        'A brief description of the news article. This will show up just below the title on the article page. For any location of the website where article cards are displayed (for example, the home page), this will be used as the excerpt.',
+      // TODO: Create a custom Sanity input component which shows the number of characters remaining.
+      validation: (Rule) =>
+        Rule.required()
+          .error('You must provide a description for the news article. It must be at least 120 characters with a maximum of 180 characters.')
+          .min(120)
+          .max(180),
     }),
     defineField({
       name: 'featuredImage',
