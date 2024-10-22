@@ -162,7 +162,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
     if (sponsorSlides.length !== 5) return null;
 
     const isLeft = position === 'left';
-    return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-10 hidden h-[130%] w-[7.5rem] bg-default-500 xl:block`} />;
+    return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-10 hidden h-[130%] w-20 bg-default-500 xl:block`} />;
   };
 
   return (
@@ -192,11 +192,11 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
       {/* Details Section */}
       <div
         className={`mt-10 w-full max-w-md transition-all duration-300 ease-in-out 3xl:-ml-72
-          ${isDetailsVisible ? 'opacity-100' : 'opacity-0'}
-          ${isExpanded ? '' : 'h-80 md:h-96'}
-        `}
+        ${isDetailsVisible ? 'opacity-100' : 'opacity-0'}
+        ${isExpanded ? 'max-h-full' : 'max-h-96 md:h-96'}
+      `}
       >
-        <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 text-white shadow-md sm:p-8">
+        <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 pb-4 text-white shadow-md transition-all duration-300 md:pb-8">
           <div className="flex-grow space-y-4 transition-all duration-300 ease-in-out">
             <DetailItem inline={false} label="Name" value={displayedSlideData.sponsorName} />
             <DetailItem inline={false} label="Location" value={displayedSlideData.sponsorLocation} />

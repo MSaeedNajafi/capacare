@@ -10,7 +10,7 @@ interface DetailItemProps {
 export const DetailItem = ({ label, value, inline = true, lineClamp }: DetailItemProps) => (
   <div className={`mb-3 sm:mb-4 ${inline ? 'grid grid-cols-[6.25rem,1fr] items-baseline gap-2' : ''}`}>
     <Text variant="span" className="font-bold text-primary-400">
-      {label}:
+      {label}
     </Text>
     <Text variant="p" className={`text-white ${inline ? '' : 'mt-1.5'}`} lineClamp={lineClamp}>
       {value}

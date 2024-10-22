@@ -51,9 +51,9 @@ export const heroSectionSlide = defineArrayMember({
     },
     prepare({ mainTitle, subTitle, media }) {
       return {
-        mainTitle,
-        subTitle,
-        media: media.image,
+        title: mainTitle,
+        subtitle: subTitle,
+        media,
       };
     },
   },

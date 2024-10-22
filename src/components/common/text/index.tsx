@@ -1,6 +1,6 @@
 import { TextVariants } from '@/lib/common-types/text';
 import classNames from 'classnames';
-import { ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import styles from './text.module.scss';
 
 export type LineClamp = 1 | 2 | 3 | 4 | 5 | 6;
@@ -10,6 +10,7 @@ export interface TextProps {
   className?: string;
   lineClamp?: LineClamp;
   variant?: TextVariants;
+  style?: CSSProperties;
 }
 
 const variantClassMap: Record<TextVariants, string> = {
@@ -34,10 +35,14 @@ const lineClampClassMap: Record<LineClamp, string> = {
   6: styles.lineClamp6,
 };
 
-export const Text = ({ children, variant = 'p', className, lineClamp }: TextProps) => {
+export const Text = ({ children, variant = 'p', className, lineClamp, style }: TextProps) => {
   const Tag = variant === 'subText' || variant === 'btnText' ? 'p' : variant;
 
   const combinedClassNames = classNames(variantClassMap[variant], lineClamp && lineClampClassMap[lineClamp], className);
 
-  return <Tag className={combinedClassNames}>{children}</Tag>;
+  return (
+    <Tag style={style} className={combinedClassNames}>
+      {children}
+    </Tag>
+  );
 };
