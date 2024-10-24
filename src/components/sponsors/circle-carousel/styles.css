@@ -12,6 +12,12 @@
   perspective: 62.5rem;
 }
 
+@screen xl {
+  .scene {
+    transform: scale(1.2);
+  }
+}
+
 .scene .carousel.keen-slider {
   @apply absolute h-full w-full overflow-visible;
   transform: translateZ(-18rem);
@@ -25,4 +31,9 @@
 /* Apply blur to non-active slides */
 .blur-slide {
   @apply shadow-none blur-[2px];
+}
+
+.max-h-full {
+  max-height: 100rem;
+  overflow: hidden;
 }
