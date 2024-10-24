@@ -8,7 +8,7 @@ const Contact = () => {
       <div className="min-h-screen bg-white pb-16 lg:pt-16">
         {/* Header with animation */}
         <div className="mb-12 text-center">
-          <h1 className="mb-3 text-5xl font-bold text-[#0B1F3A]">
+          <h1 className="mb-3 text-4xl font-bold text-[#0B1F3A] sm:text-5xl">
             Get in <span className="text-[#D84A4A]">Touch</span>
           </h1>
           <p className="text-gray-600">We are here to help and answer any questions you might have</p>
@@ -20,22 +20,22 @@ const Contact = () => {
           <img
             src="/placeholders/get-in-touch.jpg"
             alt="Medical professionals in surgical attire"
-            className="relative h-[450px] w-full rounded-lg object-cover shadow-lg"
+            className="relative h-[300px] w-full rounded-lg object-cover shadow-lg sm:h-[450px]"
           />
         </div>
 
         {/* Contact Information Grid */}
         <div className="grid gap-8 px-4 md:grid-cols-2 lg:px-0">
           {/* International Office */}
-          <Card className="border border-gray-100 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-            <CardBody>
-              <div className="mb-6 flex items-center gap-2">
+          <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
+            <CardBody className="p-4 sm:p-6">
+              <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
                 <div className="rounded-full bg-[#D84A4A]/10 p-2">
                   <MdLocationOn className="h-6 w-6 text-[#D84A4A]" />
                 </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#0B1F3A]">Capacare International</h2>
+                <h2 className="text-xl font-semibold tracking-tight text-[#0B1F3A] sm:text-2xl">Capacare International</h2>
               </div>
-              <div className="mb-6 space-y-2 text-gray-600">
+              <div className="mb-8 rounded-lg bg-gray-50/80 p-4 text-sm text-gray-600 sm:text-base">
                 <p>c/o Dr. Håkon Bolkan</p>
                 <p>St-Olavs Hospital</p>
                 <p>Kirurgisk avdeling</p>
@@ -43,11 +43,14 @@ const Contact = () => {
                 <p>N-7006 Trondheim</p>
                 <p>Norway</p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <div className="rounded-full bg-[#0B1F3A]/10 p-2">
                   <MdEmail className="h-5 w-5 text-[#0B1F3A]" />
                 </div>
-                <a href="mailto:post@capacare.org" className="text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline">
+                <a
+                  href="mailto:post@capacare.org"
+                  className="break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal"
+                >
                   post@capacare.org
                 </a>
               </div>
@@ -55,28 +58,31 @@ const Contact = () => {
           </Card>
 
           {/* Netherlands Office */}
-          <Card className="border border-gray-100 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-            <CardBody>
-              <div className="mb-6 flex items-center gap-2">
+          <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
+            <CardBody className="p-4 sm:p-6">
+              <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
                 <div className="rounded-full bg-[#D84A4A]/10 p-2">
                   <MdLocationOn className="h-6 w-6 text-[#D84A4A]" />
                 </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#0B1F3A]">Capacare Netherlands</h2>
+                <h2 className="text-xl font-semibold tracking-tight text-[#0B1F3A] sm:text-2xl">Capacare Netherlands</h2>
               </div>
-              <div className="mb-6 space-y-4">
-                <p className="text-gray-600">SBI: 94996</p>
-                <p className="text-gray-600">For more information on Capacare NL:</p>
-                <a href="#" className="inline-block rounded-full bg-[#D84A4A] px-6 py-2 text-white transition-all duration-300 hover:bg-[#0B1F3A]">
+              <div className="mb-8 rounded-lg bg-gray-50/80 p-4 text-sm text-gray-600 sm:text-base">
+                <p className="mb-4">SBI: 94996</p>
+                <p className="mb-4">For more information on Capacare NL:</p>
+                <a
+                  href="#"
+                  className="inline-block w-full rounded-full bg-[#D84A4A] px-4 py-2 text-center text-white transition-all duration-300 hover:bg-[#0B1F3A] sm:w-auto sm:px-6"
+                >
                   Official launch of Capacare Netherlands
                 </a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <div className="rounded-full bg-[#0B1F3A]/10 p-2">
                   <MdEmail className="h-5 w-5 text-[#0B1F3A]" />
                 </div>
                 <a
                   href="mailto:capacarenetherlands@capacare.org"
-                  className="text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline"
+                  className="break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal"
                 >
                   capacarenetherlands@capacare.org
                 </a>

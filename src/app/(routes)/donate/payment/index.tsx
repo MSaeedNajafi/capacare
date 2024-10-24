@@ -49,7 +49,7 @@ export const Payment = ({
   };
 
   return (
-    <Card className="border border-gray-100 bg-white shadow-md">
+    <Card className="border border-gray-100 bg-white shadow-lg">
       <CardBody className="p-6">
         <h2 className="mb-6 text-2xl font-bold text-[#0B1F3A]">Payment</h2>
 
