@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 // Mocking usePathname hook
 jest.mock('next/navigation', () => ({
   usePathname: jest.fn(),
+  useRouter: jest.fn(),
 }));
 
 describe('Navigation component', () => {

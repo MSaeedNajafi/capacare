@@ -1,5 +1,5 @@
 import { Link } from '@nextui-org/react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
@@ -17,6 +17,7 @@ interface NavProp {
 }
 
 export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
+  const router = useRouter();
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -54,9 +55,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
           size="md"
           isDonateButton
           endContentIcon={<FaHeart />}
-          onClick={() => {
-            console.log('redirect to donate button.');
-          }}
+          onClick={() => router.push('/donate')}
           className={classNames(isMobileMenuOpen ? 'w-full' : '', 'shadow-lg')}
         >
           Donate
