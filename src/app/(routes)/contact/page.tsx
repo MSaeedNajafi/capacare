@@ -24,14 +24,14 @@ const Contact = () => {
           />
         </div>
 
-        {/* Contact Information Grid - Removed px-4 to match image width */}
+        {/* Contact Information Grid */}
         <div className="grid gap-8 md:grid-cols-2">
           {/* International Office */}
           <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
             <CardBody className="p-4 sm:p-6">
-              <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="rounded-full bg-[#D84A4A]/10 p-2">
-                  <MdLocationOn className="h-6 w-6 text-[#D84A4A]" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex-shrink-0 rounded-full bg-[#D84A4A]/10 p-2">
+                  <MdLocationOn className="h-5 w-5 text-[#D84A4A]" />
                 </div>
                 <h2 className="text-xl font-semibold tracking-tight text-[#0B1F3A] sm:text-2xl">Capacare International</h2>
               </div>
@@ -43,14 +43,11 @@ const Contact = () => {
                 <p>N-7006 Trondheim</p>
                 <p>Norway</p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="rounded-full bg-[#0B1F3A]/10 p-2">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0 rounded-full bg-[#0B1F3A]/10 p-2">
                   <MdEmail className="h-5 w-5 text-[#0B1F3A]" />
                 </div>
-                <a
-                  href="mailto:post@capacare.org"
-                  className="break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal"
-                >
+                <a href="mailto:post@capacare.org" className="text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline">
                   post@capacare.org
                 </a>
               </div>
@@ -60,9 +57,9 @@ const Contact = () => {
           {/* Netherlands Office */}
           <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
             <CardBody className="p-4 sm:p-6">
-              <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="rounded-full bg-[#D84A4A]/10 p-2">
-                  <MdLocationOn className="h-6 w-6 text-[#D84A4A]" />
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex-shrink-0 rounded-full bg-[#D84A4A]/10 p-2">
+                  <MdLocationOn className="h-5 w-5 text-[#D84A4A]" />
                 </div>
                 <h2 className="text-xl font-semibold tracking-tight text-[#0B1F3A] sm:text-2xl">Capacare Netherlands</h2>
               </div>
@@ -76,8 +73,8 @@ const Contact = () => {
                   Official launch of Capacare Netherlands
                 </a>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="rounded-full bg-[#0B1F3A]/10 p-2">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0 rounded-full bg-[#0B1F3A]/10 p-2">
                   <MdEmail className="h-5 w-5 text-[#0B1F3A]" />
                 </div>
                 <a
