@@ -24,8 +24,8 @@ const Contact = () => {
           />
         </div>
 
-        {/* Contact Information Grid */}
-        <div className="grid gap-8 px-4 md:grid-cols-2 lg:px-0">
+        {/* Contact Information Grid - Removed px-4 to match image width */}
+        <div className="grid gap-8 md:grid-cols-2">
           {/* International Office */}
           <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
             <CardBody className="p-4 sm:p-6">
