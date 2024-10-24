@@ -1,38 +1,14 @@
-'use client';
-
 import { Section } from '@/components/section';
-import { Payment, PaymentType } from './payment';
+import { Payment } from './payment';
 
 const Donation = () => {
-  const handleAmountChange = (amount: string): void => {
-    // Handle amount change
-    console.log('Amount changed:', amount);
-  };
-
-  const handlePaymentTypeChange = (type: PaymentType): void => {
-    // Handle payment type change
-    console.log('Payment type changed:', type);
-  };
-
-  const handleCommentChange = (showComment: boolean): void => {
-    // Handle comment visibility change
-    console.log('Comment visibility changed:', showComment);
-  };
-
   return (
     <Section verticalPadding={false}>
-      <div className="pb-16 pt-16">
+      <div className="pb-16 lg:pt-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Left Column */}
           <div>
-            <Payment
-              onAmountChange={handleAmountChange}
-              onPaymentTypeChange={handlePaymentTypeChange}
-              onCommentChange={handleCommentChange}
-              initialPaymentType="one-time"
-              predefinedAmounts={['10', '50', '100']}
-              currency="€"
-            />
+            <Payment />
 
             {/* Bank Transfer Card */}
             <div className="rounded-lg bg-white p-6 shadow-sm">
