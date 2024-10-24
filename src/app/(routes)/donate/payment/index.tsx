@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, ChangeEvent } from 'react';
+import { Card, CardBody } from '@nextui-org/react';
 
 export type PaymentType = 'one-time' | 'monthly';
 type Amount = string;
@@ -48,65 +49,84 @@ export const Payment = ({
   };
 
   return (
-    <div className="mb-6 rounded-lg bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-xl font-bold">Payment</h2>
+    <Card className="border border-gray-100 bg-white shadow-md">
+      <CardBody className="p-6">
+        <h2 className="mb-6 text-2xl font-bold text-[#0B1F3A]">Payment</h2>
 
-      {/* Payment Type Tabs */}
-      <div className="mb-4 flex gap-2">
-        <button
-          className={`w-full cursor-pointer rounded-md border border-slate-200 px-4 py-2 transition-colors
-          ${paymentType === 'one-time' ? 'bg-slate-100' : 'bg-transparent'}`}
-          onClick={() => handlePaymentTypeChange('one-time')}
-          type="button"
-        >
-          One-time
-        </button>
-        <button
-          className={`w-full cursor-pointer rounded-md border border-slate-200 px-4 py-2 transition-colors
-          ${paymentType === 'monthly' ? 'bg-slate-100' : 'bg-transparent'}`}
-          onClick={() => handlePaymentTypeChange('monthly')}
-          type="button"
-        >
-          Monthly
-        </button>
-      </div>
-
-      {/* Amount Buttons */}
-      <div className="mb-4 grid grid-cols-3 gap-2">
-        {predefinedAmounts.map((value) => (
+        {/* Payment Type Tabs */}
+        <div className="mb-6 flex gap-3">
           <button
-            key={value}
-            className={`cursor-pointer rounded-md border border-slate-200 px-4 py-2 transition-colors
-            ${amount === value ? 'bg-slate-100' : 'bg-transparent'}`}
-            onClick={() => handleAmountChange(value)}
+            className={`w-full cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all
+            ${
+              paymentType === 'one-time'
+                ? 'border-[#D84A4A] bg-[#D84A4A]/5 text-[#D84A4A]'
+                : 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20'
+            }`}
+            onClick={() => handlePaymentTypeChange('one-time')}
             type="button"
           >
-            {currency} {value}
+            One-time
           </button>
-        ))}
-      </div>
+          <button
+            className={`w-full cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all
+            ${
+              paymentType === 'monthly'
+                ? 'border-[#D84A4A] bg-[#D84A4A]/5 text-[#D84A4A]'
+                : 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20'
+            }`}
+            onClick={() => handlePaymentTypeChange('monthly')}
+            type="button"
+          >
+            Monthly
+          </button>
+        </div>
 
-      {/* Custom Amount Input */}
-      <input
-        type="text"
-        placeholder={`${currency} Custom Amount`}
-        className="mt-4 w-full rounded-md border border-slate-200 px-4 py-2"
-        onChange={handleCustomAmountChange}
-        value={!predefinedAmounts.includes(amount) ? amount : ''}
-      />
+        {/* Amount Buttons */}
+        <div className="mb-6 grid grid-cols-3 gap-3">
+          {predefinedAmounts.map((value) => (
+            <button
+              key={value}
+              className={`cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all
+              ${
+                amount === value
+                  ? 'border-[#D84A4A] bg-[#D84A4A]/5 text-[#D84A4A]'
+                  : 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20'
+              }`}
+              onClick={() => handleAmountChange(value)}
+              type="button"
+            >
+              {currency} {value}
+            </button>
+          ))}
+        </div>
 
-      {/* Comment Checkbox */}
-      <div className="mt-4">
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={showComment} onChange={handleCommentChange} />
-          Write us a comment
-        </label>
-      </div>
+        {/* Custom Amount Input */}
+        <input
+          type="text"
+          placeholder={`${currency} Custom Amount`}
+          className="mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none"
+          onChange={handleCustomAmountChange}
+          value={!predefinedAmounts.includes(amount) ? amount : ''}
+        />
 
-      {/* Next Button */}
-      <button className="mt-4 w-full cursor-pointer rounded-md bg-red-500 py-3 text-white" type="button">
-        Next
-      </button>
-    </div>
+        {/* Comment Checkbox */}
+        <div className="mb-6">
+          <label className="flex cursor-pointer items-center gap-3 text-gray-600">
+            <input
+              type="checkbox"
+              checked={showComment}
+              onChange={handleCommentChange}
+              className="h-5 w-5 rounded border-gray-300 text-[#D84A4A] focus:ring-[#D84A4A]"
+            />
+            Write us a comment
+          </label>
+        </div>
+
+        {/* Next Button */}
+        <button className="w-full cursor-pointer rounded-lg bg-[#D84A4A] py-4 font-medium text-white transition-all hover:bg-[#0B1F3A]" type="button">
+          Next
+        </button>
+      </CardBody>
+    </Card>
   );
 };
