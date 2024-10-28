@@ -12,12 +12,6 @@
   perspective: 62.5rem;
 }
 
-@screen xl {
-  .scene {
-    transform: scale(1.2);
-  }
-}
-
 .scene .carousel.keen-slider {
   @apply absolute h-full w-full overflow-visible;
   transform: translateZ(-18rem);
