@@ -3,7 +3,7 @@
 import { useState, Key } from 'react';
 import { MdPeople, MdAssignment, MdCardGiftcard } from 'react-icons/md';
 import { ImageTransition } from '@/app/(routes)/become-trainer/transition-image';
-import { CustomTabs } from '@/components/tabs';
+import { CustomTabs } from '@/components/tabs/tabs';
 import { WhoWeNeedContent, WhatWeExpectContent, WhatWeOfferContent } from '@/app/(routes)/become-trainer/content';
 import { TAB_IMAGES } from '../constants';
 
@@ -13,18 +13,21 @@ const TAB_CONFIG = [
     title: 'Who We Need',
     Icon: MdPeople,
     Content: WhoWeNeedContent,
+    image: '/join/join-1.jpg',
   },
   {
     key: 'what-we-expect',
     title: 'What We Expect',
     Icon: MdAssignment,
     Content: WhatWeExpectContent,
+    image: '/join/join-2.jpg',
   },
   {
     key: 'what-we-offer',
     title: 'What We Offer',
     Icon: MdCardGiftcard,
     Content: WhatWeOfferContent,
+    image: '/join/join-3.jpg',
   },
 ];
 
@@ -46,9 +49,9 @@ export const TabsWrapper = () => {
   };
 
   return (
-    <div>
+    <>
       <ImageTransition currentImageUrl={TAB_IMAGES[selectedTab as keyof typeof TAB_IMAGES]} />
       <CustomTabs selectedTab={selectedTab} onTabChange={handleTabChange} tabs={TAB_CONFIG} ariaLabel="Trainer Information" colors={CUSTOM_COLORS} />
-    </div>
+    </>
   );
 };

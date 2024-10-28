@@ -1,5 +1,6 @@
 import { Section } from '@/components/section';
 import { MdArrowForward } from 'react-icons/md';
+import { TabsWrapper } from '@/components/tabs';
 
 const CONTENT = {
   title: {
@@ -48,7 +49,7 @@ const BecomeTrainer = () => {
 
         {/* Content */}
         <div className={STYLES.content}>
-          {/*<TabsWrapper />*/}
+          <TabsWrapper />
 
           {/* Call to Action Button */}
           <div className={STYLES.cta.wrapper}>
