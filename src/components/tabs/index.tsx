@@ -42,16 +42,6 @@ interface GenericTabsProps {
   styles?: TabStyles;
 }
 
-const defaultColors: TabColors = {
-  primary: '#D84A4A',
-  primaryLight: '#D84A4A/10',
-  primaryHover: '#D84A4A/80',
-  neutral: {
-    200: 'neutral-200',
-    600: 'neutral-600',
-  },
-};
-
 const defaultStyles: TabStyles = {
   base: 'w-full',
   tabList: 'gap-6 w-full relative rounded-none p-0 border-b border-neutral-200',
@@ -67,15 +57,7 @@ const defaultStyles: TabStyles = {
   },
 };
 
-export const CustomTabs = ({
-  selectedTab,
-  onTabChange,
-  tabs,
-  ariaLabel = 'Tabs',
-  variant = 'light',
-  colors = defaultColors,
-  styles = defaultStyles,
-}: GenericTabsProps) => {
+export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light', styles = defaultStyles }: GenericTabsProps) => {
   const mergedStyles = {
     ...defaultStyles,
     ...styles,
