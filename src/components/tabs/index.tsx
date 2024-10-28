@@ -20,16 +20,16 @@ const DEFAULT_COLORS: TabColors = {
 };
 
 export const TabsWrapper = ({ tabConfig, colors = DEFAULT_COLORS }: TabsWrapperProps) => {
-  const [selectedTab, setSelectedTab] = useState(tabConfig[0].key);
+  const [selectedTab, setSelectedTab] = useState(tabConfig[0]);
 
   const handleTabChange = (key: Key) => {
-    setSelectedTab(key.toString());
+    setSelectedTab(tabConfig.find((t) => t.key === key)!);
   };
 
   return (
     <div>
-      <ImageTransition currentImageUrl={tabConfig[0].image} />
-      <CustomTabs selectedTab={selectedTab} onTabChange={handleTabChange} tabs={tabConfig} ariaLabel="Trainer Information" colors={colors} />
+      <ImageTransition currentImageUrl={selectedTab.image} />
+      <CustomTabs selectedTab={selectedTab.key} onTabChange={handleTabChange} tabs={tabConfig} ariaLabel="Trainer Information" colors={colors} />
     </div>
   );
 };

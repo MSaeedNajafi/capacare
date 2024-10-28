@@ -12,21 +12,21 @@ const TRAINER_TAB_CONFIG = [
     title: 'Who We Need',
     Icon: MdPeople,
     Content: WhoWeNeedContent,
-    image: '/join/join-1.jpg',
+    image: '/trainer/join-1.jpg',
   },
   {
     key: 'what-we-expect',
     title: 'What We Expect',
     Icon: MdAssignment,
     Content: WhatWeExpectContent,
-    image: '/join/join-2.jpg',
+    image: '/trainer/join-2.jpg',
   },
   {
     key: 'what-we-offer',
     title: 'What We Offer',
     Icon: MdCardGiftcard,
     Content: WhatWeOfferContent,
-    image: '/join/join-3.jpg',
+    image: '/trainer/join-3.jpg',
   },
 ];
 
