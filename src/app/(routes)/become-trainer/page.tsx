@@ -9,7 +9,7 @@ const CONTENT = {
   },
   subtitle: 'Join us as a volunteer and make a difference',
   cta: {
-    text: 'Apply as a Volunteer',
+    text: 'Apply as a Trainer',
     email: 'post@capacare.org',
   },
 };
