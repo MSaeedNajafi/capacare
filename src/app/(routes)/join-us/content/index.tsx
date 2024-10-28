@@ -17,11 +17,11 @@ interface ListItemProps {
 }
 
 const ListItem = ({ children, small = false }: ListItemProps) => (
-  <li className="group flex items-start gap-4 transition-all duration-200 hover:translate-x-1">
+  <li className="group flex items-start gap-4 transition-all duration-200">
     <span
       className={`mt-1.5 flex-shrink-0 rounded-full bg-gradient-to-br from-red-500 to-red-600 
       ${small ? 'h-2 w-2' : 'h-3 w-3'} 
-      shadow-sm transition-all duration-200 group-hover:scale-110`}
+      shadow-sm transition-all duration-200`}
     />
     <span className="text-gray-700 group-hover:text-gray-900">{children}</span>
   </li>
@@ -38,7 +38,7 @@ interface ContentCardProps {
 }
 
 const ContentCard = ({ items = [], footer, customContent }: ContentCardProps) => (
-  <Card className="group border border-neutral-200/80 bg-white p-8 shadow-md transition-all duration-300 hover:shadow-lg">
+  <Card className="group border border-neutral-200/80 bg-white p-8 shadow-md transition-all duration-300">
     <div className="space-y-8">
       {items.length > 0 && (
         <ul className="space-y-5">
