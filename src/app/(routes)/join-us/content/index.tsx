@@ -1,3 +1,4 @@
+import React from 'react';
 import { Card } from '@nextui-org/react';
 import { COVERED_COSTS, EXPECTATIONS, NEEDED_ROLES, REQUIRED_DOCUMENTS } from '@/app/(routes)/join-us/constants';
 
@@ -16,9 +17,13 @@ interface ListItemProps {
 }
 
 const ListItem = ({ children, small = false }: ListItemProps) => (
-  <li className="flex items-start gap-3">
-    <span className={`mt-2 h-${small ? '1' : '1.5'} w-${small ? '1' : '1.5'} rounded-full bg-[#D84A4A]/${small ? '40' : '60'}`}></span>
-    {children}
+  <li className="group flex items-start gap-4 transition-all duration-200 hover:translate-x-1">
+    <span
+      className={`mt-1.5 flex-shrink-0 rounded-full bg-gradient-to-br from-red-500 to-red-600 
+      ${small ? 'h-2 w-2' : 'h-3 w-3'} 
+      shadow-sm transition-all duration-200 group-hover:scale-110`}
+    />
+    <span className="text-gray-700 group-hover:text-gray-900">{children}</span>
   </li>
 );
 
@@ -33,10 +38,10 @@ interface ContentCardProps {
 }
 
 const ContentCard = ({ items = [], footer, customContent }: ContentCardProps) => (
-  <Card className="border border-neutral-200 bg-white p-6 shadow-sm">
-    <div className="space-y-6">
+  <Card className="group border border-neutral-200/80 bg-white p-8 shadow-md transition-all duration-300 hover:shadow-lg">
+    <div className="space-y-8">
       {items.length > 0 && (
-        <ul className="space-y-4 text-gray-600">
+        <ul className="space-y-5">
           {items.map((item, index) => (
             <ListItem key={index}>{item}</ListItem>
           ))}
@@ -46,11 +51,11 @@ const ContentCard = ({ items = [], footer, customContent }: ContentCardProps) =>
       {customContent}
 
       {footer && (
-        <div className="rounded-lg bg-gray-50 p-6">
-          {footer.title && <p className="mb-4 font-semibold text-[#0B1F3A]">{footer.title}</p>}
-          {footer.content && <p className="text-gray-600">{footer.content}</p>}
+        <div className="rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 p-6 shadow-inner">
+          {footer.title && <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{footer.title}</h3>}
+          {footer.content && <p className="leading-relaxed text-gray-700">{footer.content}</p>}
           {footer.items && (
-            <ul className="space-y-3 text-sm text-gray-600">
+            <ul className="mt-4 space-y-3 text-sm">
               {footer.items.map((item, index) => (
                 <ListItem key={index} small>
                   {item}
@@ -62,6 +67,30 @@ const ContentCard = ({ items = [], footer, customContent }: ContentCardProps) =>
       )}
     </div>
   </Card>
+);
+
+export const WhatWeOfferContent = () => (
+  <ContentCard
+    customContent={
+      <ul className="space-y-5">
+        {WHAT_WE_OFFER_STATIC_ITEMS.map((item, index) => (
+          <ListItem key={index}>{item}</ListItem>
+        ))}
+        <ListItem>
+          <div className="space-y-3">
+            <h3 className="font-medium text-gray-900">{COSTS_SECTION_TITLE}</h3>
+            <ul className="space-y-3 pl-4">
+              {COVERED_COSTS.map((item, index) => (
+                <ListItem key={index} small>
+                  {item}
+                </ListItem>
+              ))}
+            </ul>
+          </div>
+        </ListItem>
+      </ul>
+    }
+  />
 );
 
 export const WhoWeNeedContent = () => (
@@ -83,26 +112,4 @@ export const WhatWeExpectContent = () => (
   />
 );
 
-export const WhatWeOfferContent = () => (
-  <ContentCard
-    customContent={
-      <ul className="space-y-4 text-gray-600">
-        {WHAT_WE_OFFER_STATIC_ITEMS.map((item, index) => (
-          <ListItem key={index}>{item}</ListItem>
-        ))}
-        <ListItem>
-          <div>
-            <span>{COSTS_SECTION_TITLE}</span>
-            <ul className="mt-2 space-y-2 pl-4">
-              {COVERED_COSTS.map((item, index) => (
-                <ListItem key={index} small>
-                  {item}
-                </ListItem>
-              ))}
-            </ul>
-          </div>
-        </ListItem>
-      </ul>
-    }
-  />
-);
+export default ContentCard;
