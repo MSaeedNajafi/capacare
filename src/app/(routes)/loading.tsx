@@ -1,50 +1,64 @@
 import { Section } from '@/components/section';
-import { Skeleton } from '@nextui-org/react';
-export default function Loading() {
+import { Card, Skeleton } from '@nextui-org/react';
+
+export default function App() {
   return (
-    <>
-      {/* hero slider */}
-      <Skeleton className="bg-slate-600">
-        <div className="h-screen rounded-lg"></div>
-      </Skeleton>
+    <div className="bg-secondary p-10 md:flex-row">
+      <div className="w-full space-y-5 rounded-none border-none bg-none p-4 shadow-none ">
+        <Skeleton className="rounded-lg bg-slate-500">
+          <div className="h-24 rounded-l"></div>
+        </Skeleton>
+      </div>
 
-      {/* sponsor */}
-      <Section backgroundColor="secondary">
-        <div className="flex w-1/2 flex-col gap-2 ">
-          <Skeleton className="h-8 w-48 rounded bg-slate-600"></Skeleton>
-
-          <Skeleton className="h-6 w-64 rounded bg-slate-600"></Skeleton>
-        </div>
-        <div className="mt-8 flex w-full flex-col items-center gap-8 md:flex-row">
-          <div className="flex w-full  justify-center   space-x-4 md:w-1/2">
-            <Skeleton className="h-20 w-32 self-center rounded-lg bg-slate-600"></Skeleton>
-            <Skeleton className="h-28 w-44 rounded-lg bg-slate-600 md:h-40 md:w-64"></Skeleton>
-            <Skeleton className="h-20 w-32 self-center rounded-lg bg-slate-600"></Skeleton>
+      <div className="flex w-full flex-col md:flex-row">
+        <Card className="w-full space-y-5 rounded-none  p-4 shadow-none">
+          <Skeleton className="rounded-lg bg-slate-500">
+            <div className="h-24 rounded-lg "></div>
+          </Skeleton>
+          <div className="space-y-3">
+            <Skeleton className="w-3/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-3/5 rounded-lg"></div>
+            </Skeleton>
+            <Skeleton className="w-4/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-4/5 rounded-lg "></div>
+            </Skeleton>
+            <Skeleton className="w-2/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-2/5 rounded-lg "></div>
+            </Skeleton>
           </div>
-
-          <div className="flex w-full flex-col space-y-4">
-            <Skeleton className="h-40 w-full rounded bg-slate-600 md:h-80"></Skeleton>
-          </div>
-        </div>
-      </Section>
-
-      {/* news */}
-      <Section>
-        <div className="flex w-1/2 flex-col gap-2 ">
-          <Skeleton className="h-8 w-48 rounded bg-slate-600"></Skeleton>
-
-          <Skeleton className="h-6 w-64 rounded bg-slate-600"></Skeleton>
-        </div>
-        <div className="mt-8 h-full w-full gap-6 sm:flex">
-          <div className="flex flex-grow basis-[70%] flex-col gap-6 ">
-            <Skeleton className="h-40 w-full rounded bg-slate-600 "></Skeleton>
-            <Skeleton className=" h-40 w-full rounded bg-slate-600"></Skeleton>
-          </div>
-          <div className="flex h-auto flex-grow basis-[30%] flex-col gap-6 sm:hidden lg:flex">
-            <Skeleton className="h-full w-full  rounded bg-slate-600 "></Skeleton>
+        </Card>
+        <div className="w-full space-y-5 rounded-none p-4 shadow-none">
+          <Skeleton className="rounded-lg bg-slate-500">
+            <div className="h-24 rounded-lg "></div>
+          </Skeleton>
+          <div className="flex w-full max-w-[300px] items-center gap-3">
+            <div>
+              <Skeleton className="flex h-12 w-12 rounded-full bg-slate-500" />
+            </div>
+            <div className="flex w-full flex-col gap-2">
+              <Skeleton className="h-3 w-3/5 rounded-lg bg-slate-500" />
+              <Skeleton className="h-3 w-4/5 rounded-lg bg-slate-500" />
+              <Skeleton className="h-3 w-2/5 rounded-lg bg-slate-500" />
+            </div>
           </div>
         </div>
-      </Section>
-    </>
+        <div className="w-full space-y-5 rounded-none p-4 shadow-none">
+          <Skeleton className="rounded-lg bg-slate-500">
+            <div className="h-24 rounded-lg "></div>
+          </Skeleton>
+          <div className="space-y-3">
+            <Skeleton className="w-3/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-3/5 rounded-lg "></div>
+            </Skeleton>
+            <Skeleton className="w-4/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-4/5 rounded-lg "></div>
+            </Skeleton>
+            <Skeleton className="w-2/5 rounded-lg bg-slate-500">
+              <div className="h-3 w-2/5 rounded-lg "></div>
+            </Skeleton>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
