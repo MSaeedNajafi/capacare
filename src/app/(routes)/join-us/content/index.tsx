@@ -13,6 +13,7 @@ const ListItem = ({ children, small = false }: ListItemProps) => (
   </li>
 );
 
+// Todo: Content layout should be dynamically configurable from sanity.
 export const WhoWeNeedContent = () => (
   <Card className="border border-neutral-200 bg-white p-6 shadow-sm">
     <div className="space-y-6">
@@ -32,6 +33,7 @@ export const WhoWeNeedContent = () => (
   </Card>
 );
 
+// Todo: Content layout should be dynamically configurable from sanity.
 export const WhatWeExpectContent = () => (
   <Card className="border border-neutral-200 bg-white p-6 shadow-sm">
     <div className="space-y-6">
@@ -55,6 +57,7 @@ export const WhatWeExpectContent = () => (
   </Card>
 );
 
+// Todo: Content layout should be dynamically configurable from sanity.
 export const WhatWeOfferContent = () => (
   <Card className="border border-neutral-200 bg-white p-6 shadow-sm">
     <div className="space-y-6">
