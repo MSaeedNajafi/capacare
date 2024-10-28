@@ -18,7 +18,7 @@ const Contact = () => {
         <div className="relative mb-16">
           <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20 opacity-75 blur"></div>
           <img
-            src="/placeholders/get-in-touch.jpg"
+            src="/contact/get-in-touch.jpg"
             alt="Medical professionals in surgical attire"
             className="relative h-[300px] w-full rounded-lg object-cover shadow-lg sm:h-[450px]"
           />

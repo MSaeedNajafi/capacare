@@ -69,7 +69,7 @@ const Donation = () => {
           <div className="relative hidden h-full xl:block">
             <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20 opacity-75 blur"></div>
             <img
-              src="/placeholders/dummy-hero-1.jpg"
+              src="/placeholders/hero/dummy-hero-1.jpg"
               alt="Medical professionals at work"
               className="h-full w-full rounded-lg object-cover shadow-lg"
             />
