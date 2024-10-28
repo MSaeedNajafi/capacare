@@ -1,7 +1,7 @@
 import { Key } from 'react';
 import { Tabs, Tab } from '@nextui-org/react';
 import { MdPeople, MdAssignment, MdCardGiftcard } from 'react-icons/md';
-import { WhoWeNeedContent, WhatWeExpectContent, WhatWeOfferContent } from '@/app/(routes)/join-us/content';
+import { WhoWeNeedContent, WhatWeExpectContent, WhatWeOfferContent } from '@/app/(routes)/become-trainer/content';
 
 interface JoinTabsProps {
   selectedTab: string;

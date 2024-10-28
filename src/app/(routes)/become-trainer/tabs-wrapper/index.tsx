@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, Key } from 'react';
-import { ImageTransition } from '@/app/(routes)/join-us/transition-image';
+import { ImageTransition } from '@/app/(routes)/become-trainer/transition-image';
 import { JoinTabs } from '../tabs';
 import { TAB_IMAGES } from '../constants';
 

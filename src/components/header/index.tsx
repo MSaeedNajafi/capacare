@@ -12,7 +12,8 @@ export const navitems = [
   { label: 'What We Do', url: '/about' },
   { label: 'News', url: '/news' },
   { label: 'Gallery', url: '/gallery' },
-  { label: 'Join Us', url: '/join-us' },
+  { label: 'Become a trainer', url: '/become-trainer' },
+  { label: 'Become a student', url: '/become-student' },
   { label: 'Get In Touch', url: '/contact' },
 ];
 
