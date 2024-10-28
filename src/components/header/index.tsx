@@ -12,7 +12,7 @@ export const navitems = [
   { label: 'What We Do', url: '/about' },
   { label: 'News', url: '/news' },
   { label: 'Gallery', url: '/gallery' },
-  { label: 'Support Us', url: '/join-us' },
+  { label: 'Join Us', url: '/join-us' },
   { label: 'Get In Touch', url: '/contact' },
 ];
 

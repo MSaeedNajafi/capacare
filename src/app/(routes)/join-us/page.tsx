@@ -1,19 +1,8 @@
-'use client';
-
 import { Section } from '@/components/section';
 import { MdArrowForward } from 'react-icons/md';
-import { useState } from 'react';
-import { ImageTransition } from '@/app/(routes)/join-us/transition-image';
-import { JoinTabs } from './tabs';
-import { TAB_IMAGES } from './constants';
+import { TabsWrapper } from './tabs-wrapper';
 
 const Join = () => {
-  const [selectedTab, setSelectedTab] = useState('who-we-need');
-
-  const handleTabChange = (key: string) => {
-    setSelectedTab(key);
-  };
-
   return (
     <Section verticalPadding={false}>
       <div className="min-h-screen bg-white pb-16 lg:pt-16">
@@ -25,10 +14,9 @@ const Join = () => {
           <p className="text-gray-600">Join us as a volunteer and make a difference</p>
         </div>
 
+        {/* Content */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ImageTransition currentImageUrl={TAB_IMAGES[selectedTab as keyof typeof TAB_IMAGES]} />
-
-          <JoinTabs selectedTab={selectedTab} onTabChange={handleTabChange} />
+          <TabsWrapper />
 
           {/* Call to Action Button */}
           <div className="mt-12 text-center">
