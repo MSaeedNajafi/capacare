@@ -37,7 +37,7 @@ const Contact = () => {
   return (
     <Section verticalPadding={false}>
       <div className="min-h-screen bg-white pb-16 lg:pt-16">
-        {/* Header with animation */}
+        {/* Header */}
         <div className="mb-12 text-center">
           <h1 className="mb-3 text-4xl font-bold text-[#0B1F3A] sm:text-5xl">
             {CONTENT.header.title} <span className="text-[#D84A4A]">{CONTENT.header.highlightedText}</span>
@@ -45,7 +45,7 @@ const Contact = () => {
           <p className="text-gray-600">{CONTENT.header.subtitle}</p>
         </div>
 
-        {/* Main Image with modern styling */}
+        {/* Main Image */}
         <div className="relative mb-16">
           <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20 opacity-75 blur"></div>
           <img
@@ -55,7 +55,7 @@ const Contact = () => {
           />
         </div>
 
-        {/* Contact Information Grid */}
+        {/* Contact Information */}
         <div className="grid gap-8 md:grid-cols-2">
           {OFFICES.map((office) => (
             <Card key={office.id} className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
