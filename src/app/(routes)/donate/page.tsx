@@ -151,7 +151,7 @@ const Donation = () => {
             <img
               src="/placeholders/hero/dummy-hero-1.jpg"
               alt="Medical professionals at work"
-              className="h-full w-full rounded-lg object-cover shadow-lg"
+              className="h-full w-full rounded-lg object-cover shadow-md"
             />
           </div>
         </div>

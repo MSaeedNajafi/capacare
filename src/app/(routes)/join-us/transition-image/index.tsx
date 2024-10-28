@@ -22,7 +22,7 @@ export const ImageTransition = ({ currentImageUrl }: { currentImageUrl: string }
   return (
     <div className="relative mb-16 h-[300px] sm:h-[450px]">
       {/* Current image */}
-      <div className="absolute inset-0 overflow-hidden rounded-xl">
+      <div className="absolute inset-0 overflow-hidden rounded-xl shadow-md">
         <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#D84A4A]/30 via-transparent to-[#0B1F3A]/30 mix-blend-overlay"></div>
         <div className="absolute inset-0 z-20 bg-black/20"></div>
         <img src={currentImage} alt="Medical professionals in training" className="h-full w-full object-cover transition-opacity duration-1000" />

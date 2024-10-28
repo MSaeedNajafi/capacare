@@ -51,7 +51,7 @@ const Contact = () => {
           <img
             src={CONTENT.mainImage.src}
             alt={CONTENT.mainImage.alt}
-            className="relative h-[300px] w-full rounded-lg object-cover shadow-lg sm:h-[450px]"
+            className="relative h-[300px] w-full rounded-lg object-cover shadow-md sm:h-[450px]"
           />
         </div>
 
