@@ -62,11 +62,11 @@ export const TabsWrapper = ({
       `,
       imageSection: `
         order-1
-        ${imagePosition === 'right' ? 'lg:order-2' : ''}
+        ${imagePosition === 'right' ? 'lg:order-2' : 'lg:order-1'}
       `,
       contentSection: `
         order-2
-        ${imagePosition === 'left' ? 'lg:order-2' : ''}
+        ${imagePosition === 'right' ? 'lg:order-1' : 'lg:order-2'}
       `,
     };
   }, [imagePosition, className]);
