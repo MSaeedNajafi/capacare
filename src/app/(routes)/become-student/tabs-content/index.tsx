@@ -31,5 +31,5 @@ const STUDENT_TABS_CONFIG = [
 ];
 
 export const TabsContent = () => {
-  return <TabsWrapper tabConfig={STUDENT_TABS_CONFIG} />;
+  return <TabsWrapper tabConfig={STUDENT_TABS_CONFIG} imagePosition={'right'} />;
 };

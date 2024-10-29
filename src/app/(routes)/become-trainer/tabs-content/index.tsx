@@ -31,5 +31,5 @@ const TRAINER_TAB_CONFIG = [
 ];
 
 export const TrainerTabsContent = () => {
-  return <TabsWrapper tabConfig={TRAINER_TAB_CONFIG} />;
+  return <TabsWrapper tabConfig={TRAINER_TAB_CONFIG} imagePosition={'left'} />;
 };
