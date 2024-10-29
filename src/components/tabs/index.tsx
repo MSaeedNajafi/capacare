@@ -1,6 +1,4 @@
-'use client';
-
-import { useState, Key } from 'react';
+import React, { useState, Key, useMemo } from 'react';
 import { ImageTransition } from 'src/components/tabs/transition-image';
 import { CustomTabs, TabColors, TabItem } from '@/components/tabs/tabs';
 
@@ -8,6 +6,9 @@ interface TabsWrapperProps {
   tabConfig: TabItem[];
   colors?: TabColors;
   imagePosition?: 'above' | 'right' | 'left';
+  className?: string;
+  defaultTab?: Key;
+  onTabChange?: (key: Key) => void;
 }
 
 const DEFAULT_COLORS: TabColors = {
@@ -20,35 +21,64 @@ const DEFAULT_COLORS: TabColors = {
   },
 };
 
-export const TabsWrapper = ({ tabConfig, colors = DEFAULT_COLORS, imagePosition = 'above' }: TabsWrapperProps) => {
-  const [selectedTab, setSelectedTab] = useState(tabConfig[0]);
+export const TabsWrapper = ({
+  tabConfig,
+  colors = DEFAULT_COLORS,
+  imagePosition = 'left',
+  className = '',
+  defaultTab,
+  onTabChange,
+}: TabsWrapperProps) => {
+  const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
 
   const handleTabChange = (key: Key) => {
-    setSelectedTab(tabConfig.find((t) => t.key === key)!);
+    const newTab = tabConfig.find((t) => t.key === key);
+    if (newTab) {
+      setSelectedTab(newTab);
+      onTabChange?.(key);
+    }
   };
 
-  const isHorizontal = imagePosition === 'left' || imagePosition === 'right';
+  const layoutClasses = useMemo(() => {
+    const isHorizontal = imagePosition === 'left' || imagePosition === 'right';
+
+    return {
+      container: `
+        relative
+        flex flex-col gap-6
+        lg:gap-8
+        ${isHorizontal ? 'lg:flex-row lg:items-stretch' : ''}
+        ${className}
+      `,
+      section: `
+        w-full
+        ${isHorizontal ? 'lg:w-1/2' : ''}
+      `,
+      imageWrapper: `
+        relative
+        h-[300px]
+        sm:h-[400px]
+        ${isHorizontal ? 'lg:h-full' : ''}
+      `,
+      imageSection: `
+        order-1
+        ${imagePosition === 'right' ? 'lg:order-2' : ''}
+      `,
+      contentSection: `
+        order-2
+        ${imagePosition === 'left' ? 'lg:order-2' : ''}
+      `,
+    };
+  }, [imagePosition, className]);
 
   return (
-    <div
-      className={`
-      ${isHorizontal ? 'flex flex-row items-start gap-8' : 'flex flex-col'}
-    `}
-    >
-      <div
-        className={`
-        ${isHorizontal ? 'w-1/2' : 'w-full'}
-        ${imagePosition === 'right' ? 'order-2' : 'order-1'}
-      `}
-      >
-        <ImageTransition currentImageUrl={selectedTab.image} />
+    <div className={layoutClasses.container}>
+      <div className={`${layoutClasses.section} ${layoutClasses.imageSection}`}>
+        <div className={layoutClasses.imageWrapper}>
+          <ImageTransition currentImageUrl={selectedTab.image} className="h-full" />
+        </div>
       </div>
-      <div
-        className={`
-        ${isHorizontal ? 'w-1/2' : 'w-full'}
-        ${imagePosition === 'left' ? 'order-2' : 'order-1'}
-      `}
-      >
+      <div className={`${layoutClasses.section} ${layoutClasses.contentSection}`}>
         <CustomTabs selectedTab={selectedTab.key} onTabChange={handleTabChange} tabs={tabConfig} ariaLabel="Trainer Information" colors={colors} />
       </div>
     </div>
