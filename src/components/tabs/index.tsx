@@ -24,7 +24,7 @@ const DEFAULT_COLORS: TabColors = {
 export const TabsWrapper = ({
   tabConfig,
   colors = DEFAULT_COLORS,
-  imagePosition = 'left',
+  imagePosition = 'right',
   className = '',
   defaultTab,
   onTabChange,
@@ -79,7 +79,14 @@ export const TabsWrapper = ({
         </div>
       </div>
       <div className={`${layoutClasses.section} ${layoutClasses.contentSection}`}>
-        <CustomTabs selectedTab={selectedTab.key} onTabChange={handleTabChange} tabs={tabConfig} ariaLabel="Trainer Information" colors={colors} />
+        <CustomTabs
+          selectedTab={selectedTab.key}
+          onTabChange={handleTabChange}
+          tabs={tabConfig}
+          ariaLabel="Trainer Information"
+          colors={colors}
+          panelHeight={imagePosition === 'above' ? 0 : undefined}
+        />
       </div>
     </div>
   );

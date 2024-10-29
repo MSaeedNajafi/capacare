@@ -73,8 +73,8 @@ export const CustomTabs = ({
   const mergedStyles = {
     ...defaultStyles,
     ...styles,
-    panel: `${defaultStyles.panel} h-[${panelHeight}rem]`,
-    content: `${defaultStyles.content} max-h-[${panelHeight - 2}rem]`, // Subtract 2rem to account for padding
+    panel: `${defaultStyles.panel}${panelHeight > 0 ? ` h-[${panelHeight}rem]` : ''}`,
+    content: `${defaultStyles.content}${panelHeight > 0 ? ` max-h-[${panelHeight - 2}rem]` : ''}`,
     tabTitle: {
       ...defaultStyles.tabTitle,
       ...styles.tabTitle,
