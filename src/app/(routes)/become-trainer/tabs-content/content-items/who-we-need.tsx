@@ -1,5 +1,6 @@
 import React from 'react';
 import { ContentCard, DefaultList, GradientWrapper } from '@/components/tabs/content';
+import { Text } from '@/components/common/text';
 
 export const NEEDED_ROLES = [
   'Surgeons/obstetricians/orthopedic surgeons',
@@ -15,6 +16,10 @@ const WHO_WE_NEED_FOOTER_CONTENT =
 export const WhoWeNeedContent = () => {
   const content = (
     <>
+      <Text variant="p">
+        CapaCare is always looking for new volunteer trainers for our surgical training program in Sierra Leone. There is a need for:
+      </Text>
+
       <DefaultList items={NEEDED_ROLES} />
 
       <GradientWrapper>
