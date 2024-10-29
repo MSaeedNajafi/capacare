@@ -1,4 +1,4 @@
-import { Key, ReactNode } from 'react';
+import { Key } from 'react';
 import { Tabs, Tab } from '@nextui-org/react';
 import { IconType } from 'react-icons';
 
@@ -42,6 +42,7 @@ interface GenericTabsProps {
   variant?: 'light' | 'solid' | 'underlined' | 'bordered';
   colors?: TabColors;
   styles?: TabStyles;
+  panelHeight?: number;
 }
 
 const defaultStyles: TabStyles = {
@@ -51,8 +52,8 @@ const defaultStyles: TabStyles = {
   tab: 'max-w-fit px-0 h-12',
   tabContent:
     'text-neutral-600 group-data-[selected=true]:text-[#D84A4A] group-data-[selected=true]:font-semibold group-data-[hover=true]:text-[#D84A4A]/80',
-  panel: 'pt-8 h-[40rem]',
-  content: 'max-h-[38rem] overflow-auto',
+  panel: 'pt-8',
+  content: 'overflow-auto',
   tabTitle: {
     container: 'flex items-center gap-2 px-4 text-inherit',
     icon: 'text-lg',
@@ -60,10 +61,20 @@ const defaultStyles: TabStyles = {
   },
 };
 
-export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light', styles = defaultStyles }: GenericTabsProps) => {
+export const CustomTabs = ({
+  selectedTab,
+  onTabChange,
+  tabs,
+  ariaLabel = 'Tabs',
+  variant = 'light',
+  styles = defaultStyles,
+  panelHeight = 40,
+}: GenericTabsProps) => {
   const mergedStyles = {
     ...defaultStyles,
     ...styles,
+    panel: `${defaultStyles.panel} h-[${panelHeight}rem]`,
+    content: `${defaultStyles.content} max-h-[${panelHeight - 2}rem]`, // Subtract 2rem to account for padding
     tabTitle: {
       ...defaultStyles.tabTitle,
       ...styles.tabTitle,
