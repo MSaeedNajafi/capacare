@@ -26,6 +26,7 @@ interface TabStyles {
   tab?: string;
   tabContent?: string;
   panel?: string;
+  content?: string;
   tabTitle?: {
     container?: string;
     icon?: string;
@@ -50,7 +51,8 @@ const defaultStyles: TabStyles = {
   tab: 'max-w-fit px-0 h-12',
   tabContent:
     'text-neutral-600 group-data-[selected=true]:text-[#D84A4A] group-data-[selected=true]:font-semibold group-data-[hover=true]:text-[#D84A4A]/80',
-  panel: 'pt-8',
+  panel: 'pt-8 h-[40rem]',
+  content: 'max-h-[38rem] overflow-auto',
   tabTitle: {
     container: 'flex items-center gap-2 px-4 text-inherit',
     icon: 'text-lg',
@@ -80,7 +82,9 @@ export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs',
             </div>
           }
         >
-          <Content />
+          <div className={mergedStyles.content}>
+            <Content />
+          </div>
         </Tab>
       ))}
     </Tabs>

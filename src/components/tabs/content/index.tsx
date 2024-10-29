@@ -72,7 +72,7 @@ export const GradientWrapper = ({ children, className = '' }: GradientWrapperPro
 );
 
 export const ContentCard = ({ customContent }: ContentCardProps) => (
-  <Card className="group border border-neutral-200/80 bg-white p-8 shadow-md transition-all duration-300">
+  <Card className="group bg-white p-1 shadow-md transition-all duration-300">
     <div className="space-y-8">{customContent}</div>
   </Card>
 );
