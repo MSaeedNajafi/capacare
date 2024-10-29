@@ -3,23 +3,23 @@
 import { MdAssignment, MdCardGiftcard, MdPeople } from 'react-icons/md';
 import { TabsWrapper } from '@/components/tabs';
 import { MinimumRequirements } from './content-items/minimum-requirements';
-import { HowToApply } from './content-items/how-to-apply';
+import { Program } from './content-items/program';
 import { WhatWeOffer } from './content-items/what-we-offer';
 
 const STUDENT_TABS_CONFIG = [
   {
+    key: 'program',
+    title: 'Program',
+    Icon: MdAssignment,
+    Content: Program,
+    image: '/student/student-2.jpg',
+  },
+  {
     key: 'minimum-requirements',
-    title: 'Student stuff',
+    title: 'Minimum requirements',
     Icon: MdPeople,
     Content: MinimumRequirements,
     image: '/student/student-4.jpg',
-  },
-  {
-    key: 'how-to-apply',
-    title: 'What We Expect',
-    Icon: MdAssignment,
-    Content: HowToApply,
-    image: '/student/student-2.jpg',
   },
   {
     key: 'what-we-offer',

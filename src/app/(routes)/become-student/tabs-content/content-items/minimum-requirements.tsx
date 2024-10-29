@@ -1,23 +1,55 @@
-import { ContentCard } from '@/components/tabs/content';
+import { ContentCard, DefaultList, GradientWrapper, IconItem } from '@/components/tabs/content';
+import { MdChat, MdDataUsage, MdGroups, MdBusinessCenter } from 'react-icons/md';
 
-export const EXPECTATIONS = [
-  'Availability in Sierra Leone for at least 3 weeks',
-  'Affinity with training, teaching and working in a different culture',
-  'Ability to prepare theoretical classes',
-  'Flexibility as things might need to be adjusted',
-  'Valid travel insurance for the period in Sierra Leone',
+export const REQUIREMENTS = [
+  'Medical Degree or completed CHO education with a minimum of 2 years working experience',
+  'Motivated to practice surgery in a District Hospital',
+  'Proficiency in Krio and/or Themne',
+  'Proficiency in oral and written English.',
 ];
 
-export const REQUIRED_DOCUMENTS = ['Passport photographs (x3)', 'Certified copies of all certificates (x3)', 'Copy of CV (x3)'] as const;
+export const FURTHERMORE_ITEMS = [
+  {
+    content: 'Excellent communication skills and organizational talent',
+    icon: MdChat,
+  },
+  {
+    content: 'Motivated and willing to participate in ongoing data collection',
+    icon: MdDataUsage,
+  },
+  {
+    content: 'Ability to preform as a part of a multi-disciplinary health team',
+    icon: MdGroups,
+  },
+  {
+    content: 'Government workers will be requested to apply for study leave from MOHS',
+    icon: MdBusinessCenter,
+  },
+] as const;
 
-const WHAT_WE_EXPECT_FOOTER_TITLE = 'Required Documents:';
+const WHAT_WE_EXPECT_FOOTER_TITLE = 'Furthermore:';
 
-export const MinimumRequirements = () => (
-  <ContentCard
-    items={EXPECTATIONS}
-    footer={{
-      title: WHAT_WE_EXPECT_FOOTER_TITLE,
-      items: REQUIRED_DOCUMENTS,
-    }}
-  />
-);
+export const Furthermore = () => {
+  return (
+    <div className="space-y-4">
+      {FURTHERMORE_ITEMS.map((item, index) => (
+        <IconItem key={index} icon={item.icon} content={item.content} small />
+      ))}
+    </div>
+  );
+};
+
+export const MinimumRequirements = () => {
+  const content = (
+    <>
+      <DefaultList items={REQUIREMENTS} />
+
+      <GradientWrapper>
+        <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{WHAT_WE_EXPECT_FOOTER_TITLE}</h3>
+        <Furthermore />
+      </GradientWrapper>
+    </>
+  );
+
+  return <ContentCard customContent={content} />;
+};

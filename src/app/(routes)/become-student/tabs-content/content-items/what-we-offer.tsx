@@ -1,73 +1,15 @@
-import { ContentCard, ListItem } from '@/components/tabs/content';
-import { MdFlightTakeoff, MdHome, MdMedicalServices } from 'react-icons/md';
-import React from 'react';
-import { IconType } from 'react-icons';
+import { ContentCard } from '@/components/tabs/content';
 
-const COSTS_SECTION_TITLE = 'Coverage of the following costs:';
-const WHAT_WE_OFFER_STATIC_ITEMS = ['Stimulating environment with highly motivated students', 'Trainers work in teams of 2 or 3'] as const;
+export const WHAT_WE_OFFER = [
+  'A post-graduate training in surgery and obstetrics/gynecology lasting 2 years',
+  'The candidates will be exposed to rotating teams of international surgeons across several training entities throughout Sierra Leone',
+  'CHO´s will acquire basic skills in lifesaving surgery. MDs will also acquire skills in advanced surgery',
+  'The candidates are expected to take part in all relevant daily work of the assigned training entity as a part of the "on-the job" training. The job description will include in- and out-patient , ward rounds, on-calls, operating theater and teaching to colleges and other health cadres',
+  'Initial 6-9 months at Masanga Hospital in international and stimulating environment',
+  'Free housing or housing allowance',
+  '1 month annual paid leave',
+  'Salary for Medical Doctors according to national regulations',
+  'CapaCare in collaboration with the MOHS aims to award the candidates that who successfully complete the program and pass examinations with a Pos',
+];
 
-export const WhatWeOffer = () => (
-  <ContentCard
-    customContent={
-      <div className="space-y-8">
-        <ul className="space-y-5">
-          {WHAT_WE_OFFER_STATIC_ITEMS.map((item, index) => (
-            <ListItem key={index}>{item}</ListItem>
-          ))}
-        </ul>
-        <CostsCoverage />
-      </div>
-    }
-  />
-);
-
-interface CostItemProps {
-  icon: IconType;
-  title: string;
-  description?: string;
-}
-
-const CostsCoverage = () => {
-  const costs: CostItemProps[] = [
-    {
-      icon: MdFlightTakeoff,
-      title: 'Transportation',
-      description: 'Full coverage of travel to and from training institutions',
-    },
-    {
-      icon: MdHome,
-      title: 'Accommodation & Meals',
-      description: 'Complete stay and dining arrangements in Masanga',
-    },
-    {
-      icon: MdMedicalServices,
-      title: 'Administrative & Medical',
-      description: 'Coverage for VISAs, vaccines, and malaria prophylaxis',
-    },
-  ];
-
-  const CostItem = ({ icon: Icon, title, description = '' }: CostItemProps) => (
-    <div className="group flex items-center gap-4 rounded-lg p-4 transition-all duration-300 hover:bg-gray-50">
-      <div className="flex-shrink-0">
-        <div className="rounded-xl bg-gradient-to-br from-red-50 to-red-100 p-3 transition-colors duration-300 group-hover:from-red-100 group-hover:to-red-200">
-          <Icon className="h-6 w-6 text-red-600" />
-        </div>
-      </div>
-      <div className="flex-grow">
-        <h4 className="mb-1 font-medium text-gray-900">{title}</h4>
-        {description && <p className="text-sm text-gray-600">{description}</p>}
-      </div>
-    </div>
-  );
-
-  return (
-    <div className="rounded-xl bg-white">
-      <h3 className="mb-6 border-b border-gray-100 pb-3 text-lg font-semibold text-gray-900">{COSTS_SECTION_TITLE}</h3>
-      <div className="space-y-2">
-        {costs.map((cost, index) => (
-          <CostItem key={index} icon={cost.icon} title={cost.title} description={cost.description} />
-        ))}
-      </div>
-    </div>
-  );
-};
+export const WhatWeOffer = () => <ContentCard items={WHAT_WE_OFFER} />;

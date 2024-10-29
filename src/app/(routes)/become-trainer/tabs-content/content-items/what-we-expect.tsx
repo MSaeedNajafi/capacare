@@ -1,4 +1,5 @@
-import { ContentCard } from '@/components/tabs/content';
+import { ContentCard, IconItem, GradientWrapper, DefaultList } from '@/components/tabs/content';
+import { MdBadge, MdDescription, MdPerson } from 'react-icons/md';
 
 export const EXPECTATIONS = [
   'Availability in Sierra Leone for at least 3 weeks',
@@ -8,16 +9,46 @@ export const EXPECTATIONS = [
   'Valid travel insurance for the period in Sierra Leone',
 ];
 
-export const REQUIRED_DOCUMENTS = ['Passport photographs (x3)', 'Certified copies of all certificates (x3)', 'Copy of CV (x3)'] as const;
+export const REQUIRED_DOCUMENTS_ITEMS = [
+  {
+    content: 'Passport photographs (x3)',
+    icon: MdPerson,
+  },
+  {
+    content: 'Certified copies of all certificates (x3)',
+    icon: MdBadge,
+  },
+  {
+    content: 'Copy of CV (x3)',
+    icon: MdDescription,
+  },
+] as const;
+
+export const RequiredDocuments = () => {
+  return (
+    <div className="space-y-4">
+      {REQUIRED_DOCUMENTS_ITEMS.map((item, index) => (
+        <IconItem key={index} icon={item.icon} content={item.content} small />
+      ))}
+    </div>
+  );
+};
 
 const WHAT_WE_EXPECT_FOOTER_TITLE = 'Required Documents:';
 
-export const WhatWeExpectContent = () => (
-  <ContentCard
-    items={EXPECTATIONS}
-    footer={{
-      title: WHAT_WE_EXPECT_FOOTER_TITLE,
-      items: REQUIRED_DOCUMENTS,
-    }}
-  />
-);
+export const WhatWeExpectContent = () => {
+  const content = (
+    <>
+      <DefaultList items={EXPECTATIONS} />
+
+      <GradientWrapper>
+        <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{WHAT_WE_EXPECT_FOOTER_TITLE}</h3>
+        <RequiredDocuments />
+      </GradientWrapper>
+    </>
+  );
+
+  return <ContentCard customContent={content} />;
+};
+
+export default WhatWeExpectContent;
