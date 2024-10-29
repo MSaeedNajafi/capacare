@@ -59,12 +59,7 @@ export const IconItem = ({ icon: Icon, content, small = false }: IconItemProps) 
 
 interface ContentCardProps {
   items?: readonly string[];
-  footer?: {
-    title?: string;
-    items?: readonly string[];
-    content?: string;
-  };
-  customContent?: React.ReactNode;
+  customContent: React.ReactNode;
 }
 
 interface GradientWrapperProps {
@@ -76,26 +71,8 @@ export const GradientWrapper = ({ children, className = '' }: GradientWrapperPro
   <div className={`rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 p-6 shadow-inner ${className}`}>{children}</div>
 );
 
-export const ContentCard = ({ items = [], footer, customContent }: ContentCardProps) => (
+export const ContentCard = ({ customContent }: ContentCardProps) => (
   <Card className="group border border-neutral-200/80 bg-white p-8 shadow-md transition-all duration-300">
-    <div className="space-y-8">
-      {items.length > 0 && (
-        <ul className="space-y-5">
-          {items.map((item, index) => (
-            <ListItem key={index}>{item}</ListItem>
-          ))}
-        </ul>
-      )}
-
-      {customContent}
-
-      {footer && (
-        <div className="rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 p-6 shadow-inner">
-          {footer.title && <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{footer.title}</h3>}
-          {footer.content && <p className="leading-relaxed text-gray-700">{footer.content}</p>}
-          {footer.items}
-        </div>
-      )}
-    </div>
+    <div className="space-y-8">{customContent}</div>
   </Card>
 );

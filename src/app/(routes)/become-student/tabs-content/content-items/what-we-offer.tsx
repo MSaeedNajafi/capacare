@@ -1,4 +1,4 @@
-import { ContentCard } from '@/components/tabs/content';
+import { ContentCard, DefaultList } from '@/components/tabs/content';
 
 export const WHAT_WE_OFFER = [
   'A post-graduate training in surgery and obstetrics/gynecology lasting 2 years',
@@ -12,4 +12,7 @@ export const WHAT_WE_OFFER = [
   'CapaCare in collaboration with the MOHS aims to award the candidates that who successfully complete the program and pass examinations with a Pos',
 ];
 
-export const WhatWeOffer = () => <ContentCard items={WHAT_WE_OFFER} />;
+export const WhatWeOffer = () => {
+  const content = <DefaultList items={WHAT_WE_OFFER} />;
+  return <ContentCard customContent={content} />;
+};
