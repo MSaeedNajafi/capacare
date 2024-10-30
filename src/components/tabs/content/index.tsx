@@ -15,7 +15,7 @@ export const ListItem = ({ children, small = false }: ListItemProps) => (
       shadow-sm transition-all duration-200`}
       aria-hidden="true"
     />
-    <span className="text-gray-700 transition-colors group-hover:text-gray-900">{children}</span>
+    <Text variant="span">{children}</Text>
   </li>
 );
 
