@@ -1,8 +1,8 @@
-import { Hero } from '@/components/hero';
-import { Sponsors } from '@/components/sponsors';
-import { Section } from '@/components/section';
 import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-content';
+import { Hero } from '@/components/hero';
 import { NewsSection } from '@/components/news/news-section';
+import { Section } from '@/components/section';
+import { Sponsors } from '@/components/sponsors';
 import { NewsArticle } from '@/lib/common-types/news';
 
 export default async function Home() {
