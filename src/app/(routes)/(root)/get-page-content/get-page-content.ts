@@ -60,7 +60,6 @@ export const getPageContent = async (): Promise<HomepageContent> => {
         },
         portableTextEditor,
       }
-      portableTextTest
     }`;
 
   try {

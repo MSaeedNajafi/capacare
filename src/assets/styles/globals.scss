@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import './tailwind.scss';
 
 @layer base {
   @import './typography.scss';
@@ -21,7 +19,7 @@ html,
 body {
   // height is required for the sticky positioning of the header to work properly
   height: 100%;
-  overflow: auto;
+  overflow: -moz-hidden-unscrollable;
 }
 
 @layer utilities {
