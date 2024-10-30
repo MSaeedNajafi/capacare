@@ -30,6 +30,20 @@ export const TabsWrapper = ({
   onTabChange,
 }: TabsWrapperProps) => {
   const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
+  const [isMobile, setIsMobile] = useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      // 1024px matches the Tailwind 'lg' breakpoint
+      setIsMobile(window.innerWidth < 1024);
+    };
+
+    checkMobile();
+
+    window.addEventListener('resize', checkMobile);
+
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const handleTabChange = (key: Key) => {
     const newTab = tabConfig.find((t) => t.key === key);
@@ -85,9 +99,11 @@ export const TabsWrapper = ({
           tabs={tabConfig}
           ariaLabel="Trainer Information"
           colors={colors}
-          panelHeight={imagePosition === 'above' ? 0 : undefined}
+          panelHeight={isMobile || imagePosition === 'above' ? 0 : undefined}
         />
       </div>
     </div>
   );
 };
+
+export default TabsWrapper;
