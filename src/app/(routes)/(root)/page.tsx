@@ -4,6 +4,7 @@ import { Section } from '@/components/section';
 import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-content';
 import { NewsSection } from '@/components/news/news-section';
 import { NewsArticle } from '@/lib/common-types/news';
+import { CustomSectionColor } from '@/lib/utils/design-tokens/designTokens';
 
 export default async function Home() {
   const result = await getPageContent();
@@ -14,7 +15,12 @@ export default async function Home() {
       <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
       {/* Sponsors section */}
-      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
+      <Section
+        backgroundColor={CustomSectionColor.Secondary}
+        sectionTitle={sponsorSectionTitle}
+        sectionSubtitle={sponsorSectionSubtitle}
+        sectionTitleVariant="h2"
+      >
         <Sponsors sponsors={sponsors} />
       </Section>
 

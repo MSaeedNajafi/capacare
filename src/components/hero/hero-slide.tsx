@@ -1,7 +1,7 @@
 import { Button } from '@/components/common/button';
-import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
+import { CustomColor } from '@/lib/utils/design-tokens/designTokens';
 
 // Todo Eemeli: Define interfaces based on Sanity schema
 interface CallToAction {
@@ -18,11 +18,11 @@ export interface HeroSlideProps {
   heroCtas: CallToAction[];
 }
 
-const getButtonColor = (buttonType: string): CustomButtonColor => {
+const getButtonColor = (buttonType: string): CustomColor => {
   const parsedType = buttonType.replace('btn-', '').toLowerCase();
-  const matchedColor = Object.values(CustomButtonColor).find((color) => color.toLowerCase() === parsedType);
+  const matchedColor = Object.values(CustomColor).find((color) => color.toLowerCase() === parsedType);
 
-  return matchedColor ?? CustomButtonColor.Primary;
+  return matchedColor ?? CustomColor.Primary;
 };
 
 export const HeroSlide = ({ ...content }: HeroSlideProps) => {

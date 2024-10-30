@@ -1,5 +1,6 @@
 import { Text } from '@/components/common/text';
 import { HeadingLevels } from '@/lib/common-types/text';
+import { CustomSectionColor } from '@/lib/utils/design-tokens/designTokens';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 
@@ -8,7 +9,7 @@ export interface SectionProps {
   sectionTitle?: string;
   sectionTitleVariant?: HeadingLevels;
   sectionSubtitle?: string;
-  backgroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
+  backgroundColor?: CustomSectionColor;
   childrenClassName?: string;
   verticalPadding?: boolean;
   horizontalPadding?: boolean;
@@ -16,7 +17,7 @@ export interface SectionProps {
 
 export const Section = ({
   children,
-  backgroundColor = 'background',
+  backgroundColor = CustomSectionColor.Background,
   sectionTitle,
   sectionTitleVariant,
   sectionSubtitle,

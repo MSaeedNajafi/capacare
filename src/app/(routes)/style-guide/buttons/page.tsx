@@ -3,7 +3,7 @@ import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
 import { Button } from '@/components/common/button';
 import { Text } from '@/components/common/text';
-import { CustomButtonColor } from '@/components/common/button/enums';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
 
 export default function Page() {
   return (
@@ -19,44 +19,35 @@ export default function Page() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm" radius="none">
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.None}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="md" radius="none">
+                <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.None}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="lg" radius="none">
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.None}>
+                  primary
+                </Button>
+
+                <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.None}>
                   primary
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm" radius="sm">
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Small}>
                   primary
                 </Button>
-                <Button color={CustomButtonColor.Primary} size="md" radius="sm">
+                <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Small}>
                   primary
                 </Button>
-                <Button color={CustomButtonColor.Primary} size="lg" radius="sm">
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Small}>
                   primary
                 </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm">
-                  primary
-                </Button>
-
-                <Button color={CustomButtonColor.Primary} size="md">
-                  primary
-                </Button>
-
-                <Button color={CustomButtonColor.Primary} size="lg">
+                <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Small}>
                   primary
                 </Button>
               </div>
@@ -64,15 +55,19 @@ export default function Page() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm" radius="lg">
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="md" radius="lg">
+                <Button color={CustomColor.Primary} size={ComponentSize.Small}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="lg" radius="lg">
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium}>
+                  primary
+                </Button>
+
+                <Button color={CustomColor.Primary} size={ComponentSize.Large}>
                   primary
                 </Button>
               </div>
@@ -80,15 +75,38 @@ export default function Page() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm" radius="full">
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Large}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="md" radius="full">
+                <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Large}>
                   primary
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="lg" radius="full">
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Large}>
+                  primary
+                </Button>
+
+                <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Large}>
+                  primary
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Full}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Full}>
+                  primary
+                </Button>
+
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Full}>
+                  primary
+                </Button>
+
+                <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Full}>
                   primary
                 </Button>
               </div>
@@ -106,73 +124,88 @@ export default function Page() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Secondary} size="sm" radius="none">
+                <Button color={CustomColor.Secondary} size={ComponentSize.ExtraSmall} radius={BorderRadius.None}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Secondary} size={ComponentSize.Small} radius={BorderRadius.None}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="md" radius="none">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Medium} radius={BorderRadius.None}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="lg" radius="none">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Large} radius={BorderRadius.None}>
                   secondary
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Secondary} size="sm" radius="sm">
+                <Button color={CustomColor.Secondary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Small}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Secondary} size={ComponentSize.Small} radius={BorderRadius.Small}>
                   secondary
                 </Button>
-                <Button color={CustomButtonColor.Secondary} size="md" radius="sm">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Medium} radius={BorderRadius.Small}>
                   secondary
                 </Button>
-                <Button color={CustomButtonColor.Secondary} size="lg" radius="sm">
-                  secondary
-                </Button>
-              </div>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Secondary} size="sm">
-                  secondary
-                </Button>
-
-                <Button color={CustomButtonColor.Secondary} size="md">
-                  secondary
-                </Button>
-
-                <Button color={CustomButtonColor.Secondary} size="lg">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Large} radius={BorderRadius.Small}>
                   secondary
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Secondary} size="sm" radius="lg">
+                <Button color={CustomColor.Secondary} size={ComponentSize.ExtraSmall}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Secondary} size={ComponentSize.Small}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="md" radius="lg">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Medium}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="lg" radius="lg">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Large}>
                   secondary
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Secondary} size="sm" radius="full">
+                <Button color={CustomColor.Secondary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Large}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Secondary} size={ComponentSize.Small} radius={BorderRadius.Large}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="md" radius="full">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Medium} radius={BorderRadius.Large}>
                   secondary
                 </Button>
 
-                <Button color={CustomButtonColor.Secondary} size="lg" radius="full">
+                <Button color={CustomColor.Secondary} size={ComponentSize.Large} radius={BorderRadius.Large}>
+                  secondary
+                </Button>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={CustomColor.Secondary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Full}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Secondary} size={ComponentSize.Small} radius={BorderRadius.Full}>
+                  secondary
+                </Button>
+
+                <Button color={CustomColor.Secondary} size={ComponentSize.Medium} radius={BorderRadius.Full}>
+                  secondary
+                </Button>
+
+                <Button color={CustomColor.Secondary} size={ComponentSize.Large} radius={BorderRadius.Full}>
                   secondary
                 </Button>
               </div>
@@ -190,44 +223,34 @@ export default function Page() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Success} size="sm" radius="none">
+                <Button color={CustomColor.Success} size={ComponentSize.ExtraSmall} radius={BorderRadius.None}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Success} size={ComponentSize.Small} radius={BorderRadius.None}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="md" radius="none">
+                <Button color={CustomColor.Success} size={ComponentSize.Medium} radius={BorderRadius.None}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="lg" radius="none">
+                <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.None}>
                   success
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Success} size="sm" radius="sm">
+                <Button color={CustomColor.Success} size={ComponentSize.ExtraSmall} radius={BorderRadius.Small}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Success} size={ComponentSize.Small} radius={BorderRadius.Small}>
                   success
                 </Button>
-                <Button color={CustomButtonColor.Success} size="md" radius="sm">
+                <Button color={CustomColor.Success} size={ComponentSize.Medium} radius={BorderRadius.Small}>
                   success
                 </Button>
-                <Button color={CustomButtonColor.Success} size="lg" radius="sm">
-                  success
-                </Button>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Success} size="sm">
-                  success
-                </Button>
-
-                <Button color={CustomButtonColor.Success} size="md">
-                  success
-                </Button>
-
-                <Button color={CustomButtonColor.Success} size="lg">
+                <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.Small}>
                   success
                 </Button>
               </div>
@@ -235,15 +258,18 @@ export default function Page() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Success} size="sm" radius="lg">
+                <Button color={CustomColor.Success} size={ComponentSize.ExtraSmall}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Success} size={ComponentSize.Small}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="md" radius="lg">
+                <Button color={CustomColor.Success} size={ComponentSize.Medium}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="lg" radius="lg">
+                <Button color={CustomColor.Success} size={ComponentSize.Large}>
                   success
                 </Button>
               </div>
@@ -251,15 +277,37 @@ export default function Page() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Success} size="sm" radius="full">
+                <Button color={CustomColor.Success} size={ComponentSize.ExtraSmall} radius={BorderRadius.Large}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Success} size={ComponentSize.Small} radius={BorderRadius.Large}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="md" radius="full">
+                <Button color={CustomColor.Success} size={ComponentSize.Medium} radius={BorderRadius.Large}>
                   success
                 </Button>
 
-                <Button color={CustomButtonColor.Success} size="lg" radius="full">
+                <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.Large}>
+                  success
+                </Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+                <Button color={CustomColor.Success} size={ComponentSize.ExtraSmall} radius={BorderRadius.Full}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Success} size={ComponentSize.Small} radius={BorderRadius.Full}>
+                  success
+                </Button>
+
+                <Button color={CustomColor.Success} size={ComponentSize.Medium} radius={BorderRadius.Full}>
+                  success
+                </Button>
+
+                <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.Full}>
                   success
                 </Button>
               </div>
@@ -277,70 +325,85 @@ export default function Page() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-                <Button color={CustomButtonColor.Primary} size="sm" radius="none" disabled={true}>
+                <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.None} disabled={true}>
+                  primary
+                </Button>
+                <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.None} disabled={true}>
                   disabled
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="md" radius="none" disabled={true}>
+                <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.None} disabled={true}>
                   disabled
                 </Button>
 
-                <Button color={CustomButtonColor.Primary} size="lg" radius="none" disabled={true}>
+                <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.None} disabled={true}>
                   disabled
                 </Button>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-              <Button color={CustomButtonColor.Primary} size="sm" disabled={true} radius="sm">
+              <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Small} disabled={true}>
+                primary
+              </Button>
+              <Button color={CustomColor.Primary} size={ComponentSize.Small} disabled={true} radius={BorderRadius.Small}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="md" disabled={true} radius="sm">
+              <Button color={CustomColor.Primary} size={ComponentSize.Medium} disabled={true} radius={BorderRadius.Small}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="lg" disabled={true} radius="sm">
+              <Button color={CustomColor.Primary} size={ComponentSize.Large} disabled={true} radius={BorderRadius.Small}>
                 disabled
               </Button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-              <Button color={CustomButtonColor.Primary} size="sm" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} disabled={true}>
+                primary
+              </Button>
+              <Button color={CustomColor.Primary} size={ComponentSize.Small} disabled={true}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="md" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Medium} disabled={true}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="lg" disabled={true}>
-                disabled
-              </Button>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-              <Button color={CustomButtonColor.Primary} size="sm" radius="lg" disabled={true}>
-                disabled
-              </Button>
-
-              <Button color={CustomButtonColor.Primary} size="md" radius="lg" disabled={true}>
-                disabled
-              </Button>
-
-              <Button color={CustomButtonColor.Primary} size="lg" radius="lg" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Large} disabled={true}>
                 disabled
               </Button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
-              <Button color={CustomButtonColor.Primary} size="sm" radius="full" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Large} disabled={true}>
+                primary
+              </Button>
+              <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Large} disabled={true}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="md" radius="full" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Large} disabled={true}>
                 disabled
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="lg" radius="full" disabled={true}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Large} disabled={true}>
+                disabled
+              </Button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: 5 }}>
+              <Button color={CustomColor.Primary} size={ComponentSize.ExtraSmall} radius={BorderRadius.Full} disabled={true}>
+                primary
+              </Button>
+              <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Full} disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Full} disabled={true}>
+                disabled
+              </Button>
+
+              <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Full} disabled={true}>
                 disabled
               </Button>
             </div>
@@ -351,24 +414,54 @@ export default function Page() {
         <div>
           <Text variant="h3">Button with icon</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color={CustomButtonColor.Primary} size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaInfoCircle />}>
+            <Button
+              color={CustomColor.Primary}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Small}
+              isIconOnly={false}
+              endContentIcon={<FaInfoCircle />}
+            >
               What we do
             </Button>
-            <Button color={CustomButtonColor.Secondary} size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaAngleRight />}>
+            <Button
+              color={CustomColor.Secondary}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Small}
+              isIconOnly={false}
+              endContentIcon={<FaAngleRight />}
+            >
               What we do
             </Button>
-            <Button color={CustomButtonColor.Success} size="lg" radius="sm" isIconOnly={false} endContentIcon={<FaAngleRight />}>
+            <Button
+              color={CustomColor.Success}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Small}
+              isIconOnly={false}
+              endContentIcon={<FaAngleRight />}
+            >
               What we do
             </Button>
-            <Button color={CustomButtonColor.Secondary} size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaAngleRight />}>
+            <Button
+              color={CustomColor.Secondary}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Small}
+              isIconOnly={false}
+              startContentIcon={<FaAngleRight />}
+            >
               What we do
             </Button>
 
-            <Button color={CustomButtonColor.Success} size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaAngleRight />}>
+            <Button
+              color={CustomColor.Success}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Small}
+              isIconOnly={false}
+              startContentIcon={<FaAngleRight />}
+            >
               What we do
             </Button>
 
-            <Button size="lg" radius="sm" isIconOnly={false} startContentIcon={<FaInfoCircle />}>
+            <Button size={ComponentSize.Large} radius={BorderRadius.Small} isIconOnly={false} startContentIcon={<FaInfoCircle />}>
               What we do
             </Button>
           </div>
@@ -377,34 +470,34 @@ export default function Page() {
         <div>
           <Text variant="h3">Loading button</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color={CustomButtonColor.Primary} size="sm" radius="sm" isLoading>
+            <Button color={CustomColor.Primary} size={ComponentSize.Small} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Primary} size="md" radius="sm" isLoading>
+            <Button color={CustomColor.Primary} size={ComponentSize.Medium} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Primary} size="lg" radius="sm" isLoading>
+            <Button color={CustomColor.Primary} size={ComponentSize.Large} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Secondary} size="sm" radius="sm" isLoading>
+            <Button color={CustomColor.Secondary} size={ComponentSize.Small} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Secondary} size="md" radius="sm" isLoading>
+            <Button color={CustomColor.Secondary} size={ComponentSize.Medium} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Secondary} size="lg" radius="sm" isLoading>
+            <Button color={CustomColor.Secondary} size={ComponentSize.Large} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Success} size="sm" radius="sm" isLoading>
+            <Button color={CustomColor.Success} size={ComponentSize.Small} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Success} size="md" radius="sm" isLoading>
+            <Button color={CustomColor.Success} size={ComponentSize.Medium} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Success} size="lg" radius="sm" isLoading>
+            <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.Small} isLoading>
               Loading....
             </Button>
-            <Button color={CustomButtonColor.Success} size="lg" radius="full" disabled isLoading>
+            <Button color={CustomColor.Success} size={ComponentSize.Large} radius={BorderRadius.Full} disabled isLoading>
               Loading....
             </Button>
 
@@ -417,69 +510,81 @@ export default function Page() {
         <div>
           <Text variant="h3">Icon button</Text>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-            <Button color={CustomButtonColor.Success} iconSize="sm" radius="sm" isIconOnly={true} disabled>
+            <Button color={CustomColor.Success} iconSize={IconSize.Small} radius={BorderRadius.Small} isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color={CustomButtonColor.Success} iconSize="md" radius="sm" isIconOnly={true} disabled>
+            <Button color={CustomColor.Success} iconSize={IconSize.Medium} radius={BorderRadius.Small} isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color={CustomButtonColor.Success} iconSize="lg" radius="sm" isIconOnly={true} disabled>
+            <Button color={CustomColor.Success} iconSize={IconSize.Large} radius={BorderRadius.Small} isIconOnly={true} disabled>
               <FaAngleRight />
             </Button>
 
-            <Button color={CustomButtonColor.Primary} iconSize="sm" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Small} radius={BorderRadius.Small} isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color={CustomButtonColor.Primary} iconSize="md" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Medium} radius={BorderRadius.Small} isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color={CustomButtonColor.Primary} iconSize="lg" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Large} radius={BorderRadius.Small} isIconOnly={true}>
               <FaHeart />
             </Button>
-            <Button color={CustomButtonColor.Secondary} iconSize="sm" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Secondary} iconSize={IconSize.Small} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Secondary} iconSize="md" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Secondary} iconSize={IconSize.Medium} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Secondary} iconSize="lg" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Secondary} iconSize={IconSize.Large} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Success} iconSize="sm" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Success} iconSize={IconSize.Small} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Success} iconSize="md" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Success} iconSize={IconSize.Medium} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Success} iconSize="lg" radius="sm" isIconOnly={true}>
+            <Button color={CustomColor.Success} iconSize={IconSize.Large} radius={BorderRadius.Small} isIconOnly={true}>
               <FaAngleRight />
             </Button>
-            <Button color={CustomButtonColor.Primary} iconSize="sm" radius="full" isIconOnly>
-              <FaHeart />
-            </Button>
-
-            <Button color={CustomButtonColor.Primary} iconSize="md" radius="full" isIconOnly>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Small} radius={BorderRadius.Full} isIconOnly>
               <FaHeart />
             </Button>
 
-            <Button color={CustomButtonColor.Primary} iconSize="lg" radius="full" isIconOnly>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Medium} radius={BorderRadius.Full} isIconOnly>
               <FaHeart />
             </Button>
 
-            <Button color={CustomButtonColor.Primary} iconSize="sm" radius="full" isIconOnly className={'bg-warning-300 hover:bg-warning-400'}>
+            <Button color={CustomColor.Primary} iconSize={IconSize.Large} radius={BorderRadius.Full} isIconOnly>
+              <FaHeart />
+            </Button>
+
+            <Button
+              color={CustomColor.Primary}
+              iconSize={IconSize.Small}
+              radius={BorderRadius.Full}
+              isIconOnly
+              className={'bg-warning-300 hover:bg-warning-400'}
+            >
               <FaAngleRight />
             </Button>
 
-            <Button color={CustomButtonColor.Primary} iconSize="md" radius="full" isIconOnly className={'bg-warning-400  hover:bg-warning-500'}>
+            <Button
+              color={CustomColor.Primary}
+              iconSize={IconSize.Medium}
+              radius={BorderRadius.Full}
+              isIconOnly
+              className={'bg-warning-400  hover:bg-warning-500'}
+            >
               <FaInfoCircle />
             </Button>
 
             <Button
-              color={CustomButtonColor.Primary}
-              iconSize="lg"
-              radius="full"
+              color={CustomColor.Primary}
+              iconSize={IconSize.Large}
+              radius={BorderRadius.Full}
               isIconOnly
               className={'bg-warning-500  hover:bg-primary-100 hover:text-success-200'}
             >
@@ -490,63 +595,63 @@ export default function Page() {
           <div>
             <Text variant="h3">Donate button</Text>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flexDirection: 'row' }}>
-              <Button color={CustomButtonColor.Primary} size="sm" isDonateButton endContentIcon={<FaHeart />}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Small} isDonateButton endContentIcon={<FaHeart />}>
                 Donate me
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="md" isDonateButton endContentIcon={<FaHeart />}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Medium} isDonateButton endContentIcon={<FaHeart />}>
                 Donate me
               </Button>
 
-              <Button color={CustomButtonColor.Primary} size="lg" isDonateButton endContentIcon={<FaHeart />}>
+              <Button color={CustomColor.Primary} size={ComponentSize.Large} isDonateButton endContentIcon={<FaHeart />}>
                 Donate me
               </Button>
 
-              <Button color={CustomButtonColor.Primary} iconSize="sm" isDonateButton isIconOnly>
+              <Button color={CustomColor.Primary} iconSize={IconSize.Small} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Primary} iconSize="md" isDonateButton isIconOnly>
+              <Button color={CustomColor.Primary} iconSize={IconSize.Medium} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Primary} iconSize="lg" isDonateButton isIconOnly>
+              <Button color={CustomColor.Primary} iconSize={IconSize.Large} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Secondary} iconSize="sm" isDonateButton isIconOnly>
+              <Button color={CustomColor.Secondary} iconSize={IconSize.Small} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Secondary} iconSize="md" isDonateButton isIconOnly>
+              <Button color={CustomColor.Secondary} iconSize={IconSize.Medium} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Secondary} iconSize="lg" isDonateButton isIconOnly>
+              <Button color={CustomColor.Secondary} iconSize={IconSize.Large} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="sm" isDonateButton isIconOnly>
+              <Button color={CustomColor.Success} iconSize={IconSize.Small} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="md" isDonateButton isIconOnly>
+              <Button color={CustomColor.Success} iconSize={IconSize.Medium} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="lg" isDonateButton isIconOnly>
+              <Button color={CustomColor.Success} iconSize={IconSize.Large} isDonateButton isIconOnly>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="sm" isDonateButton isIconOnly disabled>
+              <Button color={CustomColor.Success} iconSize={IconSize.Small} isDonateButton isIconOnly disabled>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="md" isDonateButton isIconOnly disabled>
+              <Button color={CustomColor.Success} iconSize={IconSize.Medium} isDonateButton isIconOnly disabled>
                 <FaHeart />
               </Button>
 
-              <Button color={CustomButtonColor.Success} iconSize="lg" isDonateButton isIconOnly disabled>
+              <Button color={CustomColor.Success} iconSize={IconSize.Large} isDonateButton isIconOnly disabled>
                 <FaHeart />
               </Button>
             </div>

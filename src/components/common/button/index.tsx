@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { tv } from 'tailwind-variants';
 import { ButtonProps } from './types';
-import { CustomButtonColor } from '@/components/common/button/enums';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
 
 const ButtonVariants = tv({
   // These are the options you have for the button and basef on this you will get different buttons.
@@ -54,10 +54,10 @@ export const Button = ({
   className,
   onClick,
   target = '_self',
-  size = 'md',
-  radius = 'md',
-  color = CustomButtonColor.Primary,
-  iconSize = 'md',
+  size = ComponentSize.Medium,
+  radius = BorderRadius.Medium,
+  color = CustomColor.Primary,
+  iconSize = IconSize.Medium,
   disabled = false,
   isIconOnly = false,
   isDonateButton = false,

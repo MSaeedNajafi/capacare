@@ -1,4 +1,5 @@
 import { Section } from '@/components/section';
+import { CustomSectionColor } from '@/lib/utils/design-tokens/designTokens';
 
 const random = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since
 the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five
@@ -10,45 +11,41 @@ export default function Page() {
   return (
     <div>
       <Section
-        backGroundColor="warning"
+        backgroundColor={CustomSectionColor.Warning}
         sectionTitle={'Title For This warning Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
-      <Section sectionTitle={'Title For First Section'} sectionTitleVariant={'h1'} sectionSubtitle="This is the subTitle" sectionSubtitleVariant="p">
+      <Section sectionTitle={'Title For First Section'} sectionTitleVariant={'h1'} sectionSubtitle="This is the subTitle">
         {random}
       </Section>
 
       <Section
-        backGroundColor="secondary"
+        backgroundColor={CustomSectionColor.Secondary}
         sectionTitle={'Title For This  secondary Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
       <Section
-        backGroundColor="danger"
+        backgroundColor={CustomSectionColor.Danger}
         sectionTitle={'Title For This danger Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
       <Section
-        backGroundColor="warning"
+        backgroundColor={CustomSectionColor.Warning}
         sectionTitle={'Title For This warning Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>

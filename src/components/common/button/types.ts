@@ -1,18 +1,18 @@
-import { CustomButtonColor } from './enums';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
 
 interface BaseButtonProps {
   children: React.ReactNode;
   className?: string;
-  color?: CustomButtonColor;
+  color?: CustomColor;
   disabled?: boolean;
   endContentIcon?: React.ReactNode;
-  iconSize?: 'sm' | 'md' | 'lg';
+  iconSize?: IconSize;
   isDonateButton?: boolean;
   isIconOnly?: boolean;
   isLoading?: boolean;
   onClick?: () => void;
-  radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: BorderRadius;
+  size?: ComponentSize;
   startContentIcon?: React.ReactNode;
 }
 
