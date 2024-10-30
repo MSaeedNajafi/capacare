@@ -1,5 +1,6 @@
 import { ContentCard, DefaultList, GradientWrapper, IconItem } from '@/components/tabs/content';
 import { MdChat, MdDataUsage, MdGroups, MdBusinessCenter } from 'react-icons/md';
+import { Text } from '@/components/common/text';
 
 export const REQUIREMENTS = [
   'Medical Degree or completed CHO education with a minimum of 2 years working experience',
@@ -45,7 +46,9 @@ export const MinimumRequirements = () => {
       <DefaultList items={REQUIREMENTS} />
 
       <GradientWrapper>
-        <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{WHAT_WE_EXPECT_FOOTER_TITLE}</h3>
+        <Text variant="h6" className="mb-4 border-b border-gray-200 pb-2">
+          {WHAT_WE_EXPECT_FOOTER_TITLE}
+        </Text>
         <Furthermore />
       </GradientWrapper>
     </>

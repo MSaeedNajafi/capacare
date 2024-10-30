@@ -1,5 +1,6 @@
 import { Card } from '@nextui-org/react';
 import { IconType } from 'react-icons';
+import { Text } from '@/components/common/text';
 
 interface ListItemProps {
   children: React.ReactNode;
@@ -53,7 +54,7 @@ export const IconItem = ({ icon: Icon, content, small = false }: IconItemProps) 
         <Icon className={`${small ? 'h-4 w-4' : 'h-6 w-6'} text-red-600`} />
       </div>
     </div>
-    <span className="text-gray-700 group-hover:text-gray-900">{content}</span>
+    <Text variant="span">{content}</Text>
   </div>
 );
 

@@ -1,5 +1,6 @@
 import { ContentCard, IconItem, GradientWrapper, DefaultList } from '@/components/tabs/content';
 import { MdBadge, MdDescription, MdPerson } from 'react-icons/md';
+import { Text } from '@/components/common/text';
 
 export const EXPECTATIONS = [
   'Availability in Sierra Leone for at least 3 weeks',
@@ -42,7 +43,9 @@ export const WhatWeExpectContent = () => {
       <DefaultList items={EXPECTATIONS} />
 
       <GradientWrapper>
-        <h3 className="mb-4 border-b border-gray-200 pb-2 font-semibold text-gray-900">{WHAT_WE_EXPECT_FOOTER_TITLE}</h3>
+        <Text variant="h6" className="mb-4 border-b border-gray-200 pb-2">
+          {WHAT_WE_EXPECT_FOOTER_TITLE}
+        </Text>
         <RequiredDocuments />
       </GradientWrapper>
     </>

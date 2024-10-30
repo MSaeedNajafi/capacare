@@ -1,6 +1,7 @@
-import { Key } from 'react';
+import React, { Key } from 'react';
 import { Tabs, Tab } from '@nextui-org/react';
 import { IconType } from 'react-icons';
+import { Text } from '@/components/common/text';
 
 export interface TabItem {
   key: string;
@@ -89,7 +90,9 @@ export const CustomTabs = ({
           title={
             <div className={mergedStyles.tabTitle?.container}>
               {Icon && <Icon className={mergedStyles.tabTitle?.icon} />}
-              <span className={mergedStyles.tabTitle?.text}>{title}</span>
+              <Text variant="span" className={mergedStyles.tabTitle?.text}>
+                {title}
+              </Text>
             </div>
           }
         >

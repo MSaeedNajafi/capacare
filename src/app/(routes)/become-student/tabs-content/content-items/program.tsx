@@ -1,4 +1,5 @@
 import { ContentCard } from '@/components/tabs/content';
+import { Text } from '@/components/common/text';
 
 const PROGRAM_CONTENT = [
   'CapaCare are in collaboration with the Ministry of Health and Sanitation in Sierra Leone, running a Surgical Training Program with the goal of training Medical Doctors and Community Health Officers to tackle the most common surgical and obstetrical emergencies that without treatment would lead to disability or death.',
@@ -10,9 +11,7 @@ export const Program = () => {
   const content = (
     <div className="space-y-6">
       {PROGRAM_CONTENT.map((paragraph, index) => (
-        <p key={index} className="leading-relaxed text-gray-700">
-          {paragraph}
-        </p>
+        <Text key={index}>{paragraph}</Text>
       ))}
     </div>
   );
