@@ -9,6 +9,7 @@ export const structure = (S: StructureBuilder) =>
     .items([
       pagesStructureItems(S),
       addDocumentTypeListItem(S, 'sponsor', 'sponsors', BsGem),
+      addDocumentTypeListItem(S, 'galleryItem', 'Gallery items', BsGem),
       addDocumentTypeListItem(S, 'heroSection', 'Hero Sections', BsImage),
       addDocumentTypeListItem(S, 'newsArticle', 'News Articles', BsNewspaper),
     ]);

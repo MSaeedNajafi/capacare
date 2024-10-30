@@ -10,5 +10,9 @@ export const pagesStructureItems = (S: StructureBuilder) =>
     .child(
       S.list()
         .title('Pages')
-        .items([addPagesStructureItem(S, 'homepage', 'Homepage'), addPagesStructureItem(S, 'news', 'News')]),
+        .items([
+          addPagesStructureItem(S, 'homepage', 'Homepage'),
+          addPagesStructureItem(S, 'news', 'News'),
+          addPagesStructureItem(S, 'gallery', 'Gallery'),
+        ]),
     );

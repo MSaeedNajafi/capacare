@@ -24,7 +24,7 @@ export default async function Home() {
           childrenClassName="flex flex-col items-center"
           sectionTitle={newsSectionTitle}
           sectionSubtitle={newsSectionSubtitle}
-          sectionTitleVariant="h2"
+          sectionTitleVariant="h1"
         >
           <NewsSection newsArticles={news as NewsArticle[]} />
         </Section>
