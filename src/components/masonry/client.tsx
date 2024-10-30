@@ -1,47 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { Masonry } from 'masonic';
+import dynamic from 'next/dynamic';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import { GalleryItem } from '@/lib/common-types/gallery-item';
 import { SanityImage } from '@/components/sanity-image';
+import type { MasonryProps, RenderComponentProps } from 'masonic';
+
+type MasonryGalleryProps = MasonryProps<GalleryItem>;
+
+const DynamicMasonry = dynamic<MasonryGalleryProps>(() => import('masonic').then((mod) => mod.Masonry), { ssr: false });
 
 interface MasonryComponentProps {
   galleryItems: GalleryItem[];
 }
-
-export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const openLightbox = (index: number) => {
-    setCurrentIndex(index);
-    setLightboxOpen(true);
-  };
-
-  return (
-    <>
-      <Masonry
-        items={galleryItems}
-        render={(props) => <MasonryCard {...props} onClick={() => openLightbox(props.index)} />}
-        columnWidth={300}
-        columnGutter={16}
-        rowGutter={16}
-      />
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        slides={galleryItems.map((item) => ({
-          // Todo: Make sanity images work with lightbox
-          src: '/placeholders/dummy-hero-5.jpg',
-          alt: item.imageMedia?.alt || 'No description available',
-        }))}
-        index={currentIndex}
-      />
-    </>
-  );
-};
 
 interface MasonryCardProps {
   data: GalleryItem;
@@ -56,3 +29,34 @@ const MasonryCard = ({ data: galleryItem, onClick }: MasonryCardProps) => (
     </div>
   </div>
 );
+
+export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const openLightbox = (index: number) => {
+    setCurrentIndex(index);
+    setLightboxOpen(true);
+  };
+
+  return (
+    <>
+      <DynamicMasonry
+        items={galleryItems}
+        render={(props: RenderComponentProps<GalleryItem>) => <MasonryCard data={props.data} onClick={() => openLightbox(props.index)} />}
+        columnWidth={300}
+        columnGutter={16}
+        rowGutter={16}
+      />
+      <Lightbox
+        open={lightboxOpen}
+        close={() => setLightboxOpen(false)}
+        slides={galleryItems.map((item) => ({
+          src: '/placeholders/dummy-hero-5.jpg',
+          alt: item.imageMedia?.alt || 'No description available',
+        }))}
+        index={currentIndex}
+      />
+    </>
+  );
+};

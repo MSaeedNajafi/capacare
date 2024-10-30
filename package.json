@@ -33,7 +33,6 @@
     "sanity": "^3.36.2",
     "sanity-plugin-media": "^2.2.5",
     "sass": "^1.77.8",
-    "styled-components": "^6.1.8",
     "yet-another-react-lightbox": "^3.21.6"
   },
   "devDependencies": {

@@ -4,7 +4,7 @@ import { defineField, defineType } from 'sanity';
 export const home = defineType({
   name: 'homepage',
   type: 'document',
-  title: 'Homepage',
+  title: 'Home',
   description: 'Configure the homepage of the website.',
   groups: [
     { title: 'Hero Section', name: 'heroGroup' },
