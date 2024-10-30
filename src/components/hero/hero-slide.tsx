@@ -1,7 +1,7 @@
 import { Button } from '@/components/common/button';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
-import { CustomColor } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor } from '@/lib/utils/design-tokens/designTokens';
 
 // Todo Eemeli: Define interfaces based on Sanity schema
 interface CallToAction {
@@ -46,7 +46,13 @@ export const HeroSlide = ({ ...content }: HeroSlideProps) => {
         </Text>
         <div className="flex flex-wrap justify-center gap-4">
           {heroCtas.map((button, index) => (
-            <Button key={index} color={getButtonColor(button.buttonType)} size="lg" radius="md" className="font-bold">
+            <Button
+              key={index}
+              color={getButtonColor(button.buttonType)}
+              size={ComponentSize.Large}
+              radius={BorderRadius.Medium}
+              className="font-bold"
+            >
               {button.label}
             </Button>
           ))}

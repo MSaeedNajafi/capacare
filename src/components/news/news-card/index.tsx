@@ -9,6 +9,7 @@ import { Avatar, Card, CardBody, CardFooter, CardHeader, Chip } from '@nextui-or
 import classNames from 'classnames';
 import { FaAngleRight } from 'react-icons/fa6';
 import styles from './news-card.module.scss';
+import { BorderRadius, IconSize } from '@/lib/utils/design-tokens/designTokens';
 
 type NewsCardProps = {
   content: NewsArticle;
@@ -92,7 +93,14 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
               <Text variant="span">{content.authorName || 'Capacare'}</Text>
             </div>
 
-            <Button className={styles.cardButton} isIconOnly iconSize="sm" radius="lg" isLinkButton href={`/news/${content.slug.current}`}>
+            <Button
+              className={styles.cardButton}
+              isIconOnly
+              iconSize={IconSize.Small}
+              radius={BorderRadius.Large}
+              isLinkButton
+              href={`/news/${content.slug.current}`}
+            >
               <FaAngleRight />
             </Button>
           </div>

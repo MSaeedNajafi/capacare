@@ -31,3 +31,9 @@ export enum ComponentSize {
   Medium = 'md',
   Large = 'lg',
 }
+
+export enum NavigationSize {
+  Small = 'sm',
+  Medium = 'md',
+  Large = 'lg',
+}

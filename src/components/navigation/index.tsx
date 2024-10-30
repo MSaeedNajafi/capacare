@@ -4,7 +4,7 @@ import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
-import { CustomColor } from '@/lib/utils/design-tokens/designTokens';
+import { ComponentSize, CustomColor, NavigationSize } from '@/lib/utils/design-tokens/designTokens';
 
 interface NavProp {
   navItems: {
@@ -13,10 +13,10 @@ interface NavProp {
   }[];
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
-  size?: 'sm' | 'md' | 'lg';
+  size?: NavigationSize;
 }
 
-export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
+export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = NavigationSize.Medium }: NavProp) => {
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
   const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
@@ -51,7 +51,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
         </div>
         <Button
           color={CustomColor.Primary}
-          size="md"
+          size={ComponentSize.Medium}
           isDonateButton
           endContentIcon={<FaHeart />}
           onClick={() => {

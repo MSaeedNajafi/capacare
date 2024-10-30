@@ -9,7 +9,7 @@ import { KeenSliderInstance, KeenSliderPlugin, useKeenSlider } from 'keen-slider
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FaAngleLeft, FaAngleRight, FaChevronDown, FaChevronUp } from 'react-icons/fa6';
 import './styles.css';
-import { CustomColor } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
 
 const ROTATION_ANGLE = 360;
 const Z_TRANSLATION = 300;
@@ -116,9 +116,9 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
 
     return (
       <Button
-        iconSize="sm"
-        radius="full"
-        size="xs"
+        iconSize={IconSize.Small}
+        radius={BorderRadius.Full}
+        size={ComponentSize.ExtraSmall}
         color={CustomColor.Success}
         onClick={() => handleNavigation(direction)}
         className={`
