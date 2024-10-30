@@ -36,5 +36,6 @@ export type HomepageContent = {
   newsSectionTitle: string;
   newsSectionSubtitle: string;
   news: NewsArticle[];
+  // TODO: Remove eventually, left here for testing purposes.
   portableTextTest: PortableTextBlock[];
 };
