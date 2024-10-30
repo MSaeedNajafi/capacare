@@ -11,6 +11,7 @@ export interface TextProps {
   lineClamp?: LineClamp;
   variant?: TextVariants;
   style?: CSSProperties;
+  highlightWordsFromEnd?: number;
 }
 
 const variantClassMap: Record<TextVariants, string> = {
@@ -35,10 +36,22 @@ const lineClampClassMap: Record<LineClamp, string> = {
   6: styles.lineClamp6,
 };
 
-export const Text = ({ children, variant = 'p', className, lineClamp, style }: TextProps) => {
+export const Text = ({ children, variant = 'p', className, lineClamp, style, highlightWordsFromEnd = 0 }: TextProps) => {
   const Tag = variant === 'subText' || variant === 'btnText' ? 'p' : variant;
-
   const combinedClassNames = classNames(variantClassMap[variant], lineClamp && lineClampClassMap[lineClamp], className);
+
+  if (highlightWordsFromEnd > 0 && typeof children === 'string') {
+    const words = children.split(' ');
+    const normalWords = words.slice(0, -highlightWordsFromEnd);
+    const highlightedWords = words.slice(-highlightWordsFromEnd);
+
+    return (
+      <Tag style={style} className={combinedClassNames}>
+        {normalWords.length > 0 && `${normalWords.join(' ')} `}
+        <span className="text-red-500">{highlightedWords.join(' ')}</span>
+      </Tag>
+    );
+  }
 
   return (
     <Tag style={style} className={combinedClassNames}>

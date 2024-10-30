@@ -1,12 +1,9 @@
 import { Section } from '@/components/section';
-import { MdArrowForward, MdAssignment, MdCardGiftcard, MdPeople } from 'react-icons/md';
+import { MdArrowForward } from 'react-icons/md';
 import { TrainerTabsContent } from './tabs-content';
 
 const CONTENT = {
-  title: {
-    main: 'Become a',
-    highlight: 'Trainer',
-  },
+  title: 'Become a Trainer',
   subtitle: 'Join us as a volunteer and make a difference',
   cta: {
     text: 'Apply as a Trainer',
@@ -37,16 +34,15 @@ const STYLES = {
 
 const BecomeTrainer = () => {
   return (
-    <Section verticalPadding={false}>
+    <Section
+      sectionTitleVariant="h1"
+      sectionTitle={CONTENT.title}
+      sectionSubtitle={CONTENT.subtitle}
+      isTopSection={true}
+      centerText={true}
+      highlightWordsFromEnd={1}
+    >
       <div className={STYLES.container}>
-        {/* Header */}
-        <div className={STYLES.header.wrapper}>
-          <h1 className={STYLES.header.title} style={{ color: COLORS.primary }}>
-            {CONTENT.title.main} <span style={{ color: COLORS.accent }}>{CONTENT.title.highlight}</span>
-          </h1>
-          <p className={STYLES.header.subtitle}>{CONTENT.subtitle}</p>
-        </div>
-
         {/* Content */}
         <div className={STYLES.content}>
           <TrainerTabsContent />

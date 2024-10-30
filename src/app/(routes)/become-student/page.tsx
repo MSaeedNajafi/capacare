@@ -3,10 +3,7 @@ import { MdArrowForward } from 'react-icons/md';
 import { TabsContent } from './tabs-content';
 
 const CONTENT = {
-  title: {
-    main: 'Become a',
-    highlight: 'Student',
-  },
+  title: 'Become a Student',
   subtitle: 'Join us as a volunteer and make a difference',
   cta: {
     text: 'Apply as a Student',
@@ -20,7 +17,7 @@ const COLORS = {
 };
 
 const STYLES = {
-  container: 'min-h-screen bg-white pb-16 lg:pt-16',
+  container: 'min-h-screen pb-16 lg:pt-16',
   header: {
     wrapper: 'mb-12 text-center',
     title: 'mb-3 text-4xl font-bold sm:text-5xl',
@@ -37,16 +34,15 @@ const STYLES = {
 
 const BecomeTrainer = () => {
   return (
-    <Section verticalPadding={false}>
+    <Section
+      sectionTitleVariant="h1"
+      sectionTitle={CONTENT.title}
+      sectionSubtitle={CONTENT.subtitle}
+      isTopSection={true}
+      centerText={true}
+      highlightWordsFromEnd={1}
+    >
       <div className={STYLES.container}>
-        {/* Header */}
-        <div className={STYLES.header.wrapper}>
-          <h1 className={STYLES.header.title} style={{ color: COLORS.primary }}>
-            {CONTENT.title.main} <span style={{ color: COLORS.accent }}>{CONTENT.title.highlight}</span>
-          </h1>
-          <p className={STYLES.header.subtitle}>{CONTENT.subtitle}</p>
-        </div>
-
         {/* Content */}
         <div className={STYLES.content}>
           <TabsContent />
