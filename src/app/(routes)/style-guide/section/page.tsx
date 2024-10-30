@@ -10,45 +10,41 @@ export default function Page() {
   return (
     <div>
       <Section
-        backGroundColor="warning"
+        backgroundColor="warning"
         sectionTitle={'Title For This warning Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
-      <Section sectionTitle={'Title For First Section'} sectionTitleVariant={'h1'} sectionSubtitle="This is the subTitle" sectionSubtitleVariant="p">
+      <Section sectionTitle={'Title For First Section'} sectionTitleVariant={'h1'} sectionSubtitle="This is the subTitle">
         {random}
       </Section>
 
       <Section
-        backGroundColor="secondary"
+        backgroundColor="secondary"
         sectionTitle={'Title For This  secondary Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
       <Section
-        backGroundColor="danger"
+        backgroundColor="danger"
         sectionTitle={'Title For This danger Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>
 
       <Section
-        backGroundColor="warning"
+        backgroundColor="warning"
         sectionTitle={'Title For This warning Section'}
         sectionTitleVariant={'h1'}
         sectionSubtitle="This is the subTitle"
-        sectionSubtitleVariant="p"
       >
         {random}
       </Section>

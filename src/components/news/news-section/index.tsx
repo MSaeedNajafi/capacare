@@ -2,6 +2,7 @@ import { Button } from '@/components/common/button';
 import { NewsCard } from '@/components/news/news-card';
 import { NewsArticle } from '@/lib/common-types/news';
 import { Fragment } from 'react';
+import { CustomButtonColor } from '@/components/common/button/enums';
 
 type NewsSectionProps = {
   newsArticles: NewsArticle[];
@@ -39,7 +40,7 @@ export const NewsSection = ({ newsArticles }: NewsSectionProps) => {
         ))}
       </div>
 
-      <Button isLinkButton href="/news" className="mt-16 w-fit md:mt-24" color="success">
+      <Button isLinkButton href="/news" className="mt-16 w-fit md:mt-24" color={CustomButtonColor.Success}>
         See more
       </Button>
     </Fragment>
