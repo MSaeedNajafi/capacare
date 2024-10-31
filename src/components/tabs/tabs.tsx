@@ -53,8 +53,8 @@ const defaultStyles: TabStyles = {
   tab: 'max-w-fit px-0 h-12',
   tabContent:
     'text-neutral-600 group-data-[selected=true]:text-[#D84A4A] group-data-[selected=true]:font-semibold group-data-[hover=true]:text-[#D84A4A]/80',
-  panel: 'pt-8',
-  content: 'overflow-auto',
+  panel: 'pt-8 h-[40rem]',
+  content: 'overflow-auto max-h-[37.5rem]',
   tabTitle: {
     container: 'flex items-center gap-2 px-4 text-inherit',
     icon: 'text-lg',
@@ -62,20 +62,10 @@ const defaultStyles: TabStyles = {
   },
 };
 
-export const CustomTabs = ({
-  selectedTab,
-  onTabChange,
-  tabs,
-  ariaLabel = 'Tabs',
-  variant = 'light',
-  styles = defaultStyles,
-  panelHeight = 40,
-}: GenericTabsProps) => {
+export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light', styles = defaultStyles }: GenericTabsProps) => {
   const mergedStyles = {
     ...defaultStyles,
     ...styles,
-    panel: `${defaultStyles.panel}${panelHeight > 0 ? ` h-[${panelHeight}rem]` : ''}`,
-    content: `${defaultStyles.content}${panelHeight > 0 ? ` max-h-[${panelHeight - 2}rem]` : ''}`,
     tabTitle: {
       ...defaultStyles.tabTitle,
       ...styles.tabTitle,
