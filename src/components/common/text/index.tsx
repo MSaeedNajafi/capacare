@@ -24,6 +24,7 @@ const variantClassMap: Record<TextVariants, string> = {
   span: styles.span,
   subText: styles.subtitle,
   btnText: styles.button,
+  blockquote: styles.blockquote,
 };
 
 const lineClampClassMap: Record<LineClamp, string> = {

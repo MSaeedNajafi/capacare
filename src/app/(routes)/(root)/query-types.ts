@@ -1,3 +1,4 @@
+import { PortableTextBlock } from '@portabletext/react';
 import { NewsArticle } from '@/lib/common-types/news';
 
 export type HomepageContent = {
@@ -35,4 +36,6 @@ export type HomepageContent = {
   newsSectionTitle: string;
   newsSectionSubtitle: string;
   news: NewsArticle[];
+  // TODO: Remove eventually, left here for testing purposes.
+  portableTextTest: PortableTextBlock[];
 };
