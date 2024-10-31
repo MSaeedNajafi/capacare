@@ -1,6 +1,6 @@
 import { Text } from '@/components/common/text';
 import { HeadingLevels } from '@/lib/common-types/text';
-import { CustomSectionColor } from '@/lib/utils/design-tokens/designTokens';
+import { CustomSectionColor } from '@/lib/utils/design-tokens/design-tokens';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 

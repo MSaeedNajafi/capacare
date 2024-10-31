@@ -1,4 +1,4 @@
-import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/design-tokens';
 
 interface BaseButtonProps {
   children: React.ReactNode;

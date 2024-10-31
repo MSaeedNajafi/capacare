@@ -9,7 +9,7 @@ import { KeenSliderInstance, KeenSliderPlugin, useKeenSlider } from 'keen-slider
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FaAngleLeft, FaAngleRight, FaChevronDown, FaChevronUp } from 'react-icons/fa6';
 import './styles.css';
-import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/design-tokens';
 
 const ROTATION_ANGLE = 360;
 const Z_TRANSLATION = 300;

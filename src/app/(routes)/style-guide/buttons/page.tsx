@@ -3,7 +3,7 @@ import { FaInfoCircle } from 'react-icons/fa';
 import { FaAngleRight, FaHeart } from 'react-icons/fa6';
 import { Button } from '@/components/common/button';
 import { Text } from '@/components/common/text';
-import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/design-tokens';
 
 export default function Page() {
   return (

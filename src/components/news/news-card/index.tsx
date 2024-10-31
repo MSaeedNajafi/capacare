@@ -9,7 +9,7 @@ import { Avatar, Card, CardBody, CardFooter, CardHeader, Chip } from '@nextui-or
 import classNames from 'classnames';
 import { FaAngleRight } from 'react-icons/fa6';
 import styles from './news-card.module.scss';
-import { BorderRadius, IconSize } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, IconSize } from '@/lib/utils/design-tokens/design-tokens';
 
 type NewsCardProps = {
   content: NewsArticle;

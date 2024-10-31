@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { tv } from 'tailwind-variants';
 import { ButtonProps } from './types';
-import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor, IconSize } from '@/lib/utils/design-tokens/design-tokens';
 
 const ButtonVariants = tv({
   // These are the options you have for the button and basef on this you will get different buttons.

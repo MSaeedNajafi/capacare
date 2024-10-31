@@ -4,7 +4,7 @@ import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
-import { ComponentSize, CustomColor, NavigationSize } from '@/lib/utils/design-tokens/designTokens';
+import { ComponentSize, CustomColor, NavigationSize } from '@/lib/utils/design-tokens/design-tokens';
 
 interface NavProp {
   navItems: {

@@ -1,7 +1,7 @@
 import { Button } from '@/components/common/button';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
-import { BorderRadius, ComponentSize, CustomColor } from '@/lib/utils/design-tokens/designTokens';
+import { BorderRadius, ComponentSize, CustomColor } from '@/lib/utils/design-tokens/design-tokens';
 
 // Todo Eemeli: Define interfaces based on Sanity schema
 interface CallToAction {
