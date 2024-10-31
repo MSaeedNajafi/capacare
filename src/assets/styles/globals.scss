@@ -15,11 +15,10 @@
   box-sizing: border-box;
 }
 
-html,
 body {
   // height is required for the sticky positioning of the header to work properly
   height: 100%;
-  overflow: -moz-hidden-unscrollable;
+  overflow: auto;
 }
 
 @layer utilities {
