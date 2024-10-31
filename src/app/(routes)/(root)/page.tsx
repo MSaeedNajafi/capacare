@@ -14,7 +14,7 @@ export default async function Home() {
       <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
       {/* Sponsors section */}
-      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
+      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h1">
         <Sponsors sponsors={sponsors} />
       </Section>
 

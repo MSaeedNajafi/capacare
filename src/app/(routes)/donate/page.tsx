@@ -1,6 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Payment } from './payment';
+import { Text } from '@/components/common/text';
 
 interface BankDetail {
   label: string;
@@ -13,38 +14,9 @@ interface BankLocation {
   details: BankDetail[];
 }
 
-interface Content {
+const CONTENT = {
   header: {
-    title: {
-      prefix: string;
-      highlight: string;
-    };
-    subtitle: string;
-  };
-  bankTransfer: {
-    title: string;
-    norway: BankLocation;
-    netherlands: BankLocation;
-  };
-}
-
-interface Styles {
-  colors: {
-    primary: string;
-    accent: string;
-  };
-  gradients: {
-    separator: string;
-    overlay: string;
-  };
-}
-
-const CONTENT: Content = {
-  header: {
-    title: {
-      prefix: 'Make a',
-      highlight: 'Difference',
-    },
+    title: 'Make a Difference',
     subtitle: 'Support our mission to build medical capacity where it is needed most',
   },
   bankTransfer: {
@@ -80,7 +52,7 @@ const CONTENT: Content = {
   },
 };
 
-const STYLES: Styles = {
+const STYLES = {
   colors: {
     primary: '#0B1F3A',
     accent: '#D84A4A',
@@ -89,21 +61,56 @@ const STYLES: Styles = {
     separator: 'bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-transparent',
     overlay: 'bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20',
   },
+  layout: {
+    container: 'content-container',
+    header: {
+      wrapper: 'mb-12 text-center',
+      title: 'mb-3 text-5xl font-bold',
+      subtitle: 'text-gray-600',
+    },
+    grid: 'grid grid-cols-1 gap-8 xl:grid-cols-2',
+    column: {
+      left: 'space-y-8',
+      right: 'relative hidden h-full xl:block',
+    },
+  },
+  card: {
+    wrapper: 'border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl',
+    body: 'p-4 sm:p-6',
+    title: 'mb-6',
+  },
+  bankDetails: {
+    container: 'rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4',
+    header: {
+      wrapper: 'mb-4 flex items-center gap-2 text-lg font-semibold',
+      code: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D84A4A]/10 text-[#D84A4A]',
+    },
+    details: {
+      wrapper: 'space-y-3 text-sm text-gray-600 sm:text-base',
+      row: 'flex flex-col space-y-1 sm:flex-row sm:items-center sm:gap-3 sm:space-y-0',
+      label: 'font-medium sm:w-32',
+      value: 'w-full overflow-x-auto rounded-md bg-white px-3 py-2 font-mono',
+    },
+  },
+  image: {
+    overlay: 'absolute inset-0 rounded-lg opacity-75 blur',
+    img: 'h-full w-full rounded-lg object-cover shadow-md',
+  },
 };
 
 interface BankDetailsProps extends BankLocation {}
 
 const BankDetails = ({ code, name, details }: BankDetailsProps) => (
-  <div className="rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4">
-    <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold" style={{ color: STYLES.colors.primary }}>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D84A4A]/10 text-[#D84A4A]">{code}</span>
+  <div className={STYLES.bankDetails.container}>
+    <Text variant="h6" className={STYLES.bankDetails.header.wrapper}>
+      <span className={STYLES.bankDetails.header.code}>{code}</span>
       {name}
-    </h3>
-    <div className="space-y-3 text-sm text-gray-600 sm:text-base">
+    </Text>
+    <div className={STYLES.bankDetails.details.wrapper}>
       {details.map(({ label, value }) => (
-        <div key={label} className="flex flex-col space-y-1 sm:flex-row sm:items-center sm:gap-3 sm:space-y-0">
-          <span className="font-medium sm:w-32">{label}</span>
-          <span className="w-full overflow-x-auto rounded-md bg-white px-3 py-2 font-mono">{value}</span>
+        <div key={label} className={STYLES.bankDetails.details.row}>
+          <span className={STYLES.bankDetails.details.label}>{label}</span>
+          <span className={STYLES.bankDetails.details.value}>{value}</span>
         </div>
       ))}
     </div>
@@ -112,27 +119,26 @@ const BankDetails = ({ code, name, details }: BankDetailsProps) => (
 
 const Donation = () => {
   return (
-    <Section verticalPadding={false}>
-      <div className="min-h-screen bg-white pb-16 lg:pt-16">
-        {/* Header */}
-        <div className="mb-12 text-center">
-          <h1 className="mb-3 text-5xl font-bold" style={{ color: STYLES.colors.primary }}>
-            {CONTENT.header.title.prefix} <span style={{ color: STYLES.colors.accent }}>{CONTENT.header.title.highlight}</span>
-          </h1>
-          <p className="text-gray-600">{CONTENT.header.subtitle}</p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
+    <Section
+      sectionTitleVariant="h1"
+      sectionTitle={CONTENT.header.title}
+      sectionSubtitle={CONTENT.header.subtitle}
+      isTopSection={true}
+      centerText={true}
+      highlightWordsFromEnd={1}
+    >
+      <div className={STYLES.layout.container}>
+        <div className={STYLES.layout.grid}>
           {/* Left Column */}
-          <div className="space-y-8">
+          <div className={STYLES.layout.column.left}>
             <Payment />
 
             {/* Bank Transfer Card */}
-            <Card className="border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl">
-              <CardBody className="p-4 sm:p-6">
-                <h2 className="mb-6 text-2xl font-bold" style={{ color: STYLES.colors.primary }}>
+            <Card className={STYLES.card.wrapper}>
+              <CardBody className={STYLES.card.body}>
+                <Text variant="h4" className={STYLES.card.title}>
                   {CONTENT.bankTransfer.title}
-                </h2>
+                </Text>
 
                 {/* Norway Details */}
                 <BankDetails {...CONTENT.bankTransfer.norway} />
@@ -146,13 +152,9 @@ const Donation = () => {
           </div>
 
           {/* Right Column - Image */}
-          <div className="relative hidden h-full xl:block">
-            <div className={`absolute inset-0 rounded-lg ${STYLES.gradients.overlay} opacity-75 blur`}></div>
-            <img
-              src="/placeholders/hero/dummy-hero-1.jpg"
-              alt="Medical professionals at work"
-              className="h-full w-full rounded-lg object-cover shadow-md"
-            />
+          <div className={STYLES.layout.column.right}>
+            <div className={`${STYLES.image.overlay} ${STYLES.gradients.overlay}`}></div>
+            <img src="/placeholders/hero/dummy-hero-2.jpg" alt="Medical professionals at work" className={STYLES.image.img} />
           </div>
         </div>
       </div>

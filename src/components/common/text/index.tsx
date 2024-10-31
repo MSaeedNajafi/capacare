@@ -48,7 +48,7 @@ export const Text = ({ children, variant = 'p', className, lineClamp, style, hig
     return (
       <Tag style={style} className={combinedClassNames}>
         {normalWords.length > 0 && `${normalWords.join(' ')} `}
-        <span className="text-red-500">{highlightedWords.join(' ')}</span>
+        <span className="text-primary-500">{highlightedWords.join(' ')}</span>
       </Tag>
     );
   }

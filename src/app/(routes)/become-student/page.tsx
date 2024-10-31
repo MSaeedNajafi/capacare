@@ -17,12 +17,7 @@ const COLORS = {
 };
 
 const STYLES = {
-  container: 'min-h-screen pb-16 lg:pt-16',
-  header: {
-    wrapper: 'mb-12 text-center',
-    title: 'mb-3 text-4xl font-bold sm:text-5xl',
-    subtitle: 'text-gray-600',
-  },
+  container: 'content-container',
   content: 'mx-auto max-w-7xl',
   cta: {
     wrapper: 'mt-12 text-center',
