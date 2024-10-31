@@ -67,3 +67,7 @@
 .lineClamp6 {
   @apply line-clamp-6;
 }
+
+.blockquote {
+  @apply my-6 rounded-lg border-l-5 border-secondary-600 bg-secondary p-6 font-body text-lg;
+}

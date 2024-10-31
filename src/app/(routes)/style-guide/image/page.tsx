@@ -3,7 +3,7 @@ import { SanityImage } from '@/components/sanity-image';
 import { client } from '@/lib/sanity/client';
 import { groq } from 'next-sanity';
 
-export default async function Home() {
+export default async function Page() {
   const query = groq`*[_type == "homepage"][0]{
     heroSection->{
           // Array projection

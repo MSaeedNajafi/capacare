@@ -81,5 +81,12 @@ export const home = defineType({
       validation: (Rule) => Rule.required().unique().length(3),
       group: 'newsGroup',
     }),
+    // TODO: Remove eventually, left here for testing purposes.
+    defineField({
+      name: 'portableTextTest',
+      title: 'Portable Text Test',
+      type: 'portableTextEditor',
+      description: 'This is a test of the portable text editor.',
+    }),
   ],
 });
