@@ -35,13 +35,15 @@ const OFFICES = [
 
 const STYLES = {
   container: 'content-container',
+  contentWrapper: 'lg:flex lg:gap-8',
   mainImage: {
-    wrapper: 'relative mb-16',
+    wrapper: 'relative mb-16 lg:mb-0 lg:w-1/2',
     blur: 'absolute -inset-1 rounded-lg bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20 opacity-75 blur',
-    image: 'relative h-[300px] w-full rounded-lg object-cover shadow-md sm:h-[450px]',
+    image: 'relative h-[300px] w-full rounded-lg object-cover shadow-md sm:h-[450px] lg:h-full',
   },
   offices: {
-    grid: 'grid gap-8 md:grid-cols-2',
+    wrapper: 'lg:w-1/2',
+    grid: 'grid gap-8',
     card: 'border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl',
     cardBody: 'p-4 sm:p-6',
     titleWrapper: 'mb-6 flex items-center gap-3',
@@ -75,50 +77,54 @@ const Contact = () => {
       highlightWordsFromEnd={1}
     >
       <div className={STYLES.container}>
-        {/* Main Image */}
-        <div className={STYLES.mainImage.wrapper}>
-          <div className={STYLES.mainImage.blur}></div>
-          <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
-        </div>
+        <div className={STYLES.contentWrapper}>
+          {/* Main Image */}
+          <div className={STYLES.mainImage.wrapper}>
+            <div className={STYLES.mainImage.blur}></div>
+            <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
+          </div>
 
-        {/* Contact Information */}
-        <div className={STYLES.offices.grid}>
-          {OFFICES.map((office) => (
-            <Card key={office.id} className={STYLES.offices.card}>
-              <CardBody className={STYLES.offices.cardBody}>
-                <div className={STYLES.offices.titleWrapper}>
-                  <div className={STYLES.offices.iconWrapper.location}>
-                    <MdLocationOn className={STYLES.offices.icon.location} />
-                  </div>
-                  <Text variant="h4">{office.name}</Text>
-                </div>
-                <div className={STYLES.offices.content}>
-                  {office.address ? (
-                    office.address.map((line, index) => <p key={index}>{line}</p>)
-                  ) : (
-                    <>
-                      {office.details.map((detail, index) => (
-                        <p key={index} className="mb-4">
-                          {detail}
-                        </p>
-                      ))}
-                      <a href={office.ctaButton.href} className={STYLES.offices.button}>
-                        {office.ctaButton.text}
+          {/* Contact Information */}
+          <div className={STYLES.offices.wrapper}>
+            <div className={STYLES.offices.grid}>
+              {OFFICES.map((office) => (
+                <Card key={office.id} className={STYLES.offices.card}>
+                  <CardBody className={STYLES.offices.cardBody}>
+                    <div className={STYLES.offices.titleWrapper}>
+                      <div className={STYLES.offices.iconWrapper.location}>
+                        <MdLocationOn className={STYLES.offices.icon.location} />
+                      </div>
+                      <Text variant="h4">{office.name}</Text>
+                    </div>
+                    <div className={STYLES.offices.content}>
+                      {office.address ? (
+                        office.address.map((line, index) => <p key={index}>{line}</p>)
+                      ) : (
+                        <>
+                          {office.details.map((detail, index) => (
+                            <p key={index} className="mb-4">
+                              {detail}
+                            </p>
+                          ))}
+                          <a href={office.ctaButton.href} className={STYLES.offices.button}>
+                            {office.ctaButton.text}
+                          </a>
+                        </>
+                      )}
+                    </div>
+                    <div className={STYLES.offices.email.wrapper}>
+                      <div className={STYLES.offices.iconWrapper.email}>
+                        <MdEmail className={STYLES.offices.icon.email} />
+                      </div>
+                      <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
+                        {office.email}
                       </a>
-                    </>
-                  )}
-                </div>
-                <div className={STYLES.offices.email.wrapper}>
-                  <div className={STYLES.offices.iconWrapper.email}>
-                    <MdEmail className={STYLES.offices.icon.email} />
-                  </div>
-                  <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
-                    {office.email}
-                  </a>
-                </div>
-              </CardBody>
-            </Card>
-          ))}
+                    </div>
+                  </CardBody>
+                </Card>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </Section>
