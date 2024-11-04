@@ -17,17 +17,6 @@ interface PaymentFormProps {
 }
 
 const CONSTANTS = {
-  COLORS: {
-    PRIMARY: '#D84A4A',
-    SECONDARY: '#0B1F3A',
-    PRIMARY_LIGHT: '#D84A4A/5',
-    GRAY: {
-      100: '#FFFFFF',
-      200: '#gray-200',
-      400: '#gray-400',
-      600: '#gray-600',
-    },
-  },
   TEXT: {
     TITLE: 'Payment',
     PAYMENT_TYPES: {
@@ -46,12 +35,12 @@ const CONSTANTS = {
   },
   CLASSES: {
     BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
-    BUTTON_ACTIVE: 'border-[#D84A4A] bg-[#D84A4A]/5 text-[#D84A4A]',
+    BUTTON_ACTIVE: 'border-[#D84A4A] bg-[#D84A4A]/5 text-primary-500',
     BUTTON_INACTIVE: 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20',
     INPUT:
       'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
     CHECKBOX: 'h-5 w-5 rounded border-gray-300 text-[#D84A4A] focus:ring-[#D84A4A]',
-    NEXT_BUTTON: 'w-full cursor-pointer rounded-lg bg-[#D84A4A] py-4 font-medium text-white transition-all hover:bg-[#0B1F3A]',
+    NEXT_BUTTON: 'w-full cursor-pointer rounded-lg bg-primary-500 py-4 font-medium text-white transition-all hover:bg-warning-500',
   },
 };
 

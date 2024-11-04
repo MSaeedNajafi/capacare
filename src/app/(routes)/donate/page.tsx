@@ -53,21 +53,8 @@ const CONTENT = {
 };
 
 const STYLES = {
-  colors: {
-    primary: '#0B1F3A',
-    accent: '#D84A4A',
-  },
-  gradients: {
-    separator: 'bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-transparent',
-    overlay: 'bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20',
-  },
   layout: {
     container: 'content-container',
-    header: {
-      wrapper: 'mb-12 text-center',
-      title: 'mb-3 text-5xl font-bold',
-      subtitle: 'text-gray-600',
-    },
     grid: 'grid grid-cols-1 gap-8 xl:grid-cols-2',
     column: {
       left: 'space-y-8',
@@ -83,10 +70,10 @@ const STYLES = {
     container: 'rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4',
     header: {
       wrapper: 'mb-4 flex items-center gap-2 text-lg font-semibold',
-      code: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D84A4A]/10 text-[#D84A4A]',
+      code: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-500/10 text-primary-500',
     },
     details: {
-      wrapper: 'space-y-3 text-sm text-gray-600 sm:text-base',
+      wrapper: 'space-y-3',
       row: 'flex flex-col space-y-1 sm:flex-row sm:items-center sm:gap-3 sm:space-y-0',
       label: 'font-medium sm:w-32',
       value: 'w-full overflow-x-auto rounded-md bg-white px-3 py-2 font-mono',
@@ -143,7 +130,7 @@ const Donation = () => {
                 {/* Norway Details */}
                 <BankDetails {...CONTENT.bankTransfer.norway} />
 
-                <div className={`my-6 h-px ${STYLES.gradients.separator}`}></div>
+                <div className="my-6 h-px"></div>
 
                 {/* Netherlands Details */}
                 <BankDetails {...CONTENT.bankTransfer.netherlands} />
@@ -153,7 +140,7 @@ const Donation = () => {
 
           {/* Right Column - Image */}
           <div className={STYLES.layout.column.right}>
-            <div className={`${STYLES.image.overlay} ${STYLES.gradients.overlay}`}></div>
+            <div className={`${STYLES.image.overlay}`}></div>
             <img src="/placeholders/hero/dummy-hero-2.jpg" alt="Medical professionals at work" className={STYLES.image.img} />
           </div>
         </div>
