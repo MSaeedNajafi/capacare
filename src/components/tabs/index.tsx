@@ -11,24 +11,7 @@ interface TabsWrapperProps {
   onTabChange?: (key: Key) => void;
 }
 
-const DEFAULT_COLORS: TabColors = {
-  primary: '#D84A4A',
-  primaryLight: '#D84A4A/10',
-  primaryHover: '#D84A4A/80',
-  neutral: {
-    200: 'neutral-200',
-    600: 'neutral-600',
-  },
-};
-
-export const TabsWrapper = ({
-  tabConfig,
-  colors = DEFAULT_COLORS,
-  imagePosition = 'right',
-  className = '',
-  defaultTab,
-  onTabChange,
-}: TabsWrapperProps) => {
+export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = '', defaultTab, onTabChange }: TabsWrapperProps) => {
   const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -98,7 +81,6 @@ export const TabsWrapper = ({
           onTabChange={handleTabChange}
           tabs={tabConfig}
           ariaLabel="Trainer Information"
-          colors={colors}
           panelHeight={isMobile || imagePosition === 'above' ? 0 : undefined}
         />
       </div>

@@ -20,39 +20,21 @@ export interface TabColors {
   };
 }
 
-interface TabStyles {
-  base?: string;
-  tabList?: string;
-  cursor?: string;
-  tab?: string;
-  tabContent?: string;
-  panel?: string;
-  content?: string;
-  tabTitle?: {
-    container?: string;
-    icon?: string;
-    text?: string;
-  };
-}
-
 interface GenericTabsProps {
   selectedTab: string;
   onTabChange: (key: Key) => void;
   tabs: TabItem[];
   ariaLabel?: string;
   variant?: 'light' | 'solid' | 'underlined' | 'bordered';
-  colors?: TabColors;
-  styles?: TabStyles;
   panelHeight?: number;
 }
 
-const defaultStyles: TabStyles = {
+const defaultStyles = {
   base: 'w-full',
   tabList: 'gap-6 w-full relative rounded-none p-0 border-b border-neutral-200',
-  cursor: 'w-full bg-[#D84A4A]/10',
+  cursor: 'w-full bg-primary-500',
   tab: 'max-w-fit px-0 h-12',
-  tabContent:
-    'text-neutral-600 group-data-[selected=true]:text-[#D84A4A] group-data-[selected=true]:font-semibold group-data-[hover=true]:text-[#D84A4A]/80',
+  tabContent: 'text-neutral-600 group-data-[selected=true]:text-white group-data-[selected=true]:font-semibold',
   panel: 'pt-8 h-[40rem]',
   content: 'overflow-auto max-h-[37.5rem]',
   tabTitle: {
@@ -62,31 +44,22 @@ const defaultStyles: TabStyles = {
   },
 };
 
-export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light', styles = defaultStyles }: GenericTabsProps) => {
-  const mergedStyles = {
-    ...defaultStyles,
-    ...styles,
-    tabTitle: {
-      ...defaultStyles.tabTitle,
-      ...styles.tabTitle,
-    },
-  };
-
+export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light' }: GenericTabsProps) => {
   return (
-    <Tabs aria-label={ariaLabel} variant={variant} selectedKey={selectedTab} onSelectionChange={onTabChange} classNames={mergedStyles}>
+    <Tabs aria-label={ariaLabel} variant={variant} selectedKey={selectedTab} onSelectionChange={onTabChange} classNames={defaultStyles}>
       {tabs.map(({ key, title, Icon, Content }) => (
         <Tab
           key={key}
           title={
-            <div className={mergedStyles.tabTitle?.container}>
-              {Icon && <Icon className={mergedStyles.tabTitle?.icon} />}
-              <Text variant="span" className={mergedStyles.tabTitle?.text}>
+            <div className={defaultStyles.tabTitle?.container}>
+              {Icon && <Icon className={defaultStyles.tabTitle?.icon} />}
+              <Text variant="span" className={defaultStyles.tabTitle?.text}>
                 {title}
               </Text>
             </div>
           }
         >
-          <div className={mergedStyles.content}>
+          <div className={defaultStyles.content}>
             <Content />
           </div>
         </Tab>

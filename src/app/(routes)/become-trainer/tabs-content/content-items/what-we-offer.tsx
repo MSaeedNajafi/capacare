@@ -1,4 +1,4 @@
-import { ContentCard, DefaultList } from '@/components/tabs/content';
+import { ContentCard, DefaultList, IconItem } from '@/components/tabs/content';
 import { MdFlightTakeoff, MdHome, MdMedicalServices } from 'react-icons/md';
 import React from 'react';
 import { IconType } from 'react-icons';
@@ -43,22 +43,6 @@ const CostsCoverage = () => {
     },
   ];
 
-  const CostItem = ({ icon: Icon, title, description = '' }: CostItemProps) => (
-    <div className="group flex items-center gap-4 rounded-lg p-4 transition-all duration-300 hover:bg-gray-50">
-      <div className="flex-shrink-0">
-        <div className="rounded-xl bg-gradient-to-br from-red-50 to-red-100 p-3 transition-colors duration-300">
-          <Icon className="h-6 w-6 text-red-600" />
-        </div>
-      </div>
-      <div className="flex-grow">
-        <Text variant="span" className="font-bold">
-          {title}
-        </Text>
-        {description && <Text variant="p">{description}</Text>}
-      </div>
-    </div>
-  );
-
   return (
     <div className="rounded-xl bg-white">
       <Text variant="h5" className="mb-4 border-b border-gray-200 pb-2">
@@ -66,7 +50,7 @@ const CostsCoverage = () => {
       </Text>
       <div className="space-y-2">
         {costs.map((cost, index) => (
-          <CostItem key={index} icon={cost.icon} title={cost.title} description={cost.description} />
+          <IconItem key={index} icon={cost.icon} title={cost.title} description={cost.description} />
         ))}
       </div>
     </div>

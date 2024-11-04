@@ -2,7 +2,7 @@ import { ContentCard, IconItem, GradientWrapper, DefaultList } from '@/component
 import { MdBadge, MdDescription, MdPerson } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 
-export const EXPECTATIONS = [
+const EXPECTATIONS = [
   'Availability in Sierra Leone for at least 3 weeks',
   'Affinity with training, teaching and working in a different culture',
   'Ability to prepare theoretical classes',
@@ -10,7 +10,7 @@ export const EXPECTATIONS = [
   'Valid travel insurance for the period in Sierra Leone',
 ];
 
-export const REQUIRED_DOCUMENTS_ITEMS = [
+const REQUIRED_DOCUMENTS_ITEMS = [
   {
     content: 'Passport photographs (x3)',
     icon: MdPerson,
@@ -25,11 +25,11 @@ export const REQUIRED_DOCUMENTS_ITEMS = [
   },
 ] as const;
 
-export const RequiredDocuments = () => {
+const RequiredDocuments = () => {
   return (
     <div className="space-y-4">
       {REQUIRED_DOCUMENTS_ITEMS.map((item, index) => (
-        <IconItem key={index} icon={item.icon} content={item.content} small />
+        <IconItem key={index} icon={item.icon} description={item.content} small />
       ))}
     </div>
   );

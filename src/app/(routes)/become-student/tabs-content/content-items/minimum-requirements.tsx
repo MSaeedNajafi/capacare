@@ -2,14 +2,14 @@ import { ContentCard, DefaultList, GradientWrapper, IconItem } from '@/component
 import { MdChat, MdDataUsage, MdGroups, MdBusinessCenter } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 
-export const REQUIREMENTS = [
+const REQUIREMENTS = [
   'Medical Degree or completed CHO education with a minimum of 2 years working experience',
   'Motivated to practice surgery in a District Hospital',
   'Proficiency in Krio and/or Themne',
   'Proficiency in oral and written English.',
 ];
 
-export const FURTHERMORE_ITEMS = [
+const FURTHERMORE_ITEMS = [
   {
     content: 'Excellent communication skills and organizational talent',
     icon: MdChat,
@@ -30,11 +30,11 @@ export const FURTHERMORE_ITEMS = [
 
 const WHAT_WE_EXPECT_FOOTER_TITLE = 'Furthermore:';
 
-export const Furthermore = () => {
+const Furthermore = () => {
   return (
     <div className="space-y-4">
       {FURTHERMORE_ITEMS.map((item, index) => (
-        <IconItem key={index} icon={item.icon} content={item.content} small />
+        <IconItem key={index} icon={item.icon} description={item.content} small />
       ))}
     </div>
   );

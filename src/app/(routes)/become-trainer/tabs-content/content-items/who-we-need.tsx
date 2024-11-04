@@ -2,13 +2,7 @@ import React from 'react';
 import { ContentCard, DefaultList, GradientWrapper } from '@/components/tabs/content';
 import { Text } from '@/components/common/text';
 
-export const NEEDED_ROLES = [
-  'Surgeons/obstetricians/orthopedic surgeons',
-  'OT nurses',
-  'Midwives',
-  'Anesthetists',
-  'Gynecologists/oncologists',
-] as const;
+const NEEDED_ROLES = ['Surgeons/obstetricians/orthopedic surgeons', 'OT nurses', 'Midwives', 'Anesthetists', 'Gynecologists/oncologists'] as const;
 
 const PRELUDE = 'CapaCare is always looking for new volunteer trainers for our surgical training program in Sierra Leone. There is a need for:';
 

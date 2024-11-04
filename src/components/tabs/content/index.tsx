@@ -40,21 +40,32 @@ interface IconItemProps {
   small?: boolean;
 }
 
-export const IconItem = ({ icon: Icon, content, small = false }: IconItemProps) => (
+interface UnifiedIconItemProps {
+  icon: React.ComponentType<{ className?: string }>;
+  title?: string;
+  description?: string;
+  small?: boolean;
+}
+
+export const IconItem = ({ icon: Icon, title, description, small = false }: UnifiedIconItemProps) => (
   <div className="group flex items-center gap-4 transition-all duration-200">
     <div className="flex-shrink-0">
       <div
         className={`
-        rounded-lg bg-gradient-to-br from-red-50 to-red-100 
+        rounded-lg bg-primary-500/20
         transition-colors duration-300 
-        group-hover:from-red-100 group-hover:to-red-200
         ${small ? 'p-1.5' : 'p-3'}
       `}
       >
-        <Icon className={`${small ? 'h-4 w-4' : 'h-6 w-6'} text-red-600`} />
+        <Icon className={`${small ? 'h-4 w-4' : 'h-6 w-6'} text-primary-500`} />
       </div>
     </div>
-    <Text variant="span">{content}</Text>
+    <div className="flex-grow">
+      <Text variant="span" className="font-semibold">
+        {title}
+      </Text>
+      {description && <Text variant="p">{description}</Text>}
+    </div>
   </div>
 );
 
