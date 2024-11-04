@@ -12,6 +12,9 @@ export interface SectionProps {
   childrenClassName?: string;
   verticalPadding?: boolean;
   horizontalPadding?: boolean;
+  centerText?: boolean;
+  isTopSection?: boolean;
+  highlightWordsFromEnd?: number;
 }
 
 export const Section = ({
@@ -22,9 +25,15 @@ export const Section = ({
   sectionSubtitle,
   childrenClassName,
   verticalPadding = true,
+  centerText = false,
+  isTopSection = false,
+  highlightWordsFromEnd = 1,
 }: SectionProps) => {
-  const verticalPaddingClasses = 'py-16 md:py-40';
+  const verticalPaddingClasses = isTopSection ? 'py-2 md:py-16' : 'py-16 md:py-40';
+  const mainTitleMarginBottomClasses = isTopSection ? 'mb-2 lg:mb-4' : 'mb-4 lg:mb-8';
+
   const hasTitle = sectionTitle || sectionSubtitle;
+  const contentMarginTopClasses = hasTitle && !isTopSection ? 'mt-8 lg:mt-24' : '';
 
   return (
     <section
@@ -36,21 +45,25 @@ export const Section = ({
       <div className="container mx-auto max-w-6xl p-6 xl:p-0">
         <div>
           {hasTitle && (
-            <hgroup>
+            <hgroup className={classNames({ 'text-center': centerText })}>
               {sectionTitle && (
-                <Text variant={sectionTitleVariant} className="mb-4 transition-[margin-bottom] lg:mb-8">
+                <Text
+                  variant={sectionTitleVariant}
+                  className={classNames('transition-[margin-bottom]', mainTitleMarginBottomClasses)}
+                  highlightWordsFromEnd={highlightWordsFromEnd}
+                >
                   {sectionTitle}
                 </Text>
               )}
 
               {sectionSubtitle && (
-                <Text className="lg:max-w-[60%]" variant="p">
+                <Text className={classNames('lg:max-w-[60%]', { 'mx-auto': centerText })} variant="p">
                   {sectionSubtitle}
                 </Text>
               )}
             </hgroup>
           )}
-          <div className={classNames({ 'mt-8 lg:mt-24': hasTitle }, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
+          <div className={classNames(contentMarginTopClasses, childrenClassName, 'w-full transition-[margin-top]')}>{children}</div>
         </div>
       </div>
     </section>
