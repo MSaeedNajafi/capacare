@@ -1,4 +1,6 @@
-import React, { useState, Key, useMemo } from 'react';
+'use client';
+
+import { useState, Key, useMemo, useEffect } from 'react';
 import { ImageTransition } from 'src/components/tabs/transition-image';
 import { CustomTabs, TabColors, TabItem } from '@/components/tabs/tabs';
 
@@ -15,7 +17,7 @@ export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = ''
   const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
   const [isMobile, setIsMobile] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const checkMobile = () => {
       // 1024px matches the Tailwind 'lg' breakpoint
       setIsMobile(window.innerWidth < 1024);
@@ -87,5 +89,3 @@ export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = ''
     </div>
   );
 };
-
-export default TabsWrapper;
