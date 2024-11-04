@@ -2,6 +2,9 @@ import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { MdLocationOn, MdEmail } from 'react-icons/md';
 import { Text } from '@/components/common/text';
+import { Button } from '@/components/common/button';
+import { CustomButtonColor } from '@/components/common/button/enums';
+import { FaHeart } from 'react-icons/fa6';
 
 const CONTENT = {
   header: {
@@ -43,7 +46,7 @@ const STYLES = {
   offices: {
     wrapper: 'lg:w-1/2',
     grid: 'grid gap-8',
-    card: 'border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl',
+    card: 'border border-gray-100 bg-white shadow-lg',
     cardBody: 'p-4 sm:p-6',
     titleWrapper: 'mb-6 flex items-center gap-3',
     iconWrapper: {
@@ -56,8 +59,7 @@ const STYLES = {
     },
     title: 'text-xl font-semibold sm:text-2xl',
     content: 'mb-8 rounded-lg bg-gray-50/80 p-4',
-    button:
-      'inline-block w-full rounded-full bg-primary-500 px-4 py-2 text-center text-white transition-all duration-300 hover:bg-primary/sm:w-auto sm:px-6',
+    button: 'w-full',
     email: {
       wrapper: 'flex items-center gap-3',
       link: 'break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal',
@@ -104,10 +106,9 @@ const Contact = () => {
                               {detail}
                             </Text>
                           ))}
-                          {/*Todo: Replace with CustomButtons*/}
-                          <a href={office.ctaButton.href} className={STYLES.offices.button}>
+                          <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className={STYLES.offices.button}>
                             {office.ctaButton.text}
-                          </a>
+                          </Button>
                         </>
                       )}
                     </div>
@@ -115,7 +116,6 @@ const Contact = () => {
                       <div className={STYLES.offices.iconWrapper.email}>
                         <MdEmail className={STYLES.offices.icon.email} />
                       </div>
-                      {/*Todo: Replace with CustomButtons*/}
                       <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
                         {office.email}
                       </a>
