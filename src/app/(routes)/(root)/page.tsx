@@ -10,7 +10,7 @@ export default async function Home() {
   const { sponsorSectionTitle, sponsorSectionSubtitle, heroSection, sponsors, newsSectionTitle, newsSectionSubtitle, news } = result;
   return (
     <>
-      {/* Hero section. This section is full page width. So no section wrapper is used. */}
+      {/* Hero section. This section is full page width. So no section wrapper is used. Hero section contains the page h1 header.*/}
       <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
       {/* Sponsors section */}
