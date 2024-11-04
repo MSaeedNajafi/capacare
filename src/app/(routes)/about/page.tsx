@@ -32,7 +32,7 @@ export default function About() {
           <div>
             <Text variant={'h3'}>
               We are a{' '}
-              <GradientText variant={'h3'} gradientColors={['red', 'red']}>
+              <GradientText variant="span" gradientColors={['red', 'red']}>
                 non profit
               </GradientText>
             </Text>
@@ -65,7 +65,7 @@ export default function About() {
           <div>
             <Text variant={'h3'}>
               DEVELOPING LOCAL HUMAN{' '}
-              <GradientText variant={'h3'} gradientColors={['red', 'red']}>
+              <GradientText variant="span" gradientColors={['red', 'red']}>
                 CAPACITY FOR HEALTH
               </GradientText>
             </Text>
