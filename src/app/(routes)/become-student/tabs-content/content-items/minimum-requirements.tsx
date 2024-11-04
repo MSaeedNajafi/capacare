@@ -30,16 +30,6 @@ const FURTHERMORE_ITEMS = [
 
 const WHAT_WE_EXPECT_FOOTER_TITLE = 'Furthermore:';
 
-const Furthermore = () => {
-  return (
-    <div className="space-y-4">
-      {FURTHERMORE_ITEMS.map((item, index) => (
-        <IconItem key={index} icon={item.icon} description={item.content} small />
-      ))}
-    </div>
-  );
-};
-
 export const MinimumRequirements = () => {
   const content = (
     <>
@@ -49,7 +39,11 @@ export const MinimumRequirements = () => {
         <Text variant="h6" className="mb-4 border-b border-gray-200 pb-2">
           {WHAT_WE_EXPECT_FOOTER_TITLE}
         </Text>
-        <Furthermore />
+        <div className="space-y-4">
+          {FURTHERMORE_ITEMS.map((item, index) => (
+            <IconItem key={index} icon={item.icon} description={item.content} small />
+          ))}
+        </div>
       </GradientWrapper>
     </>
   );

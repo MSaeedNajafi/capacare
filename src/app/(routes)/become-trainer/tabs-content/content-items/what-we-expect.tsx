@@ -53,5 +53,3 @@ export const WhatWeExpectContent = () => {
 
   return <ContentCard customContent={content} />;
 };
-
-export default WhatWeExpectContent;

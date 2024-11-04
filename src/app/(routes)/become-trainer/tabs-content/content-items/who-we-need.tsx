@@ -23,5 +23,3 @@ export const WhoWeNeedContent = () => {
 
   return <ContentCard customContent={content} />;
 };
-
-export default WhoWeNeedContent;
