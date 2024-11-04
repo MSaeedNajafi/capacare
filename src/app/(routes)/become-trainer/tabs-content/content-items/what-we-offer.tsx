@@ -1,6 +1,5 @@
 import { ContentCard, DefaultList, IconItem } from '@/components/tabs/content';
 import { MdFlightTakeoff, MdHome, MdMedicalServices } from 'react-icons/md';
-import React from 'react';
 import { IconType } from 'react-icons';
 import { Text } from '@/components/common/text';
 

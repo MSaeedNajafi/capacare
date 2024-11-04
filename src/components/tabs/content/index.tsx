@@ -1,5 +1,4 @@
 import { Card } from '@nextui-org/react';
-import { IconType } from 'react-icons';
 import { Text } from '@/components/common/text';
 
 interface ListItemProps {
@@ -10,7 +9,7 @@ interface ListItemProps {
 export const ListItem = ({ children, small = false }: ListItemProps) => (
   <li className="group flex items-start gap-4 transition-all duration-200" role="listitem">
     <span
-      className={`mt-1.5 flex-shrink-0 rounded-full bg-gradient-to-br from-red-500 to-red-600 
+      className={`mt-1.5 flex-shrink-0 rounded-full bg-primary-500
       ${small ? 'h-2 w-2' : 'h-3 w-3'} 
       shadow-sm transition-all duration-200`}
       aria-hidden="true"

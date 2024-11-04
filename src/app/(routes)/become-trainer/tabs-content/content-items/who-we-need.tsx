@@ -1,4 +1,3 @@
-import React from 'react';
 import { ContentCard, DefaultList, GradientWrapper } from '@/components/tabs/content';
 import { Text } from '@/components/common/text';
 

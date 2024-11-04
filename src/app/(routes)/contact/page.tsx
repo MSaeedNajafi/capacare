@@ -38,7 +38,6 @@ const STYLES = {
   contentWrapper: 'lg:flex lg:gap-8',
   mainImage: {
     wrapper: 'relative mb-16 lg:mb-0 lg:w-1/2',
-    blur: 'absolute -inset-1 rounded-lg bg-gradient-to-r from-[#D84A4A]/20 via-[#0B1F3A]/20 to-[#0B1F3A]/20 opacity-75 blur',
     image: 'relative h-[300px] w-full rounded-lg object-cover shadow-md sm:h-[450px] lg:h-full',
   },
   offices: {
@@ -48,17 +47,17 @@ const STYLES = {
     cardBody: 'p-4 sm:p-6',
     titleWrapper: 'mb-6 flex items-center gap-3',
     iconWrapper: {
-      location: 'flex-shrink-0 rounded-full bg-[#D84A4A]/10 p-2',
-      email: 'flex-shrink-0 rounded-full bg-[#0B1F3A]/10 p-2',
+      location: 'flex-shrink-0 rounded-full bg-black/10 p-2',
+      email: 'flex-shrink-0 rounded-full bg-black/10 p-2',
     },
     icon: {
-      location: 'h-5 w-5 text-[#D84A4A]',
-      email: 'h-5 w-5 text-[#0B1F3A]',
+      location: 'h-5 w-5 text-primary-500',
+      email: 'h-5 w-5 text-black',
     },
-    title: 'text-xl font-semibold tracking-tight text-[#0B1F3A] sm:text-2xl',
-    content: 'mb-8 rounded-lg bg-gray-50/80 p-4 text-sm text-gray-600 sm:text-base',
+    title: 'text-xl font-semibold sm:text-2xl',
+    content: 'mb-8 rounded-lg bg-gray-50/80 p-4',
     button:
-      'inline-block w-full rounded-full bg-[#D84A4A] px-4 py-2 text-center text-white transition-all duration-300 hover:bg-[#0B1F3A] sm:w-auto sm:px-6',
+      'inline-block w-full rounded-full bg-primary-500 px-4 py-2 text-center text-white transition-all duration-300 hover:bg-primary/sm:w-auto sm:px-6',
     email: {
       wrapper: 'flex items-center gap-3',
       link: 'break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal',
@@ -80,7 +79,6 @@ const Contact = () => {
         <div className={STYLES.contentWrapper}>
           {/* Main Image */}
           <div className={STYLES.mainImage.wrapper}>
-            <div className={STYLES.mainImage.blur}></div>
             <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
           </div>
 
@@ -102,10 +100,11 @@ const Contact = () => {
                       ) : (
                         <>
                           {office.details.map((detail, index) => (
-                            <p key={index} className="mb-4">
+                            <Text variant="p" key={index} className="mb-4">
                               {detail}
-                            </p>
+                            </Text>
                           ))}
+                          {/*Todo: Replace with CustomButtons*/}
                           <a href={office.ctaButton.href} className={STYLES.offices.button}>
                             {office.ctaButton.text}
                           </a>
@@ -116,6 +115,7 @@ const Contact = () => {
                       <div className={STYLES.offices.iconWrapper.email}>
                         <MdEmail className={STYLES.offices.icon.email} />
                       </div>
+                      {/*Todo: Replace with CustomButtons*/}
                       <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
                         {office.email}
                       </a>
