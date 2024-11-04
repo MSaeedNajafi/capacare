@@ -4,7 +4,6 @@ import { MdLocationOn, MdEmail } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
-import { FaHeart } from 'react-icons/fa6';
 
 const CONTENT = {
   header: {
@@ -62,7 +61,7 @@ const STYLES = {
     button: 'w-full',
     email: {
       wrapper: 'flex items-center gap-3',
-      link: 'break-all text-[#D84A4A] transition-all duration-300 hover:text-[#0B1F3A] hover:underline sm:break-normal',
+      link: 'break-all text-primary-500 transition-all duration-300 hover:text-primary-200 hover:underline sm:break-normal',
     },
   },
 };
