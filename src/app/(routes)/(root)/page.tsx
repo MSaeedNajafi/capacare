@@ -14,7 +14,7 @@ export default async function Home() {
       <Hero heroSectionSlides={heroSection.heroSectionSlides} />
 
       {/* Sponsors section */}
-      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h1">
+      <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
         <Sponsors sponsors={sponsors} />
       </Section>
 
@@ -24,7 +24,7 @@ export default async function Home() {
           childrenClassName="flex flex-col items-center"
           sectionTitle={newsSectionTitle}
           sectionSubtitle={newsSectionSubtitle}
-          sectionTitleVariant="h1"
+          sectionTitleVariant="h2"
         >
           <NewsSection newsArticles={news as NewsArticle[]} />
         </Section>
