@@ -11,11 +11,6 @@ const CONTENT = {
   },
 };
 
-const COLORS = {
-  primary: '#0B1F3A',
-  accent: '#D84A4A',
-};
-
 const STYLES = {
   container: 'content-container',
   content: 'mx-auto max-w-7xl',
@@ -41,14 +36,6 @@ const BecomeTrainer = () => {
         {/* Content */}
         <div className={STYLES.content}>
           <TabsContent />
-
-          {/* Call to Action Button */}
-          <div className={STYLES.cta.wrapper}>
-            <a href={`mailto:${CONTENT.cta.email}`} className={`${STYLES.cta.button} bg-[${COLORS.accent}] hover:bg-[${COLORS.primary}]`}>
-              <span className={STYLES.cta.text}>{CONTENT.cta.text}</span>
-              <MdArrowForward className={STYLES.cta.icon} />
-            </a>
-          </div>
         </div>
       </div>
     </Section>
