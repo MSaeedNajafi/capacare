@@ -35,19 +35,13 @@ export const DefaultList = ({ items, small = false }: DefaultListProps) => (
 );
 
 interface IconItemProps {
-  icon: IconType;
-  content: string;
-  small?: boolean;
-}
-
-interface UnifiedIconItemProps {
   icon: React.ComponentType<{ className?: string }>;
   title?: string;
   description?: string;
   small?: boolean;
 }
 
-export const IconItem = ({ icon: Icon, title, description, small = false }: UnifiedIconItemProps) => (
+export const IconItem = ({ icon: Icon, title, description, small = false }: IconItemProps) => (
   <div className="group flex items-center gap-4 transition-all duration-200">
     <div className="flex-shrink-0">
       <div
