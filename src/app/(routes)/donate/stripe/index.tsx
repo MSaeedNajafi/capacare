@@ -2,13 +2,13 @@
 
 import { Button } from '@nextui-org/react';
 import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
-import { loadStripe } from '@stripe/stripe-js';
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
 import { useCallback, useState } from 'react';
+import { getClientStripe } from '@/utils/stripe/get-client-stripe';
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '');
+const stripePromise = getClientStripe();
 
-export function ProButton() {
+export function DonateButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,13 +63,13 @@ export function ProButton() {
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader className="text-xl font-semibold">Pro Membership</ModalHeader>
+              <ModalHeader className="text-xl font-semibold">Capacare Donation</ModalHeader>
               <ModalBody className="py-6">
                 {isLoading ? (
                   <div className="py-4 text-center">Loading checkout...</div>
                 ) : clientSecret ? (
                   <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
-                    <EmbeddedCheckout className="max-h-[80dvh]" />
+                    <EmbeddedCheckout className="max-h-[55dvh]" />
                   </EmbeddedCheckoutProvider>
                 ) : (
                   <div className="py-4 text-center">Failed to load checkout</div>
@@ -84,7 +84,7 @@ export function ProButton() {
                     handleClose();
                   }}
                 >
-                  Cancel Payment
+                  Cancel Donation
                 </Button>
               </ModalFooter>
             </>

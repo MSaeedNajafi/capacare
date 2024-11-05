@@ -1,3 +1,8 @@
+/**
+ * Donorbox is used on the legacy Wordpress site.
+ * If Capacare wants to keep using Donorbox, we could use this component in a modal.
+ */
+
 'use client';
 
 import { useEffect } from 'react';

@@ -1,16 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import Stripe from 'stripe';
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+import { getServerStripe } from '@/utils/stripe/get-server-stripe';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     console.log('Received request body:', body);
 
-    // Create a Checkout Session instead of a PaymentIntent
-    const session = await stripe.checkout.sessions.create({
+    const session = await getServerStripe().checkout.sessions.create({
       ui_mode: 'embedded',
       payment_method_types: ['card'],
       line_items: [
@@ -18,7 +15,7 @@ export async function POST(request: NextRequest) {
           price_data: {
             currency: body.currency || 'usd',
             product_data: {
-              name: 'Pro Membership',
+              name: 'Capacare Donation',
             },
             unit_amount: body.amount,
           },

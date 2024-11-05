@@ -1,7 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
-import { ProButton } from './stripe';
+import { DonateButton } from './stripe';
 
 interface BankDetail {
   label: string;
@@ -62,7 +62,7 @@ const STYLES = {
     },
   },
   card: {
-    wrapper: 'border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl',
+    wrapper: 'border border-gray-100 bg-white shadow-lg',
     body: 'p-4 sm:p-6',
     title: 'mb-6',
   },
@@ -118,11 +118,7 @@ const Donation = () => {
         <div className={STYLES.layout.grid}>
           {/* Left Column */}
           <div className={STYLES.layout.column.left}>
-            <ProButton />
-            {/*<Payment />*/}
-            {/*<div className="scroll- overflow-hidden">*/}
-            {/*  <DonorboxForm></DonorboxForm>*/}
-            {/*</div>*/}
+            <DonateButton />
 
             {/* Bank Transfer Card */}
             <Card className={STYLES.card.wrapper}>
