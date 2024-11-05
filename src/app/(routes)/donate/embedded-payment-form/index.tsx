@@ -21,17 +21,17 @@ interface PaymentFormProps {
 
 const CONSTANTS = {
   TEXT: {
-    TITLE: 'Payment',
+    TITLE: 'Support Us',
     PAYMENT_TYPES: {
       ONE_TIME: 'One-time',
       MONTHLY: 'Monthly',
     },
     CUSTOM_AMOUNT_PLACEHOLDER: 'Custom Amount',
     COMMENT_LABEL: 'Write us a comment',
-    NEXT_BUTTON: 'Proceed to Payment',
-    MODAL_TITLE: 'Complete Your Payment',
+    NEXT_BUTTON: 'Proceed to Checkout',
+    MODAL_TITLE: 'Complete Your Donation',
     MODAL: {
-      TITLE: 'Complete Your Payment',
+      TITLE: 'Complete Your Donation',
       LOADING: 'Preparing your checkout...',
       FAILED: 'Failed to load checkout. Please try again.',
       CANCEL: 'Cancel',
