@@ -2,9 +2,8 @@
 
 import { useState, ChangeEvent, useCallback } from 'react';
 import { Card, CardBody, Button } from '@nextui-org/react';
-import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
-import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
 import { getClientStripe } from '@/utils/stripe/get-client-stripe';
+import { CheckoutModal } from '@/app/(routes)/donate/checkout-modal';
 
 const stripePromise = getClientStripe();
 
@@ -31,6 +30,12 @@ const CONSTANTS = {
     COMMENT_LABEL: 'Write us a comment',
     NEXT_BUTTON: 'Proceed to Payment',
     MODAL_TITLE: 'Complete Your Payment',
+    MODAL: {
+      TITLE: 'Complete Your Payment',
+      LOADING: 'Preparing your checkout...',
+      FAILED: 'Failed to load checkout. Please try again.',
+      CANCEL: 'Cancel',
+    },
   },
   DEFAULTS: {
     PAYMENT_TYPE: 'one-time' as PaymentType,
@@ -40,17 +45,15 @@ const CONSTANTS = {
   },
   CLASSES: {
     BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
-    BUTTON_ACTIVE: 'border-[#D84A4A] bg-[#D84A4A]/5 text-primary-500',
+    BUTTON_ACTIVE: 'border-[#D84A4A] text-primary-500',
     BUTTON_INACTIVE: 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20',
     INPUT:
       'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
-    CHECKBOX: 'h-5 w-5 rounded border-gray-300 text-[#D84A4A] focus:ring-[#D84A4A]',
     NEXT_BUTTON: 'w-full cursor-pointer rounded-lg bg-primary-500 py-4 font-medium text-white transition-all hover:bg-warning-500',
   },
 };
 
 export const EmbeddedPaymentForm = ({
-  onSuccess,
   onError,
   initialPaymentType = CONSTANTS.DEFAULTS.PAYMENT_TYPE,
   initialAmount = CONSTANTS.DEFAULTS.AMOUNT,
@@ -60,6 +63,7 @@ export const EmbeddedPaymentForm = ({
   // Form state
   const [paymentType, setPaymentType] = useState<PaymentType>(initialPaymentType);
   const [amount, setAmount] = useState<Amount>(initialAmount);
+  const [isCustomAmount, setIsCustomAmount] = useState(false);
 
   // Stripe checkout state
   const [isOpen, setIsOpen] = useState(false);
@@ -70,6 +74,16 @@ export const EmbeddedPaymentForm = ({
   const validateAmount = (value: string): boolean => {
     const numAmount = parseFloat(value);
     return !isNaN(numAmount) && numAmount > 0;
+  };
+
+  const handlePredefinedAmountClick = (value: string) => {
+    setAmount(value);
+    setIsCustomAmount(false);
+  };
+
+  const handleCustomAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setAmount(e.target.value);
+    setIsCustomAmount(true);
   };
 
   const createCheckoutSession = useCallback(async () => {
@@ -152,8 +166,8 @@ export const EmbeddedPaymentForm = ({
             {predefinedAmounts.map((value) => (
               <button
                 key={value}
-                className={getButtonClasses(amount === value)}
-                onClick={() => setAmount(value)}
+                className={getButtonClasses(amount === value && !isCustomAmount)}
+                onClick={() => handlePredefinedAmountClick(value)}
                 type="button"
                 aria-label={`Select amount: ${currency} ${value}`}
               >
@@ -167,8 +181,8 @@ export const EmbeddedPaymentForm = ({
             type="text"
             placeholder={`${CONSTANTS.TEXT.CUSTOM_AMOUNT_PLACEHOLDER}`}
             className={CONSTANTS.CLASSES.INPUT}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
-            value={!predefinedAmounts.includes(amount) ? amount : ''}
+            onChange={handleCustomAmountChange}
+            value={isCustomAmount ? amount : ''}
             aria-label="Custom amount input"
           />
 
@@ -187,40 +201,19 @@ export const EmbeddedPaymentForm = ({
       </Card>
 
       {/* Stripe Checkout Modal */}
-      <Modal isOpen={isOpen} onClose={handleClose} size="5xl" scrollBehavior="inside" aria-labelledby="payment-modal-title">
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader id="payment-modal-title" className="text-xl font-semibold">
-                {CONSTANTS.TEXT.MODAL_TITLE}
-              </ModalHeader>
-              <ModalBody className="py-6">
-                {isLoading ? (
-                  <div className="py-4 text-center">Loading checkout...</div>
-                ) : clientSecret ? (
-                  <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
-                    <EmbeddedCheckout className="max-h-[55dvh]" />
-                  </EmbeddedCheckoutProvider>
-                ) : (
-                  <div className="py-4 text-center">Failed to load checkout</div>
-                )}
-              </ModalBody>
-              <ModalFooter>
-                <Button
-                  color="secondary"
-                  variant="flat"
-                  onPress={() => {
-                    onClose();
-                    handleClose();
-                  }}
-                >
-                  Cancel
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+      <CheckoutModal
+        isOpen={isOpen}
+        onClose={handleClose}
+        clientSecret={clientSecret}
+        stripePromise={stripePromise}
+        isLoading={isLoading}
+        texts={{
+          title: CONSTANTS.TEXT.MODAL.TITLE,
+          loadingText: CONSTANTS.TEXT.MODAL.LOADING,
+          failedText: CONSTANTS.TEXT.MODAL.FAILED,
+          cancelButton: CONSTANTS.TEXT.MODAL.CANCEL,
+        }}
+      />
     </>
   );
 };

@@ -2,7 +2,7 @@ import { loadStripe } from '@stripe/stripe-js';
 
 let stripePromise: Promise<any> | null = null;
 
-export function getClientStripe() {
+export function getClientStripe(): Promise<any> {
   if (!stripePromise) {
     stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
   }
