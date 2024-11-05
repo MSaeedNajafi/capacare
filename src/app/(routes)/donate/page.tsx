@@ -1,7 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
-import { DonateButton } from './stripe';
+import { EmbeddedPaymentForm } from 'src/app/(routes)/donate/embedded-payment-form';
 
 interface BankDetail {
   label: string;
@@ -118,7 +118,7 @@ const Donation = () => {
         <div className={STYLES.layout.grid}>
           {/* Left Column */}
           <div className={STYLES.layout.column.left}>
-            <DonateButton />
+            <EmbeddedPaymentForm />
 
             {/* Bank Transfer Card */}
             <Card className={STYLES.card.wrapper}>

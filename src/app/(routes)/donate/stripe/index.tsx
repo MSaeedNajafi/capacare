@@ -1,96 +1,80 @@
-'use client';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { getServerStripe } from '@/utils/stripe/get-server-stripe';
 
-import { Button } from '@nextui-org/react';
-import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
-import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
-import { useCallback, useState } from 'react';
-import { getClientStripe } from '@/utils/stripe/get-client-stripe';
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    console.log('Received request body:', body);
 
-const stripePromise = getClientStripe();
+    // Validate the subscription type
+    if (body.subscriptionType !== 'one_time' && body.subscriptionType !== 'monthly') {
+      return NextResponse.json({ error: 'Invalid subscription type' }, { status: 400 });
+    }
 
-export function DonateButton() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [clientSecret, setClientSecret] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const createCheckoutSession = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const response = await fetch('/api/donate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+    if (body.subscriptionType === 'monthly') {
+      // Create a recurring price for monthly donations
+      const priceObject = await getServerStripe().prices.create({
+        currency: body.currency || 'eur',
+        unit_amount: body.amount,
+        recurring: {
+          interval: 'month',
         },
-        body: JSON.stringify({
-          amount: 1000,
-          currency: 'usd',
-        }),
+        product_data: {
+          name: 'Capacare Monthly Donation',
+        },
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+      const session = await getServerStripe().checkout.sessions.create({
+        ui_mode: 'embedded',
+        payment_method_types: ['card', 'ideal', 'sofort', 'klarna'],
+        line_items: [
+          {
+            price: priceObject.id,
+            quantity: 1,
+          },
+        ],
+        mode: 'subscription',
+        payment_method_collection: 'always',
+        return_url: `http://localhost:3000/donate/success?session_id={CHECKOUT_SESSION_ID}`,
+      });
 
-      const data = await response.json();
-      setClientSecret(data.client_secret);
-    } catch (error) {
-      console.error('Error creating checkout session:', error);
-    } finally {
-      setIsLoading(false);
+      return NextResponse.json({
+        client_secret: session.client_secret,
+      });
+    } else {
+      // Handle one-time payment
+      const session = await getServerStripe().checkout.sessions.create({
+        ui_mode: 'embedded',
+        payment_method_types: ['card', 'ideal', 'sofort', 'klarna'],
+        line_items: [
+          {
+            price_data: {
+              currency: body.currency || 'eur',
+              product_data: {
+                name: 'Capacare One-Time Donation',
+              },
+              unit_amount: body.amount,
+            },
+            quantity: 1,
+          },
+        ],
+        mode: 'payment',
+        return_url: `http://localhost:3000/donate/success?session_id={CHECKOUT_SESSION_ID}`,
+      });
+
+      return NextResponse.json({
+        client_secret: session.client_secret,
+      });
     }
-  }, []);
-
-  const handleOpen = () => {
-    setIsOpen(true);
-    createCheckoutSession();
-  };
-
-  const handleClose = () => {
-    setIsOpen(false);
-    // Reset client secret after modal is closed
-    setTimeout(() => {
-      setClientSecret(null);
-    }, 100); // Small delay to ensure modal transition completes
-  };
-
-  return (
-    <>
-      <Button color="primary" onClick={handleOpen}>
-        Make Payment
-      </Button>
-
-      <Modal isOpen={isOpen} onClose={handleClose} size="5xl" scrollBehavior="inside">
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader className="text-xl font-semibold">Capacare Donation</ModalHeader>
-              <ModalBody className="py-6">
-                {isLoading ? (
-                  <div className="py-4 text-center">Loading checkout...</div>
-                ) : clientSecret ? (
-                  <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
-                    <EmbeddedCheckout className="max-h-[55dvh]" />
-                  </EmbeddedCheckoutProvider>
-                ) : (
-                  <div className="py-4 text-center">Failed to load checkout</div>
-                )}
-              </ModalBody>
-              <ModalFooter>
-                <Button
-                  color="secondary"
-                  variant="flat"
-                  onPress={() => {
-                    onClose();
-                    handleClose();
-                  }}
-                >
-                  Cancel Donation
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
-    </>
-  );
+  } catch (error) {
+    console.error('Stripe API error:', error);
+    return NextResponse.json(
+      {
+        error: 'Internal Server Error',
+        details: error instanceof Error ? error.message : 'Unknown error',
+      },
+      { status: 500 },
+    );
+  }
 }

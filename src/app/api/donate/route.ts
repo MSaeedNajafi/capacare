@@ -9,11 +9,11 @@ export async function POST(request: NextRequest) {
 
     const session = await getServerStripe().checkout.sessions.create({
       ui_mode: 'embedded',
-      payment_method_types: ['card'],
+      payment_method_types: ['card', 'ideal', 'sofort', 'klarna'],
       line_items: [
         {
           price_data: {
-            currency: body.currency || 'usd',
+            currency: body.currency || 'eur',
             product_data: {
               name: 'Capacare Donation',
             },
