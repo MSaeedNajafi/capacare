@@ -1,9 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
-import { Payment } from './payment';
 import { Text } from '@/components/common/text';
-import DonorboxForm from '@/app/(routes)/donate/donorbox';
-import { StripePaymentForm } from '@/app/(routes)/donate/stripe';
+import { ProButton } from './stripe';
 
 interface BankDetail {
   label: string;
@@ -120,7 +118,7 @@ const Donation = () => {
         <div className={STYLES.layout.grid}>
           {/* Left Column */}
           <div className={STYLES.layout.column.left}>
-            <StripePaymentForm />
+            <ProButton />
             {/*<Payment />*/}
             {/*<div className="scroll- overflow-hidden">*/}
             {/*  <DonorboxForm></DonorboxForm>*/}

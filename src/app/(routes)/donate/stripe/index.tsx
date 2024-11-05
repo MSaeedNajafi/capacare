@@ -1,125 +1,74 @@
 'use client';
 
-import { useState } from 'react';
-import { Card, CardBody, CardHeader } from '@nextui-org/card';
-import { Input } from '@nextui-org/input';
-import { Button } from '@nextui-org/button';
+import { Button } from '@nextui-org/react';
+import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
+import { loadStripe } from '@stripe/stripe-js';
+import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
+import { useCallback, useState } from 'react';
 
-export const StripePaymentForm = () => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [formData, setFormData] = useState({
-    cardName: '',
-    cardNumber: '',
-    expiry: '',
-    cvc: '',
-  });
+// Initialize stripe outside component to avoid recreating
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '');
 
-  const handleChange = (e: any) => {
-    const { name, value } = e.target;
-    let formattedValue = value;
+export function ProButton() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
 
-    // Format card number with spaces
-    if (name === 'cardNumber') {
-      formattedValue =
-        value
-          .replace(/\s/g, '')
-          .match(/.{1,4}/g)
-          ?.join(' ') || value;
-    }
-    // Format expiry date with slash
-    if (name === 'expiry') {
-      formattedValue = value
-        .replace(/\D/g, '')
-        .replace(/(\d{2})(\d)/, '$1/$2')
-        .slice(0, 5);
-    }
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: formattedValue,
-    }));
-  };
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-
+  const createCheckoutSession = useCallback(async () => {
     try {
-      // This is where you'd integrate with your Stripe backend
-      // Example: const response = await fetch('/api/create-payment-intent', {...})
-      await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulated API call
-      console.log('Payment processed');
-    } catch (err) {
-      setError('Payment failed. Please try again.');
-    } finally {
-      setLoading(false);
+      const response = await fetch('/api/donate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          amount: 1000,
+          currency: 'usd',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setClientSecret(data.client_secret);
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
     }
+  }, []);
+
+  const handleOpen = async () => {
+    setIsOpen(true);
+    await createCheckoutSession();
   };
 
   return (
-    <Card className="mx-auto max-w-md">
-      <CardHeader className="flex gap-3">
-        <div className="flex flex-col">
-          <p className="text-md">Payment Details</p>
-        </div>
-      </CardHeader>
-      <CardBody>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && <div className="rounded-md border border-danger-200 bg-danger-50 px-4 py-2 text-sm text-danger-600">{error}</div>}
+    <>
+      <Button color="primary" onClick={handleOpen}>
+        Make Payment
+      </Button>
 
-          <Input
-            label="Name on Card"
-            placeholder="John Doe"
-            name="cardName"
-            value={formData.cardName}
-            onChange={handleChange}
-            isRequired
-            variant="bordered"
-          />
-
-          <Input
-            label="Card Number"
-            placeholder="1234 5678 9012 3456"
-            name="cardNumber"
-            value={formData.cardNumber}
-            onChange={handleChange}
-            isRequired
-            maxLength={19}
-            variant="bordered"
-          />
-
-          <div className="grid grid-cols-2 gap-4">
-            <Input
-              label="Expiry Date"
-              placeholder="MM/YY"
-              name="expiry"
-              value={formData.expiry}
-              onChange={handleChange}
-              isRequired
-              maxLength={5}
-              variant="bordered"
-            />
-
-            <Input
-              label="CVC"
-              placeholder="123"
-              name="cvc"
-              value={formData.cvc}
-              onChange={handleChange}
-              isRequired
-              maxLength={3}
-              type="password"
-              variant="bordered"
-            />
-          </div>
-
-          <Button color="primary" onClick={handleSubmit} isLoading={loading} className="w-full">
-            {loading ? 'Processing...' : 'Pay Now'}
-          </Button>
-        </form>
-      </CardBody>
-    </Card>
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="5xl" scrollBehavior="inside">
+        <ModalContent>
+          {(onClose) => (
+            <>
+              <ModalHeader className="text-xl font-semibold">Pro Membership</ModalHeader>
+              <ModalBody className="py-6">
+                {clientSecret && (
+                  <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
+                    <EmbeddedCheckout className="max-h-[80dvh]" />
+                  </EmbeddedCheckoutProvider>
+                )}
+              </ModalBody>
+              <ModalFooter>
+                <Button color="secondary" variant="flat" onPress={onClose}>
+                  Cancel Payment
+                </Button>
+              </ModalFooter>
+            </>
+          )}
+        </ModalContent>
+      </Modal>
+    </>
   );
-};
+}
