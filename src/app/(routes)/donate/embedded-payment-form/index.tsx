@@ -22,7 +22,7 @@ interface PaymentFormProps {
   currency?: string;
 }
 
-const CONSTANTS = {
+const CONTENT = {
   TEXT: {
     TITLE: 'Support Us',
     PAYMENT_TYPES: {
@@ -46,22 +46,23 @@ const CONSTANTS = {
     PREDEFINED_AMOUNTS: ['10', '50', '100'],
     CURRENCY: 'eur',
   },
-  CLASSES: {
-    BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
-    BUTTON_ACTIVE: 'border-[#D84A4A] bg-white hover:bg-white !text-black',
-    BUTTON_INACTIVE: 'border-gray-200 bg-white !text-black hover:bg-white hover:border-[#0B1F3A]/20',
-    INPUT:
-      'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
-    NEXT_BUTTON: 'w-full rounded-lg py-4 transition-all',
-  },
+};
+
+const STYLES = {
+  BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
+  BUTTON_ACTIVE: 'border-[#D84A4A] bg-white hover:bg-white !text-black',
+  BUTTON_INACTIVE: 'border-gray-200 bg-white !text-black hover:bg-white hover:border-[#0B1F3A]/20',
+  INPUT:
+    'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
+  NEXT_BUTTON: 'w-full rounded-lg py-4 transition-all',
 };
 
 export const EmbeddedPaymentForm = ({
   onError,
-  initialPaymentType = CONSTANTS.DEFAULTS.PAYMENT_TYPE,
-  initialAmount = CONSTANTS.DEFAULTS.AMOUNT,
-  predefinedAmounts = CONSTANTS.DEFAULTS.PREDEFINED_AMOUNTS,
-  currency = CONSTANTS.DEFAULTS.CURRENCY,
+  initialPaymentType = CONTENT.DEFAULTS.PAYMENT_TYPE,
+  initialAmount = CONTENT.DEFAULTS.AMOUNT,
+  predefinedAmounts = CONTENT.DEFAULTS.PREDEFINED_AMOUNTS,
+  currency = CONTENT.DEFAULTS.CURRENCY,
 }: PaymentFormProps) => {
   // Form state
   const [paymentType, setPaymentType] = useState<PaymentType>(initialPaymentType);
@@ -135,7 +136,7 @@ export const EmbeddedPaymentForm = ({
   };
 
   const getButtonClasses = (isActive: boolean): string => {
-    return `${CONSTANTS.CLASSES.BUTTON_BASE} ${isActive ? CONSTANTS.CLASSES.BUTTON_ACTIVE : CONSTANTS.CLASSES.BUTTON_INACTIVE}`;
+    return `${STYLES.BUTTON_BASE} ${isActive ? STYLES.BUTTON_ACTIVE : STYLES.BUTTON_INACTIVE}`;
   };
 
   return (
@@ -143,7 +144,7 @@ export const EmbeddedPaymentForm = ({
       <Card className="border border-gray-100 bg-white shadow-lg">
         <CardBody className="p-6">
           <Text variant="h4" className="mb-6">
-            {CONSTANTS.TEXT.TITLE}
+            {CONTENT.TEXT.TITLE}
           </Text>
 
           {/* Payment Type Tabs */}
@@ -155,7 +156,7 @@ export const EmbeddedPaymentForm = ({
               color={CustomButtonColor.Primary}
               size="md"
             >
-              {CONSTANTS.TEXT.PAYMENT_TYPES.ONE_TIME}
+              {CONTENT.TEXT.PAYMENT_TYPES.ONE_TIME}
             </Button>
             <Button
               className={getButtonClasses(paymentType === 'monthly')}
@@ -163,7 +164,7 @@ export const EmbeddedPaymentForm = ({
               aria-label="Monthly payment"
               size="md"
             >
-              {CONSTANTS.TEXT.PAYMENT_TYPES.MONTHLY}
+              {CONTENT.TEXT.PAYMENT_TYPES.MONTHLY}
             </Button>
           </div>
 
@@ -185,8 +186,8 @@ export const EmbeddedPaymentForm = ({
           {/* Custom Amount Input */}
           <input
             type="text"
-            placeholder={`${CONSTANTS.TEXT.CUSTOM_AMOUNT_PLACEHOLDER}`}
-            className={CONSTANTS.CLASSES.INPUT}
+            placeholder={`${CONTENT.TEXT.CUSTOM_AMOUNT_PLACEHOLDER}`}
+            className={STYLES.INPUT}
             onChange={handleCustomAmountChange}
             value={isCustomAmount ? amount : ''}
             aria-label="Custom amount input"
@@ -200,8 +201,8 @@ export const EmbeddedPaymentForm = ({
           )}
 
           {/* Submit Button */}
-          <Button className={CONSTANTS.CLASSES.NEXT_BUTTON} onClick={createCheckoutSession} disabled={isLoading}>
-            {isLoading ? 'Processing...' : CONSTANTS.TEXT.NEXT_BUTTON}
+          <Button className={STYLES.NEXT_BUTTON} onClick={createCheckoutSession} disabled={isLoading}>
+            {isLoading ? 'Processing...' : CONTENT.TEXT.NEXT_BUTTON}
           </Button>
         </CardBody>
       </Card>
@@ -214,10 +215,10 @@ export const EmbeddedPaymentForm = ({
         stripePromise={stripePromise}
         isLoading={isLoading}
         texts={{
-          title: CONSTANTS.TEXT.MODAL.TITLE,
-          loadingText: CONSTANTS.TEXT.MODAL.LOADING,
-          failedText: CONSTANTS.TEXT.MODAL.FAILED,
-          cancelButton: CONSTANTS.TEXT.MODAL.CANCEL,
+          title: CONTENT.TEXT.MODAL.TITLE,
+          loadingText: CONTENT.TEXT.MODAL.LOADING,
+          failedText: CONTENT.TEXT.MODAL.FAILED,
+          cancelButton: CONTENT.TEXT.MODAL.CANCEL,
         }}
       />
     </>

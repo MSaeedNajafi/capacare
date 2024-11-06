@@ -6,44 +6,43 @@ import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 
-const CONSTANTS = {
-  TEXT: {
-    STATES: {
-      LOADING: {
-        TITLE: 'Processing your donation...',
-        DESCRIPTION: 'Please wait while we confirm your donation.',
-      },
-      ERROR: {
-        TITLE: 'There was a problem processing your donation',
-        DESCRIPTION: 'Please contact support if you believe this is an error.',
-      },
-      SUCCESS: {
-        TITLE: 'Thank you for your support!',
-        DESCRIPTION: 'Your generous donation will help us empower change and transform lives.',
-        EMAIL_PREFIX: 'Confirmation sent to:',
-      },
+const CONTENT = {
+  STATES: {
+    LOADING: {
+      TITLE: 'Processing your donation...',
+      DESCRIPTION: 'Please wait while we confirm your donation.',
     },
-    BUTTON: {
-      HOME: 'Return to Home',
+    ERROR: {
+      TITLE: 'There was a problem processing your donation',
+      DESCRIPTION: 'Please contact support if you believe this is an error.',
+    },
+    SUCCESS: {
+      TITLE: 'Thank you for your support!',
+      DESCRIPTION: 'Your generous donation will help us empower change and transform lives.',
+      EMAIL_PREFIX: 'Confirmation sent to:',
     },
   },
-  CLASSES: {
-    PAGE_CONTAINER: 'p-6',
-    CONTAINER: 'my-10 container mx-auto flex max-w-4xl flex-col items-center justify-center',
-    STATUS_LABEL: {
-      BASE: 'mb-2 uppercase tracking-wider',
-      SUCCESS: 'text-success-500',
-      ERROR: 'text-primary-500',
-      LOADING: 'text-yellow-500',
-    },
-    CARD: 'w-full overflow-hidden border border-gray-100 bg-white shadow-lg',
-    CARD_BODY: 'p-8',
-    DESCRIPTION: 'mb-6',
-    EMAIL_CONTAINER: 'mb-8 rounded-lg bg-[#14213D] p-4 text-white',
-    EMAIL_LABEL: 'text-primary-400',
-    SPINNER: `h-12 w-12 animate-spin rounded-full border-4 
+  BUTTON: {
+    HOME: 'Return to Home',
+  },
+};
+
+const STYLES = {
+  PAGE_CONTAINER: 'p-6',
+  CONTAINER: 'my-10 container mx-auto flex max-w-4xl flex-col items-center justify-center',
+  STATUS_LABEL: {
+    BASE: 'mb-2 uppercase tracking-wider',
+    SUCCESS: 'text-success-500',
+    ERROR: 'text-primary-500',
+    LOADING: 'text-yellow-500',
+  },
+  CARD: 'w-full overflow-hidden border border-gray-100 bg-white shadow-lg',
+  CARD_BODY: 'p-8',
+  DESCRIPTION: 'mb-6',
+  EMAIL_CONTAINER: 'mb-8 rounded-lg bg-[#14213D] p-4 text-white',
+  EMAIL_LABEL: 'text-primary-400',
+  SPINNER: `h-12 w-12 animate-spin rounded-full border-4 
              border-[#D84A4A] border-t-transparent`,
-  },
 };
 
 type Status = 'loading' | 'success' | 'error';
@@ -85,11 +84,11 @@ export default function SuccessPage() {
 
   const getStatusLabelClassName = (currentStatus: Status) => {
     const statusClassMap: Record<Status, string> = {
-      loading: CONSTANTS.CLASSES.STATUS_LABEL.LOADING,
-      error: CONSTANTS.CLASSES.STATUS_LABEL.ERROR,
-      success: CONSTANTS.CLASSES.STATUS_LABEL.SUCCESS,
+      loading: STYLES.STATUS_LABEL.LOADING,
+      error: STYLES.STATUS_LABEL.ERROR,
+      success: STYLES.STATUS_LABEL.SUCCESS,
     };
-    return `${CONSTANTS.CLASSES.STATUS_LABEL.BASE} ${statusClassMap[currentStatus]}`;
+    return `${STYLES.STATUS_LABEL.BASE} ${statusClassMap[currentStatus]}`;
   };
 
   const renderContent = () => {
@@ -101,11 +100,11 @@ export default function SuccessPage() {
               Processing
             </Text>
             <div className="mb-6 flex justify-center">
-              <div className={CONSTANTS.CLASSES.SPINNER} />
+              <div className={STYLES.SPINNER} />
             </div>
-            <Text variant="h4">{CONSTANTS.TEXT.STATES.LOADING.TITLE}</Text>
-            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
-              {CONSTANTS.TEXT.STATES.LOADING.DESCRIPTION}
+            <Text variant="h4">{CONTENT.STATES.LOADING.TITLE}</Text>
+            <Text variant="p" className={STYLES.DESCRIPTION}>
+              {CONTENT.STATES.LOADING.DESCRIPTION}
             </Text>
           </>
         );
@@ -116,11 +115,11 @@ export default function SuccessPage() {
             <Text variant="p" className={getStatusLabelClassName(status)}>
               Error
             </Text>
-            <Text variant="h4">{CONSTANTS.TEXT.STATES.ERROR.TITLE}</Text>
-            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
-              {CONSTANTS.TEXT.STATES.ERROR.DESCRIPTION}
+            <Text variant="h4">{CONTENT.STATES.ERROR.TITLE}</Text>
+            <Text variant="p" className={STYLES.DESCRIPTION}>
+              {CONTENT.STATES.ERROR.DESCRIPTION}
             </Text>
-            <Button onClick={() => (window.location.href = '/')}>{CONSTANTS.TEXT.BUTTON.HOME}</Button>
+            <Button onClick={() => (window.location.href = '/')}>{CONTENT.BUTTON.HOME}</Button>
           </>
         );
 
@@ -128,31 +127,31 @@ export default function SuccessPage() {
         return (
           <>
             <Text className={getStatusLabelClassName(status)}>Success</Text>
-            <Text variant="h4">{CONSTANTS.TEXT.STATES.SUCCESS.TITLE}</Text>
-            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
-              {CONSTANTS.TEXT.STATES.SUCCESS.DESCRIPTION}
+            <Text variant="h4">{CONTENT.STATES.SUCCESS.TITLE}</Text>
+            <Text variant="p" className={STYLES.DESCRIPTION}>
+              {CONTENT.STATES.SUCCESS.DESCRIPTION}
             </Text>
             {sessionData?.customer_email && (
-              <div className={CONSTANTS.CLASSES.EMAIL_CONTAINER}>
+              <div className={STYLES.EMAIL_CONTAINER}>
                 <Text variant="p" className="mb-1">
-                  <Text variant="span" className={CONSTANTS.CLASSES.EMAIL_LABEL}>
-                    {CONSTANTS.TEXT.STATES.SUCCESS.EMAIL_PREFIX}
+                  <Text variant="span" className={STYLES.EMAIL_LABEL}>
+                    {CONTENT.STATES.SUCCESS.EMAIL_PREFIX}
                   </Text>
                 </Text>
                 <Text variant="p">{sessionData.customer_email}</Text>
               </div>
             )}
-            <Button onClick={() => (window.location.href = '/')}>{CONSTANTS.TEXT.BUTTON.HOME}</Button>
+            <Button onClick={() => (window.location.href = '/')}>{CONTENT.BUTTON.HOME}</Button>
           </>
         );
     }
   };
 
   return (
-    <div className={CONSTANTS.CLASSES.PAGE_CONTAINER}>
-      <div className={CONSTANTS.CLASSES.CONTAINER}>
-        <Card className={CONSTANTS.CLASSES.CARD}>
-          <CardBody className={CONSTANTS.CLASSES.CARD_BODY}>{renderContent()}</CardBody>
+    <div className={STYLES.PAGE_CONTAINER}>
+      <div className={STYLES.CONTAINER}>
+        <Card className={STYLES.CARD}>
+          <CardBody className={STYLES.CARD_BODY}>{renderContent()}</CardBody>
         </Card>
       </div>
     </div>

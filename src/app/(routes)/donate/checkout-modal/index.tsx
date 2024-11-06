@@ -5,7 +5,7 @@ import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 
-const CONSTANTS = {
+const CONTENT = {
   TEXT: {
     DEFAULT: {
       TITLE: 'Complete Your Payment',
@@ -14,22 +14,23 @@ const CONSTANTS = {
       CANCEL: 'Cancel',
     },
   },
-  CLASSES: {
-    MODAL: {
-      CONTAINER: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
-      HEADER: 'text-2xl font-bold text-[#0B1F3A] px-6 pt-6 border-b-0',
-      BODY: 'px-6 py-6',
-      FOOTER: 'px-6 pb-6 pt-2 border-t-0',
-    },
-    CONTENT: {
-      LOADER: 'flex items-center justify-center py-8 text-gray-600',
-      ERROR: 'rounded-lg border-2 border-red-100 bg-red-50 p-4 text-center text-red-500',
-      CHECKOUT: 'rounded-lg border-2 border-gray-200 bg-white p-4',
-    },
-  },
   MODAL_CONFIG: {
     SCROLL: 'inside' as const,
     ARIA_BASE: 'payment-modal',
+  },
+};
+
+const STYLES = {
+  MODAL: {
+    CONTAINER: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
+    HEADER: 'text-2xl font-bold text-[#0B1F3A] px-6 pt-6 border-b-0',
+    BODY: 'px-6 py-6',
+    FOOTER: 'px-6 pb-6 pt-2 border-t-0',
+  },
+  CONTENT: {
+    LOADER: 'flex items-center justify-center py-8 text-gray-600',
+    ERROR: 'rounded-lg border-2 border-red-100 bg-red-50 p-4 text-center text-red-500',
+    CHECKOUT: 'rounded-lg border-2 border-gray-200 bg-white p-4',
   },
 };
 
@@ -47,34 +48,22 @@ interface CheckoutModalProps {
   };
 }
 
-export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, isLoading, texts: customTexts }: CheckoutModalProps) => {
-  // Merge default texts with custom texts
+export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, texts: customTexts }: CheckoutModalProps) => {
   const texts = {
-    title: customTexts?.title ?? CONSTANTS.TEXT.DEFAULT.TITLE,
-    loadingText: customTexts?.loadingText ?? CONSTANTS.TEXT.DEFAULT.LOADING,
-    failedText: customTexts?.failedText ?? CONSTANTS.TEXT.DEFAULT.FAILED,
-    cancelButton: customTexts?.cancelButton ?? CONSTANTS.TEXT.DEFAULT.CANCEL,
+    title: customTexts?.title ?? CONTENT.TEXT.DEFAULT.TITLE,
+    loadingText: customTexts?.loadingText ?? CONTENT.TEXT.DEFAULT.LOADING,
+    failedText: customTexts?.failedText ?? CONTENT.TEXT.DEFAULT.FAILED,
+    cancelButton: customTexts?.cancelButton ?? CONTENT.TEXT.DEFAULT.CANCEL,
   };
 
   const renderContent = () => {
-    if (isLoading) {
-      return (
-        <div className={CONSTANTS.CLASSES.CONTENT.LOADER}>
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary-500 border-t-transparent"></div>
-            <Text className="text-gray-600">{texts.loadingText}</Text>
-          </div>
-        </div>
-      );
-    }
-
     if (!clientSecret) {
-      return <div className={CONSTANTS.CLASSES.CONTENT.ERROR}>{texts.failedText}</div>;
+      return <div className={STYLES.CONTENT.ERROR}>{texts.failedText}</div>;
     }
 
     return (
       <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
-        <EmbeddedCheckout className={CONSTANTS.CLASSES.CONTENT.CHECKOUT} />
+        <EmbeddedCheckout className={STYLES.CONTENT.CHECKOUT} />
       </EmbeddedCheckoutProvider>
     );
   };
@@ -84,22 +73,22 @@ export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, is
       isOpen={isOpen}
       onClose={onClose}
       size="5xl"
-      scrollBehavior={CONSTANTS.MODAL_CONFIG.SCROLL}
-      aria-labelledby={`${CONSTANTS.MODAL_CONFIG.ARIA_BASE}-title`}
+      scrollBehavior="inside"
+      aria-labelledby="payment-modal-title"
       classNames={{
-        base: CONSTANTS.CLASSES.MODAL.CONTAINER,
+        base: STYLES.MODAL.CONTAINER,
       }}
     >
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader id={`${CONSTANTS.MODAL_CONFIG.ARIA_BASE}-title`} className={CONSTANTS.CLASSES.MODAL.HEADER}>
+            <ModalHeader id="payment-modal-title" className={STYLES.MODAL.HEADER}>
               {texts.title}
             </ModalHeader>
 
-            <ModalBody className={CONSTANTS.CLASSES.MODAL.BODY}>{renderContent()}</ModalBody>
+            <ModalBody className={STYLES.MODAL.BODY}>{renderContent()}</ModalBody>
 
-            <ModalFooter className={CONSTANTS.CLASSES.MODAL.FOOTER}>
+            <ModalFooter className={STYLES.MODAL.FOOTER}>
               <Button onClick={onClose} aria-label={texts.cancelButton}>
                 {texts.cancelButton}
               </Button>
