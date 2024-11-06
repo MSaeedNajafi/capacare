@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - feature/CAP-OOO-setup-vercel-deployment
 
 jobs:
   Deploy-Production:
