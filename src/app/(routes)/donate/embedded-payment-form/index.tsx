@@ -55,6 +55,12 @@ const STYLES = {
   INPUT:
     'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
   NEXT_BUTTON: 'w-full rounded-lg py-4 transition-all',
+  CARD: 'border border-gray-100 bg-white shadow-lg',
+  CARD_BODY: 'p-6',
+  TITLE: 'mb-6',
+  PAYMENT_TYPE_CONTAINER: 'mb-6 flex gap-3',
+  AMOUNT_GRID: 'mb-6 grid grid-cols-3 gap-3',
+  ERROR_MESSAGE: 'mb-4 text-primary-500',
 };
 
 export const EmbeddedPaymentForm = ({
@@ -141,14 +147,14 @@ export const EmbeddedPaymentForm = ({
 
   return (
     <>
-      <Card className="border border-gray-100 bg-white shadow-lg">
-        <CardBody className="p-6">
-          <Text variant="h4" className="mb-6">
+      <Card className={STYLES.CARD}>
+        <CardBody className={STYLES.CARD_BODY}>
+          <Text variant="h4" className={STYLES.TITLE}>
             {CONTENT.TEXT.TITLE}
           </Text>
 
           {/* Payment Type Tabs */}
-          <div className="mb-6 flex gap-3">
+          <div className={STYLES.PAYMENT_TYPE_CONTAINER}>
             <Button
               className={getButtonClasses(paymentType === 'one-time')}
               onClick={() => setPaymentType('one-time')}
@@ -169,7 +175,7 @@ export const EmbeddedPaymentForm = ({
           </div>
 
           {/* Amount Buttons */}
-          <div className="mb-6 grid grid-cols-3 gap-3">
+          <div className={STYLES.AMOUNT_GRID}>
             {predefinedAmounts.map((value) => (
               <Button
                 key={value}
@@ -195,7 +201,7 @@ export const EmbeddedPaymentForm = ({
 
           {/* Error Display */}
           {error && (
-            <div className="mb-4 text-primary-500" role="alert">
+            <div className={STYLES.ERROR_MESSAGE} role="alert">
               {error}
             </div>
           )}

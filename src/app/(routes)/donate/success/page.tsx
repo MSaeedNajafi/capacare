@@ -41,6 +41,7 @@ const STYLES = {
   DESCRIPTION: 'mb-6',
   EMAIL_CONTAINER: 'mb-8 rounded-lg bg-[#14213D] p-4 text-white',
   EMAIL_LABEL: 'text-primary-400',
+  SPINNER_CONTAINER: 'mb-6 flex justify-center',
   SPINNER: `h-12 w-12 animate-spin rounded-full border-4 
              border-[#D84A4A] border-t-transparent`,
 };
@@ -99,7 +100,7 @@ export default function SuccessPage() {
             <Text variant="p" className={getStatusLabelClassName(status)}>
               Processing
             </Text>
-            <div className="mb-6 flex justify-center">
+            <div className={STYLES.SPINNER_CONTAINER}>
               <div className={STYLES.SPINNER} />
             </div>
             <Text variant="h4">{CONTENT.STATES.LOADING.TITLE}</Text>
