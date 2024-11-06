@@ -69,3 +69,36 @@
     @apply left-0 w-full;
   }
 }
+
+.dropdown {
+  @apply absolute   hidden rounded-lg bg-white p-4 shadow-lg;
+  min-width: 200px;
+}
+
+.dropdownOpen {
+  @apply block;
+}
+
+.dropdownItem {
+  @apply block px-4 py-2 text-gray-900 hover:bg-success-50 hover:text-success-500;
+}
+
+.mobileDropdown {
+  @apply flex flex-col;
+}
+
+.navItem:hover .dropdown {
+  @apply block;
+}
+
+.chevron {
+  @apply ml-1 text-gray-900 transition-transform duration-300 ease-in-out;
+}
+
+.chevronOpen {
+  @apply rotate-180;
+}
+
+.activeChevron {
+  @apply text-success-500;
+}

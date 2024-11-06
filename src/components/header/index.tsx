@@ -11,10 +11,15 @@ export const navitems = [
   { label: 'Home', url: '/' },
   { label: 'What We Do', url: '/about' },
   { label: 'News', url: '/news' },
-  { label: 'Gallery', url: '/gallery' },
-  { label: 'Become a trainer', url: '/become-a-trainer' },
-  { label: 'Become a student', url: '/become-a-student' },
-  { label: 'Get In Touch', url: '/contact' },
+  { label: 'gallery', url: '/gallery' },
+  {
+    label: 'Get In Touch',
+    url: '/contact',
+    children: [
+      { label: 'become a trainer', url: '/become-a-trainer' },
+      { label: 'become a student', url: '/become-a-student' },
+    ],
+  },
 ];
 
 const mobileSize = getBreakpoint('md');

@@ -3,13 +3,15 @@ import { usePathname, useRouter } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
-import { FaHeart } from 'react-icons/fa6';
+import { FaChevronDown, FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import { useState } from 'react';
 
 interface NavProp {
   navItems: {
     label: string;
     url: string;
+    children?: { label: string; url: string }[];
   }[];
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
@@ -17,6 +19,7 @@ interface NavProp {
 }
 
 export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
+  const [dropdownOpen, setDropdownOpen] = useState<number | null>(null);
   const router = useRouter();
   const pathname = usePathname();
   const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
@@ -34,6 +37,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
     if (isMobileMenuOpen) {
       setMobileMenuOpen(false);
     }
+    setDropdownOpen(null);
   };
 
   return (
@@ -41,12 +45,64 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
       <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
         <div className={styles.linkContainer}>
           {navItems.map((navItem, index) => {
-            const isActive = pathname === navItem.url;
+            const isActive = pathname === navItem.url || (navItem.children && navItem.children.some((child) => pathname === child.url));
             const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
             return (
-              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size={size}>
-                <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
-              </Link>
+              <div
+                key={index}
+                className={classNames(styles.navItem, isMobileMenuOpen ? 'flex flex-col' : '')}
+                onMouseEnter={() => setDropdownOpen(index)}
+                onMouseLeave={() => setDropdownOpen(null)}
+              >
+                <Link
+                  href={navItem.url}
+                  className={linkClassNames}
+                  onClick={() => {
+                    handleNavClick();
+                    if (navItem.children && !isMobileMenuOpen) {
+                      setDropdownOpen(index);
+                    }
+                  }}
+                  size={size}
+                >
+                  <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
+                  {/* Chevron Icon with Rotation */}
+                  {navItem.children && (
+                    <FaChevronDown
+                      size={12}
+                      className={classNames(styles.chevron, {
+                        [styles.chevronOpen]: dropdownOpen === index,
+                        [styles.activeChevron]: isActive || dropdownOpen === index,
+                      })}
+                    />
+                  )}
+                </Link>
+
+                {/* Desktop dropdown */}
+                {navItem.children && (
+                  <div
+                    className={classNames(
+                      styles.dropdown,
+                      {
+                        [styles.dropdownOpen]: dropdownOpen === index,
+                      },
+                      isMobileMenuOpen ? 'mt-10' : '',
+                    )}
+                  >
+                    {navItem.children.map((child, childIndex) => (
+                      <Link
+                        key={childIndex}
+                        href={child.url}
+                        className={classNames(styles.dropdownItem, pathname === child.url ? styles.activeItem : styles.inactiveItem)}
+                        onClick={() => handleNavClick()}
+                        size={size}
+                      >
+                        {child.label[0].toUpperCase() + child.label.slice(1)}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
