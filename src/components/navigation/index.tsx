@@ -86,7 +86,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                       {
                         [styles.dropdownOpen]: dropdownOpen === index,
                       },
-                      isMobileMenuOpen ? 'mt-10' : '',
+                      isMobileMenuOpen ? 'mt-10 self-center' : '',
                     )}
                   >
                     {navItem.children.map((child, childIndex) => (
