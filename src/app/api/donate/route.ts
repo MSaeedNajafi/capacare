@@ -5,7 +5,6 @@ import { getServerStripe } from '@/utils/stripe/get-server-stripe';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    console.log('Received request body:', body);
 
     const session = await getServerStripe().checkout.sessions.create({
       ui_mode: 'embedded',
