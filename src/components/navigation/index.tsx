@@ -66,7 +66,6 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                   size={size}
                 >
                   <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
-                  {/* Chevron Icon with Rotation */}
                   {navItem.children && (
                     <FaChevronDown
                       size={12}
@@ -77,8 +76,6 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                     />
                   )}
                 </Link>
-
-                {/* Desktop dropdown */}
                 {navItem.children && (
                   <div
                     className={classNames(
