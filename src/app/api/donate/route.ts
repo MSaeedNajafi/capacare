@@ -23,8 +23,7 @@ export async function POST(request: NextRequest) {
         },
       ],
       mode: 'payment',
-      // Todo (Eemeli): Use env variable for url
-      return_url: `http://localhost:3000/donate/success?session_id={CHECKOUT_SESSION_ID}`,
+      return_url: `${process.env.NEXT_PUBLIC_FRONTEND_BASE_URL}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
     });
 
     return NextResponse.json({

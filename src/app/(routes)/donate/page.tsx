@@ -1,7 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
-import { EmbeddedPaymentForm } from 'src/app/(routes)/donate/embedded-payment-form';
+import { EmbeddedPaymentForm } from './embedded-payment-form';
 
 interface BankDetail {
   label: string;
