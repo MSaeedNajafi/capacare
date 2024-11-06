@@ -1,6 +1,6 @@
 import { Section } from '@/components/section';
-import { MdArrowForward } from 'react-icons/md';
 import { TabsContent } from './tabs-content';
+import { Application } from '@/components/application';
 
 const CONTENT = {
   title: 'Become a Student',
@@ -14,31 +14,38 @@ const CONTENT = {
 const STYLES = {
   container: 'content-container',
   content: 'mx-auto max-w-7xl',
-  cta: {
-    wrapper: 'mt-12 text-center',
-    button: 'group inline-flex items-center gap-2 rounded-full px-8 py-4 text-white transition-all duration-300',
-    text: 'font-medium',
-    icon: 'h-5 w-5 transition-transform duration-300 group-hover:translate-x-1',
-  },
 };
 
 const BecomeTrainer = () => {
   return (
-    <Section
-      sectionTitleVariant="h1"
-      sectionTitle={CONTENT.title}
-      sectionSubtitle={CONTENT.subtitle}
-      isTopSection={true}
-      centerText={true}
-      highlightWordsFromEnd={1}
-    >
-      <div className={STYLES.container}>
-        {/* Content */}
-        <div className={STYLES.content}>
-          <TabsContent />
+    <>
+      {/* Information Section */}
+      <Section
+        sectionTitleVariant="h1"
+        sectionTitle={CONTENT.title}
+        sectionSubtitle={CONTENT.subtitle}
+        isTopSection={true}
+        centerText={true}
+        highlightWordsFromEnd={1}
+      >
+        <div className={STYLES.container}>
+          <div className={STYLES.content}>
+            <TabsContent />
+          </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+
+      {/* Application Section */}
+      <Section
+        sectionTitleVariant="h2"
+        backgroundColor="secondary"
+        sectionTitle="Apply as Student"
+        sectionSubtitle="Transform lives through surgical training in Sierra Leone - become a skilled provider of essential emergency and obstetric care"
+        highlightWordsFromEnd={1}
+      >
+        <Application />
+      </Section>
+    </>
   );
 };
 

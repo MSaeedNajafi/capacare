@@ -4,6 +4,7 @@ import { MdLocationOn, MdEmail } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import { Application } from '@/components/application';
 
 const CONTENT = {
   header: {
@@ -68,65 +69,78 @@ const STYLES = {
 
 const Contact = () => {
   return (
-    <Section
-      sectionTitleVariant="h1"
-      sectionTitle={CONTENT.header.title}
-      sectionSubtitle={CONTENT.header.subtitle}
-      isTopSection={true}
-      centerText={true}
-      highlightWordsFromEnd={1}
-    >
-      <div className={STYLES.container}>
-        <div className={STYLES.contentWrapper}>
-          {/* Main Image */}
-          <div className={STYLES.mainImage.wrapper}>
-            <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
-          </div>
+    <>
+      <Section
+        sectionTitleVariant="h1"
+        sectionTitle={CONTENT.header.title}
+        sectionSubtitle={CONTENT.header.subtitle}
+        isTopSection={true}
+        centerText={true}
+        highlightWordsFromEnd={1}
+      >
+        <div className={STYLES.container}>
+          <div className={STYLES.contentWrapper}>
+            {/* Main Image */}
+            <div className={STYLES.mainImage.wrapper}>
+              <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
+            </div>
 
-          {/* Contact Information */}
-          <div className={STYLES.offices.wrapper}>
-            <div className={STYLES.offices.grid}>
-              {OFFICES.map((office) => (
-                <Card key={office.id} className={STYLES.offices.card}>
-                  <CardBody className={STYLES.offices.cardBody}>
-                    <div className={STYLES.offices.titleWrapper}>
-                      <div className={STYLES.offices.iconWrapper.location}>
-                        <MdLocationOn className={STYLES.offices.icon.location} />
+            {/* Contact Information */}
+            <div className={STYLES.offices.wrapper}>
+              <div className={STYLES.offices.grid}>
+                {OFFICES.map((office) => (
+                  <Card key={office.id} className={STYLES.offices.card}>
+                    <CardBody className={STYLES.offices.cardBody}>
+                      <div className={STYLES.offices.titleWrapper}>
+                        <div className={STYLES.offices.iconWrapper.location}>
+                          <MdLocationOn className={STYLES.offices.icon.location} />
+                        </div>
+                        <Text variant="h4">{office.name}</Text>
                       </div>
-                      <Text variant="h4">{office.name}</Text>
-                    </div>
-                    <div className={STYLES.offices.content}>
-                      {office.address ? (
-                        office.address.map((line, index) => <p key={index}>{line}</p>)
-                      ) : (
-                        <>
-                          {office.details.map((detail, index) => (
-                            <Text variant="p" key={index} className="mb-4">
-                              {detail}
-                            </Text>
-                          ))}
-                          <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className={STYLES.offices.button}>
-                            {office.ctaButton.text}
-                          </Button>
-                        </>
-                      )}
-                    </div>
-                    <div className={STYLES.offices.email.wrapper}>
-                      <div className={STYLES.offices.iconWrapper.email}>
-                        <MdEmail className={STYLES.offices.icon.email} />
+                      <div className={STYLES.offices.content}>
+                        {office.address ? (
+                          office.address.map((line, index) => <p key={index}>{line}</p>)
+                        ) : (
+                          <>
+                            {office.details.map((detail, index) => (
+                              <Text variant="p" key={index} className="mb-4">
+                                {detail}
+                              </Text>
+                            ))}
+                            <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className={STYLES.offices.button}>
+                              {office.ctaButton.text}
+                            </Button>
+                          </>
+                        )}
                       </div>
-                      <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
-                        {office.email}
-                      </a>
-                    </div>
-                  </CardBody>
-                </Card>
-              ))}
+                      <div className={STYLES.offices.email.wrapper}>
+                        <div className={STYLES.offices.iconWrapper.email}>
+                          <MdEmail className={STYLES.offices.icon.email} />
+                        </div>
+                        <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
+                          {office.email}
+                        </a>
+                      </div>
+                    </CardBody>
+                  </Card>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+
+      {/* Application Section */}
+      <Section
+        sectionTitleVariant="h2"
+        backgroundColor="secondary"
+        sectionTitle="Got Questions?"
+        sectionSubtitle="We are excited to hear from you and ready to help with any questions you may have"
+        highlightWordsFromEnd={1}
+      >
+        <Application />
+      </Section>
+    </>
   );
 };
 
