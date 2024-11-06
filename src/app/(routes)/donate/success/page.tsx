@@ -3,6 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
+import { Text } from '@/components/common/text';
+import { Button } from '@/components/common/button';
 
 const CONSTANTS = {
   TEXT: {
@@ -16,7 +18,7 @@ const CONSTANTS = {
         DESCRIPTION: 'Please contact support if you believe this is an error.',
       },
       SUCCESS: {
-        TITLE: 'Thank You for Your Support!',
+        TITLE: 'Thank you for your support!',
         DESCRIPTION: 'Your generous donation will help us empower change and transform lives.',
         EMAIL_PREFIX: 'Confirmation sent to:',
       },
@@ -29,32 +31,22 @@ const CONSTANTS = {
     PAGE_CONTAINER: 'p-6',
     CONTAINER: 'my-10 container mx-auto flex max-w-4xl flex-col items-center justify-center',
     STATUS_LABEL: {
-      BASE: 'mb-2 font-medium uppercase tracking-wider',
+      BASE: 'mb-2 uppercase tracking-wider',
       SUCCESS: 'text-success-500',
       ERROR: 'text-primary-500',
       LOADING: 'text-yellow-500',
     },
     CARD: 'w-full overflow-hidden border border-gray-100 bg-white shadow-lg',
     CARD_BODY: 'p-8',
-    TITLE: {
-      BASE: 'mb-4 text-2xl font-bold',
-      LOADING: 'text-[#14213D]',
-      ERROR: 'text-[#D84A4A]',
-      SUCCESS: 'text-[#14213D]',
-    },
-    DESCRIPTION: 'mb-6 text-gray-600',
+    DESCRIPTION: 'mb-6',
     EMAIL_CONTAINER: 'mb-8 rounded-lg bg-[#14213D] p-4 text-white',
-    EMAIL_LABEL: 'text-[#D84A4A]',
-    EMAIL: 'font-medium',
-    BUTTON: `w-full cursor-pointer rounded-lg bg-[#D84A4A] px-6 py-4 
-             font-medium text-white transition-all hover:bg-[#C43A3A]`,
+    EMAIL_LABEL: 'text-primary-400',
     SPINNER: `h-12 w-12 animate-spin rounded-full border-4 
              border-[#D84A4A] border-t-transparent`,
   },
 };
 
 type Status = 'loading' | 'success' | 'error';
-type StatusUpper = 'LOADING' | 'SUCCESS' | 'ERROR';
 
 type SessionStatus = {
   status: string;
@@ -91,15 +83,6 @@ export default function SuccessPage() {
     checkStatus();
   }, [sessionId]);
 
-  const getTitleClassName = (currentStatus: Status) => {
-    const statusClassMap: Record<Status, string> = {
-      loading: CONSTANTS.CLASSES.TITLE.LOADING,
-      error: CONSTANTS.CLASSES.TITLE.ERROR,
-      success: CONSTANTS.CLASSES.TITLE.SUCCESS,
-    };
-    return `${CONSTANTS.CLASSES.TITLE.BASE} ${statusClassMap[currentStatus]}`;
-  };
-
   const getStatusLabelClassName = (currentStatus: Status) => {
     const statusClassMap: Record<Status, string> = {
       loading: CONSTANTS.CLASSES.STATUS_LABEL.LOADING,
@@ -114,44 +97,52 @@ export default function SuccessPage() {
       case 'loading':
         return (
           <>
-            <p className={getStatusLabelClassName(status)}>Processing</p>
+            <Text variant="p" className={getStatusLabelClassName(status)}>
+              Processing
+            </Text>
             <div className="mb-6 flex justify-center">
               <div className={CONSTANTS.CLASSES.SPINNER} />
             </div>
-            <h2 className={getTitleClassName(status)}>{CONSTANTS.TEXT.STATES.LOADING.TITLE}</h2>
-            <p className={CONSTANTS.CLASSES.DESCRIPTION}>{CONSTANTS.TEXT.STATES.LOADING.DESCRIPTION}</p>
+            <Text variant="h4">{CONSTANTS.TEXT.STATES.LOADING.TITLE}</Text>
+            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
+              {CONSTANTS.TEXT.STATES.LOADING.DESCRIPTION}
+            </Text>
           </>
         );
 
       case 'error':
         return (
           <>
-            <p className={getStatusLabelClassName(status)}>Error</p>
-            <h2 className={getTitleClassName(status)}>{CONSTANTS.TEXT.STATES.ERROR.TITLE}</h2>
-            <p className={CONSTANTS.CLASSES.DESCRIPTION}>{CONSTANTS.TEXT.STATES.ERROR.DESCRIPTION}</p>
-            <button onClick={() => (window.location.href = '/')} className={CONSTANTS.CLASSES.BUTTON}>
-              {CONSTANTS.TEXT.BUTTON.HOME}
-            </button>
+            <Text variant="p" className={getStatusLabelClassName(status)}>
+              Error
+            </Text>
+            <Text variant="h4">{CONSTANTS.TEXT.STATES.ERROR.TITLE}</Text>
+            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
+              {CONSTANTS.TEXT.STATES.ERROR.DESCRIPTION}
+            </Text>
+            <Button onClick={() => (window.location.href = '/')}>{CONSTANTS.TEXT.BUTTON.HOME}</Button>
           </>
         );
 
       case 'success':
         return (
           <>
-            <p className={getStatusLabelClassName(status)}>Success</p>
-            <h2 className={getTitleClassName(status)}>{CONSTANTS.TEXT.STATES.SUCCESS.TITLE}</h2>
-            <p className={CONSTANTS.CLASSES.DESCRIPTION}>{CONSTANTS.TEXT.STATES.SUCCESS.DESCRIPTION}</p>
+            <Text className={getStatusLabelClassName(status)}>Success</Text>
+            <Text variant="h4">{CONSTANTS.TEXT.STATES.SUCCESS.TITLE}</Text>
+            <Text variant="p" className={CONSTANTS.CLASSES.DESCRIPTION}>
+              {CONSTANTS.TEXT.STATES.SUCCESS.DESCRIPTION}
+            </Text>
             {sessionData?.customer_email && (
               <div className={CONSTANTS.CLASSES.EMAIL_CONTAINER}>
-                <p className="mb-1 text-sm">
-                  <span className={CONSTANTS.CLASSES.EMAIL_LABEL}>{CONSTANTS.TEXT.STATES.SUCCESS.EMAIL_PREFIX}</span>
-                </p>
-                <p className={CONSTANTS.CLASSES.EMAIL}>{sessionData.customer_email}</p>
+                <Text variant="p" className="mb-1">
+                  <Text variant="span" className={CONSTANTS.CLASSES.EMAIL_LABEL}>
+                    {CONSTANTS.TEXT.STATES.SUCCESS.EMAIL_PREFIX}
+                  </Text>
+                </Text>
+                <Text variant="p">{sessionData.customer_email}</Text>
               </div>
             )}
-            <button onClick={() => (window.location.href = '/')} className={CONSTANTS.CLASSES.BUTTON}>
-              {CONSTANTS.TEXT.BUTTON.HOME}
-            </button>
+            <Button onClick={() => (window.location.href = '/')}>{CONSTANTS.TEXT.BUTTON.HOME}</Button>
           </>
         );
     }

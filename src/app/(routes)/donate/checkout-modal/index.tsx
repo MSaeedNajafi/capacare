@@ -2,6 +2,8 @@
 
 import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
+import { Text } from '@/components/common/text';
+import { Button } from '@/components/common/button';
 
 const CONSTANTS = {
   TEXT: {
@@ -14,7 +16,7 @@ const CONSTANTS = {
   },
   CLASSES: {
     MODAL: {
-      CONTAINER: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-36',
+      CONTAINER: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
       HEADER: 'text-2xl font-bold text-[#0B1F3A] px-6 pt-6 border-b-0',
       BODY: 'px-6 py-6',
       FOOTER: 'px-6 pb-6 pt-2 border-t-0',
@@ -24,14 +26,8 @@ const CONSTANTS = {
       ERROR: 'rounded-lg border-2 border-red-100 bg-red-50 p-4 text-center text-red-500',
       CHECKOUT: 'rounded-lg border-2 border-gray-200 bg-white p-4',
     },
-    BUTTON: {
-      CANCEL: `cursor-pointer rounded-lg border-2 border-gray-200 
-               bg-white px-4 py-3 font-medium text-gray-600 
-               transition-all hover:border-[#0B1F3A]/20`,
-    },
   },
   MODAL_CONFIG: {
-    SIZE: '5xl',
     SCROLL: 'inside' as const,
     ARIA_BASE: 'payment-modal',
   },
@@ -66,7 +62,7 @@ export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, is
         <div className={CONSTANTS.CLASSES.CONTENT.LOADER}>
           <div className="flex flex-col items-center gap-4">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary-500 border-t-transparent"></div>
-            <span className="text-gray-600">{texts.loadingText}</span>
+            <Text className="text-gray-600">{texts.loadingText}</Text>
           </div>
         </div>
       );
@@ -104,9 +100,9 @@ export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, is
             <ModalBody className={CONSTANTS.CLASSES.MODAL.BODY}>{renderContent()}</ModalBody>
 
             <ModalFooter className={CONSTANTS.CLASSES.MODAL.FOOTER}>
-              <button onClick={onClose} className={CONSTANTS.CLASSES.BUTTON.CANCEL} aria-label={texts.cancelButton}>
+              <Button onClick={onClose} aria-label={texts.cancelButton}>
                 {texts.cancelButton}
-              </button>
+              </Button>
             </ModalFooter>
           </>
         )}

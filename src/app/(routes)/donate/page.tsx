@@ -90,14 +90,20 @@ interface BankDetailsProps extends BankLocation {}
 const BankDetails = ({ code, name, details }: BankDetailsProps) => (
   <div className={STYLES.bankDetails.container}>
     <Text variant="h6" className={STYLES.bankDetails.header.wrapper}>
-      <span className={STYLES.bankDetails.header.code}>{code}</span>
+      <Text variant="span" className={STYLES.bankDetails.header.code}>
+        {code}
+      </Text>
       {name}
     </Text>
     <div className={STYLES.bankDetails.details.wrapper}>
       {details.map(({ label, value }) => (
         <div key={label} className={STYLES.bankDetails.details.row}>
-          <span className={STYLES.bankDetails.details.label}>{label}</span>
-          <span className={STYLES.bankDetails.details.value}>{value}</span>
+          <Text variant="span" className={STYLES.bankDetails.details.label}>
+            {label}
+          </Text>
+          <Text variant="span" className={STYLES.bankDetails.details.value}>
+            {value}
+          </Text>
         </div>
       ))}
     </div>

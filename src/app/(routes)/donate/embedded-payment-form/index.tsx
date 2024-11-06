@@ -1,9 +1,12 @@
 'use client';
 
-import { useState, ChangeEvent, useCallback } from 'react';
-import { Card, CardBody, Button } from '@nextui-org/react';
+import { ChangeEvent, useCallback, useState } from 'react';
+import { Card, CardBody } from '@nextui-org/react';
 import { getClientStripe } from '@/utils/stripe/get-client-stripe';
 import { CheckoutModal } from '@/app/(routes)/donate/checkout-modal';
+import { Button } from '@/components/common/button';
+import { CustomButtonColor } from '@/components/common/button/enums';
+import { Text } from '@/components/common/text';
 
 const stripePromise = getClientStripe();
 
@@ -28,7 +31,7 @@ const CONSTANTS = {
     },
     CUSTOM_AMOUNT_PLACEHOLDER: 'Custom Amount',
     COMMENT_LABEL: 'Write us a comment',
-    NEXT_BUTTON: 'Proceed to Checkout',
+    NEXT_BUTTON: 'Proceed to Donate',
     MODAL_TITLE: 'Complete Your Donation',
     MODAL: {
       TITLE: 'Complete Your Donation',
@@ -45,11 +48,11 @@ const CONSTANTS = {
   },
   CLASSES: {
     BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
-    BUTTON_ACTIVE: 'border-[#D84A4A] text-primary-500',
-    BUTTON_INACTIVE: 'border-gray-200 bg-white text-gray-600 hover:border-[#0B1F3A]/20',
+    BUTTON_ACTIVE: 'border-[#D84A4A] bg-white hover:bg-white !text-black',
+    BUTTON_INACTIVE: 'border-gray-200 bg-white !text-black hover:bg-white hover:border-[#0B1F3A]/20',
     INPUT:
       'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
-    NEXT_BUTTON: 'w-full cursor-pointer rounded-lg bg-primary-500 py-4 font-medium text-white transition-all hover:bg-warning-500',
+    NEXT_BUTTON: 'w-full rounded-lg py-4 transition-all',
   },
 };
 
@@ -139,40 +142,43 @@ export const EmbeddedPaymentForm = ({
     <>
       <Card className="border border-gray-100 bg-white shadow-lg">
         <CardBody className="p-6">
-          <h2 className="mb-6 text-2xl font-bold text-[#0B1F3A]">{CONSTANTS.TEXT.TITLE}</h2>
+          <Text variant="h4" className="mb-6">
+            {CONSTANTS.TEXT.TITLE}
+          </Text>
 
           {/* Payment Type Tabs */}
           <div className="mb-6 flex gap-3">
-            <button
+            <Button
               className={getButtonClasses(paymentType === 'one-time')}
               onClick={() => setPaymentType('one-time')}
-              type="button"
               aria-label="One-time payment"
+              color={CustomButtonColor.Primary}
+              size="md"
             >
               {CONSTANTS.TEXT.PAYMENT_TYPES.ONE_TIME}
-            </button>
-            <button
+            </Button>
+            <Button
               className={getButtonClasses(paymentType === 'monthly')}
               onClick={() => setPaymentType('monthly')}
-              type="button"
               aria-label="Monthly payment"
+              size="md"
             >
               {CONSTANTS.TEXT.PAYMENT_TYPES.MONTHLY}
-            </button>
+            </Button>
           </div>
 
           {/* Amount Buttons */}
           <div className="mb-6 grid grid-cols-3 gap-3">
             {predefinedAmounts.map((value) => (
-              <button
+              <Button
                 key={value}
                 className={getButtonClasses(amount === value && !isCustomAmount)}
                 onClick={() => handlePredefinedAmountClick(value)}
-                type="button"
                 aria-label={`Select amount: ${currency} ${value}`}
+                size="lg"
               >
                 {value} {currency}
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -188,7 +194,7 @@ export const EmbeddedPaymentForm = ({
 
           {/* Error Display */}
           {error && (
-            <div className="mb-4 text-red-500" role="alert">
+            <div className="mb-4 text-primary-500" role="alert">
               {error}
             </div>
           )}
