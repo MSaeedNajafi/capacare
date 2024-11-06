@@ -2,7 +2,6 @@
 
 import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
-import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 
 const CONTENT = {
