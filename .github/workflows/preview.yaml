@@ -18,6 +18,12 @@ jobs:
       # Checkout the repository
       - uses: actions/checkout@v2
 
+      # Set up Node.js with the specific version required
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20.12.0'
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
