@@ -9,6 +9,7 @@ import { structureTool } from 'sanity/structure';
 import { schemaTypes } from '@/sanity/schema-types';
 import { media } from 'sanity-plugin-media';
 import { structure } from '@/sanity/structure/structure';
+import { CustomNavbar } from './sanity/components/custom-navbar';
 
 export default defineConfig({
   basePath: '/cms',
@@ -27,5 +28,6 @@ export default defineConfig({
     visionTool({ defaultApiVersion: '2024-04-02' }),
     media(),
   ],
+  studio: { components: { navbar: CustomNavbar } },
   document: {},
 });
