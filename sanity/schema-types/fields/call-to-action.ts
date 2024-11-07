@@ -1,8 +1,8 @@
 import { capitalize } from '@/lib/utils/capitalize/capitalize';
 import { BsStarFill } from 'react-icons/bs';
-import { defineArrayMember, defineField } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
-export const callToAction = defineArrayMember({
+export const callToAction = defineType({
   name: 'callToAction',
   type: 'object',
   title: 'Call to Action',
