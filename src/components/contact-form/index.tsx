@@ -44,34 +44,9 @@ export const ContactForm = ({ formType = 'general', onSubmit }: ContactFormProps
 
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const validateForm = (): FormErrors => {
-    const newErrors: FormErrors = {};
-    if (!formData.firstName.trim()) newErrors.firstName = 'First name is requiprimary';
-    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is requiprimary';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is requiprimary';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
-    }
-    if (formType !== 'general' && !formData.motivation.trim()) {
-      newErrors.motivation = 'Motivation is requiprimary';
-    }
-    if (formType === 'trainer' && !formData.experience.trim()) {
-      newErrors.experience = 'Experience is requiprimary';
-    }
-    return newErrors;
-  };
-
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSubmit(formData);
-
-    // const newErrors = validateForm();
-    // if (Object.keys(newErrors).length === 0) {
-    //   onSubmit(formData);
-    // } else {
-    //   setErrors(newErrors);
-    // }
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

@@ -3,7 +3,7 @@ import { defineField, defineType } from 'sanity';
 export const gallery = defineType({
   name: 'gallery',
   type: 'document',
-  title: 'GalleryPage',
+  title: 'Gallery',
   description: 'Configure the gallery page of the website.',
   fields: [
     defineField({

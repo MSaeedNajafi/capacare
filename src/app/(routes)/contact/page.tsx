@@ -4,7 +4,8 @@ import { MdLocationOn, MdEmail } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
-import { Application } from '@/components/application';
+import { getPageContent } from './get-page-content/get-page-content';
+import { ContactForm } from './form';
 
 const CONTENT = {
   header: {
@@ -67,7 +68,10 @@ const STYLES = {
   },
 };
 
-const Contact = () => {
+const Contact = async () => {
+  const result = await getPageContent();
+  const { contactForm } = result;
+
   return (
     <>
       <Section
@@ -138,7 +142,8 @@ const Contact = () => {
         sectionSubtitle="We are excited to hear from you and ready to help with any questions you may have"
         highlightWordsFromEnd={1}
       >
-        <Application />
+        {/*<Application />*/}
+        <ContactForm form={contactForm} />
       </Section>
     </>
   );
