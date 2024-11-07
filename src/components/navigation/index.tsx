@@ -10,7 +10,7 @@ import { useState } from 'react';
 interface NavProp {
   navItems: {
     label: string;
-    url: string;
+    url?: string;
     children?: { label: string; url: string }[];
   }[];
   isMobileMenuOpen: boolean;
@@ -55,8 +55,8 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                 onMouseLeave={() => setDropdownOpen(null)}
               >
                 <Link
-                  href={navItem.url}
-                  className={linkClassNames}
+                  href={navItem.children ? undefined : navItem.url}
+                  className={classNames(linkClassNames)}
                   onClick={() => {
                     handleNavClick();
                     if (navItem.children && !isMobileMenuOpen) {

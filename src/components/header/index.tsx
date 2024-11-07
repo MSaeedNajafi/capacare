@@ -15,6 +15,10 @@ export const navitems = [
   {
     label: 'Get In Touch',
     url: '/contact',
+  },
+  {
+    label: 'Join Us',
+    url: '',
     children: [
       { label: 'become a trainer', url: '/become-a-trainer' },
       { label: 'become a student', url: '/become-a-student' },
