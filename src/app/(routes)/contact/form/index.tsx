@@ -13,31 +13,21 @@ interface FormErrors {
 
 interface ContactFormProps {
   form: ContactFormType;
-  onSubmit: (data: FormData) => void;
 }
 
-export function ContactForm({ form, onSubmit }: ContactFormProps) {
+export function ContactForm({ form }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({});
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // Use identifier
-    //instead of identifier
-    const newErrors: FormErrors = {};
-    form.fields.forEach((field) => {
-      if (field.required && !formData[field.identifier]) {
-        newErrors[field.identifier] = `${field.label} is required`;
-      }
-    });
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
+    try {
+      // Send test email
+      const response = await fetch('/api/send-form-as-email');
+      console.log(response);
+    } catch (error) {
+      console.error(error);
     }
-
-    onSubmit(formData);
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -88,10 +78,9 @@ export function ContactForm({ form, onSubmit }: ContactFormProps) {
   };
 
   const renderField = (field: FormField) => {
-    // Create commonProps with the current string value of the identifier
     const commonProps = {
-      id: field.identifier, // Use the string value
-      name: field.identifier, // Use the string value
+      id: field.identifier,
+      name: field.identifier,
       value: formData[field.identifier] || '',
       onChange: handleChange,
       placeholder: field.placeholder,

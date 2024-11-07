@@ -1,10 +1,7 @@
 export interface FormField {
   _key: string;
   label: string;
-  identifier: {
-    _type: 'slug';
-    current: string;
-  };
+  identifier: string;
   type: string;
   required: boolean;
   placeholder?: string;

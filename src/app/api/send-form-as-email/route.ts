@@ -10,9 +10,6 @@ const transporter = nodemailer.createTransport({
 });
 
 export async function GET() {
-  console.log(process.env.GMAIL_USER);
-  console.log(process.env.GMAIL_APP_PASSWORD);
-
   try {
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
