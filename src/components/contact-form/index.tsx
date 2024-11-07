@@ -64,12 +64,14 @@ export const ContactForm = ({ formType = 'general', onSubmit }: ContactFormProps
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newErrors = validateForm();
-    if (Object.keys(newErrors).length === 0) {
-      onSubmit(formData);
-    } else {
-      setErrors(newErrors);
-    }
+    onSubmit(formData);
+
+    // const newErrors = validateForm();
+    // if (Object.keys(newErrors).length === 0) {
+    //   onSubmit(formData);
+    // } else {
+    //   setErrors(newErrors);
+    // }
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
