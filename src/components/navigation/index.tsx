@@ -45,7 +45,9 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
       <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
         <div className={styles.linkContainer}>
           {navItems.map((navItem, index) => {
-            const isActive = pathname === navItem.url || (navItem.children && navItem.children.some((child) => pathname === child.url));
+            // const isActive = pathname === navItem.url || (navItem.children && navItem.children.some((child) => pathname === child.url));
+            const isActive =
+              pathname === navItem.url || (navItem.children && navItem.children.some((child) => pathname === child.url)) || dropdownOpen === index;
             const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
             return (
               <div
@@ -58,8 +60,9 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                   href={navItem.children ? undefined : navItem.url}
                   className={classNames(linkClassNames)}
                   onClick={() => {
-                    handleNavClick();
-                    if (navItem.children && !isMobileMenuOpen) {
+                    if (!navItem.children) {
+                      handleNavClick();
+                    } else if (!isMobileMenuOpen) {
                       setDropdownOpen(index);
                     }
                   }}
