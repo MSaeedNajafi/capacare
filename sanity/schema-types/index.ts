@@ -10,9 +10,10 @@ import { about } from '@/sanity/schema-types/pages/about';
 import { gallery } from '@/sanity/schema-types/pages/gallery';
 import { home } from '@/sanity/schema-types/pages/home';
 import { news } from '@/sanity/schema-types/pages/news';
+import { SchemaTypeDefinition } from 'sanity';
 
 const pages = [about, home, news, gallery];
 const fields = [accessibleImage, callToAction, heroSectionSlide, portableTextEditor];
 const documents = [sponsor, heroSection, newsArticle, galleryItem];
 
-export const schemaTypes = [...pages, ...fields, ...documents];
+export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];
