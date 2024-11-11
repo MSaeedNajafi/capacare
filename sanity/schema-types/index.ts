@@ -13,9 +13,10 @@ import { home } from '@/sanity/schema-types/pages/home';
 import { news } from '@/sanity/schema-types/pages/news';
 import { contact } from '@/sanity/schema-types/pages/contact';
 import { formField } from '@/sanity/schema-types/fields/form-field';
+import { SchemaTypeDefinition } from 'sanity';
 
 const pages = [about, home, news, gallery, contact];
 const documents = [sponsor, heroSection, newsArticle, galleryItem, form];
 const fields = [accessibleImage, callToAction, heroSectionSlide, portableTextEditor, formField];
 
-export const schemaTypes = [...pages, ...fields, ...documents];
+export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];

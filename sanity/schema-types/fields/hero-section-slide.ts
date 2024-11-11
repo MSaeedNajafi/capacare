@@ -1,6 +1,6 @@
-import { defineArrayMember, defineField } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
-export const heroSectionSlide = defineArrayMember({
+export const heroSectionSlide = defineType({
   name: 'heroSectionSlide',
   type: 'object',
   title: 'Hero Section Slide',
