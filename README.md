@@ -8,19 +8,21 @@ First use the common installation of your clone:
 npm install
 ```
 
+Make a copy of the .env-example file and rename it .env
+
+```bash
+cp .env-example .env
+```
+
 Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+Open [http://localhost:3000/cms](http://localhost:3000/cms) to access the sanity cms.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
