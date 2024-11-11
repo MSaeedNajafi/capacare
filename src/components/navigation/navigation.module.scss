@@ -34,7 +34,7 @@
 }
 
 .linkText {
-  @apply relative;
+  @apply relative cursor-pointer;
 
   &::after {
     @apply absolute bottom-[-5px] left-1/2 h-[2px] w-0 bg-success-500 transition-all duration-300 ease-in-out content-[''];
@@ -71,8 +71,7 @@
 }
 
 .dropdown {
-  @apply absolute   hidden rounded-lg bg-white p-4 shadow-lg;
-  min-width: 200px;
+  @apply absolute hidden min-w-52 rounded-lg bg-white p-4 shadow-lg;
 }
 
 .dropdownOpen {
