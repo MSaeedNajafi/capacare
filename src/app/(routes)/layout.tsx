@@ -5,6 +5,7 @@ import { NextUIProvider } from '@nextui-org/react';
 import classNames from 'classnames';
 import type { Metadata } from 'next';
 import { Nunito_Sans, Raleway } from 'next/font/google';
+import { ScrollIndicator } from '@/components/common/scroll-indicator';
 
 const nunitoSans = Nunito_Sans({
   weight: ['900'], // Black
@@ -61,6 +62,7 @@ export default function RootLayout({
           {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
           <main className="main-container">{children}</main>
           <Footer className="footer-container" />
+          <ScrollIndicator />
         </NextUIProvider>
       </body>
     </html>
