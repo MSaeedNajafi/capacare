@@ -11,11 +11,6 @@ const CONTENT = {
   },
 };
 
-const STYLES = {
-  container: 'content-container',
-  content: 'mx-auto max-w-7xl',
-};
-
 const BecomeTrainer = () => {
   return (
     <>
@@ -28,8 +23,8 @@ const BecomeTrainer = () => {
         centerText={true}
         highlightWordsFromEnd={1}
       >
-        <div className={STYLES.container}>
-          <div className={STYLES.content}>
+        <div className="content-container">
+          <div className="mx-auto max-w-7xl">
             <TabsContent />
           </div>
         </div>
