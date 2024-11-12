@@ -40,7 +40,11 @@ export const NavLinkItem = ({ label, url, childMenu, isMobileMenuOpen, size, onC
   }, [isMobileMenuOpen]);
 
   return (
-    <div className={classNames(styles.navItem, isMobileMenuOpen ? 'flex flex-col' : '')}>
+    <div
+      className={classNames(styles.navItem, isMobileMenuOpen ? 'flex flex-col' : '')}
+      onMouseEnter={!isMobileMenuOpen ? toggleDropdown : undefined}
+      onMouseLeave={!isMobileMenuOpen ? toggleDropdown : undefined}
+    >
       <Link
         href={!childMenu ? url : undefined}
         className={classNames(linkClassNames, 'self-center')}
