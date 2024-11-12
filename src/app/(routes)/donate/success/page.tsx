@@ -27,25 +27,6 @@ const CONTENT = {
   },
 };
 
-const STYLES = {
-  PAGE_CONTAINER: 'p-6',
-  CONTAINER: 'my-10 container mx-auto flex max-w-4xl flex-col items-center justify-center',
-  STATUS_LABEL: {
-    BASE: 'mb-2 uppercase tracking-wider',
-    SUCCESS: 'text-success-500',
-    ERROR: 'text-primary-500',
-    LOADING: 'text-yellow-500',
-  },
-  CARD: 'w-full overflow-hidden border border-gray-100 bg-white shadow-lg',
-  CARD_BODY: 'p-8',
-  DESCRIPTION: 'mb-6',
-  EMAIL_CONTAINER: 'mb-8 rounded-lg bg-[#14213D] p-4 text-white',
-  EMAIL_LABEL: 'text-primary-400',
-  SPINNER_CONTAINER: 'mb-6 flex justify-center',
-  SPINNER: `h-12 w-12 animate-spin rounded-full border-4 
-             border-[#D84A4A] border-t-transparent`,
-};
-
 type Status = 'loading' | 'success' | 'error';
 
 type SessionStatus = {
@@ -83,13 +64,14 @@ export default function SuccessPage() {
     checkStatus();
   }, [sessionId]);
 
-  const getStatusLabelClassName = (currentStatus: Status) => {
-    const statusClassMap: Record<Status, string> = {
-      loading: STYLES.STATUS_LABEL.LOADING,
-      error: STYLES.STATUS_LABEL.ERROR,
-      success: STYLES.STATUS_LABEL.SUCCESS,
+  const getStatusLabelClassName = (currentStatus: Status): string => {
+    const baseClasses = 'mb-2 uppercase tracking-wider';
+    const statusClasses = {
+      loading: 'text-yellow-500',
+      error: 'text-primary-500',
+      success: 'text-success-500',
     };
-    return `${STYLES.STATUS_LABEL.BASE} ${statusClassMap[currentStatus]}`;
+    return `${baseClasses} ${statusClasses[currentStatus]}`;
   };
 
   const renderContent = () => {
@@ -100,11 +82,11 @@ export default function SuccessPage() {
             <Text variant="p" className={getStatusLabelClassName(status)}>
               Processing
             </Text>
-            <div className={STYLES.SPINNER_CONTAINER}>
-              <div className={STYLES.SPINNER} />
+            <div className="mb-6 flex justify-center">
+              <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary-500 border-t-transparent" />
             </div>
             <Text variant="h4">{CONTENT.STATES.LOADING.TITLE}</Text>
-            <Text variant="p" className={STYLES.DESCRIPTION}>
+            <Text variant="p" className="mb-6">
               {CONTENT.STATES.LOADING.DESCRIPTION}
             </Text>
           </>
@@ -117,7 +99,7 @@ export default function SuccessPage() {
               Error
             </Text>
             <Text variant="h4">{CONTENT.STATES.ERROR.TITLE}</Text>
-            <Text variant="p" className={STYLES.DESCRIPTION}>
+            <Text variant="p" className="mb-6">
               {CONTENT.STATES.ERROR.DESCRIPTION}
             </Text>
             <Button onClick={() => (window.location.href = '/')}>{CONTENT.BUTTON.HOME}</Button>
@@ -129,13 +111,13 @@ export default function SuccessPage() {
           <>
             <Text className={getStatusLabelClassName(status)}>Success</Text>
             <Text variant="h4">{CONTENT.STATES.SUCCESS.TITLE}</Text>
-            <Text variant="p" className={STYLES.DESCRIPTION}>
+            <Text variant="p" className="mb-6">
               {CONTENT.STATES.SUCCESS.DESCRIPTION}
             </Text>
             {sessionData?.customer_email && (
-              <div className={STYLES.EMAIL_CONTAINER}>
+              <div className="mb-8 rounded-lg bg-danger-500 p-4 text-white">
                 <Text variant="p" className="mb-1">
-                  <Text variant="span" className={STYLES.EMAIL_LABEL}>
+                  <Text variant="span" className="text-primary-400">
                     {CONTENT.STATES.SUCCESS.EMAIL_PREFIX}
                   </Text>
                 </Text>
@@ -149,10 +131,10 @@ export default function SuccessPage() {
   };
 
   return (
-    <div className={STYLES.PAGE_CONTAINER}>
-      <div className={STYLES.CONTAINER}>
-        <Card className={STYLES.CARD}>
-          <CardBody className={STYLES.CARD_BODY}>{renderContent()}</CardBody>
+    <div className="p-6">
+      <div className="container mx-auto my-10 flex max-w-4xl flex-col items-center justify-center">
+        <Card className="w-full overflow-hidden border border-gray-100 bg-white shadow-lg">
+          <CardBody className="p-8">{renderContent()}</CardBody>
         </Card>
       </div>
     </div>

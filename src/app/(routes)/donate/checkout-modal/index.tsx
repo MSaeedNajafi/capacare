@@ -13,24 +13,6 @@ const CONTENT = {
       CANCEL: 'Cancel',
     },
   },
-  MODAL_CONFIG: {
-    SCROLL: 'inside' as const,
-    ARIA_BASE: 'payment-modal',
-  },
-};
-
-const STYLES = {
-  MODAL: {
-    CONTAINER: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
-    HEADER: 'text-2xl font-bold text-[#0B1F3A] px-6 pt-6 border-b-0',
-    BODY: 'px-6 py-6',
-    FOOTER: 'px-6 pb-6 pt-2 border-t-0',
-  },
-  CONTENT: {
-    LOADER: 'flex items-center justify-center py-8 text-gray-600',
-    ERROR: 'rounded-lg border-2 border-red-100 bg-red-50 p-4 text-center text-red-500',
-    CHECKOUT: 'rounded-lg border-2 border-gray-200 bg-white p-4',
-  },
 };
 
 interface CheckoutModalProps {
@@ -57,12 +39,12 @@ export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, te
 
   const renderContent = () => {
     if (!clientSecret) {
-      return <div className={STYLES.CONTENT.ERROR}>{texts.failedText}</div>;
+      return <div className="rounded-lg border-2 border-red-100 bg-primary-500 p-4 text-center text-primary-500">{texts.failedText}</div>;
     }
 
     return (
       <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
-        <EmbeddedCheckout className={STYLES.CONTENT.CHECKOUT} />
+        <EmbeddedCheckout className="rounded-lg border-2 border-gray-200 bg-white p-4" />
       </EmbeddedCheckoutProvider>
     );
   };
@@ -75,19 +57,19 @@ export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, te
       scrollBehavior="inside"
       aria-labelledby="payment-modal-title"
       classNames={{
-        base: STYLES.MODAL.CONTAINER,
+        base: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
       }}
     >
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader id="payment-modal-title" className={STYLES.MODAL.HEADER}>
+            <ModalHeader id="payment-modal-title" className="border-b-0 px-6 pt-6 text-2xl font-bold text-black">
               {texts.title}
             </ModalHeader>
 
-            <ModalBody className={STYLES.MODAL.BODY}>{renderContent()}</ModalBody>
+            <ModalBody className="px-6 py-6">{renderContent()}</ModalBody>
 
-            <ModalFooter className={STYLES.MODAL.FOOTER}>
+            <ModalFooter className="border-t-0 px-6 pb-6 pt-2">
               <Button onClick={onClose} aria-label={texts.cancelButton}>
                 {texts.cancelButton}
               </Button>

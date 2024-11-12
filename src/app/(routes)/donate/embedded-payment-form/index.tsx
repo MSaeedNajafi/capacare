@@ -48,21 +48,6 @@ const CONTENT = {
   },
 };
 
-const STYLES = {
-  BUTTON_BASE: 'cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all',
-  BUTTON_ACTIVE: 'border-[#D84A4A] bg-white hover:bg-white !text-black',
-  BUTTON_INACTIVE: 'border-gray-200 bg-white !text-black hover:bg-white hover:border-[#0B1F3A]/20',
-  INPUT:
-    'mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none',
-  NEXT_BUTTON: 'w-full rounded-lg py-4 transition-all',
-  CARD: 'border border-gray-100 bg-white shadow-lg',
-  CARD_BODY: 'p-6',
-  TITLE: 'mb-6',
-  PAYMENT_TYPE_CONTAINER: 'mb-6 flex gap-3',
-  AMOUNT_GRID: 'mb-6 grid grid-cols-3 gap-3',
-  ERROR_MESSAGE: 'mb-4 text-primary-500',
-};
-
 export const EmbeddedPaymentForm = ({
   onError,
   initialPaymentType = CONTENT.DEFAULTS.PAYMENT_TYPE,
@@ -142,19 +127,23 @@ export const EmbeddedPaymentForm = ({
   };
 
   const getButtonClasses = (isActive: boolean): string => {
-    return `${STYLES.BUTTON_BASE} ${isActive ? STYLES.BUTTON_ACTIVE : STYLES.BUTTON_INACTIVE}`;
+    return `cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all ${
+      isActive
+        ? 'border-[#D84A4A] bg-white hover:bg-white !text-black'
+        : 'border-gray-200 bg-white !text-black hover:bg-white hover:border-[#0B1F3A]/20'
+    }`;
   };
 
   return (
     <>
-      <Card className={STYLES.CARD}>
-        <CardBody className={STYLES.CARD_BODY}>
-          <Text variant="h4" className={STYLES.TITLE}>
+      <Card className="border border-gray-100 bg-white">
+        <CardBody className="p-6">
+          <Text variant="h4" className="mb-6">
             {CONTENT.TEXT.TITLE}
           </Text>
 
           {/* Payment Type Tabs */}
-          <div className={STYLES.PAYMENT_TYPE_CONTAINER}>
+          <div className="mb-6 flex gap-3">
             <Button
               className={getButtonClasses(paymentType === 'one-time')}
               onClick={() => setPaymentType('one-time')}
@@ -175,7 +164,7 @@ export const EmbeddedPaymentForm = ({
           </div>
 
           {/* Amount Buttons */}
-          <div className={STYLES.AMOUNT_GRID}>
+          <div className="mb-6 grid grid-cols-3 gap-3">
             {predefinedAmounts.map((value) => (
               <Button
                 key={value}
@@ -193,7 +182,7 @@ export const EmbeddedPaymentForm = ({
           <input
             type="text"
             placeholder={`${CONTENT.TEXT.CUSTOM_AMOUNT_PLACEHOLDER}`}
-            className={STYLES.INPUT}
+            className="mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none"
             onChange={handleCustomAmountChange}
             value={isCustomAmount ? amount : ''}
             aria-label="Custom amount input"
@@ -201,13 +190,13 @@ export const EmbeddedPaymentForm = ({
 
           {/* Error Display */}
           {error && (
-            <div className={STYLES.ERROR_MESSAGE} role="alert">
+            <div className="mb-4 text-primary-500" role="alert">
               {error}
             </div>
           )}
 
           {/* Submit Button */}
-          <Button className={STYLES.NEXT_BUTTON} onClick={createCheckoutSession} disabled={isLoading}>
+          <Button className="w-full rounded-lg py-4 transition-all" onClick={createCheckoutSession} disabled={isLoading}>
             {isLoading ? 'Processing...' : CONTENT.TEXT.NEXT_BUTTON}
           </Button>
         </CardBody>
