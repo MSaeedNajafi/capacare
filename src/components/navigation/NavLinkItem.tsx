@@ -57,7 +57,7 @@ export const NavLinkItem = ({ label, url, childMenu, isMobileMenuOpen, size, onC
         }}
         size={size}
       >
-        <span className={styles.linkText}>{label[0].toUpperCase() + label.slice(1)}</span>
+        <span className={classNames(styles.linkText, dropdownOpen ? 'text-success-500' : '')}>{label[0].toUpperCase() + label.slice(1)}</span>
         {childMenu && (
           <FaChevronDown
             size={12}
