@@ -1,8 +1,13 @@
-import { defineField, defineType } from 'sanity';
+import { defineField, defineType, ValidationContext } from 'sanity';
 
 interface FormFieldOption {
   title: string;
   value: string;
+}
+
+interface FormFieldParent {
+  type: string;
+  [key: string]: unknown;
 }
 
 const fieldTypeOptions: FormFieldOption[] = [
@@ -11,6 +16,7 @@ const fieldTypeOptions: FormFieldOption[] = [
   { title: 'Textarea', value: 'textarea' },
   { title: 'Select', value: 'select' },
   { title: 'Checkbox', value: 'checkbox' },
+  { title: 'File Upload', value: 'file' },
 ];
 
 export const formField = defineType({
@@ -54,14 +60,41 @@ export const formField = defineType({
       title: 'Options',
       type: 'array',
       of: [{ type: 'string' }],
-      hidden: ({ parent }) => parent?.type !== 'select',
-      // validation: (Rule) =>
-      //   Rule.custom((options, context) => {
-      //     if (context.parent?.type === 'select' && (!options || options.length === 0)) {
-      //       return 'Select fields must have at least one option';
-      //     }
-      //     return true;
-      //   })
+      hidden: ({ parent }) => (parent as FormFieldParent)?.type !== 'select',
+    }),
+    defineField({
+      name: 'acceptedFileTypes',
+      title: 'Accepted File Types',
+      type: 'array',
+      of: [{ type: 'string' }],
+      initialValue: ['image/*', 'application/pdf'],
+      hidden: ({ parent }) => (parent as FormFieldParent)?.type !== 'file',
+      description: 'Enter MIME types (e.g., image/*, application/pdf, etc.)',
+      validation: (Rule) =>
+        Rule.custom((fileTypes, context: ValidationContext) => {
+          const parent = context.parent as FormFieldParent;
+          if (parent?.type === 'file' && (!fileTypes || fileTypes.length === 0)) {
+            return 'File upload fields must specify at least one accepted file type';
+          }
+          return true;
+        }),
+    }),
+    defineField({
+      name: 'maxFileSize',
+      title: 'Maximum File Size (in MB)',
+      type: 'number',
+      initialValue: 5,
+      hidden: ({ parent }) => (parent as FormFieldParent)?.type !== 'file',
+      validation: (Rule) =>
+        Rule.custom((maxSize, context: ValidationContext) => {
+          const parent = context.parent as FormFieldParent;
+          if (parent?.type === 'file') {
+            if (!maxSize) return 'Maximum file size is required';
+            if (maxSize <= 0) return 'Maximum file size must be greater than 0';
+            if (maxSize > 100) return 'Maximum file size cannot exceed 100MB';
+          }
+          return true;
+        }),
     }),
   ],
 });

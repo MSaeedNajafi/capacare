@@ -1,6 +1,6 @@
 import { defineType, defineField } from 'sanity';
 
-type FieldType = 'text' | 'email' | 'textarea' | 'select' | 'checkbox';
+type FieldType = 'text' | 'email' | 'textarea' | 'select' | 'checkbox' | 'file';
 
 interface FormField {
   _type: 'formField';
@@ -12,6 +12,8 @@ interface FormField {
   type: FieldType;
   required: boolean;
   options?: string[];
+  acceptedFileTypes?: string[];
+  maxFileSize?: number;
 }
 
 interface FormDocument {

@@ -4,7 +4,7 @@ import { useState, FormEvent, ChangeEvent } from 'react';
 import { FormField, ContactForm as ContactFormType } from '../query-types';
 
 interface FormData {
-  [key: string]: string;
+  [key: string]: string | File;
 }
 
 interface FormErrors {
@@ -27,15 +27,17 @@ export function ContactForm({ form }: ContactFormProps) {
     setSubmitStatus(null);
 
     try {
+      const submitFormData = new FormData();
+
+      Object.entries(formData).forEach(([key, value]) => {
+        submitFormData.append(key, value);
+      });
+
+      submitFormData.append('formConfig', JSON.stringify(form));
+
       const response = await fetch('/api/send-form-as-email', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          formData,
-          formConfig: form,
-        }),
+        body: submitFormData,
       });
 
       if (!response.ok) {
@@ -58,7 +60,7 @@ export function ContactForm({ form }: ContactFormProps) {
       ...prev,
       [name]: value,
     }));
-    // Clear error when user starts typing
+
     if (errors[name]) {
       setErrors((prev) => ({
         ...prev,
@@ -67,7 +69,53 @@ export function ContactForm({ form }: ContactFormProps) {
     }
   };
 
-  // Helper to determine if a field should be full width
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>, field: FormField) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file size
+    if (field.maxFileSize && file.size > field.maxFileSize * 1024 * 1024) {
+      setErrors((prev) => ({
+        ...prev,
+        [field.identifier]: `File size must be less than ${field.maxFileSize}MB`,
+      }));
+      return;
+    }
+
+    // Validate file type
+    if (field.acceptedFileTypes?.length) {
+      const fileType = file.type;
+      const isValidType = field.acceptedFileTypes.some((type) => {
+        if (type.endsWith('/*')) {
+          // Handle wildcards like 'image/*'
+          const generalType = type.split('/')[0];
+          return fileType.startsWith(`${generalType}/`);
+        }
+        return type === fileType;
+      });
+
+      if (!isValidType) {
+        setErrors((prev) => ({
+          ...prev,
+          [field.identifier]: `Invalid file type. Accepted types: ${field.acceptedFileTypes!.join(', ')}`,
+        }));
+        return;
+      }
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      [field.identifier]: file,
+    }));
+
+    if (errors[field.identifier]) {
+      setErrors((prev) => ({
+        ...prev,
+        [field.identifier]: '',
+      }));
+    }
+  };
+
   const isFullWidth = (type: string) => ['textarea', 'message'].includes(type);
 
   // Group fields into rows (2 columns for regular fields, 1 column for full-width fields)
@@ -103,19 +151,38 @@ export function ContactForm({ form }: ContactFormProps) {
     const commonProps = {
       id: field.identifier,
       name: field.identifier,
-      value: formData[field.identifier] || '',
-      onChange: handleChange,
-      placeholder: field.placeholder,
       className: `w-full rounded-md border p-2 ${errors[field.identifier] ? 'border-primary-500' : 'border-gray-300'}`,
     };
 
     switch (field.type) {
+      case 'file':
+        return (
+          <div className="relative">
+            <input
+              type="file"
+              {...commonProps}
+              className="hidden"
+              onChange={(e) => handleFileChange(e, field)}
+              accept={field.acceptedFileTypes?.join(',')}
+            />
+            <div
+              className="flex min-h-[2.5rem] w-full cursor-pointer items-center gap-2 rounded-md border
+                        border-gray-300 bg-white px-3 py-2 hover:bg-gray-50"
+              onClick={() => document.getElementById(field.identifier)?.click()}
+            >
+              <span className="text-gray-500">{formData[field.identifier] ? (formData[field.identifier] as File).name : 'Choose file...'}</span>
+            </div>
+            {field.acceptedFileTypes && <p className="mt-1 text-sm text-gray-500">Accepted files: {field.acceptedFileTypes.join(', ')}</p>}
+            {field.maxFileSize && <p className="mt-1 text-sm text-gray-500">Maximum size: {field.maxFileSize}MB</p>}
+          </div>
+        );
+
       case 'textarea':
-        return <textarea {...commonProps} rows={4} />;
+        return <textarea {...commonProps} rows={4} value={(formData[field.identifier] as string) || ''} onChange={handleChange} />;
 
       case 'select':
         return (
-          <select {...commonProps}>
+          <select {...commonProps} value={(formData[field.identifier] as string) || ''} onChange={handleChange}>
             <option value="">Select an option</option>
             {field.options?.map((option) => (
               <option key={option} value={option}>
@@ -125,14 +192,27 @@ export function ContactForm({ form }: ContactFormProps) {
           </select>
         );
 
-      case 'email':
-        return <input {...commonProps} type="email" />;
+      case 'checkbox':
+        return (
+          <input
+            {...commonProps}
+            type="checkbox"
+            checked={formData[field.identifier] === 'true'}
+            onChange={(e) => {
+              handleChange({
+                ...e,
+                target: { ...e.target, value: e.target.checked.toString() },
+              } as ChangeEvent<HTMLInputElement>);
+            }}
+            className="h-4 w-4 rounded border-gray-300 text-primary-500 focus:ring-primary-500"
+          />
+        );
 
-      case 'tel':
-        return <input {...commonProps} type="tel" />;
+      case 'email':
+        return <input {...commonProps} type="email" value={(formData[field.identifier] as string) || ''} onChange={handleChange} />;
 
       default:
-        return <input {...commonProps} type="text" />;
+        return <input {...commonProps} type="text" value={(formData[field.identifier] as string) || ''} onChange={handleChange} />;
     }
   };
 
@@ -155,9 +235,9 @@ export function ContactForm({ form }: ContactFormProps) {
         </div>
       ))}
 
-      {submitStatus === 'success' && <p className="mb-4 text-green-600">Message sent successfully!</p>}
+      {submitStatus === 'success' && <p className="mb-4 text-success-500">Message sent successfully!</p>}
 
-      {submitStatus === 'error' && <p className="mb-4 text-red-600">Failed to send message. Please try again.</p>}
+      {submitStatus === 'error' && <p className="mb-4 text-primary-500">Failed to send message. Please try again.</p>}
 
       <button
         type="submit"

@@ -6,6 +6,8 @@ export interface FormField {
   required: boolean;
   placeholder?: string;
   options?: string[];
+  maxFileSize?: number;
+  acceptedFileTypes?: string[];
 }
 
 export interface ContactForm {
