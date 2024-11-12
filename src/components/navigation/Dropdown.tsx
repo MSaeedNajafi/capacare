@@ -4,7 +4,7 @@ import styles from './navigation.module.scss';
 import classNames from 'classnames';
 
 interface DropdownProps {
-  chilMenu: {
+  childMenu: {
     label: string;
     url: string;
   }[];
@@ -14,7 +14,7 @@ interface DropdownProps {
   isOpen: boolean;
 }
 
-export const Dropdown = ({ chilMenu, isMobileMenuOpen, size, closeDropdown, isOpen }: DropdownProps) => {
+export const Dropdown = ({ childMenu, isMobileMenuOpen, size, closeDropdown, isOpen }: DropdownProps) => {
   const pathname = usePathname();
 
   return (
@@ -27,7 +27,7 @@ export const Dropdown = ({ chilMenu, isMobileMenuOpen, size, closeDropdown, isOp
         isMobileMenuOpen ? 'mt-10 self-center' : '',
       )}
     >
-      {chilMenu.map((child, childIndex) => (
+      {childMenu.map((child, childIndex) => (
         <Link
           key={childIndex}
           href={child.url}

@@ -1,11 +1,9 @@
-import { Link } from '@nextui-org/react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
-import { FaChevronDown, FaHeart } from 'react-icons/fa6';
+import { FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
-import { useState } from 'react';
 import { navItems } from '@/lib/common-types/navItems';
 import { NavLinkItem } from './NavLinkItem';
 
@@ -14,6 +12,7 @@ interface NavProp {
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
   size?: 'sm' | 'md' | 'lg';
+  isMobileView?: boolean;
 }
 
 export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
@@ -30,19 +29,18 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
   };
 
   return (
-    <nav className={classMobileOrDesktop}>
+    <nav className={classNames(classMobileOrDesktop)}>
       <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
-        <div className={styles.linkContainer}>
+        <div className={classNames(styles.linkContainer, isMobileMenuOpen ? 'h-[40vh] max-h-screen w-full overflow-y-auto pr-4' : '')}>
           {navItems.map((navItem, index) => (
             <NavLinkItem
               key={index}
               label={navItem.label}
               url={navItem.url}
-              chilMenu={navItem.children}
+              childMenu={navItem.children}
               isMobileMenuOpen={isMobileMenuOpen}
               size={size}
               onCloseMenu={handleNavClick}
-              index={index}
             />
           ))}
         </div>
