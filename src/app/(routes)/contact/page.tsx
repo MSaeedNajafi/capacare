@@ -134,17 +134,18 @@ const Contact = async () => {
         </div>
       </Section>
 
-      {/* Application Section */}
-      <Section
-        sectionTitleVariant="h2"
-        backgroundColor="secondary"
-        sectionTitle="Got Questions?"
-        sectionSubtitle="We are excited to hear from you and ready to help with any questions you may have"
-        highlightWordsFromEnd={1}
-      >
-        {/*<Application />*/}
-        <ContactForm form={contactForm} />
-      </Section>
+      {/* Contact form Section - Only rendered if contactForm exists */}
+      {contactForm && (
+        <Section
+          sectionTitleVariant="h2"
+          backgroundColor="secondary"
+          sectionTitle="Got Questions?"
+          sectionSubtitle="We are excited to hear from you and ready to help with any questions you may have"
+          highlightWordsFromEnd={1}
+        >
+          <ContactForm form={contactForm} />
+        </Section>
+      )}
     </>
   );
 };

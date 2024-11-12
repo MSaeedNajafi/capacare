@@ -26,7 +26,6 @@ export const contact = defineType({
       type: 'reference',
       description: 'Select the contact form to display on this page',
       to: [{ type: 'form' }],
-      validation: (Rule) => Rule.required(),
     }),
   ],
   preview: {
