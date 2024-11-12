@@ -51,13 +51,12 @@ export async function POST(request: NextRequest) {
         }),
     );
 
-    // Filter out null values
     const validAttachments = attachments.filter(Boolean);
 
     // Create HTML content for email
     const htmlContent = `
       <h2>New Contact Form Submission</h2>
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto;">
+      <div style="font-family: Arial, sans-serif; max-width: 600px;">
         ${formConfig.fields
           .map((field: any) => {
             if (field.type === 'file') {
