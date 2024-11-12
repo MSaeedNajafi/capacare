@@ -14,6 +14,8 @@ export const getPageContent = async (): Promise<ContactPageContent> => {
         'image': image.asset,
          alt
       },
+      formSectionTitle,
+      formSectionSubtitle,
       "contactForm": contactForm-> {
         _id,
         _type,

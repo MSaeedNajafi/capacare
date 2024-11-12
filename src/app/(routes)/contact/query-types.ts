@@ -9,6 +9,8 @@ export type ContactPageContent = {
     image: SanityImageType;
     alt: string;
   };
+  formSectionTitle: string;
+  formSectionSubtitle: string;
   contactForm: ContactForm;
 };
 

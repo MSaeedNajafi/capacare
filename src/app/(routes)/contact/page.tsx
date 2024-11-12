@@ -29,7 +29,7 @@ const OFFICES = [
 
 const Contact = async () => {
   const result = await getPageContent();
-  const { contactForm, contactSubtitle, contactTitle, featuredImage } = result;
+  const { contactForm, contactSubtitle, contactTitle, featuredImage, formSectionTitle, formSectionSubtitle } = result;
 
   return (
     <>
@@ -111,8 +111,8 @@ const Contact = async () => {
         <Section
           sectionTitleVariant="h2"
           backgroundColor="secondary"
-          sectionTitle="Got Questions?"
-          sectionSubtitle="We are excited to hear from you and ready to help with any questions you may have"
+          sectionTitle={formSectionTitle}
+          sectionSubtitle={formSectionSubtitle}
           highlightWordsFromEnd={1}
         >
           <ContactForm form={contactForm} />

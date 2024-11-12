@@ -10,14 +10,14 @@ export const contact = defineType({
       type: 'string',
       name: 'contactTitle',
       title: 'Contact Section title',
-      description: 'Here comes the title for the Contact Section.',
+      description: 'Here comes the title for the Contact page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       type: 'string',
       name: 'contactSubtitle',
       title: 'Contact Section Subtitle',
-      description: 'Here comes the subtitle for the Contact Section.',
+      description: 'Here comes the subtitle for the Contact page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -25,6 +25,20 @@ export const contact = defineType({
       type: 'accessibleImage',
       title: 'Featured Image',
       description: 'Select featured image for contact page.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      type: 'string',
+      name: 'formSectionTitle',
+      title: 'Contact form section title',
+      description: 'Here comes the title for the contact form section.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      type: 'string',
+      name: 'formSectionSubtitle',
+      title: 'Contact form section subtitle',
+      description: 'Here comes the title for the contact form section.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
