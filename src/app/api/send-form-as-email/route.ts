@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
@@ -9,23 +9,45 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export async function GET() {
+export async function POST(request: NextRequest) {
   try {
+    const { formData, formConfig } = await request.json();
+
+    const htmlContent = `
+      <h2>New Contact Form Submission</h2>
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto;">
+        ${formConfig.fields
+          .map(
+            (field: any) => `
+          <div style="margin-bottom: 15px;">
+            <strong style="color: #666;">${field.label}:</strong>
+            <div style="margin-top: 5px;">${formData[field.identifier] || 'Not provided'}</div>
+          </div>
+        `,
+          )
+          .join('')}
+      </div>
+    `;
+
+    const textContent = formConfig.fields.map((field: any) => `${field.label}: ${formData[field.identifier] || 'Not provided'}`).join('\n\n');
+
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
       to: process.env.GMAIL_USER,
-      subject: 'Test Email from Next.js',
-      text: 'This is a test email from your Next.js application!',
-      html: `
-        <h1>Test Email</h1>
-        <p>This is a test email sent from your Next.js application using Nodemailer!</p>
-        <p>If you're seeing this, your email configuration is working correctly.</p>
-      `,
+      subject: formConfig.emailSubject || 'New Contact Form Submission',
+      text: textContent,
+      html: htmlContent,
     });
 
-    return NextResponse.json({ message: 'Test email sent successfully' }, { status: 200 });
+    return NextResponse.json({ message: 'Email sent successfully' }, { status: 200 });
   } catch (error) {
     console.error('Failed to send email:', error);
-    return NextResponse.json({ message: 'Failed to send email', error: error instanceof Error ? error.message : 'Unknown error' }, { status: 500 });
+    return NextResponse.json(
+      {
+        message: 'Failed to send email',
+        error: error instanceof Error ? error.message : 'Unknown error',
+      },
+      { status: 500 },
+    );
   }
 }

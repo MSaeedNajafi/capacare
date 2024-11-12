@@ -18,15 +18,37 @@ interface ContactFormProps {
 export function ContactForm({ form }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({});
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
     try {
-      // Send test email
-      const response = await fetch('/api/send-form-as-email');
-      console.log(response);
+      const response = await fetch('/api/send-form-as-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formData,
+          formConfig: form,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setSubmitStatus('success');
+      setFormData({});
     } catch (error) {
       console.error(error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -133,8 +155,17 @@ export function ContactForm({ form }: ContactFormProps) {
         </div>
       ))}
 
-      <button type="submit" className="rounded-md bg-primary-600 px-6 py-2 text-white transition-colors duration-200 hover:bg-primary-700">
-        {form.submitButtonText}
+      {submitStatus === 'success' && <p className="mb-4 text-green-600">Message sent successfully!</p>}
+
+      {submitStatus === 'error' && <p className="mb-4 text-red-600">Failed to send message. Please try again.</p>}
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={`rounded-md bg-primary-600 px-6 py-2 text-white transition-colors duration-200 
+          ${isSubmitting ? 'cursor-not-allowed opacity-50' : 'hover:bg-primary-700'}`}
+      >
+        {isSubmitting ? 'Sending...' : form.submitButtonText}
       </button>
     </form>
   );
