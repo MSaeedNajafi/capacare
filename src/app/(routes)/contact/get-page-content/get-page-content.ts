@@ -10,6 +10,10 @@ export const getPageContent = async (): Promise<ContactPageContent> => {
       _type,
       contactTitle,
       contactSubtitle,
+      featuredImage{
+        'image': image.asset,
+         alt
+      },
       "contactForm": contactForm-> {
         _id,
         _type,

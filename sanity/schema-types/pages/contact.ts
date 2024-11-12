@@ -21,6 +21,13 @@ export const contact = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'featuredImage',
+      type: 'accessibleImage',
+      title: 'Featured Image',
+      description: 'Select featured image for contact page.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'contactForm',
       title: 'Contact Form',
       type: 'reference',
