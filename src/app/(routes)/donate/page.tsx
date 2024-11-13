@@ -1,7 +1,7 @@
 import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
-import { Payment } from './payment';
 import { Text } from '@/components/common/text';
+import { EmbeddedPaymentForm } from './embedded-payment-form';
 
 interface BankDetail {
   label: string;
@@ -52,52 +52,25 @@ const CONTENT = {
   },
 };
 
-const STYLES = {
-  layout: {
-    container: 'content-container',
-    grid: 'grid grid-cols-1 gap-8 xl:grid-cols-2',
-    column: {
-      left: 'space-y-8',
-      right: 'relative hidden h-full xl:block',
-    },
-  },
-  card: {
-    wrapper: 'border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:shadow-xl',
-    body: 'p-4 sm:p-6',
-    title: 'mb-6',
-  },
-  bankDetails: {
-    container: 'rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4',
-    header: {
-      wrapper: 'mb-4 flex items-center gap-2 text-lg font-semibold',
-      code: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-500/10 text-primary-500',
-    },
-    details: {
-      wrapper: 'space-y-3',
-      row: 'flex flex-col space-y-1 sm:flex-row sm:items-center sm:gap-3 sm:space-y-0',
-      label: 'font-medium sm:w-32',
-      value: 'w-full overflow-x-auto rounded-md bg-white px-3 py-2 font-mono',
-    },
-  },
-  image: {
-    overlay: 'absolute inset-0 rounded-lg opacity-75 blur',
-    img: 'h-full w-full rounded-lg object-cover shadow-md',
-  },
-};
-
 interface BankDetailsProps extends BankLocation {}
 
 const BankDetails = ({ code, name, details }: BankDetailsProps) => (
-  <div className={STYLES.bankDetails.container}>
-    <Text variant="h6" className={STYLES.bankDetails.header.wrapper}>
-      <span className={STYLES.bankDetails.header.code}>{code}</span>
+  <div className="rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4">
+    <Text variant="h6" className="mb-4 flex items-center gap-2 text-lg font-semibold">
+      <Text variant="span" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+        {code}
+      </Text>
       {name}
     </Text>
-    <div className={STYLES.bankDetails.details.wrapper}>
+    <div className="space-y-3">
       {details.map(({ label, value }) => (
-        <div key={label} className={STYLES.bankDetails.details.row}>
-          <span className={STYLES.bankDetails.details.label}>{label}</span>
-          <span className={STYLES.bankDetails.details.value}>{value}</span>
+        <div key={label} className="flex flex-col space-y-1 sm:flex-row sm:items-center sm:gap-3 sm:space-y-0">
+          <Text variant="span" className="font-medium sm:w-32">
+            {label}
+          </Text>
+          <Text variant="span" className="w-full overflow-x-auto rounded-md bg-white px-3 py-2 font-mono">
+            {value}
+          </Text>
         </div>
       ))}
     </div>
@@ -114,16 +87,16 @@ const Donation = () => {
       centerText={true}
       highlightWordsFromEnd={1}
     >
-      <div className={STYLES.layout.container}>
-        <div className={STYLES.layout.grid}>
+      <div className="content-container">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           {/* Left Column */}
-          <div className={STYLES.layout.column.left}>
-            <Payment />
+          <div className="space-y-8 overflow-hidden rounded-md">
+            <EmbeddedPaymentForm />
 
             {/* Bank Transfer Card */}
-            <Card className={STYLES.card.wrapper}>
-              <CardBody className={STYLES.card.body}>
-                <Text variant="h4" className={STYLES.card.title}>
+            <Card className="border border-gray-100 bg-white" shadow="none">
+              <CardBody className="p-4 sm:p-6">
+                <Text variant="h4" className="mb-6">
                   {CONTENT.bankTransfer.title}
                 </Text>
 
@@ -139,9 +112,12 @@ const Donation = () => {
           </div>
 
           {/* Right Column - Image */}
-          <div className={STYLES.layout.column.right}>
-            <div className={`${STYLES.image.overlay}`}></div>
-            <img src="/placeholders/hero/dummy-hero-2.jpg" alt="Medical professionals at work" className={STYLES.image.img} />
+          <div className="relative hidden h-full xl:block">
+            <img
+              src="/placeholders/hero/dummy-hero-2.jpg"
+              alt="Medical professionals at work"
+              className="h-full w-full rounded-lg object-cover shadow-md"
+            />
           </div>
         </div>
       </div>

@@ -1,13 +1,13 @@
 .desktopView {
-  @apply hidden md:relative md:flex md:w-auto md:bg-transparent md:text-gray-900;
+  @apply hidden md:relative md:w-auto md:bg-transparent md:text-gray-900 xl:flex;
 }
 
 .container {
-  @apply flex flex-col items-center gap-8 text-gray-900 md:flex-row;
+  @apply flex flex-col items-center gap-8 text-gray-900 xl:flex-row;
 }
 
 .linkContainer {
-  @apply flex flex-col items-center gap-2 text-gray-900 md:flex-row;
+  @apply flex flex-col items-center gap-2 text-gray-900 xl:flex-row;
 }
 
 .navLink {
