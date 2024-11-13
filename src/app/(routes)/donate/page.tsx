@@ -90,11 +90,11 @@ const Donation = () => {
       <div className="content-container">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           {/* Left Column */}
-          <div className="space-y-8 overflow-hidden rounded-md">
+          <div className="space-y-8 rounded-md">
             <EmbeddedPaymentForm />
 
             {/* Bank Transfer Card */}
-            <Card className="border border-gray-100 bg-white" shadow="none">
+            <Card className="border border-gray-100 bg-white" shadow="md">
               <CardBody className="p-4 sm:p-6">
                 <Text variant="h4" className="mb-6">
                   {CONTENT.bankTransfer.title}
@@ -113,11 +113,7 @@ const Donation = () => {
 
           {/* Right Column - Image */}
           <div className="relative hidden h-full xl:block">
-            <img
-              src="/placeholders/hero/dummy-hero-2.jpg"
-              alt="Medical professionals at work"
-              className="h-full w-full rounded-lg object-cover shadow-md"
-            />
+            <img src="/placeholders/hero/dummy-hero-2.jpg" alt="Medical professionals at work" className="h-full w-full rounded-lg object-cover" />
           </div>
         </div>
       </div>

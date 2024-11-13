@@ -136,7 +136,7 @@ export const EmbeddedPaymentForm = ({
 
   return (
     <>
-      <Card className="border border-gray-100 bg-white" shadow="none">
+      <Card className="border border-gray-100 bg-white" shadow="md">
         <CardBody className="p-6">
           <Text variant="h4" className="mb-6">
             {CONTENT.TEXT.TITLE}

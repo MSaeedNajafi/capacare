@@ -63,7 +63,7 @@ const Contact = async () => {
             {/* Right Column - Content */}
             <div className="space-y-8">
               {OFFICES.map((office) => (
-                <Card key={office.id} className="border border-gray-100 bg-white shadow-lg transition-all duration-300">
+                <Card key={office.id} className="border border-gray-100 bg-white" shadow="md">
                   <CardBody className="p-4 sm:p-6">
                     <div className="mb-6 flex items-center gap-3">
                       <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
