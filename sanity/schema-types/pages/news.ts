@@ -5,19 +5,29 @@ export const news = defineType({
   type: 'document',
   title: 'News',
   description: 'Configure the news page of the website.',
+  groups: [{ title: 'General', name: 'generalGroup' }],
   fields: [
     defineField({
-      name: 'title',
       type: 'string',
-      title: 'Title',
-      description: 'The title of the news page.',
+      name: 'newsTitle',
+      title: 'News Section title',
+      group: 'generalGroup',
+      description: 'Here comes the title for the News page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'subtitle',
       type: 'string',
-      title: 'Subtitle',
-      description: 'The subtitle of the news page.',
+      name: 'newsSubtitle',
+      title: 'News Section Subtitle',
+      group: 'generalGroup',
+      description: 'Here comes the subtitle for the News page.',
+      validation: (Rule) => Rule.required(),
     }),
   ],
+  preview: {
+    select: {
+      title: 'newsTitle',
+      subtitle: 'newsSubtitle',
+    },
+  },
 });

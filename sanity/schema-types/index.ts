@@ -13,9 +13,12 @@ import { home } from '@/sanity/schema-types/pages/home';
 import { news } from '@/sanity/schema-types/pages/news';
 import { contact } from '@/sanity/schema-types/pages/contact';
 import { formField } from '@/sanity/schema-types/fields/form-field';
+import { trainer } from '@/sanity/schema-types/pages/trainer';
+import { student } from '@/sanity/schema-types/pages/student';
+import { donate } from '@/sanity/schema-types/pages/donate';
 import { SchemaTypeDefinition } from 'sanity';
 
-const pages = [about, home, news, gallery, contact];
+const pages = [about, home, news, gallery, contact, trainer, student, donate];
 const documents = [sponsor, heroSection, newsArticle, galleryItem, form];
 const fields = [accessibleImage, callToAction, heroSectionSlide, portableTextEditor, formField];
 
