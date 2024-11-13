@@ -2,6 +2,8 @@
 
 import { useState, FormEvent, ChangeEvent } from 'react';
 import { FormField, ContactForm as ContactFormType } from '../query-types';
+import { Button } from '@/components/common/button';
+import { CustomButtonColor } from '@/components/common/button/enums';
 
 interface FormData {
   [key: string]: string | File;
@@ -239,14 +241,9 @@ export function ContactForm({ form }: ContactFormProps) {
 
       {submitStatus === 'error' && <p className="mb-4 text-primary-500">Failed to send message. Please try again.</p>}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={`rounded-md bg-primary-600 px-6 py-2 text-white transition-colors duration-200 
-          ${isSubmitting ? 'cursor-not-allowed opacity-50' : 'hover:bg-primary-700'}`}
-      >
+      <Button color={CustomButtonColor.Primary} size="md" className="w-36">
         {isSubmitting ? 'Sending...' : form.submitButtonText}
-      </button>
+      </Button>
     </form>
   );
 }
