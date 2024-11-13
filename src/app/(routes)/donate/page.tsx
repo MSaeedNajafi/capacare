@@ -2,6 +2,7 @@ import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { EmbeddedPaymentForm } from './embedded-payment-form';
+import { getPageContent } from '@/app/(routes)/donate/get-page-content/get-page-content';
 
 interface BankDetail {
   label: string;
@@ -77,12 +78,15 @@ const BankDetails = ({ code, name, details }: BankDetailsProps) => (
   </div>
 );
 
-const Donation = () => {
+const Donation = async () => {
+  const result = await getPageContent();
+  const { donateTitle, donateSubtitle, featuredImage, stripeDonationCardTitle, stripeDonationButtonText, stripeDonationModalTitle } = result;
+
   return (
     <Section
       sectionTitleVariant="h1"
-      sectionTitle={CONTENT.header.title}
-      sectionSubtitle={CONTENT.header.subtitle}
+      sectionTitle={donateTitle}
+      sectionSubtitle={donateSubtitle}
       isTopSection={true}
       centerText={true}
       highlightWordsFromEnd={1}
@@ -91,7 +95,15 @@ const Donation = () => {
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           {/* Left Column */}
           <div className="space-y-8 rounded-md">
-            <EmbeddedPaymentForm />
+            <EmbeddedPaymentForm
+              content={{
+                nextButton: stripeDonationButtonText,
+                title: stripeDonationCardTitle,
+                modal: {
+                  title: stripeDonationModalTitle,
+                },
+              }}
+            />
 
             {/* Bank Transfer Card */}
             <Card className="bg-white" shadow="md">

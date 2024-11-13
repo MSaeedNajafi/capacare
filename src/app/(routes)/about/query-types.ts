@@ -1,1 +1,4 @@
-export type AboutPageContent = {};
+export type AboutPageContent = {
+  aboutTitle: string;
+  aboutSubtitle: string;
+};

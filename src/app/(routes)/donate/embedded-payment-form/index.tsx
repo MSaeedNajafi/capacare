@@ -13,6 +13,29 @@ const stripePromise = getClientStripe();
 export type PaymentType = 'one-time' | 'monthly';
 type Amount = string;
 
+interface ContentText {
+  title: string;
+  paymentTypes: {
+    oneTime: string;
+    monthly: string;
+  };
+  customAmountPlaceholder: string;
+  nextButton: string;
+  modal: Partial<{
+    title: string;
+    loading: string;
+    failed: string;
+    cancel: string;
+  }>;
+}
+
+interface DefaultValues {
+  paymentType: PaymentType;
+  amount: string;
+  predefinedAmounts: string[];
+  currency: string;
+}
+
 interface PaymentFormProps {
   onSuccess?: () => void;
   onError?: (error: Error) => void;
@@ -20,41 +43,54 @@ interface PaymentFormProps {
   initialAmount?: Amount;
   predefinedAmounts?: Amount[];
   currency?: string;
+  content?: Partial<ContentText>;
+  defaults?: Partial<DefaultValues>;
 }
 
-const CONTENT = {
-  TEXT: {
-    TITLE: 'Support Us',
-    PAYMENT_TYPES: {
-      ONE_TIME: 'One-time',
-      MONTHLY: 'Monthly',
-    },
-    CUSTOM_AMOUNT_PLACEHOLDER: 'Custom Amount',
-    COMMENT_LABEL: 'Write us a comment',
-    NEXT_BUTTON: 'Proceed to Donate',
-    MODAL_TITLE: 'Complete Your Donation',
-    MODAL: {
-      TITLE: 'Complete Your Donation',
-      LOADING: 'Preparing your checkout...',
-      FAILED: 'Failed to load checkout. Please try again.',
-      CANCEL: 'Cancel',
-    },
+const DEFAULT_CONTENT: ContentText = {
+  title: 'Support Us',
+  paymentTypes: {
+    oneTime: 'One-time',
+    monthly: 'Monthly',
   },
-  DEFAULTS: {
-    PAYMENT_TYPE: 'one-time' as PaymentType,
-    AMOUNT: '',
-    PREDEFINED_AMOUNTS: ['10', '50', '100'],
-    CURRENCY: 'eur',
+  customAmountPlaceholder: 'Custom Amount',
+  nextButton: 'Proceed to Donate',
+  modal: {
+    title: 'Complete Your Donation',
+    loading: 'Preparing your checkout...',
+    failed: 'Failed to load checkout. Please try again.',
+    cancel: 'Cancel',
   },
+};
+
+const DEFAULT_VALUES: DefaultValues = {
+  paymentType: 'one-time',
+  amount: '',
+  predefinedAmounts: ['10', '50', '100'],
+  currency: 'eur',
 };
 
 export const EmbeddedPaymentForm = ({
   onError,
-  initialPaymentType = CONTENT.DEFAULTS.PAYMENT_TYPE,
-  initialAmount = CONTENT.DEFAULTS.AMOUNT,
-  predefinedAmounts = CONTENT.DEFAULTS.PREDEFINED_AMOUNTS,
-  currency = CONTENT.DEFAULTS.CURRENCY,
+  initialPaymentType = DEFAULT_VALUES.paymentType,
+  initialAmount = DEFAULT_VALUES.amount,
+  predefinedAmounts = DEFAULT_VALUES.predefinedAmounts,
+  currency = DEFAULT_VALUES.currency,
+  content = DEFAULT_CONTENT,
 }: PaymentFormProps) => {
+  const finalContent: ContentText = {
+    ...DEFAULT_CONTENT,
+    ...content,
+    paymentTypes: {
+      ...DEFAULT_CONTENT.paymentTypes,
+      ...content.paymentTypes,
+    },
+    modal: {
+      ...DEFAULT_CONTENT.modal,
+      ...content.modal,
+    },
+  };
+
   // Form state
   const [paymentType, setPaymentType] = useState<PaymentType>(initialPaymentType);
   const [amount, setAmount] = useState<Amount>(initialAmount);
@@ -136,10 +172,10 @@ export const EmbeddedPaymentForm = ({
 
   return (
     <>
-      <Card className="border border-gray-100 bg-white" shadow="md">
+      <Card className="bg-white" shadow="md">
         <CardBody className="p-6">
           <Text variant="h4" className="mb-6">
-            {CONTENT.TEXT.TITLE}
+            {finalContent.title}
           </Text>
 
           {/* Payment Type Tabs */}
@@ -151,7 +187,7 @@ export const EmbeddedPaymentForm = ({
               color={CustomButtonColor.Primary}
               size="md"
             >
-              {CONTENT.TEXT.PAYMENT_TYPES.ONE_TIME}
+              {finalContent.paymentTypes.oneTime}
             </Button>
             <Button
               className={getButtonClasses(paymentType === 'monthly')}
@@ -159,7 +195,7 @@ export const EmbeddedPaymentForm = ({
               aria-label="Monthly payment"
               size="md"
             >
-              {CONTENT.TEXT.PAYMENT_TYPES.MONTHLY}
+              {finalContent.paymentTypes.monthly}
             </Button>
           </div>
 
@@ -181,7 +217,7 @@ export const EmbeddedPaymentForm = ({
           {/* Custom Amount Input */}
           <input
             type="text"
-            placeholder={`${CONTENT.TEXT.CUSTOM_AMOUNT_PLACEHOLDER}`}
+            placeholder={finalContent.customAmountPlaceholder}
             className="mb-6 w-full rounded-lg border-2 border-gray-200 px-4 py-3 transition-all placeholder:text-gray-400 focus:border-[#0B1F3A]/20 focus:outline-none"
             onChange={handleCustomAmountChange}
             value={isCustomAmount ? amount : ''}
@@ -197,7 +233,7 @@ export const EmbeddedPaymentForm = ({
 
           {/* Submit Button */}
           <Button className="w-full rounded-lg py-4 transition-all" onClick={createCheckoutSession} disabled={isLoading}>
-            {isLoading ? 'Processing...' : CONTENT.TEXT.NEXT_BUTTON}
+            {isLoading ? 'Processing...' : finalContent.nextButton}
           </Button>
         </CardBody>
       </Card>
@@ -210,10 +246,10 @@ export const EmbeddedPaymentForm = ({
         stripePromise={stripePromise}
         isLoading={isLoading}
         texts={{
-          title: CONTENT.TEXT.MODAL.TITLE,
-          loadingText: CONTENT.TEXT.MODAL.LOADING,
-          failedText: CONTENT.TEXT.MODAL.FAILED,
-          cancelButton: CONTENT.TEXT.MODAL.CANCEL,
+          title: finalContent.modal.title,
+          loadingText: finalContent.modal.loading,
+          failedText: finalContent.modal.failed,
+          cancelButton: finalContent.modal.cancel,
         }}
       />
     </>

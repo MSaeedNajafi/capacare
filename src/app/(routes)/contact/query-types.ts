@@ -1,8 +1,6 @@
 import { SanityImageType } from '@/lib/common-types/image';
 
 export type ContactPageContent = {
-  _id: string;
-  _type: 'contact';
   contactTitle: string;
   contactSubtitle: string;
   featuredImage: {

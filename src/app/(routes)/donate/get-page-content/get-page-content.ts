@@ -10,6 +10,9 @@ export const getPageContent = async (): Promise<DonatePageContent> => {
       _type,
       donateTitle,
       donateSubtitle,
+      stripeDonationCardTitle,
+      stripeDonationButtonText,
+      stripeDonationModalTitle
     }`;
 
   try {
