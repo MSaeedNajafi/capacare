@@ -5,11 +5,9 @@ import { SanityFetchError } from '@/lib/common-types/fetch-error';
 
 export const getPageContent = async (): Promise<BecomeATrainerPageContent> => {
   const query = groq`
-    *[_type == 'becomeATrainer' && !(_id in path('drafts.**'))][0]{
-      _id,
-      _type,
-      becomeATrainerTitle,
-      becomeATrainerSubtitle,
+    *[_type == 'trainer' && !(_id in path('drafts.**'))][0]{
+      becomeTrainerTitle,
+      becomeTrainerSubtitle,
     }`;
 
   try {

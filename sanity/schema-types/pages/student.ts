@@ -27,14 +27,6 @@ export const student = defineType({
       description: 'Here comes the subtitle for the Become a student page.',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: 'featuredImage',
-      type: 'accessibleImage',
-      title: 'Featured Image',
-      group: 'generalGroup',
-      description: 'Select featured image for become a student page.',
-      validation: (Rule) => Rule.required(),
-    }),
   ],
   preview: {
     select: {

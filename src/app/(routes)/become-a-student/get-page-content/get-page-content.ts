@@ -1,9 +1,9 @@
 import { groq } from 'next-sanity';
 import { client } from '@/lib/sanity/client';
 import { SanityFetchError } from '@/lib/common-types/fetch-error';
-import { BecomeATrainerPageContent } from '@/app/(routes)/become-a-trainer/query-types';
+import { BecomeAStudentPageContent } from '@/app/(routes)/become-a-student/query-types';
 
-export const getPageContent = async (): Promise<BecomeATrainerPageContent> => {
+export const getPageContent = async (): Promise<BecomeAStudentPageContent> => {
   const query = groq`
     *[_type == 'becomeATrainer' && !(_id in path('drafts.**'))][0]{
       _id,

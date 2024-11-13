@@ -27,14 +27,6 @@ export const trainer = defineType({
       description: 'Here comes the subtitle for the Become a trainer page.',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: 'featuredImage',
-      type: 'accessibleImage',
-      group: 'generalGroup',
-      title: 'Featured Image',
-      description: 'Select featured image for Become a trainer page.',
-      validation: (Rule) => Rule.required(),
-    }),
   ],
   preview: {
     select: {

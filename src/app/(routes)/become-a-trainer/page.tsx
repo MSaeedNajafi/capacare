@@ -1,30 +1,23 @@
 import { Section } from '@/components/section';
 import { TrainerTabsContent } from './tabs-content';
 import { Application } from '@/components/application';
+import { getPageContent } from '@/app/(routes)/become-a-trainer/get-page-content/get-page-content';
 
-const CONTENT = {
-  title: 'Become a Trainer',
-  subtitle: 'Join us as a volunteer and make a difference',
-  cta: {
-    text: 'Apply as a Trainer',
-    email: 'post@capacare.org',
-  },
-};
+const BecomeTrainer = async () => {
+  const { becomeTrainerTitle, becomeTrainerSubtitle } = await getPageContent();
 
-const BecomeTrainer = () => {
   return (
     <>
       {/* Information Section */}
       <Section
         sectionTitleVariant="h1"
-        sectionTitle={CONTENT.title}
-        sectionSubtitle={CONTENT.subtitle}
+        sectionTitle={becomeTrainerTitle}
+        sectionSubtitle={becomeTrainerSubtitle}
         isTopSection={true}
         centerText={true}
         highlightWordsFromEnd={1}
       >
         <div className="content-container">
-          {/* Content */}
           <div className="mx-auto max-w-7xl">
             <TrainerTabsContent />
           </div>
