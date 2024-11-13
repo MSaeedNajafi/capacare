@@ -1,10 +1,10 @@
 import { Section } from '@/components/section';
 import { TabsContent } from './tabs-content';
-import { Application } from '@/components/application';
 import { getPageContent } from '@/app/(routes)/become-a-student/get-page-content/get-page-content';
+import { ContactForm } from '@/components/form';
 
 const BecomeStudent = async () => {
-  const { becomeStudentTitle, becomeStudentSubtitle } = await getPageContent();
+  const { becomeStudentTitle, becomeStudentSubtitle, applicationSectionTitle, applicationSectionSubtitle, applicationForm } = await getPageContent();
 
   return (
     <>
@@ -24,16 +24,18 @@ const BecomeStudent = async () => {
         </div>
       </Section>
 
-      {/* Application Section */}
-      <Section
-        sectionTitleVariant="h2"
-        backgroundColor="secondary"
-        sectionTitle="Apply as Student"
-        sectionSubtitle="Transform lives through surgical training in Sierra Leone - become a skilled provider of essential emergency and obstetric care"
-        highlightWordsFromEnd={1}
-      >
-        <Application />
-      </Section>
+      {/* Application form Section */}
+      {applicationForm && (
+        <Section
+          sectionTitleVariant="h2"
+          backgroundColor="secondary"
+          sectionTitle={applicationSectionTitle}
+          sectionSubtitle={applicationSectionSubtitle}
+          highlightWordsFromEnd={1}
+        >
+          <ContactForm form={applicationForm} />
+        </Section>
+      )}
     </>
   );
 };

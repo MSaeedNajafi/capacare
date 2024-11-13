@@ -8,6 +8,24 @@ export const getPageContent = async (): Promise<BecomeAStudentPageContent> => {
     *[_type == 'student' && !(_id in path('drafts.**'))][0]{
       becomeStudentTitle,
       becomeStudentSubtitle,
+      applicationSectionTitle,
+      applicationSectionSubtitle,
+      "applicationForm": applicationForm-> {
+        _id,
+        _type,
+        title,
+        "fields": fields[] {
+          _key,
+          label,
+          "identifier": identifier.current,
+          type,
+          required,
+          placeholder,
+          options,
+          acceptedFileTypes,
+        },
+        submitButtonText
+      }
     }`;
 
   try {
@@ -15,11 +33,11 @@ export const getPageContent = async (): Promise<BecomeAStudentPageContent> => {
       query,
       {},
       {
-        tag: 'becomeATrainer-getPageContent',
+        tag: 'becomeAStudent-getPageContent',
         next: { revalidate: 60 },
       },
     );
   } catch (error: unknown) {
-    throw new SanityFetchError('Failed to fetch become a student page content');
+    throw new SanityFetchError('Failed to fetch Become a student page content');
   }
 };

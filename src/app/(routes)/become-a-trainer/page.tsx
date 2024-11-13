@@ -6,8 +6,6 @@ import { ContactForm } from '@/components/form';
 const BecomeTrainer = async () => {
   const { becomeTrainerTitle, becomeTrainerSubtitle, applicationSectionTitle, applicationSectionSubtitle, applicationForm } = await getPageContent();
 
-  console.log(applicationForm);
-
   return (
     <>
       {/* Information Section */}
@@ -26,7 +24,7 @@ const BecomeTrainer = async () => {
         </div>
       </Section>
 
-      {/* Contact form Section */}
+      {/* Application form Section */}
       {applicationForm && (
         <Section
           sectionTitleVariant="h2"
