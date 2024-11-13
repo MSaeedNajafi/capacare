@@ -94,7 +94,7 @@ const Donation = () => {
             <EmbeddedPaymentForm />
 
             {/* Bank Transfer Card */}
-            <Card className="border border-gray-100 bg-white" shadow="md">
+            <Card className="bg-white" shadow="md">
               <CardBody className="p-4 sm:p-6">
                 <Text variant="h4" className="mb-6">
                   {CONTENT.bankTransfer.title}

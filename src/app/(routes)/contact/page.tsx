@@ -42,7 +42,7 @@ const OFFICES = [
 interface OfficeCardProps extends OfficeDetails {}
 
 const OfficeCard = ({ name, address, details, ctaButton, email }: OfficeCardProps) => (
-  <Card className="border border-gray-100 bg-white" shadow="md">
+  <Card className="bg-white" shadow="md">
     <CardBody className="p-4 sm:p-6">
       <div className="mb-6 flex items-center gap-3">
         <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
