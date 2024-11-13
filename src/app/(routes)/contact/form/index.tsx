@@ -209,7 +209,7 @@ export function ContactForm({ form }: ContactFormProps) {
     const commonProps = {
       id: field.identifier,
       name: field.identifier,
-      className: `w-full rounded-md border p-2 ${errors[field.identifier] ? 'border-primary-500' : 'border-gray-300'}`,
+      className: `w-full rounded-md border p-2 min-h-[42px] ${errors[field.identifier] ? 'border-primary-500' : 'border-gray-300'}`,
     };
 
     switch (field.type) {
@@ -224,7 +224,7 @@ export function ContactForm({ form }: ContactFormProps) {
               accept={field.acceptedFileTypes?.join(',')}
             />
             <div
-              className="flex min-h-[2.5rem] w-full cursor-pointer items-center gap-2 rounded-md border
+              className="flex min-h-[42px] w-full cursor-pointer items-center gap-2 rounded-md border
                         border-gray-300 bg-white px-3 py-2 hover:bg-gray-50"
               onClick={() => document.getElementById(field.identifier)?.click()}
             >
@@ -240,7 +240,12 @@ export function ContactForm({ form }: ContactFormProps) {
 
       case 'select':
         return (
-          <select {...commonProps} value={(formData[field.identifier] as string) || ''} onChange={handleChange}>
+          <select
+            {...commonProps}
+            className={`${commonProps.className} appearance-none bg-white`}
+            value={(formData[field.identifier] as string) || ''}
+            onChange={handleChange}
+          >
             <option value="">Select an option</option>
             {field.options?.map((option) => (
               <option key={option} value={option}>
