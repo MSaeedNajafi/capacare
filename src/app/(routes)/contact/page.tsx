@@ -5,7 +5,7 @@ import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { getPageContent } from './get-page-content/get-page-content';
-import { ContactForm } from './form';
+import { ContactForm } from '@/components/form';
 import { SanityImage } from '@/components/sanity-image';
 
 interface OfficeDetails {

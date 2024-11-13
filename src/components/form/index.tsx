@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent, ChangeEvent } from 'react';
-import { FormField, ContactForm as ContactFormType } from '../query-types';
+import { FormField, CustomForm as ContactFormType } from '@/app/(routes)/contact/query-types';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 

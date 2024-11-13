@@ -8,6 +8,24 @@ export const getPageContent = async (): Promise<BecomeATrainerPageContent> => {
     *[_type == 'trainer' && !(_id in path('drafts.**'))][0]{
       becomeTrainerTitle,
       becomeTrainerSubtitle,
+      applicationSectionTitle,
+      applicationSectionSubtitle,
+      "applicationForm": applicationForm-> {
+        _id,
+        _type,
+        title,
+        "fields": fields[] {
+          _key,
+          label,
+          "identifier": identifier.current,
+          type,
+          required,
+          placeholder,
+          options,
+          acceptedFileTypes,
+        },
+        submitButtonText
+      }
     }`;
 
   try {
