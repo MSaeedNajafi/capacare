@@ -8,6 +8,18 @@ import { getPageContent } from './get-page-content/get-page-content';
 import { ContactForm } from './form';
 import { SanityImage } from '@/components/sanity-image';
 
+interface OfficeDetails {
+  id: string;
+  name: string;
+  address?: string[];
+  details?: string[];
+  ctaButton?: {
+    text: string;
+    href: string;
+  };
+  email: string;
+}
+
 const OFFICES = [
   {
     id: 'international',
@@ -26,6 +38,47 @@ const OFFICES = [
     email: 'capacarenetherlands@capacare.org',
   },
 ];
+
+interface OfficeCardProps extends OfficeDetails {}
+
+const OfficeCard = ({ name, address, details, ctaButton, email }: OfficeCardProps) => (
+  <Card className="border border-gray-100 bg-white" shadow="md">
+    <CardBody className="p-4 sm:p-6">
+      <div className="mb-6 flex items-center gap-3">
+        <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
+          <MdLocationOn className="h-5 w-5 text-primary-500" />
+        </div>
+        <Text variant="h4">{name}</Text>
+      </div>
+      <div className="mb-8 rounded-lg bg-gray-50/80 p-4">
+        {address ? (
+          address.map((line, index) => <p key={index}>{line}</p>)
+        ) : (
+          <>
+            {details?.map((detail, index) => (
+              <Text variant="p" key={index} className="mb-4">
+                {detail}
+              </Text>
+            ))}
+            {ctaButton && (
+              <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className="w-full">
+                {ctaButton.text}
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
+          <MdEmail className="h-5 w-5 text-black" />
+        </div>
+        <a href={`mailto:${email}`} className="break-all text-primary-500 transition-all duration-300 hover:underline sm:break-normal">
+          {email}
+        </a>
+      </div>
+    </CardBody>
+  </Card>
+);
 
 const Contact = async () => {
   const result = await getPageContent();
@@ -63,43 +116,7 @@ const Contact = async () => {
             {/* Right Column - Content */}
             <div className="space-y-8">
               {OFFICES.map((office) => (
-                <Card key={office.id} className="border border-gray-100 bg-white" shadow="md">
-                  <CardBody className="p-4 sm:p-6">
-                    <div className="mb-6 flex items-center gap-3">
-                      <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
-                        <MdLocationOn className="h-5 w-5 text-primary-500" />
-                      </div>
-                      <Text variant="h4">{office.name}</Text>
-                    </div>
-                    <div className="mb-8 rounded-lg bg-gray-50/80 p-4">
-                      {office.address ? (
-                        office.address.map((line, index) => <p key={index}>{line}</p>)
-                      ) : (
-                        <>
-                          {office.details.map((detail, index) => (
-                            <Text variant="p" key={index} className="mb-4">
-                              {detail}
-                            </Text>
-                          ))}
-                          <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className="w-full">
-                            {office.ctaButton.text}
-                          </Button>
-                        </>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
-                        <MdEmail className="h-5 w-5 text-black" />
-                      </div>
-                      <a
-                        href={`mailto:${office.email}`}
-                        className="break-all text-primary-500 transition-all duration-300 hover:underline sm:break-normal"
-                      >
-                        {office.email}
-                      </a>
-                    </div>
-                  </CardBody>
-                </Card>
+                <OfficeCard key={office.id} {...office} />
               ))}
             </div>
           </div>
