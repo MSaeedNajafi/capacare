@@ -15,7 +15,6 @@ const fieldTypeOptions: FormFieldOption[] = [
   { title: 'Email', value: 'email' },
   { title: 'Textarea', value: 'textarea' },
   { title: 'Select', value: 'select' },
-  { title: 'Checkbox', value: 'checkbox' },
   { title: 'File Upload', value: 'file' },
 ];
 

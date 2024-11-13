@@ -23,6 +23,20 @@ export function ContactForm({ form }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
 
+  const isValidFileType = (file: File, acceptedTypes: string[]): boolean => {
+    return acceptedTypes.some((type) => {
+      if (type.endsWith('/*')) {
+        const generalType = type.split('/')[0];
+        return file.type.startsWith(`${generalType}/`);
+      }
+      // For specific file types, check both MIME type and file extension
+      if (type === 'application/pdf') {
+        return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      }
+      return file.type === type;
+    });
+  };
+
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
     let isValid = true;
@@ -59,16 +73,7 @@ export function ContactForm({ form }: ContactFormProps) {
         }
 
         if (field.acceptedFileTypes?.length) {
-          const fileType = file.type;
-          const isValidType = field.acceptedFileTypes.some((type) => {
-            if (type.endsWith('/*')) {
-              const generalType = type.split('/')[0];
-              return fileType.startsWith(`${generalType}/`);
-            }
-            return type === fileType;
-          });
-
-          if (!isValidType) {
+          if (!isValidFileType(file, field.acceptedFileTypes)) {
             newErrors[field.identifier] = `Invalid file type. Accepted types: ${field.acceptedFileTypes.join(', ')}`;
             isValid = false;
           }
@@ -148,16 +153,7 @@ export function ContactForm({ form }: ContactFormProps) {
 
     // Validate file type
     if (field.acceptedFileTypes?.length) {
-      const fileType = file.type;
-      const isValidType = field.acceptedFileTypes.some((type) => {
-        if (type.endsWith('/*')) {
-          const generalType = type.split('/')[0];
-          return fileType.startsWith(`${generalType}/`);
-        }
-        return type === fileType;
-      });
-
-      if (!isValidType) {
+      if (!isValidFileType(file, field.acceptedFileTypes)) {
         setErrors((prev) => ({
           ...prev,
           [field.identifier]: `Invalid file type. Accepted types: ${field.acceptedFileTypes!.join(', ')}`,
@@ -252,22 +248,6 @@ export function ContactForm({ form }: ContactFormProps) {
               </option>
             ))}
           </select>
-        );
-
-      case 'checkbox':
-        return (
-          <input
-            {...commonProps}
-            type="checkbox"
-            checked={formData[field.identifier] === 'true'}
-            onChange={(e) => {
-              handleChange({
-                ...e,
-                target: { ...e.target, value: e.target.checked.toString() },
-              } as ChangeEvent<HTMLInputElement>);
-            }}
-            className="h-4 w-4 rounded border-gray-300 text-primary-500 focus:ring-primary-500"
-          />
         );
 
       case 'email':
