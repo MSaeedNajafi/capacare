@@ -23,8 +23,70 @@ export function ContactForm({ form }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
 
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+    let isValid = true;
+
+    form.fields.forEach((field) => {
+      // Skip validation if field is not required and empty
+      if (!field.required && (!formData[field.identifier] || formData[field.identifier] === '')) {
+        return;
+      }
+
+      // Required field validation
+      if (field.required && (!formData[field.identifier] || formData[field.identifier] === '')) {
+        newErrors[field.identifier] = 'This field is required';
+        isValid = false;
+        return;
+      }
+
+      // Email validation
+      if (field.type === 'email' && formData[field.identifier]) {
+        const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+        if (!emailRegex.test(formData[field.identifier] as string)) {
+          newErrors[field.identifier] = 'Please enter a valid email address';
+          isValid = false;
+        }
+      }
+
+      // File validation
+      if (field.type === 'file' && formData[field.identifier]) {
+        const file = formData[field.identifier] as File;
+
+        if (field.maxFileSize && file.size > field.maxFileSize * 1024 * 1024) {
+          newErrors[field.identifier] = `File size must be less than ${field.maxFileSize}MB`;
+          isValid = false;
+        }
+
+        if (field.acceptedFileTypes?.length) {
+          const fileType = file.type;
+          const isValidType = field.acceptedFileTypes.some((type) => {
+            if (type.endsWith('/*')) {
+              const generalType = type.split('/')[0];
+              return fileType.startsWith(`${generalType}/`);
+            }
+            return type === fileType;
+          });
+
+          if (!isValidType) {
+            newErrors[field.identifier] = `Invalid file type. Accepted types: ${field.acceptedFileTypes.join(', ')}`;
+            isValid = false;
+          }
+        }
+      }
+    });
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -89,7 +151,6 @@ export function ContactForm({ form }: ContactFormProps) {
       const fileType = file.type;
       const isValidType = field.acceptedFileTypes.some((type) => {
         if (type.endsWith('/*')) {
-          // Handle wildcards like 'image/*'
           const generalType = type.split('/')[0];
           return fileType.startsWith(`${generalType}/`);
         }
@@ -120,7 +181,6 @@ export function ContactForm({ form }: ContactFormProps) {
 
   const isFullWidth = (type: string) => ['textarea', 'message'].includes(type);
 
-  // Group fields into rows (2 columns for regular fields, 1 column for full-width fields)
   const renderFields = () => {
     const fields = form.fields;
     let currentRow: FormField[] = [];
@@ -241,7 +301,7 @@ export function ContactForm({ form }: ContactFormProps) {
 
       {submitStatus === 'error' && <p className="mb-4 text-primary-500">Failed to send message. Please try again.</p>}
 
-      <Button color={CustomButtonColor.Primary} size="md" className="w-36">
+      <Button color={CustomButtonColor.Primary} size="md" className="w-36" disabled={isSubmitting}>
         {isSubmitting ? 'Sending...' : form.submitButtonText}
       </Button>
     </form>
