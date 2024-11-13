@@ -22,7 +22,6 @@ export const getPageContent = async (): Promise<NewsPageContent> => {
       },
     );
   } catch (error: unknown) {
-    console.error('Failed to fetch news page content:', error);
     throw new SanityFetchError('Failed to fetch news page content');
   }
 };

@@ -20,7 +20,6 @@ export const getPageContent = async (): Promise<BecomeATrainerPageContent> => {
       },
     );
   } catch (error: unknown) {
-    console.error('Failed to fetch become a trainer page content:', error);
     throw new SanityFetchError('Failed to fetch become a trainer page content');
   }
 };

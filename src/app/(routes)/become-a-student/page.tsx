@@ -1,24 +1,18 @@
 import { Section } from '@/components/section';
 import { TabsContent } from './tabs-content';
 import { Application } from '@/components/application';
+import { getPageContent } from '@/app/(routes)/become-a-student/get-page-content/get-page-content';
 
-const CONTENT = {
-  title: 'Become a Student',
-  subtitle: 'Join us as a volunteer and make a difference',
-  cta: {
-    text: 'Apply as a Student',
-    email: 'post@capacare.org',
-  },
-};
+const BecomeStudent = async () => {
+  const { becomeStudentTitle, becomeStudentSubtitle } = await getPageContent();
 
-const BecomeTrainer = () => {
   return (
     <>
       {/* Information Section */}
       <Section
         sectionTitleVariant="h1"
-        sectionTitle={CONTENT.title}
-        sectionSubtitle={CONTENT.subtitle}
+        sectionTitle={becomeStudentTitle}
+        sectionSubtitle={becomeStudentSubtitle}
         isTopSection={true}
         centerText={true}
         highlightWordsFromEnd={1}
@@ -44,4 +38,4 @@ const BecomeTrainer = () => {
   );
 };
 
-export default BecomeTrainer;
+export default BecomeStudent;

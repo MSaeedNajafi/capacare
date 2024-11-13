@@ -44,7 +44,6 @@ export const getPageContent = async (): Promise<ContactPageContent> => {
       },
     );
   } catch (error: unknown) {
-    console.error('Failed to fetch contact page content:', error);
     throw new SanityFetchError('Failed to fetch contact page content');
   }
 };

@@ -25,7 +25,6 @@ export const getPageContent = async (): Promise<GalleryPageContent> => {
   try {
     return await client.fetch(query, {}, { tag: 'gallery-getPageContent', next: { revalidate: 60 } });
   } catch (error: unknown) {
-    console.error('Failed to fetch page content:', error);
     throw new SanityFetchError('Failed to fetch gallery content');
   }
 };

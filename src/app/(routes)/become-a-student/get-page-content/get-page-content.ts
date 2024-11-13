@@ -5,11 +5,9 @@ import { BecomeAStudentPageContent } from '@/app/(routes)/become-a-student/query
 
 export const getPageContent = async (): Promise<BecomeAStudentPageContent> => {
   const query = groq`
-    *[_type == 'becomeATrainer' && !(_id in path('drafts.**'))][0]{
-      _id,
-      _type,
-      donateTitle,
-      donateSubtitle,
+    *[_type == 'student' && !(_id in path('drafts.**'))][0]{
+      becomeStudentTitle,
+      becomeStudentSubtitle,
     }`;
 
   try {
@@ -22,7 +20,6 @@ export const getPageContent = async (): Promise<BecomeAStudentPageContent> => {
       },
     );
   } catch (error: unknown) {
-    console.error('Failed to fetch become a trainer page content:', error);
-    throw new SanityFetchError('Failed to fetch become a trainer page content');
+    throw new SanityFetchError('Failed to fetch become a student page content');
   }
 };
