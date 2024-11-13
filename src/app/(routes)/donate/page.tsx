@@ -3,6 +3,7 @@ import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { EmbeddedPaymentForm } from './embedded-payment-form';
 import { getPageContent } from '@/app/(routes)/donate/get-page-content/get-page-content';
+import { SanityImage } from '@/components/sanity-image';
 
 interface BankDetail {
   label: string;
@@ -16,10 +17,6 @@ interface BankLocation {
 }
 
 const CONTENT = {
-  header: {
-    title: 'Make a Difference',
-    subtitle: 'Support our mission to build medical capacity where it is needed most',
-  },
   bankTransfer: {
     title: 'Bank transfer:',
     norway: {
@@ -125,7 +122,15 @@ const Donation = async () => {
 
           {/* Right Column - Image */}
           <div className="relative hidden h-full xl:block">
-            <img src="/placeholders/hero/dummy-hero-2.jpg" alt="Medical professionals at work" className="h-full w-full rounded-lg object-cover" />
+            <div className="absolute inset-0">
+              <SanityImage
+                imageAsset={featuredImage.image}
+                imageAlt={featuredImage.alt}
+                className="h-full w-full rounded-lg object-cover shadow-md"
+                height="100%"
+                width="100%"
+              />
+            </div>
           </div>
         </div>
       </div>

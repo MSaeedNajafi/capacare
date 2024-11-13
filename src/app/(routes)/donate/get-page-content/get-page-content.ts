@@ -6,10 +6,12 @@ import { SanityFetchError } from '@/lib/common-types/fetch-error';
 export const getPageContent = async (): Promise<DonatePageContent> => {
   const query = groq`
     *[_type == 'donate' && !(_id in path('drafts.**'))][0]{
-      _id,
-      _type,
       donateTitle,
       donateSubtitle,
+      featuredImage{
+        'image': image.asset,
+         alt
+      },
       stripeDonationCardTitle,
       stripeDonationButtonText,
       stripeDonationModalTitle

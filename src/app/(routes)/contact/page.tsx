@@ -99,17 +99,13 @@ const Contact = async () => {
             {/* Left Column - Image */}
             <div className="relative hidden h-full xl:block">
               <div className="absolute inset-0">
-                {featuredImage ? (
-                  <SanityImage
-                    imageAsset={featuredImage.image}
-                    imageAlt={featuredImage.alt}
-                    className="h-full w-full rounded-lg object-cover shadow-md"
-                    height="100%"
-                    width="100%"
-                  />
-                ) : (
-                  <></>
-                )}
+                <SanityImage
+                  imageAsset={featuredImage.image}
+                  imageAlt={featuredImage.alt}
+                  className="h-full w-full rounded-lg object-cover shadow-md"
+                  height="100%"
+                  width="100%"
+                />
               </div>
             </div>
 
