@@ -10,4 +10,14 @@ export type DonatePageContent = {
     image: SanityImageType;
     alt: string;
   };
+  bankTransferDetailsSectionTitle: string;
+  bankTransferDetails: BankTransferDetails[];
+};
+
+export type BankTransferDetails = {
+  detailsTitle: string;
+  detailsCountryCode: string;
+  accountNumber: string;
+  iban: string;
+  bic: string;
 };

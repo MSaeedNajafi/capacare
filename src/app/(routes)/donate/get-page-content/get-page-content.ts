@@ -14,7 +14,15 @@ export const getPageContent = async (): Promise<DonatePageContent> => {
       },
       stripeDonationCardTitle,
       stripeDonationButtonText,
-      stripeDonationModalTitle
+      stripeDonationModalTitle,
+      bankTransferDetailsSectionTitle,
+      bankTransferDetails[]->{
+        detailsTitle,
+        detailsCountryCode,
+        accountNumber,
+        iban,
+        bic
+      },
     }`;
 
   try {
