@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import classNames from 'classnames';
 import styles from './header.module.scss';
 import { Navigation } from '@/components/navigation';
 import { HamburgerMenu } from '@/components/hamburger-menu';
 import { Logo } from '@/components/common/logo';
+import { getBreakpoint } from '@/lib/utils/get-break-point/get-break-point';
 
 export const navitems = [
   { label: 'Home', url: '/' },
@@ -29,6 +30,24 @@ export const navitems = [
 export const Header = ({ ...restProps }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { className } = restProps;
+
+  {
+    /* This useEffect ensures that the mobile menu (mobileMenuOpen) 
+    is closed automatically when the screen is resized to a desktop size 
+    */
+  }
+  useEffect(() => {
+    // mobile sile of 768
+    const mobileSize = getBreakpoint('md');
+    const handleResize = () => {
+      if (window.innerWidth >= mobileSize) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <header className={classNames(className, styles.header)}>

@@ -12,7 +12,6 @@ interface NavProp {
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
   size?: 'sm' | 'md' | 'lg';
-  isMobileView?: boolean;
 }
 
 export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
@@ -31,7 +30,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
   return (
     <nav className={classNames(classMobileOrDesktop)}>
       <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
-        <div className={classNames(styles.linkContainer, isMobileMenuOpen ? 'h-[40vh] max-h-screen w-full overflow-y-auto pr-4' : '')}>
+        <div className={classNames(styles.linkContainer, isMobileMenuOpen ? 'max-h-screen w-full overflow-y-auto pr-4' : '')}>
           {navItems.map((navItem, index) => (
             <NavLinkItem
               key={index}
