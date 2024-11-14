@@ -3,14 +3,7 @@
 import { AnchorLink } from '@/components/common/anchor-link';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
-import {
-  PortableText,
-  PortableTextComponentProps,
-  PortableTextListComponent,
-  PortableTextListItemComponent,
-  PortableTextMarkComponentProps,
-  type PortableTextBlock,
-} from '@portabletext/react';
+import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProps, type PortableTextBlock } from '@portabletext/react';
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];

@@ -3,7 +3,7 @@
 }
 
 .hamburgerMenu {
-  @apply relative z-10 flex h-8 w-10 flex-col items-center justify-between focus:outline-none md:hidden;
+  @apply relative z-10 flex h-8 w-10 flex-col items-center justify-between focus:outline-none xl:hidden;
 
   div {
     @apply relative h-1 w-8 rounded bg-primary-500 transition-all duration-300 ease-in-out;
