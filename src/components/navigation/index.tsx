@@ -1,16 +1,14 @@
-import { Link } from '@nextui-org/react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import styles from './navigation.module.scss';
 import classNames from 'classnames';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import { navItems } from '@/lib/common-types/navItems';
+import { NavLinkItem } from './NavLinkItem';
 
 interface NavProp {
-  navItems: {
-    label: string;
-    url: string;
-  }[];
+  navItems: navItems;
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
   size?: 'sm' | 'md' | 'lg';
@@ -18,13 +16,6 @@ interface NavProp {
 
 export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size = 'md' }: NavProp) => {
   const router = useRouter();
-  const pathname = usePathname();
-  const activeItemClass = isMobileMenuOpen ? styles.activeItemMobile : styles.activeItem;
-  const inactiveItemClass = isMobileMenuOpen ? styles.inactiveItemMobile : styles.inactiveItem;
-  const classesNavLink = classNames({
-    [styles.navLinkMobile]: isMobileMenuOpen,
-    [styles.navLink]: !isMobileMenuOpen,
-  });
   const classMobileOrDesktop = classNames({
     [styles.mobileView]: isMobileMenuOpen,
     [styles.desktopView]: !isMobileMenuOpen,
@@ -37,18 +28,20 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
   };
 
   return (
-    <nav className={classMobileOrDesktop}>
+    <nav className={classNames(classMobileOrDesktop)}>
       <div className={classNames(styles.container, isMobileMenuOpen ? 'px-6' : '')}>
-        <div className={styles.linkContainer}>
-          {navItems.map((navItem, index) => {
-            const isActive = pathname === navItem.url;
-            const linkClassNames = classNames(classesNavLink, isActive ? activeItemClass : inactiveItemClass);
-            return (
-              <Link key={index} href={navItem.url} className={linkClassNames} onClick={handleNavClick} size={size}>
-                <span className={styles.linkText}>{navItem.label[0].toUpperCase() + navItem.label.slice(1)}</span>
-              </Link>
-            );
-          })}
+        <div className={classNames(styles.linkContainer, isMobileMenuOpen ? 'max-h-screen w-full overflow-y-auto pr-4' : '')}>
+          {navItems.map((navItem, index) => (
+            <NavLinkItem
+              key={index}
+              label={navItem.label}
+              url={navItem.url}
+              childMenu={navItem.children}
+              isMobileMenuOpen={isMobileMenuOpen}
+              size={size}
+              onCloseMenu={handleNavClick}
+            />
+          ))}
         </div>
         <Button
           color={CustomButtonColor.Primary}
