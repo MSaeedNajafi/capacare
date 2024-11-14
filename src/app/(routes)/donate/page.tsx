@@ -67,7 +67,7 @@ const Donation = async () => {
     bankTransferDetails,
   } = result;
 
-  const formattedBankDetails = formatBankDetails(bankTransferDetails);
+  const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
 
   return (
     <Section
@@ -91,20 +91,23 @@ const Donation = async () => {
               }}
             />
 
-            <Card className="bg-white" shadow="md">
-              <CardBody className="p-4 sm:p-6">
-                <Text variant="h4" className="mb-6">
-                  {bankTransferDetailsSectionTitle}
-                </Text>
+            {/* Bank transfer details */}
+            {formattedBankDetails.length > 0 && (
+              <Card className="bg-white" shadow="md">
+                <CardBody className="p-4 sm:p-6">
+                  <Text variant="h4" className="mb-6">
+                    {bankTransferDetailsSectionTitle}
+                  </Text>
 
-                {formattedBankDetails.map((details, index) => (
-                  <>
-                    <BankDetails key={details.code} {...details} />
-                    {index < formattedBankDetails.length - 1 && <div className="my-6 h-px" />}
-                  </>
-                ))}
-              </CardBody>
-            </Card>
+                  {formattedBankDetails.map((details, index) => (
+                    <>
+                      <BankDetails key={details.code} {...details} />
+                      {index < formattedBankDetails.length - 1 && <div className="my-6 h-px" />}
+                    </>
+                  ))}
+                </CardBody>
+              </Card>
+            )}
           </div>
 
           <div className="relative hidden h-full xl:block">
