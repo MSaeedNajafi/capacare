@@ -22,6 +22,7 @@ export const annualReport = defineType({
       options: {
         accept: '.pdf',
       },
+      validation: (Rule) => Rule.required(),
     }),
   ],
   preview: {

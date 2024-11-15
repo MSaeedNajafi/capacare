@@ -15,13 +15,9 @@ Lorem Ipsum.`;
 
 export default async function About() {
   const result = await getPageContent();
-  const { title, subtitle, annualReportsSectionTitle, annualReportsSectionSubtitle, annualReports } = result;
+  const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
 
-  // console.log('title about -->  ', title);
-  // console.log('subtitle about -->  ', subtitle);
-  // console.log('annualReportsSectionTitle about -->  ', annualReportsSectionTitle);
-  // console.log('annualReportsSectionSubtitle about -->  ', annualReportsSectionSubtitle);
-  // console.log('annualReports about -->  ', annualReports);
+  // console.log('result -->  ', result);
 
   const items = [
     { icon: FaMedkit, title: 'Become A student', text: 'Join our surgical training program', url: 'https://www.w3schools.com/' },
@@ -36,6 +32,9 @@ export default async function About() {
 
   return (
     <>
+      <Section sectionTitle={title} sectionSubtitle={subtitle} sectionTitleVariant="h2">
+        <></>
+      </Section>
       {/* <Section childrenClassName="flex flex-col items-center" sectionTitle="What We Do" sectionTitleVariant="h2">
         <TwoColumnLayout
           childrenClassName="pb-20"
@@ -93,7 +92,12 @@ export default async function About() {
         />
       </Section> */}
 
-      <Section backgroundColor="secondary" sectionTitle={title} sectionTitleVariant="h2" sectionSubtitle={subtitle}>
+      <Section
+        backgroundColor="secondary"
+        sectionTitle={AnnualReportsSectionTitle}
+        sectionTitleVariant="h2"
+        sectionSubtitle={AnnualReportsSectionSubtitle}
+      >
         here comes the pdf
       </Section>
     </>

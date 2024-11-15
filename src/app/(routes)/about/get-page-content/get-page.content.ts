@@ -8,8 +8,8 @@ export const getPageContent = async (): Promise<AboutPageContent> => {
     *[_type == 'about' && !(_id in path('drafts.**'))][0]{
       title,
       subtitle,
-      annualReportsSectionTitle,
-      annualReportsSectionSubtitle,
+      AnnualReportsSectionTitle,
+      AnnualReportsSectionSubtitle,
       annualReports[]->{
         _id,
         pdfTitle,

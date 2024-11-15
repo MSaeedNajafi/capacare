@@ -24,23 +24,21 @@ export const about = defineType({
       validation: (Rule) => Rule.required(),
       group: 'pageDetailGroup',
     }),
-
     defineField({
-      type: 'string',
       name: 'AnnualReportsSectionTitle',
+      type: 'string',
       title: 'Annual Reports Section title',
       description: 'Here comes the title for the Annual Reports.',
       validation: (Rule) => Rule.required(),
       group: 'annualReportsGroup',
     }),
     defineField({
-      type: 'string',
       name: 'AnnualReportsSectionSubtitle',
+      type: 'string',
       title: 'Annual Reports Section Subtitle',
       description: 'Here comes the subtitle for the Annual Reports.',
       group: 'annualReportsGroup',
     }),
-
     defineField({
       name: 'annualReports',
       type: 'array',
