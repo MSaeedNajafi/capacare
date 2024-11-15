@@ -54,6 +54,7 @@ export const about = defineType({
         },
       ],
       group: 'annualReportsGroup',
+      validation: (Rule) => Rule.unique(),
     }),
   ],
 });
