@@ -1,9 +1,19 @@
 'use client';
 
-import { useState, FormEvent, ChangeEvent } from 'react';
+import { useState, FormEvent, ChangeEvent, useEffect } from 'react';
 import { FormField, CustomForm as ContactFormType } from '@/lib/common-types/custom-form';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import Script from 'next/script';
+
+declare global {
+  interface Window {
+    grecaptcha: {
+      ready: (callback: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
 
 interface FormData {
   [key: string]: string | File;
@@ -22,6 +32,28 @@ export function ContactForm({ form }: ContactFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string>('');
+
+  useEffect(() => {
+    window.grecaptcha?.ready(() => {
+      executeCaptcha();
+    });
+  });
+
+  const executeCaptcha = async () => {
+    try {
+      const token = await window.grecaptcha.execute(process.env.NEXT_PUBLIC_CAPTCHA_KEY!, {
+        action: 'submit_form',
+      });
+      setCaptchaToken(token);
+    } catch (error) {
+      console.error('reCAPTCHA execution failed:', error);
+      setErrors((prev) => ({
+        ...prev,
+        captcha: 'Failed to verify reCAPTCHA. Please try again.',
+      }));
+    }
+  };
 
   const isValidFileType = (file: File, acceptedTypes: string[]): boolean => {
     return acceptedTypes.some((type) => {
@@ -92,6 +124,14 @@ export function ContactForm({ form }: ContactFormProps) {
       return;
     }
 
+    if (!captchaToken) {
+      setErrors((prev) => ({
+        ...prev,
+        captcha: 'Please wait for CAPTCHA verification',
+      }));
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -103,6 +143,7 @@ export function ContactForm({ form }: ContactFormProps) {
       });
 
       submitFormData.append('formConfig', JSON.stringify(form));
+      submitFormData.append('captchaToken', captchaToken);
 
       const response = await fetch('/api/send-form-as-email', {
         method: 'POST',
@@ -115,6 +156,8 @@ export function ContactForm({ form }: ContactFormProps) {
 
       setSubmitStatus('success');
       setFormData({});
+      // Refresh captcha after successful submission
+      executeCaptcha();
     } catch (error) {
       console.error(error);
       setSubmitStatus('error');
@@ -264,31 +307,39 @@ export function ContactForm({ form }: ContactFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      {renderFields().map((row, rowIndex) => (
-        <div key={rowIndex} className={`mb-6 grid grid-cols-1 gap-4 ${row.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1'}`}>
-          {row.map((field) => (
-            <div key={field._key}>
-              <label className="mb-2 block text-gray-700" htmlFor={field.identifier}>
-                {field.label}
-                {field.required && <span className="ml-1 text-primary-500">*</span>}
-              </label>
+    <>
+      <Script src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_CAPTCHA_KEY}`} async defer />
+      <form onSubmit={handleSubmit}>
+        {renderFields().map((row, rowIndex) => (
+          <div key={rowIndex} className={`mb-6 grid grid-cols-1 gap-4 ${row.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1'}`}>
+            {row.map((field) => (
+              <div key={field._key}>
+                <label className="mb-2 block text-gray-700" htmlFor={field.identifier}>
+                  {field.label}
+                  {field.required && <span className="ml-1 text-primary-500">*</span>}
+                </label>
 
-              {renderField(field)}
+                {renderField(field)}
 
-              {errors[field.identifier] && <p className="mt-1 text-sm text-primary-500">{errors[field.identifier]}</p>}
-            </div>
-          ))}
-        </div>
-      ))}
+                {errors[field.identifier] && <p className="mt-1 text-sm text-primary-500">{errors[field.identifier]}</p>}
+              </div>
+            ))}
+          </div>
+        ))}
 
-      {submitStatus === 'success' && <p className="mb-4 text-success-500">Message sent successfully!</p>}
+        {submitStatus === 'success' && <p className="mb-4 text-success-500">Message sent successfully!</p>}
 
-      {submitStatus === 'error' && <p className="mb-4 text-primary-500">Failed to send message. Please try again.</p>}
+        {submitStatus === 'error' && <p className="mb-4 text-primary-500">Failed to send message. Please try again.</p>}
 
-      <Button color={CustomButtonColor.Primary} size="md" className="w-36" disabled={isSubmitting}>
-        {isSubmitting ? 'Sending...' : form.submitButtonText}
-      </Button>
-    </form>
+        {/*<Button color={CustomButtonColor.Primary} size="md" className="w-36" disabled={isSubmitting}>*/}
+        {/*  {isSubmitting ? 'Sending...' : form.submitButtonText}*/}
+        {/*</Button>*/}
+
+        <Button color={CustomButtonColor.Primary} size="md" className="w-36" disabled={isSubmitting || !captchaToken}>
+          {isSubmitting ? 'Sending...' : form.submitButtonText}
+        </Button>
+        {errors.captcha && <p className="mb-4 text-primary-500">{errors.captcha}</p>}
+      </form>
+    </>
   );
 }
