@@ -29,6 +29,7 @@ export const getPageContent = async (): Promise<ContactPageContent> => {
           placeholder,
           options,
           acceptedFileTypes,
+          maxFileSize,
         },
         submitButtonText
       }

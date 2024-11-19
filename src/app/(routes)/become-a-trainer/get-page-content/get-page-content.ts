@@ -23,6 +23,7 @@ export const getPageContent = async (): Promise<BecomeATrainerPageContent> => {
           placeholder,
           options,
           acceptedFileTypes,
+          maxFileSize,
         },
         submitButtonText
       }
