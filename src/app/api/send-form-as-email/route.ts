@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { validateCaptchaToken } from '@/app/api/utils/captcha';
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -16,30 +17,29 @@ async function fileToBuffer(file: File): Promise<Buffer> {
 
 export async function POST(request: NextRequest) {
   try {
-    // Get form data from the multipart request
     const formDataRaw = await request.formData();
+    const captchaToken = formDataRaw.get('captchaToken');
 
-    // Parse the form configuration
+    const validation = await validateCaptchaToken(captchaToken);
+    if (!validation.isValid) {
+      return NextResponse.json({ error: validation.error }, { status: validation.status });
+    }
+
     const formConfig = JSON.parse(formDataRaw.get('formConfig') as string);
-
-    // Create an object to store form values
     const formData: { [key: string]: string | File } = {};
 
-    // Collect all form fields and files
     for (const [key, value] of formDataRaw.entries()) {
-      if (key !== 'formConfig') {
+      if (key !== 'formConfig' && key !== 'captchaToken') {
         formData[key] = value;
       }
     }
 
-    // Prepare attachments for email
     const attachments = await Promise.all(
       formConfig.fields
         .filter((field: any) => field.type === 'file')
         .map(async (field: any) => {
           const file = formData[field.identifier] as File;
           if (file) {
-            // Convert File to Buffer
             const buffer = await fileToBuffer(file);
             return {
               filename: file.name,
@@ -53,7 +53,6 @@ export async function POST(request: NextRequest) {
 
     const validAttachments = attachments.filter(Boolean);
 
-    // Create HTML content for email
     const htmlContent = `
       <h2>New Contact Form Submission</h2>
       <div style="font-family: Arial, sans-serif; max-width: 600px;">
@@ -81,7 +80,6 @@ export async function POST(request: NextRequest) {
       </div>
     `;
 
-    // Create plain text content
     const textContent = formConfig.fields
       .map((field: any) => {
         if (field.type === 'file') {
@@ -92,7 +90,6 @@ export async function POST(request: NextRequest) {
       })
       .join('\n\n');
 
-    // Send email with attachments
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
       to: process.env.GMAIL_USER,
