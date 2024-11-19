@@ -10,6 +10,7 @@ import { getBreakpoint } from '@/lib/utils/get-break-point/get-break-point';
 
 export const navitems = [
   { label: 'Home', url: '/' },
+  { label: 'Customisable home', url: '/home2' },
   { label: 'What We Do', url: '/about' },
   { label: 'News', url: '/news' },
   { label: 'gallery', url: '/gallery' },

@@ -1,0 +1,27 @@
+import { defineArrayMember, defineField, defineType } from 'sanity';
+
+export const page = defineType({
+  name: 'page',
+  type: 'document',
+  title: 'Page',
+  fields: [
+    defineField({ name: 'title', type: 'string' }),
+    defineField({
+      name: 'pageBuilder',
+      type: 'array',
+      title: 'Page builder',
+      of: [
+        defineArrayMember({
+          name: 'hero',
+          type: 'reference',
+          to: [{ type: 'hero' }],
+        }),
+        defineArrayMember({
+          name: 'carousel',
+          type: 'reference',
+          to: [{ type: 'carousel' }],
+        }),
+      ],
+    }),
+  ],
+});

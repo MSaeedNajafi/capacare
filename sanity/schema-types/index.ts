@@ -1,6 +1,7 @@
 import { form } from '@/sanity/schema-types/documents/form';
 import { galleryItem } from '@/sanity/schema-types/documents/gallery-item';
 import { heroSection } from '@/sanity/schema-types/documents/hero-section';
+import { hero } from '@/sanity/schema-types/builder/hero/hero';
 import { newsArticle } from '@/sanity/schema-types/documents/news-article';
 import { sponsor } from '@/sanity/schema-types/documents/sponsor';
 import { accessibleImage } from '@/sanity/schema-types/fields/accessible-image';
@@ -9,7 +10,7 @@ import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slid
 import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-editor';
 import { about } from '@/sanity/schema-types/pages/about';
 import { gallery } from '@/sanity/schema-types/pages/gallery';
-import { home } from '@/sanity/schema-types/pages/home';
+import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { news } from '@/sanity/schema-types/pages/news';
 import { contact } from '@/sanity/schema-types/pages/contact';
 import { formField } from '@/sanity/schema-types/fields/form-field';
@@ -18,9 +19,16 @@ import { student } from '@/sanity/schema-types/pages/student';
 import { donate } from '@/sanity/schema-types/pages/donate';
 import { SchemaTypeDefinition } from 'sanity';
 import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
+import { page } from '@/sanity/schema-types/builder/page';
+import { carousel } from '@/sanity/schema-types/builder/carousel/carousel';
+import { heroSlide } from '@/sanity/schema-types/builder/hero/hero-slide';
+import { carouselItem } from '@/sanity/schema-types/builder/carousel/carousel-item';
+import { home } from '@/sanity/schema-types/pages/home';
 
-const pages = [about, home, news, gallery, contact, trainer, student, donate];
-const documents = [sponsor, heroSection, newsArticle, galleryItem, form, bankTransferDetails];
-const fields = [accessibleImage, callToAction, heroSectionSlide, portableTextEditor, formField];
+const pages = [about, homepage, news, gallery, contact, trainer, student, donate];
+const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
+const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction];
 
-export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];
+const builder = [home, page, hero, heroSlide, carousel, carouselItem];
+
+export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];
