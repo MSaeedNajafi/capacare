@@ -1,9 +1,11 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from 'src/components/carousel';
-import { HeroSection, CarouselSection, NewsSection as NewsSectionType } from '@/app/(routes)/(root)/query-types';
 import { NewsArticle } from '@/lib/common-types/news';
 import { NewsSection } from '@/components/news/news-section';
+import { HeroSection } from '@/lib/common-types/sections/Hero';
+import { CarouselSection } from '@/lib/common-types/sections/Carousel';
+import { NewsSection as NewsSectionType } from '@/lib/common-types/sections/News';
 
 interface PageBuilderProps {
   sections: (HeroSection | CarouselSection | NewsSectionType)[];
