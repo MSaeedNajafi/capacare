@@ -26,6 +26,11 @@ export const page = defineType({
           type: 'reference',
           to: [{ type: 'newsSection' }],
         }),
+        defineArrayMember({
+          name: 'formSection',
+          type: 'reference',
+          to: [{ type: 'formSection' }],
+        }),
       ],
     }),
   ],

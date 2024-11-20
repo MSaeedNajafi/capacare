@@ -5,6 +5,7 @@ import { SanityFetchError } from '@/lib/common-types/fetch-error';
 import { heroFragment } from '@/lib/sanity/queries/hero-fragment';
 import { carouselFragment } from '@/lib/sanity/queries/carousel-fragment';
 import { newsFragment } from '@/lib/sanity/queries/news-fragment';
+import { formFragment } from '@/lib/sanity/queries/form-fragment';
 
 export const getPageContent = async (): Promise<HomeContent> => {
   const query = groq`
@@ -24,7 +25,11 @@ export const getPageContent = async (): Promise<HomeContent> => {
         _type == "newsSection" => {
           ...,
           ${newsFragment}
-        }
+        },
+        _type == "formSection" => {
+          ...,
+          ${formFragment}
+        },
       }
     }
   `;

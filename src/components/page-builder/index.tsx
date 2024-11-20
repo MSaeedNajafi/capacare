@@ -6,12 +6,15 @@ import { NewsSection } from '@/components/news/news-section';
 import { HeroSection } from '@/lib/common-types/sections/Hero';
 import { CarouselSection } from '@/lib/common-types/sections/Carousel';
 import { NewsSection as NewsSectionType } from '@/lib/common-types/sections/News';
+import { FormSection } from '@/lib/common-types/sections/Form';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType)[];
+  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
+  console.log(sections);
+
   return (
     <>
       {sections.map((section) => {

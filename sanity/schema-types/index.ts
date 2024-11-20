@@ -1,7 +1,7 @@
 import { form } from '@/sanity/schema-types/documents/form';
 import { galleryItem } from '@/sanity/schema-types/documents/gallery-item';
 import { heroSection } from '@/sanity/schema-types/documents/hero-section';
-import { hero } from '@/sanity/schema-types/builder/hero/hero';
+import { hero } from '@/sanity/schema-types/builder/sections/hero/hero';
 import { newsArticle } from '@/sanity/schema-types/documents/news-article';
 import { sponsor } from '@/sanity/schema-types/documents/sponsor';
 import { accessibleImage } from '@/sanity/schema-types/fields/accessible-image';
@@ -21,15 +21,16 @@ import { SchemaTypeDefinition } from 'sanity';
 import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
 import { page } from '@/sanity/schema-types/builder/page';
 import { newsSection } from '@/sanity/schema-types/builder/sections/news/news';
-import { carousel } from '@/sanity/schema-types/builder/carousel/carousel';
-import { heroSlide } from '@/sanity/schema-types/builder/hero/hero-slide';
-import { carouselItem } from '@/sanity/schema-types/builder/carousel/carousel-item';
+import { carousel } from '@/sanity/schema-types/builder/sections/carousel/carousel';
+import { heroSlide } from '@/sanity/schema-types/builder/sections/hero/hero-slide';
+import { carouselItem } from '@/sanity/schema-types/builder/sections/carousel/carousel-item';
 import { home } from '@/sanity/schema-types/pages/home';
+import { formSection } from '@/sanity/schema-types/builder/sections/form/form';
 
 const pages = [about, homepage, news, gallery, contact, trainer, student, donate];
 const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction];
 
-const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection];
+const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection, formSection];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];
