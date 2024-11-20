@@ -12,6 +12,7 @@ export const getPageContent = async (): Promise<HomeContent> => {
       "pageBuilder": pageBuilder->.pageBuilder[]{
         _type,
         _key,
+        order,
         _type == "hero" => {
           ...,
           ${heroFragment}
@@ -20,7 +21,7 @@ export const getPageContent = async (): Promise<HomeContent> => {
           ...,
           ${carouselFragment}
         }
-      }
+      } | order(order asc)
     }
   `;
 
