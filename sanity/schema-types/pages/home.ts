@@ -1,5 +1,4 @@
-// TODO:AP - Investigate how to convert the home page into an array with references to heroSection, sponsorsSection, blogSection, etc.
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 export const home = defineType({
   name: 'home',
@@ -15,26 +14,23 @@ export const home = defineType({
     }),
     defineField({
       name: 'pageBuilder',
-      type: 'array',
+      type: 'reference',
       title: 'Page Builder',
-      description: 'Build your homepage by adding and arranging content sections',
-      of: [
-        defineArrayMember({
-          name: 'hero',
-          type: 'reference',
-          to: [{ type: 'hero' }],
-        }),
-        defineArrayMember({
-          name: 'carousel',
-          type: 'reference',
-          to: [{ type: 'carousel' }],
-        }),
-        // defineArrayMember({
-        //   name: 'news',
-        //   type: 'reference',
-        //   to: [{ type: 'news' }]
-        // })
-      ],
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
+    },
+  },
 });

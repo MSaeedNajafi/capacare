@@ -3,13 +3,14 @@ import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
 import { CallToAction } from '@/lib/common-types/call-to-action';
+import { SanityImageData } from '@/lib/common-types/image';
 
 export interface HeroSlideProps {
   toptitle?: string;
   maintitle: string;
   subtitle: string;
-  heroImage: any;
-  heroCtas: CallToAction[];
+  image: SanityImageData;
+  ctas: CallToAction[];
 }
 
 const getButtonColor = (buttonType: string): CustomButtonColor => {
@@ -20,11 +21,11 @@ const getButtonColor = (buttonType: string): CustomButtonColor => {
 };
 
 export const HeroSlide = ({ ...content }: HeroSlideProps) => {
-  const { heroImage, toptitle, maintitle, subtitle, heroCtas } = content;
+  const { image, toptitle, maintitle, subtitle, ctas } = content;
 
   return (
     <div className="relative h-[calc(100vh_-_5.75rem)] w-full">
-      <SanityImage imageAsset={heroImage.image} imageAlt={heroImage.alt} priority fill={true} className="object-cover object-center" />
+      <SanityImage imageAsset={image.asset} imageAlt={image.alt} priority fill={true} className="object-cover object-center" />
       <div className="absolute inset-0 z-10 bg-black bg-opacity-40" />
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center text-secondary-400">
         {toptitle && (
@@ -39,7 +40,7 @@ export const HeroSlide = ({ ...content }: HeroSlideProps) => {
           {subtitle}
         </Text>
         <div className="flex flex-wrap justify-center gap-4">
-          {heroCtas.map((button, index) => (
+          {ctas.map((button, index) => (
             <Button key={index} color={getButtonColor(button.buttonType)} size="lg" radius="md" className="font-bold">
               {button.label}
             </Button>

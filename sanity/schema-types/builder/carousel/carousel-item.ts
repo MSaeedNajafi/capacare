@@ -4,6 +4,7 @@ import { defineField, defineType } from 'sanity';
 export const carouselItem = defineType({
   name: 'carouselItem',
   type: 'document',
+  title: 'Carousel Item',
   description:
     'Use this functionality to create carousel items. The carousel items created here can be used on pages where a carousel is applicable.',
   icon: BsGem,

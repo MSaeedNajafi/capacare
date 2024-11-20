@@ -27,7 +27,7 @@ export const heroSlide = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'heroCtas',
+      name: 'ctas',
       type: 'array',
       title: 'Hero Call to Action Buttons',
       description:
@@ -36,7 +36,7 @@ export const heroSlide = defineType({
       validation: (Rule) => Rule.required().min(1),
     }),
     defineField({
-      name: 'heroImage',
+      name: 'image',
       type: 'accessibleImage',
       title: 'Hero Slide Image',
       description: 'The image for this slide. The image will appear as a background image, with the other elements overlayed on top of it.',
@@ -47,7 +47,7 @@ export const heroSlide = defineType({
     select: {
       maintitle: 'maintitle',
       subtitle: 'subtitle',
-      media: 'heroImage',
+      media: 'image',
     },
     prepare({ maintitle, subtitle, media }) {
       return {
