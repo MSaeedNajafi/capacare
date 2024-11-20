@@ -3,6 +3,7 @@ import { groq } from 'next-sanity';
 export const carouselFragment = groq`
   "carouselData": @->{
     title,
+    subtitle,
     "items": items[]->{ 
       _key,
       _type,

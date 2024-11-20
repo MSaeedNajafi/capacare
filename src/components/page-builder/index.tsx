@@ -36,8 +36,9 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'carousel':
             const carouselSection = section as CarouselSection;
+            const { title, subtitle } = carouselSection.carouselData;
             return carouselSection.carouselData.items?.length > 0 ? (
-              <Section key={section._key} backgroundColor="secondary" sectionTitle={carouselSection.carouselData.title} sectionTitleVariant="h2">
+              <Section key={section._key} backgroundColor="secondary" sectionTitle={title} sectionSubtitle={subtitle} sectionTitleVariant="h2">
                 <Carousel
                   carouselItems={carouselSection.carouselData.items.map((item) => ({
                     name: item.name,

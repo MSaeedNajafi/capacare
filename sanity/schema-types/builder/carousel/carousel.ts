@@ -11,8 +11,13 @@ export const carousel = defineType({
       name: 'title',
       type: 'string',
       title: 'Title',
-      description:
-        'This title will not be displayed on the website. It is for you to name this carousel section with something identifiable, so it is easy to find when you are configuring a carousel section on a page.',
+      description: 'This text will be displayed as the main title of the carousel section.',
+    }),
+    defineField({
+      name: 'subtitle',
+      type: 'string',
+      title: 'Subtitle',
+      description: 'This text will be displayed as the subtitle of the carousel section.',
     }),
     defineField({
       name: 'items',

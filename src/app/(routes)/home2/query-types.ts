@@ -33,6 +33,7 @@ export type CarouselSection = {
   _ref: string;
   carouselData: {
     title: string;
+    subtitle: string;
     items: {
       _key: string | null;
       _type: 'carouselItem';
