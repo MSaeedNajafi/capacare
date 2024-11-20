@@ -2,8 +2,8 @@
 
 import { Button } from '@/components/common/button';
 import { SanityImage } from '@/components/sanity-image';
-import { DetailItem } from '@/components/sponsors/detail-item';
-import { SponsorSlide } from '@/components/sponsors/types';
+import { DetailItem } from '@/components/carousel/detail-item';
+import { CarouselItem } from '@/components/carousel/types';
 import 'keen-slider/keen-slider.min.css';
 import { KeenSliderInstance, KeenSliderPlugin, useKeenSlider } from 'keen-slider/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -32,10 +32,10 @@ const carouselPlugin: KeenSliderPlugin = (slider) => {
 };
 
 interface CircleCarouselProps {
-  sponsorSlides: SponsorSlide[];
+  carouselItems: CarouselItem[];
 }
 
-export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
+export const CircleCarousel = ({ carouselItems }: CircleCarouselProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [blurredSlides, setBlurredSlides] = useState<Set<number>>(new Set());
@@ -66,7 +66,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
 
       setBlurredSlides(() => {
         const newBlurred = new Set<number>();
-        sponsorSlides.forEach((_, index) => {
+        carouselItems.forEach((_, index) => {
           if (index !== newSlide) newBlurred.add(index);
         });
         return newBlurred;
@@ -82,10 +82,10 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         timeoutRef.current = null;
       }, 500);
     },
-    [sponsorSlides],
+    [carouselItems],
   );
 
-  const displayedSlideData = sponsorSlides[currentSlide];
+  const displayedSlideData = carouselItems[currentSlide];
 
   const handleNavigation = useCallback(
     (direction: 'next' | 'prev') => {
@@ -140,11 +140,11 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
 
   useEffect(() => {
     const initialBlurred = new Set<number>();
-    sponsorSlides.forEach((_, index) => {
+    carouselItems.forEach((_, index) => {
       if (index !== currentSlide) initialBlurred.add(index);
     });
     setBlurredSlides(initialBlurred);
-  }, [sponsorSlides, currentSlide]);
+  }, [carouselItems, currentSlide]);
 
   useEffect(() => {
     return () => {
@@ -159,7 +159,7 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
      * Return nothing if slides length is not 5.
      * This is because 5 slides causes issues with the quality of sideways image.
      */
-    if (sponsorSlides.length !== 5) return null;
+    if (carouselItems.length !== 5) return null;
 
     const isLeft = position === 'left';
     return <div className={`absolute ${isLeft ? '-left-6' : '-right-6'} -top-10 bottom-0 z-10 hidden h-[130%] w-20 bg-default-500 xl:block`} />;
@@ -174,9 +174,9 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
         {renderHiderDiv('right')}
         <div className="scene w-full">
           <div className="carousel keen-slider" ref={sliderRef}>
-            {sponsorSlides.map((slide, index) => (
+            {carouselItems.map((slide, index) => (
               <div key={index} className={`carousel__cell number-slide${index} ${blurredSlides.has(index) ? 'blur-slide' : ''}`}>
-                <SanityImage imageAsset={slide.sponsorLogo.image} imageAlt={`${slide.sponsorDescription} logo`} priority={false} />
+                <SanityImage imageAsset={slide.image.asset} imageAlt={`${slide.description} logo`} priority={false} />
               </div>
             ))}
           </div>
@@ -198,13 +198,13 @@ export const CircleCarousel = ({ sponsorSlides }: CircleCarouselProps) => {
       >
         <div className="flex h-full flex-col rounded-large bg-warning-500 p-8 pb-4 text-white shadow-md transition-all duration-300 md:pb-8">
           <div className="flex-grow space-y-4 transition-all duration-300 ease-in-out">
-            <DetailItem inline={false} label="Name" value={displayedSlideData.sponsorName} />
-            <DetailItem inline={false} label="Location" value={displayedSlideData.sponsorLocation} />
+            <DetailItem inline={false} label="Name" value={displayedSlideData.name} />
+            <DetailItem inline={false} label="Location" value={displayedSlideData.location} />
             <div className="hidden md:block">
-              <DetailItem inline={false} label="Description" value={displayedSlideData.sponsorDescription} lineClamp={undefined} />
+              <DetailItem inline={false} label="Description" value={displayedSlideData.description} lineClamp={undefined} />
             </div>
             <div className="md:hidden">
-              <DetailItem inline={false} label="Description" value={displayedSlideData.sponsorDescription} lineClamp={isExpanded ? undefined : 2} />
+              <DetailItem inline={false} label="Description" value={displayedSlideData.description} lineClamp={isExpanded ? undefined : 2} />
             </div>
           </div>
           <button

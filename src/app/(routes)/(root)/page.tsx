@@ -2,7 +2,7 @@ import { getPageContent } from '@/app/(routes)/(root)/get-page-content/get-page-
 import { Hero } from '@/components/hero';
 import { NewsSection } from '@/components/news/news-section';
 import { Section } from '@/components/section';
-import { Sponsors } from '@/components/sponsors';
+import { Carousel } from 'src/components/carousel';
 import { NewsArticle } from '@/lib/common-types/news';
 
 export default async function Home() {
@@ -16,7 +16,7 @@ export default async function Home() {
 
       {/* Sponsors section */}
       <Section backgroundColor="secondary" sectionTitle={sponsorSectionTitle} sectionSubtitle={sponsorSectionSubtitle} sectionTitleVariant="h2">
-        <Sponsors sponsors={sponsors} />
+        <Carousel carouselItems={sponsors} />
       </Section>
 
       {/* News section */}
