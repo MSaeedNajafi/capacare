@@ -1,7 +1,7 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from 'src/components/carousel';
-import { HeroSection, CarouselSection, NewsSection as NewsSectionType } from '@/app/(routes)/home2/query-types';
+import { HeroSection, CarouselSection, NewsSection as NewsSectionType } from '@/app/(routes)/(root)/query-types';
 import { NewsArticle } from '@/lib/common-types/news';
 import { NewsSection } from '@/components/news/news-section';
 
