@@ -5,7 +5,10 @@ export const newsSection = defineType({
   type: 'document',
   title: 'News section',
   description: 'Configure the news section of the website.',
-  groups: [{ title: 'General', name: 'generalGroup' }],
+  groups: [
+    { title: 'General', name: 'generalGroup' },
+    { title: 'News', name: 'newsGroup' },
+  ],
   fields: [
     defineField({
       type: 'string',
@@ -22,6 +25,19 @@ export const newsSection = defineType({
       group: 'generalGroup',
       description: 'Here comes the subtitle for the News page.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'news',
+      type: 'array',
+      title: 'News',
+      description:
+        'Add News articles to the news section. You can select any news article which has been created using the News article interface. You can choose the order by reordering the list. Only published news articles will show up in the list.',
+      of: [{ type: 'reference', to: [{ type: 'newsArticle' }] }],
+      options: {
+        sortable: true,
+      },
+      validation: (Rule) => Rule.required().unique().length(3),
+      group: 'newsGroup',
     }),
   ],
   preview: {

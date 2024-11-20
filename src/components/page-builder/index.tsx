@@ -1,10 +1,12 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from 'src/components/carousel';
-import { HeroSection, CarouselSection, NewsSection } from '@/app/(routes)/home2/query-types';
+import { HeroSection, CarouselSection, NewsSection as NewsSectionType } from '@/app/(routes)/home2/query-types';
+import { NewsArticle } from '@/lib/common-types/news';
+import { NewsSection } from '@/components/news/news-section';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSection)[];
+  sections: (HeroSection | CarouselSection | NewsSectionType)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -61,13 +63,18 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             ) : null;
 
           case 'newsSection':
-            const newsSection = section as NewsSection;
-            const { title: newsTitle, subtitle: newsSubtitle } = newsSection.newsData;
-            return (
-              <Section key={section._key} sectionTitle={newsTitle} sectionSubtitle={newsSubtitle} sectionTitleVariant="h2">
-                <p>hello</p>
+            const newsSection = section as NewsSectionType;
+            const { title: newsTitle, subtitle: newsSubtitle, news } = newsSection.newsData;
+            return news?.length > 0 ? (
+              <Section
+                childrenClassName="flex flex-col items-center"
+                sectionTitle={newsTitle}
+                sectionSubtitle={newsSubtitle}
+                sectionTitleVariant="h2"
+              >
+                <NewsSection newsArticles={news as NewsArticle[]} />
               </Section>
-            );
+            ) : null;
 
           default:
             return null;
