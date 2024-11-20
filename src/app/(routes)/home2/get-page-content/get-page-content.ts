@@ -2,6 +2,8 @@ import { groq } from 'next-sanity';
 import { client } from '@/lib/sanity/client';
 import { HomeContent } from '../query-types';
 import { SanityFetchError } from '@/lib/common-types/fetch-error';
+import { heroFragment } from '@/lib/sanity/queries/hero-fragment';
+import { carouselFragment } from '@/lib/sanity/queries/carousel-fragment';
 
 export const getPageContent = async (): Promise<HomeContent> => {
   const query = groq`
@@ -12,45 +14,11 @@ export const getPageContent = async (): Promise<HomeContent> => {
         _key,
         _type == "hero" => {
           ...,
-          "heroData": @->{ 
-            title,
-            "slides": heroSlides[]->{ 
-              _key,
-              _type,
-              title,
-              toptitle,
-              maintitle,
-              subtitle,
-              "ctas": ctas[]{
-                _key,
-                label,
-                href,
-                buttonType
-              },
-              "image": image {
-                "asset": image,
-                "alt": alt
-              }
-            }
-          }
+          ${heroFragment}
         },
         _type == "carousel" => {
           ...,
-          "carouselData": @->{
-            title,
-            "items": items[]->{ 
-              _key,
-              _type,
-              name,
-              location,
-              description,
-              url,
-              "image": image {
-                "asset": image,
-                "alt": alt
-              }
-            }
-          }
+          ${carouselFragment}
         }
       }
     }
