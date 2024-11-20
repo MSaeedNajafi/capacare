@@ -11,7 +11,6 @@ export const structure = (S: StructureBuilder) =>
       addDocumentTypeListItem(S, 'sponsor', 'sponsors', BsGem),
       addDocumentTypeListItem(S, 'galleryItem', 'Gallery items', BsGem),
       addDocumentTypeListItem(S, 'heroSection', 'Hero Sections', BsImage),
-      addDocumentTypeListItem(S, 'newsArticle', 'News Articles', BsNewspaper),
       addDocumentTypeListItem(S, 'form', 'Custom Forms', BsNewspaper),
       addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsNewspaper),
 
@@ -23,4 +22,7 @@ export const structure = (S: StructureBuilder) =>
 
       addDocumentTypeListItem(S, 'carousel', 'Carousels', BsImage),
       addDocumentTypeListItem(S, 'carouselItem', 'Carousel items', BsImage),
+
+      addDocumentTypeListItem(S, 'newsSection', 'News Section', BsImage),
+      addDocumentTypeListItem(S, 'newsArticle', 'News Articles', BsNewspaper),
     ]);

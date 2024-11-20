@@ -21,6 +21,11 @@ export const page = defineType({
           type: 'reference',
           to: [{ type: 'carousel' }],
         }),
+        defineArrayMember({
+          name: 'newsSection',
+          type: 'reference',
+          to: [{ type: 'newsSection' }],
+        }),
       ],
     }),
   ],

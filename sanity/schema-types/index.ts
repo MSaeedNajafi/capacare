@@ -20,6 +20,7 @@ import { donate } from '@/sanity/schema-types/pages/donate';
 import { SchemaTypeDefinition } from 'sanity';
 import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
 import { page } from '@/sanity/schema-types/builder/page';
+import { newsSection } from '@/sanity/schema-types/builder/sections/news/news';
 import { carousel } from '@/sanity/schema-types/builder/carousel/carousel';
 import { heroSlide } from '@/sanity/schema-types/builder/hero/hero-slide';
 import { carouselItem } from '@/sanity/schema-types/builder/carousel/carousel-item';
@@ -29,6 +30,6 @@ const pages = [about, homepage, news, gallery, contact, trainer, student, donate
 const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction];
 
-const builder = [home, page, hero, heroSlide, carousel, carouselItem];
+const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];

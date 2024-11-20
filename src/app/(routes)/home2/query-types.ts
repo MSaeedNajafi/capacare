@@ -5,7 +5,7 @@ import { SanityImageData, SanityImageType } from '@/lib/common-types/image';
 
 export type HomeContent = {
   title: string;
-  pageBuilder: Array<HeroSection | CarouselSection>;
+  pageBuilder: Array<HeroSection | CarouselSection | NewsSection>;
 };
 
 export type HeroSection = {
@@ -43,6 +43,16 @@ export type CarouselSection = {
       url: string;
       image: SanityImageData;
     }[];
+  };
+};
+
+export type NewsSection = {
+  _type: 'newsSection';
+  _key: string;
+  _ref: string;
+  newsData: {
+    title: string;
+    subtitle: string;
   };
 };
 

@@ -22,7 +22,7 @@ export const getPageContent = async (): Promise<HomeContent> => {
           ...,
           ${carouselFragment}
         },
-        _type == "news" => {
+        _type == "newsSection" => {
           ...,
           ${newsFragment}
         }

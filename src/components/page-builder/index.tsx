@@ -1,10 +1,10 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from 'src/components/carousel';
-import { HeroSection, CarouselSection } from '@/app/(routes)/home2/query-types';
+import { HeroSection, CarouselSection, NewsSection } from '@/app/(routes)/home2/query-types';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection)[];
+  sections: (HeroSection | CarouselSection | NewsSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -36,9 +36,15 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'carousel':
             const carouselSection = section as CarouselSection;
-            const { title, subtitle } = carouselSection.carouselData;
+            const { title: carouselTitle, subtitle: carouselSubtitle } = carouselSection.carouselData;
             return carouselSection.carouselData.items?.length > 0 ? (
-              <Section key={section._key} backgroundColor="secondary" sectionTitle={title} sectionSubtitle={subtitle} sectionTitleVariant="h2">
+              <Section
+                key={section._key}
+                backgroundColor="secondary"
+                sectionTitle={carouselTitle}
+                sectionSubtitle={carouselSubtitle}
+                sectionTitleVariant="h2"
+              >
                 <Carousel
                   carouselItems={carouselSection.carouselData.items.map((item) => ({
                     name: item.name,
@@ -53,6 +59,15 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 />
               </Section>
             ) : null;
+
+          case 'newsSection':
+            const newsSection = section as NewsSection;
+            const { title: newsTitle, subtitle: newsSubtitle } = newsSection.newsData;
+            return (
+              <Section key={section._key} sectionTitle={newsTitle} sectionSubtitle={newsSubtitle} sectionTitleVariant="h2">
+                <p>hello</p>
+              </Section>
+            );
 
           default:
             return null;

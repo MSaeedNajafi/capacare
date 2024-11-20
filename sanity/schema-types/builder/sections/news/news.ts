@@ -1,24 +1,24 @@
 import { defineField, defineType } from 'sanity';
 
-export const news = defineType({
-  name: 'news',
+export const newsSection = defineType({
+  name: 'newsSection',
   type: 'document',
-  title: 'News',
-  description: 'Configure the news page of the website.',
+  title: 'News section',
+  description: 'Configure the news section of the website.',
   groups: [{ title: 'General', name: 'generalGroup' }],
   fields: [
     defineField({
       type: 'string',
-      name: 'newsTitle',
-      title: 'News Section title',
+      name: 'title',
+      title: 'News section title',
       group: 'generalGroup',
       description: 'Here comes the title for the News page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       type: 'string',
-      name: 'newsSubtitle',
-      title: 'News Section Subtitle',
+      name: 'subtitle',
+      title: 'News section subtitle',
       group: 'generalGroup',
       description: 'Here comes the subtitle for the News page.',
       validation: (Rule) => Rule.required(),
@@ -26,8 +26,8 @@ export const news = defineType({
   ],
   preview: {
     select: {
-      title: 'newsTitle',
-      subtitle: 'newsSubtitle',
+      title: 'title',
+      subtitle: 'subtitle',
     },
   },
 });
