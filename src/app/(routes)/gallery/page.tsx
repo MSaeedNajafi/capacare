@@ -2,10 +2,6 @@ import { Section } from '@/components/section';
 import { MasonryComponent } from '@/components/masonry/client';
 import { getPageContent } from '@/app/(routes)/gallery/get-page-content/get-page.content';
 
-const STYLES = {
-  container: 'content-container',
-};
-
 export default async function Gallery() {
   const result = await getPageContent();
   const { galleryTitle, gallerySubtitle } = result;
@@ -19,7 +15,7 @@ export default async function Gallery() {
       centerText={true}
       highlightWordsFromEnd={1}
     >
-      <div className={STYLES.container}>
+      <div className="content-container">
         <MasonryComponent galleryItems={result.galleryItems} />
       </div>
     </Section>

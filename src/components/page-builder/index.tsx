@@ -8,15 +8,18 @@ import { CarouselSection } from '@/lib/common-types/sections/Carousel';
 import { NewsSection as NewsSectionType } from '@/lib/common-types/sections/News';
 import { FormSection } from '@/lib/common-types/sections/Form';
 import { ContactForm } from '@/components/form';
+import { GallerySection } from '@/lib/common-types/sections/Gallery';
+import { MasonryComponent } from '@/components/masonry/client';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection)[];
+  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
   return (
     <>
-      {sections.map((section) => {
+      {sections.map((section, index) => {
+        // Todo: Use index to define the top section styles
         switch (section._type) {
           case 'hero':
             const heroSection = section as HeroSection;
@@ -94,6 +97,24 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 highlightWordsFromEnd={1}
               >
                 <ContactForm form={formSection.formData} />
+              </Section>
+            ) : null;
+
+          case 'gallery':
+            const { galleryTitle, gallerySubtitle, galleryItems } = section.galleryData;
+            return galleryItems.length ? (
+              <Section
+                sectionTitleVariant="h2" // Todo: Should get automatically if is top section and not a hero.
+                sectionTitle={galleryTitle}
+                sectionSubtitle={gallerySubtitle}
+                isTopSection={true} // Todo: Should get automatically if is top section and not a hero.
+                centerText={true} // Todo: Should get automatically if is top section and not a hero.
+                highlightWordsFromEnd={1}
+              >
+                {/* Todo: Refactor this to be more understandable */}
+                <div className="content-container">
+                  <MasonryComponent galleryItems={galleryItems} />
+                </div>
               </Section>
             ) : null;
 
