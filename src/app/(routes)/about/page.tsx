@@ -21,6 +21,7 @@ Lorem Ipsum.`;
 export default async function About() {
   const result = await getPageContent();
   const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
+  // await new Promise((resolve) => setTimeout÷(resolve, 1000));
 
   // console.log('result -->  ', result);
 

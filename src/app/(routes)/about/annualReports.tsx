@@ -4,6 +4,9 @@ import { AnnualReportItem } from '@/lib/common-types/annual-report-item';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import PdfToImg from 'pdftoimg-js/browser';
+import { Text } from '@/components/common/text';
+import Image from 'next/image';
+import { Skeleton } from '@nextui-org/react';
 
 type AnnualReportsProps = {
   annualReports: AnnualReportItem[];
@@ -11,30 +14,7 @@ type AnnualReportsProps = {
 
 export const AnnualReports = ({ annualReports }: AnnualReportsProps) => {
   const [images, setImages] = useState<{ [key: string]: string[] }>({});
-
-  const resizeImage = (base64: string, maxWidth: number, maxHeight: number): Promise<string> => {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.src = base64;
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const aspectRatio = img.width / img.height;
-        if (img.width > img.height) {
-          canvas.width = maxWidth;
-          canvas.height = maxWidth / aspectRatio;
-        } else {
-          canvas.height = maxHeight;
-          canvas.width = maxHeight * aspectRatio;
-        }
-
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 1)); // Adjust quality (0.7 = 70%)
-      };
-    });
-  };
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadImages = async () => {
@@ -43,36 +23,38 @@ export const AnnualReports = ({ annualReports }: AnnualReportsProps) => {
         const response = await fetch(report.pdfFile.asset.url);
         const pdfBuffer = await response.arrayBuffer();
         const pdfImages = await PdfToImg(pdfBuffer);
-
-        // Resize each image to reduce its size
-        const resizedImages = await Promise.all(
-          pdfImages.map((image) => resizeImage(image, 200, 300)), // Example: Resize to 200x300
-        );
-
-        imagesMap[report.pdfFile.asset.url] = resizedImages;
+        imagesMap[report.pdfFile.asset.url] = pdfImages;
       }
       setImages(imagesMap);
+      setLoading(false); // Mark as loaded when all images are fetched
     };
 
     loadImages();
   }, [annualReports]);
 
+  if (loading) {
+    const skeletonCount = annualReports.length;
+    return (
+      <div className="flex flex-wrap justify-center gap-4 md:flex-row md:justify-start">
+        {Array.from({ length: skeletonCount }).map((_, index) => (
+          <div key={index} className="flex w-full flex-col gap-2 md:w-52 ">
+            <Skeleton className="h-10 w-3/5 rounded-lg bg-slate-500" />
+            <Skeleton className="h-96 w-full rounded-lg bg-slate-500 md:h-72 md:w-52" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="glex-row gap- flex flex-wrap gap-4">
+    <div className="flex flex-wrap justify-center gap-4 md:flex-row md:justify-start">
       {annualReports.map((pdfData, index) => {
         const pdfImages = images[pdfData.pdfFile.asset.url] || [];
         return (
-          <div key={index}>
+          <div key={index} className="flex flex-col">
             <Link href={pdfData.pdfFile.asset.url}>
-              {pdfImages.length > 0 ? (
-                <img
-                  src={pdfImages[0]} // Display the first (resized) page as an image
-                  alt={`PDF Page ${index + 1}`}
-                  width={200} // Ensure consistency with resized dimensions
-                />
-              ) : (
-                <p>Loading...</p>
-              )}
+              <Text variant="h4">{pdfData.pdfTitle}</Text>
+              <Image src={pdfImages[0]} alt={`PDF Page ${index + 1}`} width={200} height={300} className="w-full md:w-52" />
             </Link>
           </div>
         );
