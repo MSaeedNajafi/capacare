@@ -7,14 +7,13 @@ import { HeroSection } from '@/lib/common-types/sections/Hero';
 import { CarouselSection } from '@/lib/common-types/sections/Carousel';
 import { NewsSection as NewsSectionType } from '@/lib/common-types/sections/News';
 import { FormSection } from '@/lib/common-types/sections/Form';
+import { ContactForm } from '@/components/form';
 
 interface PageBuilderProps {
   sections: (HeroSection | CarouselSection | NewsSectionType | FormSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
-  console.log(sections);
-
   return (
     <>
       {sections.map((section) => {
@@ -46,7 +45,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const { title: carouselTitle, subtitle: carouselSubtitle } = carouselSection.carouselData;
             return carouselSection.carouselData.items?.length > 0 ? (
               <Section
-                key={section._key}
+                key={carouselSection._key}
                 backgroundColor="secondary"
                 sectionTitle={carouselTitle}
                 sectionSubtitle={carouselSubtitle}
@@ -72,12 +71,29 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const { title: newsTitle, subtitle: newsSubtitle, news } = newsSection.newsData;
             return news?.length > 0 ? (
               <Section
+                key={newsSection._key}
                 childrenClassName="flex flex-col items-center"
                 sectionTitle={newsTitle}
                 sectionSubtitle={newsSubtitle}
                 sectionTitleVariant="h2"
               >
                 <NewsSection newsArticles={news as NewsArticle[]} />
+              </Section>
+            ) : null;
+
+          case 'formSection':
+            const formSection = section as FormSection;
+            const { title: contactTitle, subtitle: contactSubtitle } = formSection.formData;
+
+            return formSection.formData ? (
+              <Section
+                key={formSection._key}
+                sectionTitleVariant="h2"
+                sectionTitle={contactTitle}
+                sectionSubtitle={contactSubtitle}
+                highlightWordsFromEnd={1}
+              >
+                <ContactForm form={formSection.formData} />
               </Section>
             ) : null;
 

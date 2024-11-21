@@ -6,5 +6,5 @@ export type FormSection = {
   _ref: string;
   title: string;
   subtitle: string;
-  contactForm: CustomForm;
+  formData: CustomForm;
 };

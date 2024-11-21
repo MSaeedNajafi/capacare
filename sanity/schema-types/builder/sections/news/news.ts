@@ -11,6 +11,13 @@ export const newsSection = defineType({
   ],
   fields: [
     defineField({
+      name: 'previewTitle',
+      type: 'string',
+      title: 'Preview Title',
+      description: 'This text is not shown on the website. It is only used to make the section recognisable here in the Content manager.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       type: 'string',
       name: 'title',
       title: 'News section title',
@@ -42,7 +49,7 @@ export const newsSection = defineType({
   ],
   preview: {
     select: {
-      title: 'title',
+      title: 'previewTitle',
       subtitle: 'subtitle',
     },
   },

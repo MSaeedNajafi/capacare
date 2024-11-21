@@ -2,6 +2,7 @@ export interface CustomForm {
   _id: string;
   _type: 'form';
   title: string;
+  subtitle: string;
   fields: FormField[];
   submitButtonText: string;
 }
