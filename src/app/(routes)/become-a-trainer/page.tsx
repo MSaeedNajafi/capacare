@@ -1,44 +1,42 @@
 import { Section } from '@/components/section';
-import { MdArrowForward } from 'react-icons/md';
 import { TrainerTabsContent } from './tabs-content';
+import { getPageContent } from '@/app/(routes)/become-a-trainer/get-page-content/get-page-content';
+import { ContactForm } from '@/components/form';
 
-const CONTENT = {
-  title: 'Become a Trainer',
-  subtitle: 'Join us as a volunteer and make a difference',
-  cta: {
-    text: 'Apply as a Trainer',
-    email: 'post@capacare.org',
-  },
-};
+const BecomeTrainer = async () => {
+  const { becomeTrainerTitle, becomeTrainerSubtitle, applicationSectionTitle, applicationSectionSubtitle, applicationForm } = await getPageContent();
 
-const STYLES = {
-  container: 'content-container',
-  content: 'mx-auto max-w-7xl',
-  cta: {
-    wrapper: 'mt-12 text-center',
-    button: 'group inline-flex items-center gap-2 rounded-full px-8 py-4 text-white transition-all duration-300',
-    text: 'font-medium',
-    icon: 'h-5 w-5 transition-transform duration-300 group-hover:translate-x-1',
-  },
-};
-
-const BecomeTrainer = () => {
   return (
-    <Section
-      sectionTitleVariant="h1"
-      sectionTitle={CONTENT.title}
-      sectionSubtitle={CONTENT.subtitle}
-      isTopSection={true}
-      centerText={true}
-      highlightWordsFromEnd={1}
-    >
-      <div className={STYLES.container}>
-        {/* Content */}
-        <div className={STYLES.content}>
-          <TrainerTabsContent />
+    <>
+      {/* Information Section */}
+      <Section
+        sectionTitleVariant="h1"
+        sectionTitle={becomeTrainerTitle}
+        sectionSubtitle={becomeTrainerSubtitle}
+        isTopSection={true}
+        centerText={true}
+        highlightWordsFromEnd={1}
+      >
+        <div className="content-container">
+          <div className="mx-auto max-w-7xl">
+            <TrainerTabsContent />
+          </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+
+      {/* Application form Section */}
+      {applicationForm && (
+        <Section
+          sectionTitleVariant="h2"
+          backgroundColor="secondary"
+          sectionTitle={applicationSectionTitle}
+          sectionSubtitle={applicationSectionSubtitle}
+          highlightWordsFromEnd={1}
+        >
+          <ContactForm form={applicationForm} />
+        </Section>
+      )}
+    </>
   );
 };
 

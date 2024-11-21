@@ -3,12 +3,17 @@ import { defineField, defineType } from 'sanity';
 export const gallery = defineType({
   name: 'gallery',
   type: 'document',
-  title: 'GalleryPage',
+  title: 'Gallery',
   description: 'Configure the gallery page of the website.',
+  groups: [
+    { title: 'General', name: 'generalGroup' },
+    { title: 'Gallery Items', name: 'galleryItemsGroup' },
+  ],
   fields: [
     defineField({
       type: 'string',
       name: 'galleryTitle',
+      group: 'generalGroup',
       title: 'Gallery Section title',
       description: 'Here comes the title for the Gallery Section.',
       validation: (Rule) => Rule.required(),
@@ -16,6 +21,7 @@ export const gallery = defineType({
     defineField({
       type: 'string',
       name: 'gallerySubtitle',
+      group: 'generalGroup',
       title: 'Gallery Section Subtitle',
       description: 'Here comes the subtitle for the Gallery Section.',
       validation: (Rule) => Rule.required(),
@@ -24,6 +30,7 @@ export const gallery = defineType({
       name: 'galleryItems',
       type: 'array',
       title: 'Gallery Items',
+      group: 'galleryItemsGroup',
       description: 'Select multiple gallery items from your pre-configured gallery items to display on the gallery page.',
       of: [
         {

@@ -2,6 +2,9 @@ import { Section } from '@/components/section';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { EmbeddedPaymentForm } from './embedded-payment-form';
+import { getPageContent } from '@/app/(routes)/donate/get-page-content/get-page-content';
+import { SanityImage } from '@/components/sanity-image';
+import { BankTransferDetails } from './query-types';
 
 interface BankDetail {
   label: string;
@@ -14,42 +17,16 @@ interface BankLocation {
   details: BankDetail[];
 }
 
-const CONTENT = {
-  header: {
-    title: 'Make a Difference',
-    subtitle: 'Support our mission to build medical capacity where it is needed most',
-  },
-  bankTransfer: {
-    title: 'Bank transfer:',
-    norway: {
-      code: 'NO',
-      name: 'CapaCare Norway',
-      details: [
-        {
-          label: 'Account number:',
-          value: '1503.03.69642',
-        },
-        {
-          label: 'IBAN:',
-          value: 'NO6515030369642',
-        },
-        {
-          label: 'BIC (Swift):',
-          value: 'DNBANOKXXXX',
-        },
-      ],
-    },
-    netherlands: {
-      code: 'NL',
-      name: 'CapaCare Netherlands',
-      details: [
-        {
-          label: 'IBAN:',
-          value: 'NL12TRIO0320099628',
-        },
-      ],
-    },
-  },
+const formatBankDetails = (details: BankTransferDetails[]): BankLocation[] => {
+  return details.map((detail) => ({
+    code: detail.detailsCountryCode,
+    name: detail.detailsTitle,
+    details: [
+      ...(detail.accountNumber ? [{ label: 'Account number:', value: detail.accountNumber }] : []),
+      { label: 'IBAN:', value: detail.iban },
+      ...(detail.bic ? [{ label: 'BIC (Swift):', value: detail.bic }] : []),
+    ].filter(Boolean),
+  }));
 };
 
 interface BankDetailsProps extends BankLocation {}
@@ -77,47 +54,72 @@ const BankDetails = ({ code, name, details }: BankDetailsProps) => (
   </div>
 );
 
-const Donation = () => {
+const Donation = async () => {
+  const result = await getPageContent();
+  const {
+    donateTitle,
+    donateSubtitle,
+    featuredImage,
+    stripeDonationCardTitle,
+    stripeDonationButtonText,
+    stripeDonationModalTitle,
+    bankTransferDetailsSectionTitle,
+    bankTransferDetails,
+  } = result;
+
+  const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
+
   return (
     <Section
       sectionTitleVariant="h1"
-      sectionTitle={CONTENT.header.title}
-      sectionSubtitle={CONTENT.header.subtitle}
+      sectionTitle={donateTitle}
+      sectionSubtitle={donateSubtitle}
       isTopSection={true}
       centerText={true}
       highlightWordsFromEnd={1}
     >
       <div className="content-container">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
-          {/* Left Column */}
-          <div className="space-y-8 overflow-hidden rounded-md">
-            <EmbeddedPaymentForm />
+          <div className="space-y-8 rounded-md">
+            <EmbeddedPaymentForm
+              content={{
+                nextButton: stripeDonationButtonText,
+                title: stripeDonationCardTitle,
+                modal: {
+                  title: stripeDonationModalTitle,
+                },
+              }}
+            />
 
-            {/* Bank Transfer Card */}
-            <Card className="border border-gray-100 bg-white" shadow="none">
-              <CardBody className="p-4 sm:p-6">
-                <Text variant="h4" className="mb-6">
-                  {CONTENT.bankTransfer.title}
-                </Text>
+            {/* Bank transfer details */}
+            {formattedBankDetails.length > 0 && (
+              <Card className="bg-white" shadow="md">
+                <CardBody className="p-4 sm:p-6">
+                  <Text variant="h4" className="mb-6">
+                    {bankTransferDetailsSectionTitle}
+                  </Text>
 
-                {/* Norway Details */}
-                <BankDetails {...CONTENT.bankTransfer.norway} />
-
-                <div className="my-6 h-px"></div>
-
-                {/* Netherlands Details */}
-                <BankDetails {...CONTENT.bankTransfer.netherlands} />
-              </CardBody>
-            </Card>
+                  {formattedBankDetails.map((details, index) => (
+                    <>
+                      <BankDetails key={details.code} {...details} />
+                      {index < formattedBankDetails.length - 1 && <div className="my-6 h-px" />}
+                    </>
+                  ))}
+                </CardBody>
+              </Card>
+            )}
           </div>
 
-          {/* Right Column - Image */}
           <div className="relative hidden h-full xl:block">
-            <img
-              src="/placeholders/hero/dummy-hero-2.jpg"
-              alt="Medical professionals at work"
-              className="h-full w-full rounded-lg object-cover shadow-md"
-            />
+            <div className="absolute inset-0">
+              <SanityImage
+                imageAsset={featuredImage.image}
+                imageAlt={featuredImage.alt}
+                className="h-full w-full rounded-lg object-cover shadow-md"
+                height="100%"
+                width="100%"
+              />
+            </div>
           </div>
         </div>
       </div>
