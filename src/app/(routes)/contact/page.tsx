@@ -4,17 +4,21 @@ import { MdLocationOn, MdEmail } from 'react-icons/md';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
+import { getPageContent } from './get-page-content/get-page-content';
+import { ContactForm } from '@/components/form';
+import { SanityImage } from '@/components/sanity-image';
 
-const CONTENT = {
-  header: {
-    title: 'Get in Touch',
-    subtitle: 'We are here to help and answer any questions you might have',
-  },
-  mainImage: {
-    src: '/contact/get-in-touch.jpg',
-    alt: 'Medical professionals in surgical attire',
-  },
-};
+interface OfficeDetails {
+  id: string;
+  name: string;
+  address?: string[];
+  details?: string[];
+  ctaButton?: {
+    text: string;
+    href: string;
+  };
+  email: string;
+}
 
 const OFFICES = [
   {
@@ -35,98 +39,99 @@ const OFFICES = [
   },
 ];
 
-const STYLES = {
-  container: 'content-container',
-  contentWrapper: 'lg:flex lg:gap-8',
-  mainImage: {
-    wrapper: 'relative mb-16 lg:mb-0 lg:w-1/2',
-    image: 'relative h-[300px] w-full rounded-lg object-cover shadow-md sm:h-[450px] lg:h-full',
-  },
-  offices: {
-    wrapper: 'lg:w-1/2',
-    grid: 'grid gap-8',
-    card: 'border border-gray-100 bg-white shadow-lg',
-    cardBody: 'p-4 sm:p-6',
-    titleWrapper: 'mb-6 flex items-center gap-3',
-    iconWrapper: {
-      location: 'flex-shrink-0 rounded-full bg-black/10 p-2',
-      email: 'flex-shrink-0 rounded-full bg-black/10 p-2',
-    },
-    icon: {
-      location: 'h-5 w-5 text-primary-500',
-      email: 'h-5 w-5 text-black',
-    },
-    title: 'text-xl font-semibold sm:text-2xl',
-    content: 'mb-8 rounded-lg bg-gray-50/80 p-4',
-    button: 'w-full',
-    email: {
-      wrapper: 'flex items-center gap-3',
-      link: 'break-all text-primary-500 transition-all duration-300 hover:text-primary-200 hover:underline sm:break-normal',
-    },
-  },
-};
+interface OfficeCardProps extends OfficeDetails {}
 
-const Contact = () => {
+const OfficeCard = ({ name, address, details, ctaButton, email }: OfficeCardProps) => (
+  <Card className="bg-white" shadow="md">
+    <CardBody className="p-4 sm:p-6">
+      <div className="mb-6 flex items-center gap-3">
+        <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
+          <MdLocationOn className="h-5 w-5 text-primary-500" />
+        </div>
+        <Text variant="h4">{name}</Text>
+      </div>
+      <div className="mb-8 rounded-lg bg-gray-50/80 p-4">
+        {address ? (
+          address.map((line, index) => <p key={index}>{line}</p>)
+        ) : (
+          <>
+            {details?.map((detail, index) => (
+              <Text variant="p" key={index} className="mb-4">
+                {detail}
+              </Text>
+            ))}
+            {ctaButton && (
+              <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className="w-full">
+                {ctaButton.text}
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="flex-shrink-0 rounded-full bg-black/10 p-2">
+          <MdEmail className="h-5 w-5 text-black" />
+        </div>
+        <a href={`mailto:${email}`} className="break-all text-primary-500 transition-all duration-300 hover:underline sm:break-normal">
+          {email}
+        </a>
+      </div>
+    </CardBody>
+  </Card>
+);
+
+const Contact = async () => {
+  const result = await getPageContent();
+  const { contactForm, contactSubtitle, contactTitle, featuredImage, formSectionTitle, formSectionSubtitle } = result;
+
   return (
-    <Section
-      sectionTitleVariant="h1"
-      sectionTitle={CONTENT.header.title}
-      sectionSubtitle={CONTENT.header.subtitle}
-      isTopSection={true}
-      centerText={true}
-      highlightWordsFromEnd={1}
-    >
-      <div className={STYLES.container}>
-        <div className={STYLES.contentWrapper}>
-          {/* Main Image */}
-          <div className={STYLES.mainImage.wrapper}>
-            <img src={CONTENT.mainImage.src} alt={CONTENT.mainImage.alt} className={STYLES.mainImage.image} />
-          </div>
+    <>
+      <Section
+        sectionTitleVariant="h1"
+        sectionTitle={contactTitle}
+        sectionSubtitle={contactSubtitle}
+        isTopSection={true}
+        centerText={true}
+        highlightWordsFromEnd={1}
+      >
+        <div className="content-container">
+          <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
+            {/* Left Column - Image */}
+            <div className="relative hidden h-full xl:block">
+              <div className="absolute inset-0">
+                <SanityImage
+                  imageAsset={featuredImage.image}
+                  imageAlt={featuredImage.alt}
+                  className="h-full w-full rounded-lg object-cover shadow-md"
+                  height="100%"
+                  width="100%"
+                />
+              </div>
+            </div>
 
-          {/* Contact Information */}
-          <div className={STYLES.offices.wrapper}>
-            <div className={STYLES.offices.grid}>
+            {/* Right Column - Content */}
+            <div className="space-y-8">
               {OFFICES.map((office) => (
-                <Card key={office.id} className={STYLES.offices.card}>
-                  <CardBody className={STYLES.offices.cardBody}>
-                    <div className={STYLES.offices.titleWrapper}>
-                      <div className={STYLES.offices.iconWrapper.location}>
-                        <MdLocationOn className={STYLES.offices.icon.location} />
-                      </div>
-                      <Text variant="h4">{office.name}</Text>
-                    </div>
-                    <div className={STYLES.offices.content}>
-                      {office.address ? (
-                        office.address.map((line, index) => <p key={index}>{line}</p>)
-                      ) : (
-                        <>
-                          {office.details.map((detail, index) => (
-                            <Text variant="p" key={index} className="mb-4">
-                              {detail}
-                            </Text>
-                          ))}
-                          <Button color={CustomButtonColor.Primary} radius="full" iconSize="sm" isIconOnly className={STYLES.offices.button}>
-                            {office.ctaButton.text}
-                          </Button>
-                        </>
-                      )}
-                    </div>
-                    <div className={STYLES.offices.email.wrapper}>
-                      <div className={STYLES.offices.iconWrapper.email}>
-                        <MdEmail className={STYLES.offices.icon.email} />
-                      </div>
-                      <a href={`mailto:${office.email}`} className={STYLES.offices.email.link}>
-                        {office.email}
-                      </a>
-                    </div>
-                  </CardBody>
-                </Card>
+                <OfficeCard key={office.id} {...office} />
               ))}
             </div>
           </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+
+      {/* Contact form Section */}
+      {contactForm && (
+        <Section
+          sectionTitleVariant="h2"
+          backgroundColor="secondary"
+          sectionTitle={formSectionTitle}
+          sectionSubtitle={formSectionSubtitle}
+          highlightWordsFromEnd={1}
+        >
+          <ContactForm form={contactForm} />
+        </Section>
+      )}
+    </>
   );
 };
 

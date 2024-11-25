@@ -15,5 +15,9 @@ export const pagesStructureItems = (S: StructureBuilder) =>
           addPagesStructureItem(S, 'about', 'About'),
           addPagesStructureItem(S, 'news', 'News'),
           addPagesStructureItem(S, 'gallery', 'Gallery'),
+          addPagesStructureItem(S, 'trainer', 'Trainer'),
+          addPagesStructureItem(S, 'student', 'Student'),
+          addPagesStructureItem(S, 'contact', 'Contact'),
+          addPagesStructureItem(S, 'donate', 'Donate'),
         ]),
     );
