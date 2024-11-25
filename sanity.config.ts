@@ -13,8 +13,8 @@ import { CustomNavbar } from './sanity/components/custom-navbar';
 
 export default defineConfig({
   basePath: '/cms',
-  projectId: 'hc65fbd9',
-  dataset: 'production',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID as string,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET as string,
   // Add and edit the content schema in the './sanity/schema' folder
   schema: {
     types: schemaTypes,
