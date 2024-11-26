@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import type { Metadata } from 'next';
 import { Nunito_Sans, Raleway } from 'next/font/google';
 import { ScrollIndicator } from '@/components/common/scroll-indicator';
+import { getNavigation } from '@/lib/sanity/get-navigation';
 
 const nunitoSans = Nunito_Sans({
   weight: ['900'], // Black
@@ -49,19 +50,27 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const navigation = await getNavigation();
+
+  const enabledNavItems = navigation.navItems.filter((item) => {
+    if (item.children) {
+      item.children = item.children.filter((child) => child.isEnabled);
+    }
+    return item.isEnabled;
+  });
+
   return (
     <html lang="en">
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
         <NextUIProvider>
-          <Header className="header-container" />
-          {/* TODO: Use loading feature to show loading content: https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming */}
+          <Header className="header-container" navItems={enabledNavItems} />
           <main className="main-container">{children}</main>
-          <Footer className="footer-container" />
+          <Footer className="footer-container" navItems={enabledNavItems} />
           <ScrollIndicator />
         </NextUIProvider>
       </body>

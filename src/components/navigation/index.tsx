@@ -4,11 +4,11 @@ import classNames from 'classnames';
 import { Button } from '../common/button';
 import { FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
-import { navItems } from '@/lib/common-types/navItems';
+import { NavItem } from '@/lib/common-types/nav-item';
 import { NavLinkItem } from './NavLinkItem';
 
 interface NavProp {
-  navItems: navItems;
+  navItems: NavItem[];
   isMobileMenuOpen: boolean;
   setMobileMenuOpen: (value: boolean) => void;
   size?: 'sm' | 'md' | 'lg';

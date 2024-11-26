@@ -11,6 +11,7 @@ export const pagesStructureItems = (S: StructureBuilder) =>
       S.list()
         .title('Pages')
         .items([
+          addPagesStructureItem(S, 'navigation', 'Navigation'),
           addPagesStructureItem(S, 'homepage', 'Homepage'),
           addPagesStructureItem(S, 'about', 'About'),
           addPagesStructureItem(S, 'news', 'News'),

@@ -3,14 +3,19 @@ import { Divider } from '@/components/common/divider';
 import { Logo } from '@/components/common/logo';
 import { SocialIcon } from '@/components/common/social-icon';
 import { Text } from '@/components/common/text';
-import { navitems } from '@/components/header/index';
 import classNames from 'classnames';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiFacebook, FiInstagram, FiMail, FiMapPin } from 'react-icons/fi';
 import styles from './footer.module.scss';
+import { NavItem } from '@/lib/common-types/nav-item';
 
-export const Footer = ({ ...restProps }) => {
+interface FooterProps {
+  navItems: NavItem[];
+  [key: string]: any;
+}
+
+export const Footer = ({ navItems, ...restProps }: FooterProps) => {
   const { className } = restProps;
   const pathname = usePathname();
 
@@ -90,7 +95,7 @@ export const Footer = ({ ...restProps }) => {
           </div>
 
           <nav className="flex flex-col gap-5 ">
-            {navitems.map((item, index) => {
+            {navItems.map((item, index) => {
               return (
                 <Link key={index} href={item.url} className={styles.navLinks}>
                   <Text key={index} variant="btnText" className="text-default-700 hover:text-primary-400">
