@@ -17,7 +17,7 @@ const BecomeStudent = async () => {
         centerText={true}
         highlightWordsFromEnd={1}
       >
-        <div className="content-container">
+        <div className="centered-header-section">
           <div className="mx-auto max-w-7xl">
             <TabsContent />
           </div>

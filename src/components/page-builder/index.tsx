@@ -19,7 +19,16 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
   return (
     <>
       {sections.map((section, index) => {
-        // Todo: Use index to define the top section styles
+        const isTopSection = index === 0;
+        const titleVariant = isTopSection && section._type !== 'hero' ? 'h1' : 'h2';
+
+        const wrapContent = (content: React.ReactNode) => {
+          if (isTopSection && section._type !== 'hero') {
+            return <div className="centered-header-section">{content}</div>;
+          }
+          return content;
+        };
+
         switch (section._type) {
           case 'hero':
             const heroSection = section as HeroSection;
@@ -52,20 +61,24 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 backgroundColor="secondary"
                 sectionTitle={carouselTitle}
                 sectionSubtitle={carouselSubtitle}
-                sectionTitleVariant="h2"
+                sectionTitleVariant={titleVariant}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
               >
-                <Carousel
-                  carouselItems={carouselSection.carouselData.items.map((item) => ({
-                    name: item.name,
-                    location: item.location,
-                    description: item.description,
-                    url: item.url,
-                    image: {
-                      asset: item.image.asset,
-                      alt: item.image.alt,
-                    },
-                  }))}
-                />
+                {wrapContent(
+                  <Carousel
+                    carouselItems={carouselSection.carouselData.items.map((item) => ({
+                      name: item.name,
+                      location: item.location,
+                      description: item.description,
+                      url: item.url,
+                      image: {
+                        asset: item.image.asset,
+                        alt: item.image.alt,
+                      },
+                    }))}
+                  />,
+                )}
               </Section>
             ) : null;
 
@@ -78,9 +91,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 childrenClassName="flex flex-col items-center"
                 sectionTitle={newsTitle}
                 sectionSubtitle={newsSubtitle}
-                sectionTitleVariant="h2"
+                sectionTitleVariant={titleVariant}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
               >
-                <NewsSection newsArticles={news as NewsArticle[]} />
+                {wrapContent(<NewsSection newsArticles={news as NewsArticle[]} />)}
               </Section>
             ) : null;
 
@@ -91,12 +106,14 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             return formSection.formData ? (
               <Section
                 key={formSection._key}
-                sectionTitleVariant="h2"
+                sectionTitleVariant={titleVariant}
                 sectionTitle={contactTitle}
                 sectionSubtitle={contactSubtitle}
                 highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
               >
-                <ContactForm form={formSection.formData} />
+                {wrapContent(<ContactForm form={formSection.formData} />)}
               </Section>
             ) : null;
 
@@ -104,17 +121,15 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const { galleryTitle, gallerySubtitle, galleryItems } = section.galleryData;
             return galleryItems.length ? (
               <Section
-                sectionTitleVariant="h2" // Todo: Should get automatically if is top section and not a hero.
+                sectionTitleVariant={titleVariant}
                 sectionTitle={galleryTitle}
+                backgroundColor="secondary"
                 sectionSubtitle={gallerySubtitle}
-                isTopSection={true} // Todo: Should get automatically if is top section and not a hero.
-                centerText={true} // Todo: Should get automatically if is top section and not a hero.
                 highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
               >
-                {/* Todo: Refactor this to be more understandable */}
-                <div className="content-container">
-                  <MasonryComponent galleryItems={galleryItems} />
-                </div>
+                {wrapContent(<MasonryComponent galleryItems={galleryItems} />)}
               </Section>
             ) : null;
 

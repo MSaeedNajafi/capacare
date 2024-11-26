@@ -94,7 +94,7 @@ const Contact = async () => {
         centerText={true}
         highlightWordsFromEnd={1}
       >
-        <div className="content-container">
+        <div className="centered-header-section">
           <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
             {/* Left Column - Image */}
             <div className="relative hidden h-full xl:block">

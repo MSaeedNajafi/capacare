@@ -15,7 +15,7 @@ export default async function Gallery() {
       centerText={true}
       highlightWordsFromEnd={1}
     >
-      <div className="content-container">
+      <div className="centered-header-section">
         <MasonryComponent galleryItems={result.galleryItems} />
       </div>
     </Section>
