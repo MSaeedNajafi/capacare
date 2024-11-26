@@ -6,6 +6,7 @@ export const galleryFragment = groq`
     _type,
     galleryTitle,
     gallerySubtitle,
+    background,
     galleryItems[]->{
       _id,
       _type,

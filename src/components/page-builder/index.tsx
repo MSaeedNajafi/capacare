@@ -54,11 +54,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'carousel':
             const carouselSection = section as CarouselSection;
-            const { title: carouselTitle, subtitle: carouselSubtitle } = carouselSection.carouselData;
+            const { title: carouselTitle, subtitle: carouselSubtitle, background: carouselBackground } = carouselSection.carouselData;
             return carouselSection.carouselData.items?.length > 0 ? (
               <Section
                 key={carouselSection._key}
-                backgroundColor="secondary"
+                backgroundColor={carouselBackground}
                 sectionTitle={carouselTitle}
                 sectionSubtitle={carouselSubtitle}
                 sectionTitleVariant={titleVariant}
@@ -84,11 +84,12 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'newsSection':
             const newsSection = section as NewsSectionType;
-            const { title: newsTitle, subtitle: newsSubtitle, news } = newsSection.newsData;
+            const { title: newsTitle, subtitle: newsSubtitle, background: newsBackground, news } = newsSection.newsData;
             return news?.length > 0 ? (
               <Section
                 key={newsSection._key}
                 childrenClassName="flex flex-col items-center"
+                backgroundColor={newsBackground}
                 sectionTitle={newsTitle}
                 sectionSubtitle={newsSubtitle}
                 sectionTitleVariant={titleVariant}
@@ -101,11 +102,12 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'formSection':
             const formSection = section as FormSection;
-            const { title: contactTitle, subtitle: contactSubtitle } = formSection.formData;
+            const { title: contactTitle, subtitle: contactSubtitle, background: formBackground } = formSection.formData;
 
             return formSection.formData ? (
               <Section
                 key={formSection._key}
+                backgroundColor={formBackground}
                 sectionTitleVariant={titleVariant}
                 sectionTitle={contactTitle}
                 sectionSubtitle={contactSubtitle}
@@ -118,12 +120,12 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             ) : null;
 
           case 'gallery':
-            const { galleryTitle, gallerySubtitle, galleryItems } = section.galleryData;
+            const { galleryTitle, gallerySubtitle, background: galleryBackground, galleryItems } = section.galleryData;
             return galleryItems.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={galleryTitle}
-                backgroundColor="secondary"
+                backgroundColor={galleryBackground}
                 sectionSubtitle={gallerySubtitle}
                 highlightWordsFromEnd={1}
                 isTopSection={isTopSection}

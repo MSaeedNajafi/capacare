@@ -4,6 +4,7 @@ export const newsFragment = groq`
   "newsData": @->{ 
     title,
     subtitle,
+    background,
     news[]->{
       'id': _id,
       'publishedDate': _createdAt,

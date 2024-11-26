@@ -4,6 +4,7 @@ export const carouselFragment = groq`
   "carouselData": @->{
     title,
     subtitle,
+    background,
     "items": items[]->{ 
       _key,
       _type,

@@ -3,12 +3,14 @@ import { HeadingLevels } from '@/lib/common-types/text';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
 
+export type sectionColors = 'background' | 'secondary' | 'warning' | 'danger';
+
 export interface SectionProps {
   children: ReactNode;
   sectionTitle?: string;
   sectionTitleVariant?: HeadingLevels;
   sectionSubtitle?: string;
-  backgroundColor?: 'background' | 'secondary' | 'warning' | 'danger';
+  backgroundColor?: sectionColors;
   childrenClassName?: string;
   verticalPadding?: boolean;
   horizontalPadding?: boolean;

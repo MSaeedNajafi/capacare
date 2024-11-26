@@ -34,6 +34,22 @@ export const newsSection = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'background',
+      type: 'string',
+      title: 'Background',
+      group: 'generalGroup',
+      description: 'Select the background color theme for this carousel section.',
+      initialValue: 'background',
+      options: {
+        list: [
+          { title: 'White', value: 'background' },
+          { title: 'Secondary', value: 'secondary' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'news',
       type: 'array',
       title: 'News',

@@ -4,6 +4,7 @@ export const formFragment = groq`
   "formData": @->{
     title,
     subtitle,
+    background,
     _id,
     _type,
     "fields": fields[] {

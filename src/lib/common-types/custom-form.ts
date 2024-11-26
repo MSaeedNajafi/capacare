@@ -1,8 +1,11 @@
+import { sectionColors } from '@/components/section';
+
 export interface CustomForm {
   _id: string;
   _type: 'form';
   title: string;
   subtitle: string;
+  background: sectionColors;
   fields: FormField[];
   submitButtonText: string;
 }

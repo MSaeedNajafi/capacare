@@ -1,4 +1,5 @@
 import { NewsArticle } from '@/lib/common-types/news';
+import { sectionColors } from '@/components/section';
 
 export type NewsSection = {
   _type: 'newsSection';
@@ -7,6 +8,7 @@ export type NewsSection = {
   newsData: {
     title: string;
     subtitle: string;
+    background: sectionColors;
     news: NewsArticle[];
   };
 };

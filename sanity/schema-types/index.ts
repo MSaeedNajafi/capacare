@@ -1,5 +1,5 @@
 import { form } from '@/sanity/schema-types/documents/form';
-import { galleryItem } from '@/sanity/schema-types/documents/gallery-item';
+import { galleryItem } from '@/sanity/schema-types/builder/sections/gallery/gallery-item';
 import { heroSection } from '@/sanity/schema-types/documents/hero-section';
 import { hero } from '@/sanity/schema-types/builder/sections/hero/hero';
 import { newsArticle } from '@/sanity/schema-types/documents/news-article';
@@ -9,7 +9,7 @@ import { callToAction } from '@/sanity/schema-types/fields/call-to-action';
 import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slide';
 import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-editor';
 import { about } from '@/sanity/schema-types/pages/about';
-import { gallery } from '@/sanity/schema-types/pages/gallery';
+import { gallery } from '@/sanity/schema-types/builder/sections/gallery/gallery';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { news } from '@/sanity/schema-types/pages/news';
 import { contact } from '@/sanity/schema-types/pages/contact';

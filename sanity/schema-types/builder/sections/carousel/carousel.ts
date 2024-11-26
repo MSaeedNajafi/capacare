@@ -6,11 +6,16 @@ export const carousel = defineType({
   type: 'document',
   description:
     'Use this functionality to create various carousel sections for the website. The sections created here can be used on pages where a carousel section is applicable.',
+  groups: [
+    { title: 'General', name: 'generalGroup' },
+    { title: 'Carousel Items', name: 'carouselItemsGroup' },
+  ],
   fields: [
     defineField({
       name: 'previewTitle',
       type: 'string',
       title: 'Preview Title',
+      group: 'generalGroup',
       description: 'This text is not shown on the website. It is only used to make the section recognisable here in the Content manager.',
       validation: (Rule) => Rule.required(),
     }),
@@ -18,18 +23,37 @@ export const carousel = defineType({
       name: 'title',
       type: 'string',
       title: 'Title',
+      group: 'generalGroup',
       description: 'This text will be displayed as the main title of the carousel section.',
     }),
     defineField({
       name: 'subtitle',
       type: 'string',
       title: 'Subtitle',
+      group: 'generalGroup',
       description: 'This text will be displayed as the subtitle of the carousel section.',
+    }),
+    defineField({
+      name: 'background',
+      type: 'string',
+      title: 'Background',
+      group: 'generalGroup',
+      description: 'Select the background color theme for this carousel section.',
+      initialValue: 'background',
+      options: {
+        list: [
+          { title: 'White', value: 'background' },
+          { title: 'Secondary', value: 'secondary' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'items',
       type: 'array',
       title: 'Carousel items',
+      group: 'carouselItemsGroup',
       description:
         'Configure the items for the carousel section. You can add as many items as you need with a minimum of 1. You may sort the list of items to control the order in which they appear on the website.',
       of: [{ type: 'reference', to: [{ type: 'carouselItem' }] }],
