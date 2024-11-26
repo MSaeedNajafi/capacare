@@ -4,8 +4,8 @@ export const galleryFragment = groq`
   "galleryData": @->{
     _id,
     _type,
-    galleryTitle,
-    gallerySubtitle,
+    title,
+    subtitle,
     background,
     galleryItems[]->{
       _id,

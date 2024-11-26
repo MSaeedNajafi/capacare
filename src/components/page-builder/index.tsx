@@ -3,12 +3,12 @@ import { Section } from '@/components/section';
 import { Carousel } from 'src/components/carousel';
 import { NewsArticle } from '@/lib/common-types/news';
 import { NewsSection } from '@/components/news/news-section';
-import { HeroSection } from '@/lib/common-types/sections/Hero';
-import { CarouselSection } from '@/lib/common-types/sections/Carousel';
-import { NewsSection as NewsSectionType } from '@/lib/common-types/sections/News';
-import { FormSection } from '@/lib/common-types/sections/Form';
+import { HeroSection } from '@/lib/common-types/page-builder/sections/Hero';
+import { CarouselSection } from '@/lib/common-types/page-builder/sections/Carousel';
+import { NewsSection as NewsSectionType } from '@/lib/common-types/page-builder/sections/News';
+import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { ContactForm } from '@/components/form';
-import { GallerySection } from '@/lib/common-types/sections/Gallery';
+import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
 import { MasonryComponent } from '@/components/masonry/client';
 
 interface PageBuilderProps {
@@ -119,14 +119,14 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               </Section>
             ) : null;
 
-          case 'gallery':
-            const { galleryTitle, gallerySubtitle, background: galleryBackground, galleryItems } = section.galleryData;
+          case 'gallerySection':
+            const { background: galleryBackground, galleryItems } = section.galleryData;
             return galleryItems.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
-                sectionTitle={galleryTitle}
+                sectionTitle={section.galleryData.title}
+                sectionSubtitle={section.galleryData.subtitle}
                 backgroundColor={galleryBackground}
-                sectionSubtitle={gallerySubtitle}
                 highlightWordsFromEnd={1}
                 isTopSection={isTopSection}
                 centerText={isTopSection}

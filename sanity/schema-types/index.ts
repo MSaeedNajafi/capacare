@@ -9,7 +9,7 @@ import { callToAction } from '@/sanity/schema-types/fields/call-to-action';
 import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slide';
 import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-editor';
 import { about } from '@/sanity/schema-types/pages/about';
-import { gallery } from '@/sanity/schema-types/builder/sections/gallery/gallery';
+import { gallerySection } from '@/sanity/schema-types/builder/sections/gallery/gallerySection';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { news } from '@/sanity/schema-types/pages/news';
 import { contact } from '@/sanity/schema-types/pages/contact';
@@ -24,14 +24,15 @@ import { newsSection } from '@/sanity/schema-types/builder/sections/news/news';
 import { carousel } from '@/sanity/schema-types/builder/sections/carousel/carousel';
 import { heroSlide } from '@/sanity/schema-types/builder/sections/hero/hero-slide';
 import { carouselItem } from '@/sanity/schema-types/builder/sections/carousel/carousel-item';
-import { home } from '@/sanity/schema-types/pages/home';
+import { home } from '@/sanity/schema-types/builder/pages/home';
 import { formSection } from '@/sanity/schema-types/builder/sections/form/form';
 import { navigation } from '@/sanity/schema-types/documents/navigation/navigation';
+import { galleryPage } from '@/sanity/schema-types/builder/pages/gallery';
 
-const pages = [about, homepage, news, gallery, contact, trainer, student, donate];
+const pages = [about, homepage, news, contact, trainer, student, donate];
 const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction];
 
-const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection, formSection, navigation];
+const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection, formSection, navigation, galleryPage, gallerySection];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];

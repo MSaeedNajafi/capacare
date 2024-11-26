@@ -1,6 +1,5 @@
 import { groq } from 'next-sanity';
 import { client } from '@/lib/sanity/client';
-import { HomeContent } from '../query-types';
 import { SanityFetchError } from '@/lib/common-types/fetch-error';
 import { heroFragment } from '@/lib/sanity/queries/hero-fragment';
 import { carouselFragment } from '@/lib/sanity/queries/carousel-fragment';
@@ -8,9 +7,11 @@ import { newsFragment } from '@/lib/sanity/queries/news-fragment';
 import { formFragment } from '@/lib/sanity/queries/form-fragment';
 import { galleryFragment } from '@/lib/sanity/queries/gallery-fragment';
 
-export const getPageContent = async (): Promise<HomeContent> => {
+type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate';
+
+export const getPageContent = async <T>(page: Pages): Promise<T> => {
   const query = groq`
-    *[_type == 'home' && !(_id in path("drafts.**"))][0]{
+    *[_type == '${page}' && !(_id in path("drafts.**"))][0]{
       title,
       "pageBuilder": pageBuilder->.pageBuilder[]{
         _type,
@@ -31,7 +32,7 @@ export const getPageContent = async (): Promise<HomeContent> => {
           ...,
           ${formFragment}
         },
-        _type == "gallery" => {
+        _type == "gallerySection" => {
           ...,
           ${galleryFragment}
         },
@@ -44,12 +45,12 @@ export const getPageContent = async (): Promise<HomeContent> => {
       query,
       {},
       {
-        tag: 'homepage-getPageContent',
+        tag: `${page}-getPageContent`,
         next: { revalidate: 60 },
       },
     );
   } catch (error: unknown) {
-    console.error('Failed to fetch page content:', error);
-    throw new SanityFetchError('Failed to fetch homepage content');
+    console.error(`Failed to fetch ${page} content:`, error);
+    throw new SanityFetchError(`Failed to fetch ${page} content`);
   }
 };

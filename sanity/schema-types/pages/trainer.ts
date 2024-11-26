@@ -13,7 +13,7 @@ export const trainer = defineType({
   fields: [
     defineField({
       type: 'string',
-      name: 'becomeTrainerTitle',
+      name: 'title',
       group: 'generalGroup',
       title: 'Become a trainer page title',
       description: 'Here comes the title for the Become a trainer page.',
@@ -21,11 +21,19 @@ export const trainer = defineType({
     }),
     defineField({
       type: 'string',
-      name: 'becomeTrainerSubtitle',
+      name: 'subtitle',
       group: 'generalGroup',
       title: 'Become a trainer page subtitle',
       description: 'Here comes the subtitle for the Become a trainer page.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
     defineField({
       type: 'string',
@@ -56,6 +64,13 @@ export const trainer = defineType({
     select: {
       title: 'becomeTrainerTitle',
       subtitle: 'becomeTrainerSubtitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });

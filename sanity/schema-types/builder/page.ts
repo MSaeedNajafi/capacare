@@ -32,9 +32,9 @@ export const page = defineType({
           to: [{ type: 'formSection' }],
         }),
         defineArrayMember({
-          name: 'gallery',
+          name: 'gallerySection',
           type: 'reference',
-          to: [{ type: 'gallery' }],
+          to: [{ type: 'gallerySection' }],
         }),
       ],
     }),

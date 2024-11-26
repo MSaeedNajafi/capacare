@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
-export const gallery = defineType({
-  name: 'gallery',
+export const gallerySection = defineType({
+  name: 'gallerySection',
   type: 'document',
   title: 'Gallery Section',
   description: 'Configure the gallery section of the website.',
@@ -11,8 +11,15 @@ export const gallery = defineType({
   ],
   fields: [
     defineField({
+      name: 'previewTitle',
       type: 'string',
-      name: 'galleryTitle',
+      title: 'Preview Title',
+      description: 'This text is not shown on the website. It is only used to make the section recognisable here in the Content manager.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      type: 'string',
+      name: 'title',
       group: 'generalGroup',
       title: 'Gallery Section title',
       description: 'Here comes the title for the Gallery Section.',
@@ -20,7 +27,7 @@ export const gallery = defineType({
     }),
     defineField({
       type: 'string',
-      name: 'gallerySubtitle',
+      name: 'subtitle',
       group: 'generalGroup',
       title: 'Gallery Section Subtitle',
       description: 'Here comes the subtitle for the Gallery Section.',
@@ -56,4 +63,14 @@ export const gallery = defineType({
       ],
     }),
   ],
+  preview: {
+    select: {
+      title: 'previewTitle',
+    },
+    prepare({ title }) {
+      return {
+        title,
+      };
+    },
+  },
 });

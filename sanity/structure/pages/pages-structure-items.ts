@@ -11,8 +11,9 @@ export const pagesStructureItems = (S: StructureBuilder) =>
       S.list()
         .title('Pages')
         .items([
+          // For listing navigation links
           addPagesStructureItem(S, 'navigation', 'Navigation'),
-          addPagesStructureItem(S, 'homepage', 'Homepage'),
+
           addPagesStructureItem(S, 'about', 'About'),
           addPagesStructureItem(S, 'news', 'News'),
           addPagesStructureItem(S, 'trainer', 'Trainer'),
@@ -22,5 +23,6 @@ export const pagesStructureItems = (S: StructureBuilder) =>
 
           // First page builder page.
           addPagesStructureItem(S, 'home', 'Home'),
+          addPagesStructureItem(S, 'galleryPage', 'Gallery'),
         ]),
     );

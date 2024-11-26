@@ -13,7 +13,7 @@ export const contact = defineType({
   fields: [
     defineField({
       type: 'string',
-      name: 'contactTitle',
+      name: 'title',
       title: 'Contact Section title',
       group: 'generalGroup',
       description: 'Here comes the title for the Contact page.',
@@ -21,11 +21,19 @@ export const contact = defineType({
     }),
     defineField({
       type: 'string',
-      name: 'contactSubtitle',
+      name: 'subtitle',
       group: 'generalGroup',
       title: 'Contact Section Subtitle',
       description: 'Here comes the subtitle for the Contact page.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
     defineField({
       name: 'featuredImage',
@@ -64,6 +72,13 @@ export const contact = defineType({
     select: {
       title: 'contactTitle',
       subtitle: 'contactSubtitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });
