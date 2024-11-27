@@ -1,24 +1,52 @@
-import { BsGem } from 'react-icons/bs';
+import { MdTab } from 'react-icons/md';
 import { defineField, defineType } from 'sanity';
+import { IconSelectInput } from '@/sanity/components/icon-select-input';
 
 export const tabItem = defineType({
   name: 'tabItem',
   type: 'document',
   title: 'Tab Item',
   description: 'Use this functionality to create tab items. The tab items created here can be used on pages where a tab is applicable.',
-  icon: BsGem,
+  icon: MdTab,
   fields: [
     defineField({
       name: 'title',
       type: 'string',
-      title: 'Title',
-      description: 'The title of the tab item.',
+      title: 'Tab Header Title',
+      description: 'The title is shown above the tab content and is used to change the view.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'key',
+      type: 'slug',
+      title: 'Key',
+      description: 'Use the generate button to generate this from the title.',
+      validation: (Rule) => Rule.required(),
+      options: {
+        source: 'title',
+        maxLength: 96,
+      },
+    }),
+    defineField({
+      name: 'icon',
+      type: 'string',
+      title: 'Icon',
+      description: 'Select a Material Design icon',
+      components: {
+        input: IconSelectInput,
+      },
+    }),
+    defineField({
+      name: 'content',
+      title: 'Tab Content',
+      type: 'portableTextEditor',
+      description: 'Create the content of your tab here.',
     }),
     defineField({
       name: 'image',
       type: 'accessibleImage',
       title: 'Image',
-      description: 'The logo or image of the tab item.',
+      description: 'This image is optional. If set, it will be used when the tab is selected.',
     }),
   ],
   preview: {
@@ -26,11 +54,12 @@ export const tabItem = defineType({
       title: 'title',
       media: 'image',
       subtitle: 'description',
+      icon: 'icon',
     },
-    prepare({ title, media, subtitle }) {
+    prepare({ title, media, subtitle, icon }) {
       return {
         title,
-        media: media.image,
+        media: media?.image,
         subtitle,
       };
     },
