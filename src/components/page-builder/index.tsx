@@ -9,10 +9,13 @@ import { NewsSection as NewsSectionType } from '@/lib/common-types/page-builder/
 import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { ContactForm } from '@/components/form';
 import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
+import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
 import { MasonryComponent } from '@/components/masonry/client';
+import { TabsWrapper } from '@/components/tabs';
+import { TRAINER_TAB_CONFIG } from '@/app/(routes)/become-a-trainer/tabs-content';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection)[];
+  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -132,6 +135,23 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 centerText={isTopSection}
               >
                 {wrapContent(<MasonryComponent galleryItems={galleryItems} />)}
+              </Section>
+            ) : null;
+
+          case 'tabsSection':
+            const { background: tabsBackground, tabItems } = section.tabsData;
+
+            return tabItems.length ? (
+              <Section
+                sectionTitleVariant={titleVariant}
+                sectionTitle={section.tabsData.title}
+                sectionSubtitle={section.tabsData.subtitle}
+                backgroundColor={tabsBackground}
+                highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
+              >
+                {wrapContent(<TabsWrapper tabConfig={TRAINER_TAB_CONFIG} />)}
               </Section>
             ) : null;
 

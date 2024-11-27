@@ -29,4 +29,7 @@ export const structure = (S: StructureBuilder) =>
       addDocumentTypeListItem(S, 'formSection', 'Form Section', BsImage),
 
       addDocumentTypeListItem(S, 'gallerySection', 'Gallery Section', BsImage),
+
+      addDocumentTypeListItem(S, 'tabsSection', 'Tabs Section', BsImage),
+      addDocumentTypeListItem(S, 'tabItem', 'Tab Items', BsImage),
     ]);

@@ -28,11 +28,27 @@ import { home } from '@/sanity/schema-types/builder/pages/home';
 import { formSection } from '@/sanity/schema-types/builder/sections/form/form';
 import { navigation } from '@/sanity/schema-types/documents/navigation/navigation';
 import { galleryPage } from '@/sanity/schema-types/builder/pages/gallery';
+import { tabsSection } from '@/sanity/schema-types/builder/sections/tabs/tabs';
+import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tabItem';
 
 const pages = [about, homepage, news, contact, trainer, student, donate];
 const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction];
 
-const builder = [home, page, hero, heroSlide, carousel, carouselItem, newsSection, formSection, navigation, galleryPage, gallerySection];
+const builder = [
+  home,
+  page,
+  hero,
+  heroSlide,
+  carousel,
+  carouselItem,
+  newsSection,
+  formSection,
+  navigation,
+  galleryPage,
+  gallerySection,
+  tabsSection,
+  tabItem,
+];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];

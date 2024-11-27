@@ -1,7 +1,6 @@
 import { defineArrayMember, defineType } from 'sanity';
 import { BlockquotePreview } from '@/sanity/components/blockquote-preview';
 
-// This field intentionally does not have a title. This is so that it can be set from the document where it is used.
 export const portableTextEditor = defineType({
   name: 'portableTextEditor',
   type: 'array',
@@ -21,6 +20,12 @@ export const portableTextEditor = defineType({
           title: 'Quote',
           value: 'blockquote',
           component: BlockquotePreview,
+        },
+      ],
+      lists: [
+        {
+          title: 'Bullet',
+          value: 'bullet',
         },
       ],
       marks: {

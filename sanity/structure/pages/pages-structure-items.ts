@@ -14,6 +14,7 @@ export const pagesStructureItems = (S: StructureBuilder) =>
           // For listing navigation links
           addPagesStructureItem(S, 'navigation', 'Navigation'),
 
+          addPagesStructureItem(S, 'homepage', 'OLD HOMEPAGE'),
           addPagesStructureItem(S, 'about', 'About'),
           addPagesStructureItem(S, 'news', 'News'),
           addPagesStructureItem(S, 'trainer', 'Trainer'),

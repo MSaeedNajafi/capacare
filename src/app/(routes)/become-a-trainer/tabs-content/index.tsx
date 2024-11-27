@@ -6,7 +6,7 @@ import { WhatWeOfferContent } from './content-items/what-we-offer';
 import { WhoWeNeedContent } from './content-items/who-we-need';
 import { WhatWeExpectContent } from './content-items/what-we-expect';
 
-const TRAINER_TAB_CONFIG = [
+export const TRAINER_TAB_CONFIG = [
   {
     key: 'who-we-need',
     title: 'Who We Need',
