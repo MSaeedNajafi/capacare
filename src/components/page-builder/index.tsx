@@ -12,7 +12,6 @@ import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery
 import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
-import { TRAINER_TAB_CONFIG } from '@/app/(routes)/become-a-trainer/tabs-content';
 
 interface PageBuilderProps {
   sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection)[];
@@ -151,7 +150,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<TabsWrapper tabConfig={TRAINER_TAB_CONFIG} />)}
+                {wrapContent(<TabsWrapper tabConfig={tabItems} />)}
               </Section>
             ) : null;
 

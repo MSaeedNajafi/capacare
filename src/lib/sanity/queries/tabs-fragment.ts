@@ -11,9 +11,13 @@ export const tabsFragment = groq`
       _id,
       _type,
       title,
-      imageTitle,
-      imageDescription,
-      imageMedia
+      "key": key.current,
+      icon,
+      content,
+      "image": image {
+        "asset": image,
+        "alt": alt
+      }
     }
   }
 `;

@@ -1,29 +1,33 @@
+'use client';
+
 import { useEffect, useState } from 'react';
+import { SanityImageData } from '@/lib/common-types/image';
+import { SanityImage } from '@/components/sanity-image';
 
 interface ImageTransitionProps {
-  currentImageUrl: string;
+  currentImageData: SanityImageData;
   className?: string;
   alt?: string;
 }
 
-export const ImageTransition = ({ currentImageUrl, className = '', alt = 'Image transition' }: ImageTransitionProps) => {
-  const [currentImage, setCurrentImage] = useState(currentImageUrl);
-  const [nextImage, setNextImage] = useState(currentImageUrl);
+export const ImageTransition = ({ currentImageData, className = '', alt = 'Image transition' }: ImageTransitionProps) => {
+  const [currentImage, setCurrentImage] = useState(currentImageData);
+  const [nextImage, setNextImage] = useState(currentImageData);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
-    if (currentImageUrl !== currentImage) {
+    if (currentImageData !== currentImage) {
       setIsTransitioning(true);
-      setNextImage(currentImageUrl);
+      setNextImage(currentImageData);
 
       const timer = setTimeout(() => {
-        setCurrentImage(currentImageUrl);
+        setCurrentImage(currentImageData);
         setIsTransitioning(false);
       }, 500);
 
       return () => clearTimeout(timer);
     }
-  }, [currentImageUrl, currentImage]);
+  }, [currentImageData, currentImage]);
 
   const containerClasses = `relative overflow-hidden ${className}`.trim();
   const imageWrapperClasses = 'absolute inset-0 overflow-hidden rounded-xl';
@@ -41,21 +45,21 @@ export const ImageTransition = ({ currentImageUrl, className = '', alt = 'Image 
       <div className={imageWrapperClasses}>
         <div className={overlayClasses}></div>
         <div className={darkOverlayClasses}></div>
-        <img src={currentImage} alt={alt} className={`${imageClasses} transition-opacity duration-1000`} />
+        <SanityImage imageAsset={currentImage.asset} imageAlt={currentImage.alt} className={`${imageClasses} transition-opacity duration-1000`} />
       </div>
 
       {/* Next image */}
       <div className={imageWrapperClasses}>
         <div className={overlayClasses}></div>
         <div className={darkOverlayClasses}></div>
-        <img
-          src={nextImage}
-          alt={alt}
+        <SanityImage
+          imageAsset={nextImage.asset}
+          imageAlt={nextImage.alt}
           className={`
-            ${imageClasses} 
-            transition-opacity duration-500 
-            ${isTransitioning ? 'opacity-100' : 'opacity-0'}
-          `.trim()}
+             ${imageClasses} 
+             transition-opacity duration-500 
+             ${isTransitioning ? 'opacity-100' : 'opacity-0'}
+           `.trim()}
         />
       </div>
     </div>

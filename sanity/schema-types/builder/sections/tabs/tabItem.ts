@@ -56,7 +56,7 @@ export const tabItem = defineType({
       subtitle: 'description',
       icon: 'icon',
     },
-    prepare({ title, media, subtitle, icon }) {
+    prepare({ title, media, subtitle }) {
       return {
         title,
         media: media?.image,

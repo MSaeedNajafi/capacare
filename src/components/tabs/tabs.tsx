@@ -1,14 +1,17 @@
 import React, { Key } from 'react';
 import { Tabs, Tab } from '@nextui-org/react';
-import { IconType } from 'react-icons';
+import * as MdIcons from 'react-icons/md';
 import { Text } from '@/components/common/text';
+import type { PortableTextBlock } from '@portabletext/react';
+import { SanityImageData } from '@/lib/common-types/image';
+import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
 
 export interface TabItem {
   key: string;
   title: string;
-  Icon: IconType;
-  Content: React.ComponentType;
-  image: string;
+  icon: string;
+  content: PortableTextBlock[];
+  image: SanityImageData;
 }
 
 export interface TabColors {
@@ -29,6 +32,11 @@ interface GenericTabsProps {
   panelHeight?: number;
 }
 
+const DynamicIcon = ({ iconName }: { iconName: string }) => {
+  const IconComponent = (MdIcons as { [key: string]: React.ComponentType })[iconName];
+  return IconComponent ? <IconComponent /> : null;
+};
+
 const defaultStyles = {
   base: 'w-full',
   tabList: 'gap-6 w-full relative rounded-none p-0 border-b border-neutral-200',
@@ -47,21 +55,23 @@ const defaultStyles = {
 export const CustomTabs = ({ selectedTab, onTabChange, tabs, ariaLabel = 'Tabs', variant = 'light' }: GenericTabsProps) => {
   return (
     <Tabs aria-label={ariaLabel} variant={variant} selectedKey={selectedTab} onSelectionChange={onTabChange} classNames={defaultStyles}>
-      {tabs.map(({ key, title, Icon, Content }) => (
+      {tabs.map(({ key, title, icon, content }) => (
         <Tab
           key={key}
           title={
             <div className={defaultStyles.tabTitle?.container}>
-              {Icon && <Icon className={defaultStyles.tabTitle?.icon} />}
+              {icon && (
+                <span className={defaultStyles.tabTitle?.icon}>
+                  <DynamicIcon iconName={icon} />
+                </span>
+              )}
               <Text variant="span" className={defaultStyles.tabTitle?.text}>
                 {title}
               </Text>
             </div>
           }
         >
-          <div className={defaultStyles.content}>
-            <Content />
-          </div>
+          <PortableTextRenderer value={content} />
         </Tab>
       ))}
     </Tabs>

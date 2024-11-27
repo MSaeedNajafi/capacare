@@ -74,7 +74,7 @@ export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = ''
     <div className={layoutClasses.container}>
       <div className={`${layoutClasses.section} ${layoutClasses.imageSection}`}>
         <div className={layoutClasses.imageWrapper}>
-          <ImageTransition currentImageUrl={selectedTab.image} className="h-full" />
+          <ImageTransition currentImageData={selectedTab.image} className="h-full" />
         </div>
       </div>
       <div className={`${layoutClasses.section} ${layoutClasses.contentSection}`}>
