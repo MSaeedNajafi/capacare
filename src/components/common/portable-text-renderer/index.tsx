@@ -68,6 +68,11 @@ const components = {
       </Text>
     ),
     blockquote: ({ children }: BlockProps) => <Text variant="blockquote">{children}</Text>,
+    separator: () => (
+      <div className="mb-6">
+        <hr className="-mt-2 border-t border-gray-200 dark:border-gray-700" />
+      </div>
+    ),
   },
   marks: {
     em: ({ children }: PortableTextMarkComponentProps) => (

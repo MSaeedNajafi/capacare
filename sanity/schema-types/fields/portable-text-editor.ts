@@ -16,6 +16,7 @@ export const portableTextEditor = defineType({
         { title: 'H5', value: 'h5' },
         { title: 'H6', value: 'h6' },
         { title: 'Quote', value: 'blockquote', component: BlockquotePreview },
+        { title: 'Line Separator', value: 'separator' },
       ],
       lists: [{ title: 'Bullet', value: 'bullet' }],
       marks: {
@@ -48,6 +49,7 @@ export const portableTextEditor = defineType({
                 { title: 'H4', value: 'h4' },
                 { title: 'H5', value: 'h5' },
                 { title: 'H6', value: 'h6' },
+                { title: 'Line Separator', value: 'separator' },
               ],
               lists: [{ title: 'Bullet', value: 'bullet' }],
               marks: {

@@ -1,4 +1,4 @@
-import { ContentCard, DefaultList, IconItem } from '@/components/tabs/content';
+import { ContentCard, IconItem } from '@/components/tabs/content';
 import { MdFlightTakeoff, MdHome, MdMedicalServices } from 'react-icons/md';
 import { IconType } from 'react-icons';
 import { Text } from '@/components/common/text';
@@ -10,8 +10,8 @@ export const WhatWeOfferContent = () => (
   <ContentCard
     customContent={
       <div className="space-y-8">
-        <DefaultList items={WHAT_WE_OFFER}></DefaultList>
-        <CostsCoverage />
+        {/*<DefaultList items={WHAT_WE_OFFER}></DefaultList>*/}
+        {/*<CostsCoverage />*/}
       </div>
     }
   />
