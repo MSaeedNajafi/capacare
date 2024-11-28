@@ -8,7 +8,7 @@ export interface TabItem {
   title: string;
   Icon: IconType;
   Content: React.ComponentType;
-  image: string;
+  image?: string;
 }
 
 export interface TabColors {

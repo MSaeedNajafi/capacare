@@ -8,6 +8,7 @@ import { getPageContent } from '@/app/(routes)/about/get-page-content/get-page.c
 import Link from 'next/link';
 import { AnnualReports } from './annualReports';
 import { Button } from '@/components/common/button';
+import { AbouTabContent } from './tabs-content';
 
 const aspect_ratio = 1,
   size = 15;
@@ -78,7 +79,7 @@ export default async function About() {
             }
           />
 
-          <TwoColumnLayout
+          {/* <TwoColumnLayout
             leftContent={
               <img
                 src="https://capacare.org/wp-content/uploads/2016/12/Serabu_Alieu-F.Mansary-in-surgery01.jpg"
@@ -104,12 +105,26 @@ export default async function About() {
                 </Text>
               </div>
             }
-          />
+          /> */}
         </div>
       </Section>
 
       <Section
         backgroundColor="secondary"
+        sectionTitle="DEVELOPING LOCAL HUMAN CAPACITY FOR HEALTH"
+        sectionTitleVariant="h3"
+        sectionSubtitle="CapaCare is a non-profit humanitarian organization."
+        isTopSection={true}
+      >
+        <div className="content-container">
+          <div className="mx-auto max-w-7xl">
+            <AbouTabContent />
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        backgroundColor="background"
         sectionTitle={AnnualReportsSectionTitle}
         sectionTitleVariant="h2"
         sectionSubtitle={AnnualReportsSectionSubtitle}

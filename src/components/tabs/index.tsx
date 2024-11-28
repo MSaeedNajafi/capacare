@@ -3,6 +3,8 @@
 import { useState, Key, useMemo, useEffect } from 'react';
 import { ImageTransition } from 'src/components/tabs/transition-image';
 import { CustomTabs, TabColors, TabItem } from '@/components/tabs/tabs';
+import Image from 'next/image';
+import { StaticImage } from 'src/components/tabs/static-image';
 
 interface TabsWrapperProps {
   tabConfig: TabItem[];
@@ -11,9 +13,10 @@ interface TabsWrapperProps {
   className?: string;
   defaultTab?: Key;
   onTabChange?: (key: Key) => void;
+  staticImage?: string;
 }
 
-export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = '', defaultTab, onTabChange }: TabsWrapperProps) => {
+export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = '', defaultTab, onTabChange, staticImage }: TabsWrapperProps) => {
   const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -74,7 +77,13 @@ export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = ''
     <div className={layoutClasses.container}>
       <div className={`${layoutClasses.section} ${layoutClasses.imageSection}`}>
         <div className={layoutClasses.imageWrapper}>
-          <ImageTransition currentImageUrl={selectedTab.image} className="h-full" />
+          {staticImage ? (
+            // Render static image if it is provided
+            <StaticImage staticImage={staticImage} />
+          ) : (
+            // Default behavior: dynamic image transitions
+            selectedTab.image && <ImageTransition currentImageUrl={selectedTab.image} className="h-full" />
+          )}
         </div>
       </div>
       <div className={`${layoutClasses.section} ${layoutClasses.contentSection}`}>
