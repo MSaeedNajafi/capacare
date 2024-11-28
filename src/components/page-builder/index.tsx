@@ -138,19 +138,19 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             ) : null;
 
           case 'tabsSection':
-            const { background: tabsBackground, tabItems } = section.tabsData;
+            const { title: tabsTitle, subtitle: tabsSubtitle, background: tabsBackground, image: tabsImage, tabItems } = section.tabsData;
 
             return tabItems.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
-                sectionTitle={section.tabsData.title}
-                sectionSubtitle={section.tabsData.subtitle}
+                sectionTitle={tabsTitle}
+                sectionSubtitle={tabsSubtitle}
                 backgroundColor={tabsBackground}
                 highlightWordsFromEnd={1}
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<TabsWrapper tabConfig={tabItems} />)}
+                {wrapContent(<TabsWrapper tabConfig={tabItems} wrapperImage={tabsImage} />)}
               </Section>
             ) : null;
 

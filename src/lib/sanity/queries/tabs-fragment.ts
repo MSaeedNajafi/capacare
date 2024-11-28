@@ -7,6 +7,10 @@ export const tabsFragment = groq`
     title,
     subtitle,
     background,
+    "image": image {
+      "asset": image,
+      "alt": alt
+    },
     tabItems[]->{
       _id,
       _type,

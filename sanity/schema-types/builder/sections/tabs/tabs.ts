@@ -55,6 +55,12 @@ export const tabsSection = defineType({
       type: 'array',
       of: [{ type: 'reference', to: [{ type: 'tabItem' }] }],
     }),
+    defineField({
+      name: 'image',
+      type: 'accessibleImage',
+      title: 'Image',
+      description: 'This image is optional. If set, only one image will be used next to the tabs. The images set in tab items will be ignored.',
+    }),
   ],
   preview: {
     select: {

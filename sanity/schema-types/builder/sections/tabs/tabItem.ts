@@ -46,7 +46,8 @@ export const tabItem = defineType({
       name: 'image',
       type: 'accessibleImage',
       title: 'Image',
-      description: 'This image is optional. If set, it will be used when the tab is selected.',
+      description:
+        'This image is optional. If set, it will be used when the tab is selected. If tabs section has an image attached to it this image will be ignored.',
     }),
   ],
   preview: {
