@@ -6,6 +6,7 @@ import { SanityImage } from '@/components/sanity-image';
 import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProps, type PortableTextBlock } from '@portabletext/react';
 import React from 'react';
 import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
+import { GradientWrapper } from '@/components/common/portable-text-renderer/gradient-wrapper';
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
@@ -25,12 +26,17 @@ type AccessibleImageProps = {
   };
 };
 
+type ContentWrapperProps = {
+  value: {
+    content: PortableTextBlock[];
+  };
+};
+
 interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
 
 const components = {
   block: {
     normal: ({ children }: BlockProps) => <Text>{children}</Text>,
-    // TODO: Consider moving heading margins to the text component.
     h1: ({ children }: BlockProps) => (
       <Text className="mb-4 lg:mb-8" variant="h1">
         {children}
@@ -103,14 +109,21 @@ const components = {
             imageAsset={value.image.asset}
             imageAlt={value.alt}
             fill
-            className="absolute inset-0 mx-auto h-auto w-full rounded-lg object-cover object-center"
+            className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
           />
         </div>
+      );
+    },
+    contentWrapper: ({ value }: ContentWrapperProps) => {
+      return (
+        <GradientWrapper className="my-6">
+          <PortableText value={value.content} components={components} />
+        </GradientWrapper>
       );
     },
   },
 };
 
-export const PortableTextRenderer = ({ value }: PortableTextRendererProps) => {
+export const PortableTextRenderer = ({ value, className }: PortableTextRendererProps) => {
   return <PortableText value={value} components={components} />;
 };

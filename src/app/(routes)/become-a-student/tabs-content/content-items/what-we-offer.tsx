@@ -1,4 +1,5 @@
-import { ContentCard, DefaultList } from '@/components/tabs/content';
+import { ContentCard } from '@/components/tabs/content';
+import { DefaultList } from '@/sanity/components/portable-text/list-item';
 
 const WHAT_WE_OFFER = [
   'A post-graduate training in surgery and obstetrics/gynecology lasting 2 years',

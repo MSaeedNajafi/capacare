@@ -1,5 +1,6 @@
 import { defineArrayMember, defineType } from 'sanity';
 import { BlockquotePreview } from '@/sanity/components/blockquote-preview';
+import { ContentWrapperPreview } from '@/sanity/components/content-wrapper-preview';
 
 export const portableTextEditor = defineType({
   name: 'portableTextEditor',
@@ -9,25 +10,15 @@ export const portableTextEditor = defineType({
       type: 'block',
       styles: [
         { title: 'Normal', value: 'normal' },
-        // TODO: Consider removing H1 from the editor to avoid any potential semantic issues.
         { title: 'H1', value: 'h1' },
         { title: 'H2', value: 'h2' },
         { title: 'H3', value: 'h3' },
         { title: 'H4', value: 'h4' },
         { title: 'H5', value: 'h5' },
         { title: 'H6', value: 'h6' },
-        {
-          title: 'Quote',
-          value: 'blockquote',
-          component: BlockquotePreview,
-        },
+        { title: 'Quote', value: 'blockquote', component: BlockquotePreview },
       ],
-      lists: [
-        {
-          title: 'Bullet',
-          value: 'bullet',
-        },
-      ],
+      lists: [{ title: 'Bullet', value: 'bullet' }],
       marks: {
         decorators: [
           { title: 'Strong', value: 'strong' },
@@ -38,6 +29,39 @@ export const portableTextEditor = defineType({
     }),
     defineArrayMember({
       type: 'accessibleImage',
+    }),
+    defineArrayMember({
+      name: 'contentWrapper',
+      type: 'object',
+      title: 'Content Wrapper',
+      fields: [
+        {
+          name: 'content',
+          type: 'array',
+          title: 'Content',
+          of: [
+            {
+              type: 'block',
+              styles: [
+                { title: 'Normal', value: 'normal' },
+                { title: 'H2', value: 'h2' },
+                { title: 'H3', value: 'h3' },
+                { title: 'H4', value: 'h4' },
+                { title: 'H5', value: 'h5' },
+                { title: 'H6', value: 'h6' },
+              ],
+              lists: [{ title: 'Bullet', value: 'bullet' }],
+              marks: {
+                decorators: [
+                  { title: 'Strong', value: 'strong' },
+                  { title: 'Emphasis', value: 'em' },
+                  { title: 'Underline', value: 'underline' },
+                ],
+              },
+            },
+          ],
+        },
+      ],
     }),
   ],
 });
