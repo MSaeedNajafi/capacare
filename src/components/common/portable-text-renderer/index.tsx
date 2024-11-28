@@ -36,7 +36,7 @@ interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
 
 const components = {
   block: {
-    normal: ({ children }: BlockProps) => <Text>{children}</Text>,
+    normal: ({ children }: BlockProps) => <Text className="mb-4">{children}</Text>,
     h1: ({ children }: BlockProps) => (
       <Text className="mb-4 lg:mb-8" variant="h1">
         {children}

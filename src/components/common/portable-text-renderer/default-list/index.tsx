@@ -53,7 +53,7 @@ interface DefaultListProps {
 }
 
 export const DefaultList = ({ items, small = false }: DefaultListProps) => (
-  <ul className="space-y-5" role="list">
+  <ul className="mb-6 space-y-5" role="list">
     {items.map((item) => (
       <ListItem key={item} small={small}>
         {item}
