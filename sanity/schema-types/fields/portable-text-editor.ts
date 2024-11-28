@@ -28,6 +28,9 @@ export const portableTextEditor = defineType({
       },
     }),
     defineArrayMember({
+      type: 'iconItem',
+    }),
+    defineArrayMember({
       type: 'accessibleImage',
     }),
     defineArrayMember({

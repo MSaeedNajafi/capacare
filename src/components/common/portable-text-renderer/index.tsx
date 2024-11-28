@@ -7,6 +7,17 @@ import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProp
 import React from 'react';
 import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
 import { GradientWrapper } from '@/components/common/portable-text-renderer/gradient-wrapper';
+import { IconItem } from '@/components/tabs/content';
+import * as Icons from 'react-icons/md';
+
+type IconItemBlockProps = {
+  value: {
+    icon: string;
+    title?: string;
+    description?: string;
+    small?: boolean;
+  };
+};
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
@@ -124,6 +135,15 @@ const components = {
         <GradientWrapper className="my-6">
           <PortableText value={value.content} components={components} />
         </GradientWrapper>
+      );
+    },
+    iconItem: ({ value }: IconItemBlockProps) => {
+      const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[value.icon] || Icons.MdPreview;
+
+      return (
+        <div className="my-4">
+          <IconItem icon={IconComponent} title={value.title} description={value.description} small={value.small} />
+        </div>
       );
     },
   },

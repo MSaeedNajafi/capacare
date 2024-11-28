@@ -14,7 +14,7 @@ export const IconItem = ({ icon: Icon, title, description, small = false }: Icon
       <div
         className={`
         rounded-lg bg-primary-500/20
-        transition-colors duration-300 
+        transition-colors duration-300
         ${small ? 'p-1.5' : 'p-3'}
       `}
       >
