@@ -4,6 +4,8 @@ import { AnchorLink } from '@/components/common/anchor-link';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
 import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProps, type PortableTextBlock } from '@portabletext/react';
+import React from 'react';
+import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
@@ -79,7 +81,6 @@ const components = {
     ),
     link: ({ value, children }: PortableTextMarkComponentProps) => {
       const isExternal = (value?.href || '').startsWith('http');
-
       return (
         <AnchorLink href={value?.href} isExternal={isExternal}>
           {children}
@@ -88,15 +89,12 @@ const components = {
     },
   },
   list: {
-    // TODO - Replace with actual list components using custom bullets. You can also extend this and add custom lists.
-    bullet: ({ children }: BlockProps) => <ul className="my-6 ml-8 list-inside list-disc">{children}</ul>,
+    bullet: ({ children }: BlockProps) => {
+      const items = extractListItems(children);
+      return <DefaultList items={items} />;
+    },
     number: ({ children }: BlockProps) => <ol className="my-6 ml-8 list-inside list-decimal">{children}</ol>,
   },
-  // In case more granular control is needed, use listItem.
-  // listItem: {
-  //   bullet: ({ children }: BlockProps) => <li>{children}</li>,
-  //   number: ({ children }: BlockProps) => <li>{children}</li>,
-  // },
   types: {
     accessibleImage: ({ value }: AccessibleImageProps) => {
       return (
