@@ -37,7 +37,6 @@ export const ImageTransition = ({ currentImageData, className = '', alt = 'Image
     mix-blend-overlay
   `.trim();
   const darkOverlayClasses = 'absolute inset-0 z-20 bg-black/20';
-  const imageClasses = 'h-full w-full object-cover';
 
   return (
     <div className={containerClasses}>
@@ -45,7 +44,13 @@ export const ImageTransition = ({ currentImageData, className = '', alt = 'Image
       <div className={imageWrapperClasses}>
         <div className={overlayClasses}></div>
         <div className={darkOverlayClasses}></div>
-        <SanityImage imageAsset={currentImage.asset} imageAlt={currentImage.alt} className={`${imageClasses} transition-opacity duration-1000`} />
+        <SanityImage
+          imageAsset={currentImage.asset}
+          imageAlt={currentImage.alt}
+          fill
+          sizes="100vw"
+          className={`object-cover transition-opacity duration-1000`}
+        />
       </div>
 
       {/* Next image */}
@@ -55,9 +60,10 @@ export const ImageTransition = ({ currentImageData, className = '', alt = 'Image
         <SanityImage
           imageAsset={nextImage.asset}
           imageAlt={nextImage.alt}
+          fill
+          sizes="100vw"
           className={`
-             ${imageClasses} 
-             transition-opacity duration-500 
+             object-cover transition-opacity duration-500 
              ${isTransitioning ? 'opacity-100' : 'opacity-0'}
            `.trim()}
         />
