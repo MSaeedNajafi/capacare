@@ -1,6 +1,5 @@
 import { defineArrayMember, defineType } from 'sanity';
 import { BlockquotePreview } from '@/sanity/components/blockquote-preview';
-import { ContentWrapperPreview } from '@/sanity/components/content-wrapper-preview';
 
 export const portableTextEditor = defineType({
   name: 'portableTextEditor',
