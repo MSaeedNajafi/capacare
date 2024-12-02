@@ -132,7 +132,7 @@ const components = {
     },
     contentWrapper: ({ value }: ContentWrapperProps) => {
       return (
-        <GradientWrapper className="my-6">
+        <GradientWrapper className="my-2">
           <PortableText value={value.content} components={components} />
         </GradientWrapper>
       );
@@ -141,7 +141,7 @@ const components = {
       const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[value.icon] || Icons.MdPreview;
 
       return (
-        <div className="my-4">
+        <div className="my-2">
           <IconItem icon={IconComponent} title={value.title} description={value.description} small={value.small} />
         </div>
       );
