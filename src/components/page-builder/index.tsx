@@ -10,11 +10,13 @@ import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { ContactForm } from '@/components/form';
 import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
 import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
+import { InformationCardSection } from '@/lib/common-types/page-builder/sections/InformationCards';
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
+import { InformationCardsSection } from '@/components/information-cards';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection)[];
+  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection | InformationCardSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -151,6 +153,29 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 centerText={isTopSection}
               >
                 {wrapContent(<TabsWrapper tabConfig={tabItems} wrapperImage={tabsImage} />)}
+              </Section>
+            ) : null;
+
+          case 'informationCardSection':
+            const {
+              title: informationCardTitle,
+              subtitle: informationCardSubtitle,
+              background: informationCardBackground,
+              image: informationCardImage,
+              informationCards,
+            } = section.informationCardData;
+
+            return informationCards.length ? (
+              <Section
+                sectionTitleVariant={titleVariant}
+                sectionTitle={informationCardTitle}
+                sectionSubtitle={informationCardSubtitle}
+                backgroundColor={informationCardBackground}
+                highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
+              >
+                {wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />)}
               </Section>
             ) : null;
 

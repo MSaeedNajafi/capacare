@@ -1,10 +1,10 @@
 import React, { Key } from 'react';
 import { Tabs, Tab } from '@nextui-org/react';
-import * as MdIcons from 'react-icons/md';
 import { Text } from '@/components/common/text';
 import type { PortableTextBlock } from '@portabletext/react';
 import { SanityImageData } from '@/lib/common-types/image';
 import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
+import { DynamicIcon } from '@/components/common/dynamic-icon';
 
 export interface TabItem {
   key: string;
@@ -31,11 +31,6 @@ interface GenericTabsProps {
   variant?: 'light' | 'solid' | 'underlined' | 'bordered';
   panelHeight?: number;
 }
-
-const DynamicIcon = ({ iconName }: { iconName: string }) => {
-  const IconComponent = (MdIcons as { [key: string]: React.ComponentType })[iconName];
-  return IconComponent ? <IconComponent /> : null;
-};
 
 const defaultStyles = {
   base: 'w-full',

@@ -49,7 +49,7 @@ export const informationCardSection = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'infoCards',
+      name: 'informationCards',
       group: 'informationGroup',
       title: 'Information Cards',
       type: 'array',
@@ -59,8 +59,7 @@ export const informationCardSection = defineType({
       name: 'image',
       type: 'accessibleImage',
       title: 'Image',
-      description:
-        'This image is optional. If set, only one image will be used next to the information. The images set in tab items will be ignored.',
+      description: 'This image will be used next to the tabs. Its height will adjust to the images next to it.',
     }),
   ],
   preview: {
