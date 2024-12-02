@@ -31,6 +31,8 @@ import { galleryPage } from '@/sanity/schema-types/builder/pages/gallery';
 import { tabsSection } from '@/sanity/schema-types/builder/sections/tabs/tabs';
 import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tabItem';
 import { iconItem } from '@/sanity/schema-types/documents/icon-item';
+import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
+import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
 
 const pages = [about, homepage, news, contact, trainer, student, donate];
 const documents = [heroSection, newsArticle, galleryItem, form, bankTransferDetails, sponsor];
@@ -51,6 +53,8 @@ const builder = [
   tabsSection,
   tabItem,
   iconItem,
+  informationCardSection,
+  informationCard,
 ];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents, ...builder];

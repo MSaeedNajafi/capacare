@@ -7,6 +7,7 @@ import { CustomButtonColor } from '@/components/common/button/enums';
 import { getPageContent } from './get-page-content/get-page-content';
 import { ContactForm } from '@/components/form';
 import { SanityImage } from '@/components/sanity-image';
+import { InformationCard } from 'src/components/information-card';
 
 interface OfficeDetails {
   id: string;
@@ -113,6 +114,7 @@ const Contact = async () => {
             <div className="space-y-8">
               {OFFICES.map((office) => (
                 <OfficeCard key={office.id} {...office} />
+                // <InformationCard key={office.id} />
               ))}
             </div>
           </div>
