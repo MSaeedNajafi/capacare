@@ -31,10 +31,12 @@ export const formField = defineType({
     }),
     defineField({
       name: 'identifier',
-      title: 'Field Identifier',
       type: 'slug',
+      title: 'Field Identifier',
+      description: 'Use the generate button to generate this from the label.',
       options: {
-        source: 'label',
+        // @ts-ignore - label is present
+        source: (doc, { parent }) => parent?.label,
         maxLength: 200,
       },
       validation: (Rule) => Rule.required(),

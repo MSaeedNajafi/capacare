@@ -10,6 +10,13 @@ export const tabItem = defineType({
   icon: MdTab,
   fields: [
     defineField({
+      name: 'previewTitle',
+      type: 'string',
+      title: 'Preview Title',
+      description: 'This text is not shown on the website. It is only used to make the section recognisable here in the Content manager.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'title',
       type: 'string',
       title: 'Tab Header Title',
@@ -52,7 +59,7 @@ export const tabItem = defineType({
   ],
   preview: {
     select: {
-      title: 'title',
+      title: 'previewTitle',
       media: 'image',
       subtitle: 'description',
       icon: 'icon',

@@ -20,14 +20,6 @@ export const student = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
-      name: 'subtitle',
-      title: 'Become a student page subtitle',
-      group: 'generalGroup',
-      description: 'Here comes the subtitle for the Become a student page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
       name: 'pageBuilder',
       type: 'reference',
       title: 'Page Builder',
@@ -35,35 +27,10 @@ export const student = defineType({
       to: [{ type: 'page' }],
       validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
-    defineField({
-      type: 'string',
-      name: 'applicationSectionTitle',
-      title: 'Application form section title',
-      group: 'applicationGroup',
-      description: 'Here comes the title for the application form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'applicationSectionSubtitle',
-      group: 'applicationGroup',
-      title: 'Application form section subtitle',
-      description: 'Here comes the title for the application form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'applicationForm',
-      title: 'Application Form',
-      group: 'applicationGroup',
-      type: 'reference',
-      description: 'Select the application form to display on this page',
-      to: [{ type: 'form' }],
-    }),
   ],
   preview: {
     select: {
-      title: 'becomeStudentTitle',
-      subtitle: 'becomeStudentSubtitle',
+      title: 'title',
       pageBuilder: 'pageBuilder.title',
     },
     prepare({ title, pageBuilder }) {
