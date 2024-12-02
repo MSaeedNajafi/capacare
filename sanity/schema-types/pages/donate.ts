@@ -15,7 +15,7 @@ export const donate = defineType({
     defineField({
       type: 'string',
       name: 'title',
-      title: 'Donate page title',
+      title: 'Donate Page Preview Title',
       group: 'generalGroup',
       description: 'Here comes the title for the Donate page.',
       validation: (Rule) => Rule.required(),

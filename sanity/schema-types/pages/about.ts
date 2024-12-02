@@ -11,7 +11,7 @@ export const about = defineType({
       type: 'string',
       name: 'aboutTitle',
       group: 'generalGroup',
-      title: 'Here comes the About page title',
+      title: 'About Page Preview Title',
       description: 'Here comes the title for the About page.',
       validation: (Rule) => Rule.required(),
     }),
@@ -35,7 +35,6 @@ export const about = defineType({
   preview: {
     select: {
       title: 'aboutTitle',
-      subtitle: 'aboutSubtitle',
       pageBuilder: 'pageBuilder.title',
     },
     prepare({ title, pageBuilder }) {

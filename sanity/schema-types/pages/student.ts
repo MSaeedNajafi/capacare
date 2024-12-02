@@ -14,7 +14,7 @@ export const student = defineType({
     defineField({
       type: 'string',
       name: 'title',
-      title: 'Become a student page title',
+      title: 'Student Page Preview Title',
       group: 'generalGroup',
       description: 'Here comes the title for the Become a student page.',
       validation: (Rule) => Rule.required(),

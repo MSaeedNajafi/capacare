@@ -9,7 +9,7 @@ export const trainer = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      title: 'Title',
+      title: 'Trainer Page Preview Title',
       description: 'The title of the page.',
     }),
     defineField({

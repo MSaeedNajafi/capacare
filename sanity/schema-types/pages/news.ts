@@ -10,17 +10,9 @@ export const news = defineType({
     defineField({
       type: 'string',
       name: 'title',
-      title: 'News Section title',
+      title: 'News Page Preview Title',
       group: 'generalGroup',
       description: 'Here comes the title for the News page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'subtitle',
-      title: 'News Section Subtitle',
-      group: 'generalGroup',
-      description: 'Here comes the subtitle for the News page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -35,7 +27,6 @@ export const news = defineType({
   preview: {
     select: {
       title: 'newsTitle',
-      subtitle: 'newsSubtitle',
       pageBuilder: 'pageBuilder.title',
     },
     prepare({ title, pageBuilder }) {

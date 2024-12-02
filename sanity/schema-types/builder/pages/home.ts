@@ -9,7 +9,7 @@ export const home = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      title: 'Title',
+      title: 'Home Page Preview title',
       description: 'The title of the page.',
     }),
     defineField({

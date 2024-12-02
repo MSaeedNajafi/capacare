@@ -9,7 +9,7 @@ export const galleryPage = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      title: 'Title',
+      title: 'Gallery Page Preview title',
       description: 'The title of the page.',
     }),
     defineField({
