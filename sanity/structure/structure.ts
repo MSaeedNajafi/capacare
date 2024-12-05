@@ -12,7 +12,7 @@ export const structure = (S: StructureBuilder) =>
       // Page Builder
       addDocumentTypeListItem(S, 'page', 'Page builder', BsImage),
 
-      addDocumentTypeListItem(S, 'hero', 'Heroe Sections', BsImage),
+      addDocumentTypeListItem(S, 'hero', 'Hero Sections', BsImage),
       addDocumentTypeListItem(S, 'heroSlide', 'Hero Slides', BsImage),
 
       addDocumentTypeListItem(S, 'carousel', 'Carousel Sections', BsImage),

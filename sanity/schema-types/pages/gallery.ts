@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
 export const galleryPage = defineType({
-  name: 'galleryPage',
+  name: 'gallery',
   type: 'document',
   title: 'Gallery',
   description: 'Configure the gallery page of the website.',
