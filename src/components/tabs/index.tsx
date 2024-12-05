@@ -3,6 +3,8 @@
 import { useState, Key, useMemo, useEffect } from 'react';
 import { ImageTransition } from 'src/components/tabs/transition-image';
 import { CustomTabs, TabColors, TabItem } from '@/components/tabs/tabs';
+import { SanityImageData } from '@/lib/common-types/image';
+import { SanityImage } from '@/components/sanity-image';
 
 interface TabsWrapperProps {
   tabConfig: TabItem[];
@@ -11,15 +13,15 @@ interface TabsWrapperProps {
   className?: string;
   defaultTab?: Key;
   onTabChange?: (key: Key) => void;
+  wrapperImage?: SanityImageData;
 }
 
-export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = '', defaultTab, onTabChange }: TabsWrapperProps) => {
+export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = '', defaultTab, onTabChange, wrapperImage }: TabsWrapperProps) => {
   const [selectedTab, setSelectedTab] = useState(() => tabConfig.find((t) => t.key === defaultTab) || tabConfig[0]);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
-      // 1024px matches the Tailwind 'lg' breakpoint
       setIsMobile(window.innerWidth < 1024);
     };
 
@@ -70,12 +72,30 @@ export const TabsWrapper = ({ tabConfig, imagePosition = 'right', className = ''
     };
   }, [imagePosition, className]);
 
+  const renderImage = () => {
+    if (wrapperImage) {
+      return (
+        <SanityImage
+          imageAsset={wrapperImage.asset}
+          imageAlt={wrapperImage.alt || 'Wrapper image'}
+          fill
+          sizes="100vw"
+          className="rounded-xl object-cover"
+        />
+      );
+    }
+
+    if (selectedTab.image) {
+      return <ImageTransition currentImageData={selectedTab.image} className="h-full" />;
+    }
+
+    return <p>No image attached to tab item or tabs wrapper.</p>;
+  };
+
   return (
     <div className={layoutClasses.container}>
       <div className={`${layoutClasses.section} ${layoutClasses.imageSection}`}>
-        <div className={layoutClasses.imageWrapper}>
-          <ImageTransition currentImageUrl={selectedTab.image} className="h-full" />
-        </div>
+        <div className={layoutClasses.imageWrapper}>{renderImage()}</div>
       </div>
       <div className={`${layoutClasses.section} ${layoutClasses.contentSection}`}>
         <CustomTabs

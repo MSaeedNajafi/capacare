@@ -4,6 +4,20 @@ import { AnchorLink } from '@/components/common/anchor-link';
 import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
 import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProps, type PortableTextBlock } from '@portabletext/react';
+import React from 'react';
+import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
+import { GradientWrapper } from '@/components/common/portable-text-renderer/gradient-wrapper';
+import { IconItem } from '@/components/tabs/content';
+import * as Icons from 'react-icons/md';
+
+type IconItemBlockProps = {
+  value: {
+    icon: string;
+    title?: string;
+    description?: string;
+    small?: boolean;
+  };
+};
 
 type PortableTextRendererProps = {
   value: PortableTextBlock[];
@@ -23,12 +37,17 @@ type AccessibleImageProps = {
   };
 };
 
+type ContentWrapperProps = {
+  value: {
+    content: PortableTextBlock[];
+  };
+};
+
 interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
 
 const components = {
   block: {
-    normal: ({ children }: BlockProps) => <Text>{children}</Text>,
-    // TODO: Consider moving heading margins to the text component.
+    normal: ({ children }: BlockProps) => <Text className="mb-4">{children}</Text>,
     h1: ({ children }: BlockProps) => (
       <Text className="mb-4 lg:mb-8" variant="h1">
         {children}
@@ -60,6 +79,11 @@ const components = {
       </Text>
     ),
     blockquote: ({ children }: BlockProps) => <Text variant="blockquote">{children}</Text>,
+    separator: () => (
+      <div className="mb-6">
+        <hr className="-mt-2 border-t border-gray-200 dark:border-gray-700" />
+      </div>
+    ),
   },
   marks: {
     em: ({ children }: PortableTextMarkComponentProps) => (
@@ -79,7 +103,6 @@ const components = {
     ),
     link: ({ value, children }: PortableTextMarkComponentProps) => {
       const isExternal = (value?.href || '').startsWith('http');
-
       return (
         <AnchorLink href={value?.href} isExternal={isExternal}>
           {children}
@@ -88,15 +111,12 @@ const components = {
     },
   },
   list: {
-    // TODO - Replace with actual list components using custom bullets. You can also extend this and add custom lists.
-    bullet: ({ children }: BlockProps) => <ul className="my-6 ml-8 list-inside list-disc">{children}</ul>,
+    bullet: ({ children }: BlockProps) => {
+      const items = extractListItems(children);
+      return <DefaultList items={items} />;
+    },
     number: ({ children }: BlockProps) => <ol className="my-6 ml-8 list-inside list-decimal">{children}</ol>,
   },
-  // In case more granular control is needed, use listItem.
-  // listItem: {
-  //   bullet: ({ children }: BlockProps) => <li>{children}</li>,
-  //   number: ({ children }: BlockProps) => <li>{children}</li>,
-  // },
   types: {
     accessibleImage: ({ value }: AccessibleImageProps) => {
       return (
@@ -105,14 +125,30 @@ const components = {
             imageAsset={value.image.asset}
             imageAlt={value.alt}
             fill
-            className="absolute inset-0 mx-auto h-auto w-full rounded-lg object-cover object-center"
+            className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
           />
+        </div>
+      );
+    },
+    contentWrapper: ({ value }: ContentWrapperProps) => {
+      return (
+        <GradientWrapper className="my-2">
+          <PortableText value={value.content} components={components} />
+        </GradientWrapper>
+      );
+    },
+    iconItem: ({ value }: IconItemBlockProps) => {
+      const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[value.icon] || Icons.MdPreview;
+
+      return (
+        <div className="my-2">
+          <IconItem icon={IconComponent} title={value.title} description={value.description} small={value.small} />
         </div>
       );
     },
   },
 };
 
-export const PortableTextRenderer = ({ value }: PortableTextRendererProps) => {
+export const PortableTextRenderer = ({ value, className }: PortableTextRendererProps) => {
   return <PortableText value={value} components={components} />;
 };

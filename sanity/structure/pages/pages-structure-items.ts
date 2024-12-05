@@ -11,13 +11,18 @@ export const pagesStructureItems = (S: StructureBuilder) =>
       S.list()
         .title('Pages')
         .items([
-          addPagesStructureItem(S, 'homepage', 'Homepage'),
+          // For listing navigation links
+          addPagesStructureItem(S, 'navigation', 'Navigation'),
+
           addPagesStructureItem(S, 'about', 'About'),
           addPagesStructureItem(S, 'news', 'News'),
-          addPagesStructureItem(S, 'gallery', 'Gallery'),
           addPagesStructureItem(S, 'trainer', 'Trainer'),
           addPagesStructureItem(S, 'student', 'Student'),
           addPagesStructureItem(S, 'contact', 'Contact'),
           addPagesStructureItem(S, 'donate', 'Donate'),
+
+          // First page builder page.
+          addPagesStructureItem(S, 'home', 'Home'),
+          addPagesStructureItem(S, 'galleryPage', 'Gallery'),
         ]),
     );

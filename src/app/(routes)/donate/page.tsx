@@ -78,7 +78,7 @@ const Donation = async () => {
       centerText={true}
       highlightWordsFromEnd={1}
     >
-      <div className="content-container">
+      <div className="centered-header-section">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           <div className="space-y-8 rounded-md">
             <EmbeddedPaymentForm

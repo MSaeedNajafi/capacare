@@ -13,57 +13,29 @@ export const contact = defineType({
   fields: [
     defineField({
       type: 'string',
-      name: 'contactTitle',
-      title: 'Contact Section title',
+      name: 'title',
+      title: 'Contact Page Preview title',
       group: 'generalGroup',
       description: 'Here comes the title for the Contact page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
-      name: 'contactSubtitle',
-      group: 'generalGroup',
-      title: 'Contact Section Subtitle',
-      description: 'Here comes the subtitle for the Contact page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'featuredImage',
-      type: 'accessibleImage',
-      title: 'Featured Image',
-      group: 'generalGroup',
-      description: 'Select featured image for contact page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'formSectionTitle',
-      title: 'Contact form section title',
-      group: 'contactFormGroup',
-      description: 'Here comes the title for the contact form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'formSectionSubtitle',
-      group: 'contactFormGroup',
-      title: 'Contact form section subtitle',
-      description: 'Here comes the title for the contact form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'contactForm',
-      title: 'Contact Form',
-      group: 'contactFormGroup',
+      name: 'pageBuilder',
       type: 'reference',
-      description: 'Select the contact form to display on this page',
-      to: [{ type: 'form' }],
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
   ],
   preview: {
     select: {
-      title: 'contactTitle',
-      subtitle: 'contactSubtitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ pageBuilder }) {
+      return {
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });
