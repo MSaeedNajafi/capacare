@@ -14,7 +14,7 @@ export const gallerySection = defineType({
       name: 'previewTitle',
       type: 'string',
       title: 'Preview Title',
-      description: 'This text is not shown on the website. It is only used to make the section recognisable here in the Content manager.',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({

@@ -10,7 +10,7 @@ export const home = defineType({
       name: 'title',
       type: 'string',
       title: 'Home Page Preview title',
-      description: 'The title of the page.',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
     }),
     defineField({
       name: 'pageBuilder',

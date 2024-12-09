@@ -16,7 +16,7 @@ export const contact = defineType({
       name: 'title',
       title: 'Contact Page Preview title',
       group: 'generalGroup',
-      description: 'Here comes the title for the Contact page.',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({

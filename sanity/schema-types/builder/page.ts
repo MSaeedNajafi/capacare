@@ -5,7 +5,12 @@ export const page = defineType({
   type: 'document',
   title: 'Page',
   fields: [
-    defineField({ name: 'title', type: 'string' }),
+    defineField({
+      name: 'title',
+      type: 'string',
+      title: 'Page Builder Preview Title',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
+    }),
     defineField({
       name: 'pageBuilder',
       type: 'array',
