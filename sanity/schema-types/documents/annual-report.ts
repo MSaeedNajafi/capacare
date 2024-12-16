@@ -24,14 +24,26 @@ export const annualReport = defineType({
       },
       validation: (Rule) => Rule.required(),
     }),
+    defineField({
+      name: 'thumbnail',
+      type: 'image',
+      title: 'Thumbnail',
+      description: 'Upload a thumbnail image for this PDF.',
+      options: {
+        hotspot: true, // Allows cropping and focus adjustment
+      },
+      validation: (Rule) => Rule.required(),
+    }),
   ],
   preview: {
     select: {
       title: 'pdfTitle',
+      media: 'thumbnail',
     },
-    prepare({ title }) {
+    prepare({ title, media }) {
       return {
         title,
+        media,
       };
     },
   },

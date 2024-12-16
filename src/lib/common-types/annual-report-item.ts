@@ -6,4 +6,9 @@ export type AnnualReportItem = {
       url: string;
     };
   };
+  thumbnail: {
+    asset: {
+      url: string;
+    };
+  };
 };

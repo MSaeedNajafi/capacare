@@ -17,6 +17,11 @@ export const getPageContent = async (): Promise<AboutPageContent> => {
           asset->{
             url
           }
+        },
+        thumbnail{
+          asset->{
+            url
+          }
         }
       }
     }
