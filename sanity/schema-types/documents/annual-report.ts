@@ -1,5 +1,6 @@
 import { TbReport } from 'react-icons/tb';
 import { defineField, defineType } from 'sanity';
+import PdfUpload from '../../../src/components/PdfUpload';
 
 export const annualReport = defineType({
   name: 'annualReport',
@@ -14,6 +15,7 @@ export const annualReport = defineType({
       title: 'PDF Title',
       description: 'The title of the PDF.',
     }),
+    //
     defineField({
       name: 'pdfFile',
       type: 'file',
@@ -23,17 +25,31 @@ export const annualReport = defineType({
         accept: '.pdf',
       },
       validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'thumbnail',
-      type: 'image',
-      title: 'Thumbnail',
-      description: 'Upload a thumbnail image for this PDF.',
-      options: {
-        hotspot: true, // Allows cropping and focus adjustment
+      components: {
+        input: PdfUpload,
       },
-      validation: (Rule) => Rule.required(),
     }),
+    // defineField({
+    //   name: 'thumbnail',
+    //   type: 'image',
+    //   title: 'Thumbnail',
+    //   description: 'Upload a thumbnail image for this PDF.',
+    //   options: {
+    //     hotspot: true, // Allows cropping and focus adjustment
+    //   },
+    //   validation: (Rule) => Rule.required(),
+    // }),
+    //
+    // {
+    //   name: 'title',
+    //   title: 'PDF File',
+    //   type: 'string',
+    //   description: 'Upload the PDF file for the annual report.',
+    //   components: {
+    //     input: PdfUpload,
+    //   },
+    //   validation: (Rule) => Rule.required(),
+    // },
   ],
   preview: {
     select: {
