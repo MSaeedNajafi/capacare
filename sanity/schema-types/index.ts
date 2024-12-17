@@ -33,6 +33,7 @@ import { iconItem } from '@/sanity/schema-types/documents/icon-item';
 import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
 import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
+import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
@@ -57,6 +58,7 @@ const documents = [
   tabItem,
   informationCardSection,
   informationCard,
+  donateSection,
 ];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];
