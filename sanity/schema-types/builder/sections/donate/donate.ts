@@ -146,6 +146,13 @@ export const donateSection = defineType({
       hidden: ({ document }) => !document?.paymentMethods?.includes('stripe'),
     }),
     defineField({
+      type: 'string',
+      name: 'bankTransferDetailsSectionTitle',
+      title: 'Bank Transfer Details Section Title',
+      description: 'Here comes the title that is shown over the bank transfer details.',
+      group: 'BankTransferDetailsGroup',
+    }),
+    defineField({
       name: 'bankTransferDetails',
       type: 'array',
       title: 'Bank Transfer Details',

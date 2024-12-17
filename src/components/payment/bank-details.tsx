@@ -1,6 +1,6 @@
-import { BankTransferDetails } from '@/app/(routes)/donate/query-types';
 import { BankLocation } from '@/lib/common-types/bank-location';
 import { Text } from '@/components/common/text';
+import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 
 export const formatBankDetails = (details: BankTransferDetails[]): BankLocation[] => {
   return details.map((detail) => ({

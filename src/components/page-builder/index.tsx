@@ -8,15 +8,14 @@ import { CarouselSection } from '@/lib/common-types/page-builder/sections/Carous
 import { NewsSection as NewsSectionType } from '@/lib/common-types/page-builder/sections/News';
 import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { ContactForm } from '@/components/form';
-import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
-import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
-import { InformationCardSection } from '@/lib/common-types/page-builder/sections/InformationCards';
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
 import { InformationCardsSection } from '@/components/information-cards';
+import { PageBuilderSections } from '@/lib/common-types/page-builder/page-builder-sections';
+import { DonateSection } from '@/components/donate';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection | InformationCardSection)[];
+  sections: PageBuilderSections;
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -176,6 +175,42 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 centerText={isTopSection}
               >
                 {wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />)}
+              </Section>
+            ) : null;
+
+          case 'donateSection':
+            const {
+              title: donateTitle,
+              subtitle: donateSubtitle,
+              image: donateImage,
+              background: donateBackground,
+              stripeDonationCardTitle,
+              stripeDonationButtonText,
+              stripeDonationModalTitle,
+              bankTransferDetailsSectionTitle,
+              bankTransferDetails,
+            } = section.donateData;
+
+            return section?.donateData ? (
+              <Section
+                sectionTitleVariant={titleVariant}
+                sectionTitle={donateTitle}
+                sectionSubtitle={donateSubtitle}
+                backgroundColor={donateBackground}
+                highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
+              >
+                {wrapContent(
+                  <DonateSection
+                    stripeDonationCardTitle={stripeDonationCardTitle}
+                    bankTransferDetails={bankTransferDetails}
+                    bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
+                    stripeDonationModalTitle={stripeDonationModalTitle}
+                    stripeDonationButtonText={stripeDonationButtonText}
+                    featuredImage={donateImage}
+                  />,
+                )}
               </Section>
             ) : null;
 
