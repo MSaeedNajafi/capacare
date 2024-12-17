@@ -111,7 +111,7 @@ const PdfUpload = (props: any) => {
       <input type="file" id="pdf-upload-input" accept=".pdf" onChange={handleFileChange} className="hidden" />
 
       {firstImage && (
-        <div className="mt-4 border-2 border-white bg-slate-900">
+        <div className="mt-4 rounded-md border border-[#555c75] ">
           <img src={firstImage} alt="First page of PDF" width={300} height={450} className="mx-auto my-4 block rounded-md" />
         </div>
       )}
