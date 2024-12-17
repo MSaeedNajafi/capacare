@@ -2,27 +2,26 @@
 
 import { Select, SelectItem } from '@nextui-org/react';
 import { useEffect, useState } from 'react';
-import { BankLocation } from '@/app/(routes)/donate/page';
+import { BankLocation } from '@/lib/common-types/bank-location';
 
 interface CountrySelectorProps {
   locations: BankLocation[];
 }
 
+/**
+ * Vercel geoLocation only works in production environments.
+ * This means that in development environments the correct country code won't be returned by the API.
+ */
 export const CountrySelector = ({ locations }: CountrySelectorProps) => {
   const [userCountry, setUserCountry] = useState<string>('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    console.log('GIVEN LOCATIONS: ', locations);
-
     const detectUserCountry = async () => {
       try {
         const response = await fetch('/api/geo');
         const data = await response.json();
 
-        console.log('FETCHED DATA ', data);
-
-        // If the detected country is in our bank locations, use it
         const countryCode = data.country;
 
         const isValidCountry = locations.some((loc) => loc.code === countryCode);
@@ -44,7 +43,7 @@ export const CountrySelector = ({ locations }: CountrySelectorProps) => {
 
   return (
     <Select
-      label="Select your country"
+      label="Select Capacare branch to donate to:"
       selectedKeys={userCountry ? [userCountry] : []}
       onChange={(e) => setUserCountry(e.target.value)}
       className="rounded-lg shadow-sm"

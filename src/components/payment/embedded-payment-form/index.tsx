@@ -3,7 +3,7 @@
 import { ChangeEvent, useCallback, useState } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
 import { getClientStripe } from '@/utils/stripe/get-client-stripe';
-import { CheckoutModal } from '@/app/(routes)/donate/checkout-modal';
+import { CheckoutModal } from '@/components/payment/checkout-modal';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
