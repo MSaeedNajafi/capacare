@@ -25,7 +25,6 @@ export const CountrySelector = ({ locations, onCountryChange, initialCountry }: 
         const data = await response.json();
 
         const countryCode = data.country;
-
         const isValidCountry = locations.some((loc) => loc.code === countryCode);
         const detectedCountry = isValidCountry ? countryCode : locations[0]?.code;
         setUserCountry(detectedCountry);
@@ -44,21 +43,38 @@ export const CountrySelector = ({ locations, onCountryChange, initialCountry }: 
   }, [locations, onCountryChange]);
 
   if (loading) {
-    return <div className="h-10 w-full animate-pulse rounded-lg bg-gray-200" />;
+    return <div className="h-14 w-full animate-pulse rounded-lg bg-gray-100" />;
   }
+
+  const handleSelectionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newValue = e.target.value;
+    if (newValue) {
+      setUserCountry(newValue);
+      onCountryChange(newValue);
+    }
+  };
 
   return (
     <Select
-      label="Select Capacare branch to donate to:"
+      labelPlacement="outside"
       selectedKeys={userCountry ? [userCountry] : []}
-      onChange={(e) => {
-        setUserCountry(e.target.value);
-        onCountryChange(e.target.value);
+      onChange={handleSelectionChange}
+      classNames={{
+        base: 'w-full',
+        label: 'text-gray-500 text-sm font-normal',
+        trigger: 'bg-white border-gray-200 data-[hover=true]:border-gray-300 rounded-lg h-14 px-4',
+        value: 'text-base font-normal',
+        innerWrapper: 'h-full',
+        selectorIcon: 'text-gray-400',
+        listbox: 'bg-white border border-gray-200 rounded-lg shadow-lg',
+        listboxWrapper: 'max-h-[400px]',
       }}
-      className="rounded-lg shadow-sm"
+      aria-label="Select donation country"
+      variant="bordered"
+      disallowEmptySelection
     >
       {locations.map((location) => (
-        <SelectItem key={location.code} value={location.code}>
+        <SelectItem key={location.code} value={location.code} className="px-4 py-3">
           {location.name}
         </SelectItem>
       ))}

@@ -70,7 +70,7 @@ const DEFAULT_VALUES: DefaultValues = {
   currency: 'eur',
 };
 
-export const EmbeddedPaymentForm = ({
+export const EmbeddedStripePaymentForm = ({
   onError,
   initialPaymentType = DEFAULT_VALUES.paymentType,
   initialAmount = DEFAULT_VALUES.amount,

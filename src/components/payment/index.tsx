@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { CountrySelector } from '@/components/country-selector';
-import { EmbeddedPaymentForm } from './embedded-payment-form';
+import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { BankLocation } from '@/lib/common-types/bank-location';
+import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 
 interface PaymentHandlerProps {
   bankDetails: BankLocation[];
@@ -16,36 +17,69 @@ interface PaymentHandlerProps {
   };
 }
 
+const PaymentTab = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
+  <button
+    onClick={onClick}
+    className={`
+      rounded-md 
+      px-6 
+      py-3 
+      text-base 
+      font-medium 
+      transition-all 
+      ${active ? 'border border-[#C42928] bg-primary text-white' : 'border border-transparent bg-gray-50 text-gray-600 hover:bg-gray-100'}
+    `}
+  >
+    {children}
+  </button>
+);
+
 export const PaymentHandler = ({ bankDetails, content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [paymentMethod, setPaymentMethod] = useState<'stripe' | 'vipps'>('stripe');
+
+  const embeddedStripePaymentFormContent = {
+    nextButton: content.nextButton,
+    title: content.title,
+    modal: {
+      title: content.modal.title,
+    },
+  };
 
   const renderPaymentContent = () => {
-    if (selectedCountry === 'NL') {
+    if (selectedCountry === 'NO') {
       return (
-        <EmbeddedPaymentForm
-          content={{
-            nextButton: content.nextButton,
-            title: content.title,
-            modal: {
-              title: content.modal.title,
-            },
-          }}
-        />
+        <div>
+          <div className="-mt-3 mb-6 flex gap-3">
+            <PaymentTab active={paymentMethod === 'stripe'} onClick={() => setPaymentMethod('stripe')}>
+              Donate with Stripe
+            </PaymentTab>
+            <PaymentTab active={paymentMethod === 'vipps'} onClick={() => setPaymentMethod('vipps')}>
+              Donate with Vipps
+            </PaymentTab>
+          </div>
+
+          <div className="rounded-lg bg-white">
+            {paymentMethod === 'stripe' ? <EmbeddedStripePaymentForm content={embeddedStripePaymentFormContent} /> : <EmbeddedVippsPayment />}
+          </div>
+        </div>
       );
     }
 
-    return (
-      <div className="rounded-lg bg-gray-50 p-6 text-center">
-        <h3 className="mb-2 text-lg font-medium">Different Payment Options</h3>
-        <p className="text-gray-600">Please contact our support team for payment options available in your region.</p>
-      </div>
-    );
+    if (selectedCountry === 'NL') {
+      return <EmbeddedStripePaymentForm content={embeddedStripePaymentFormContent} />;
+    }
+
+    return <EmbeddedStripePaymentForm content={embeddedStripePaymentFormContent} />;
   };
 
   return (
-    <div className="space-y-8 rounded-md">
-      <div className="mb-4">
-        <CountrySelector locations={bankDetails} onCountryChange={setSelectedCountry} initialCountry={selectedCountry} />
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <label className="block text-sm text-gray-500">Capacare branch to donate to:</label>
+        <div className="relative">
+          <CountrySelector locations={bankDetails} onCountryChange={setSelectedCountry} initialCountry={selectedCountry} />
+        </div>
       </div>
 
       {renderPaymentContent()}
