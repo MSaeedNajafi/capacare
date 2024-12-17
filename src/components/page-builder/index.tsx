@@ -59,7 +59,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
           case 'carousel':
             const carouselSection = section as CarouselSection;
             const { title: carouselTitle, subtitle: carouselSubtitle, background: carouselBackground } = carouselSection.carouselData;
-            return carouselSection.carouselData.items?.length > 0 ? (
+            return carouselSection.carouselData?.items?.length > 0 ? (
               <Section
                 key={carouselSection._key}
                 backgroundColor={carouselBackground}
@@ -108,7 +108,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const formSection = section as FormSection;
             const { title: contactTitle, subtitle: contactSubtitle, background: formBackground } = formSection.formData;
 
-            return formSection.formData ? (
+            return formSection?.formData ? (
               <Section
                 key={formSection._key}
                 backgroundColor={formBackground}
@@ -142,7 +142,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
           case 'tabsSection':
             const { title: tabsTitle, subtitle: tabsSubtitle, background: tabsBackground, image: tabsImage, tabItems } = section.tabsData;
 
-            return tabItems.length ? (
+            return tabItems?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={tabsTitle}
@@ -165,7 +165,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               informationCards,
             } = section.informationCardData;
 
-            return informationCards.length ? (
+            return informationCards?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={informationCardTitle}
