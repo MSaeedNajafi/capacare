@@ -5,13 +5,14 @@ import { EmbeddedPaymentForm } from './embedded-payment-form';
 import { getPageContent } from '@/app/(routes)/donate/get-page-content/get-page-content';
 import { SanityImage } from '@/components/sanity-image';
 import { BankTransferDetails } from './query-types';
+import { CountrySelector } from '@/components/country-selector';
 
 interface BankDetail {
   label: string;
   value: string;
 }
 
-interface BankLocation {
+export interface BankLocation {
   code: string;
   name: string;
   details: BankDetail[];
@@ -81,6 +82,10 @@ const Donation = async () => {
       <div className="centered-header-section">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
           <div className="space-y-8 rounded-md">
+            <div className="mb-4">
+              <CountrySelector locations={formattedBankDetails} />
+            </div>
+
             <EmbeddedPaymentForm
               content={{
                 nextButton: stripeDonationButtonText,
