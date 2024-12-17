@@ -125,7 +125,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'gallerySection':
             const { background: galleryBackground, galleryItems } = section.galleryData;
-            return galleryItems.length ? (
+            return galleryItems?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={section.galleryData.title}
