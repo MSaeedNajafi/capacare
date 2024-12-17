@@ -2,52 +2,110 @@ import React, { useState, useEffect } from 'react';
 import PdfToImg from 'pdftoimg-js/browser';
 import { Text } from '@sanity/ui';
 import { FiUpload } from 'react-icons/fi';
+import { client } from '@/lib/sanity/client';
+import { set, unset } from 'sanity';
 
-const PdfUpload: React.FC = () => {
+const uploadPdfToSanity = async (file: File) => {
+  try {
+    const uploadedFile = await client.assets.upload('file', file, {
+      filename: file.name,
+      contentType: 'application/pdf',
+    });
+    return uploadedFile;
+  } catch (error) {
+    console.error('Sanity upload error:', error);
+    throw new Error('Failed to upload PDF');
+  }
+};
+
+const PdfUpload = (props: any) => {
+  const { onChange, value } = props;
+
   const [file, setFile] = useState<File | null>(null);
   const [firstImage, setFirstImage] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [pdfName, setPDFName] = useState<string | null>(null);
+  // Function to generate the first page thumbnail
+  const loadImages = async (pdfFile: File | string) => {
+    try {
+      const response = await fetch(typeof pdfFile === 'string' ? pdfFile : URL.createObjectURL(pdfFile));
+      const pdfBuffer = await response.arrayBuffer();
+      const pdfImages = await PdfToImg(pdfBuffer);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = event.target.files ? event.target.files[0] : null;
-
-    if (selectedFile) {
-      if (selectedFile.type === 'application/pdf') {
-        setFile(selectedFile);
-      } else {
-        setFile(null);
+      if (pdfImages.length > 0) {
+        setFirstImage(pdfImages[0]);
       }
+    } catch (error) {
+      console.error('Failed to generate PDF thumbnail:', error);
     }
   };
 
+  // Load existing PDF asset on component mount
   useEffect(() => {
-    const loadImages = async () => {
-      if (!file) return;
+    const loadExistingFile = async () => {
+      if (value?.asset?._ref) {
+        try {
+          const asset = await client.getDocument(value.asset._ref);
 
-      try {
-        const response = await fetch(URL.createObjectURL(file));
-        const pdfBuffer = await response.arrayBuffer();
-        const pdfImages = await PdfToImg(pdfBuffer);
-
-        if (pdfImages.length > 0) {
-          setFirstImage(pdfImages[0]);
+          if (asset) {
+            setPdfUrl(asset.url);
+            setPDFName(asset.originalFilename);
+            await loadImages(asset.url);
+          }
+        } catch (error) {
+          console.error('Error loading existing PDF:', error);
         }
-      } catch (error) {
-        setFile(null);
       }
     };
 
-    loadImages();
-  }, [file]);
+    loadExistingFile();
+  }, [value]);
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      setUploadError('No file selected.');
+      return;
+    }
+
+    if (file.type !== 'application/pdf') {
+      setUploadError('Only PDF files are allowed.');
+      return;
+    }
+
+    setIsUploading(true);
+    setUploadError(null);
+
+    try {
+      setFile(file);
+      await loadImages(file); // Generate thumbnail from newly uploaded PDF
+      const uploadedFile = await uploadPdfToSanity(file);
+      setPdfUrl(uploadedFile.url);
+
+      onChange(uploadedFile ? set({ _type: 'file', asset: { _ref: uploadedFile._id } }) : unset());
+    } catch (error) {
+      setUploadError('Failed to upload PDF. Please try again.');
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   return (
     <div>
       <div className="mb-2 flex items-center rounded-md border border-[#555c75]">
         <label htmlFor="pdf-upload-input" className="flex cursor-pointer items-center border-r border-[#555c75] px-4 py-2 text-white">
           <FiUpload className="mr-2" />
-          <span>{file ? 'Change PDF' : 'Upload PDF'}</span>
+          <span>{file || pdfUrl ? 'Change PDF' : 'Upload PDF'}</span>
         </label>
 
-        <div className="flex-1 px-4 py-2 text-sm text-gray-600">{file ? <Text>{file.name}</Text> : <Text>No file selected</Text>}</div>
+        <div className="flex-1 px-4 py-2 text-sm text-gray-600">
+          <div className="flex-1 px-4 py-2 text-sm text-gray-600">
+            {pdfName ? <Text>{pdfName}</Text> : file && file.name ? <Text>{file.name}</Text> : <Text>No file selected</Text>}
+          </div>
+        </div>
       </div>
 
       <input type="file" id="pdf-upload-input" accept=".pdf" onChange={handleFileChange} className="hidden" />
@@ -57,6 +115,13 @@ const PdfUpload: React.FC = () => {
           <img src={firstImage} alt="First page of PDF" width={300} height={450} className="mx-auto my-4 block rounded-md" />
         </div>
       )}
+
+      {/* {pdfUrl && (
+        <div>
+          <h3>Uploaded PDF</h3>
+          <iframe src={pdfUrl} width="600" height="400" title="Uploaded PDF"></iframe>
+        </div>
+      )} */}
     </div>
   );
 };

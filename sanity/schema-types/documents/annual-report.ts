@@ -29,27 +29,6 @@ export const annualReport = defineType({
         input: PdfUpload,
       },
     }),
-    // defineField({
-    //   name: 'thumbnail',
-    //   type: 'image',
-    //   title: 'Thumbnail',
-    //   description: 'Upload a thumbnail image for this PDF.',
-    //   options: {
-    //     hotspot: true, // Allows cropping and focus adjustment
-    //   },
-    //   validation: (Rule) => Rule.required(),
-    // }),
-    //
-    // {
-    //   name: 'title',
-    //   title: 'PDF File',
-    //   type: 'string',
-    //   description: 'Upload the PDF file for the annual report.',
-    //   components: {
-    //     input: PdfUpload,
-    //   },
-    //   validation: (Rule) => Rule.required(),
-    // },
   ],
   preview: {
     select: {

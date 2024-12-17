@@ -23,7 +23,7 @@ export default async function About() {
   const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
   // await new Promise((resolve) => setTimeout÷(resolve, 1000));
 
-  console.log('annualReports -->  ', annualReports);
+  // console.log('annualReports -->  ', annualReports);
 
   const items = [
     { icon: FaMedkit, title: 'Become A student', text: 'Join our surgical training program', url: 'https://www.w3schools.com/' },
