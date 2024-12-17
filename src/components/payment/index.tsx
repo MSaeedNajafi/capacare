@@ -76,7 +76,7 @@ export const PaymentHandler = ({ bankDetails, content }: PaymentHandlerProps) =>
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <label className="block text-sm text-gray-500">Capacare branch to donate to:</label>
+        <label className="block text-sm text-gray-500">Your country (Required provide accurate payment options):</label>
         <div className="relative">
           <CountrySelector locations={bankDetails} onCountryChange={setSelectedCountry} initialCountry={selectedCountry} />
         </div>

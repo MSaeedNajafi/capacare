@@ -23,8 +23,6 @@ export const DonateSection = ({
   bankTransferDetailsSectionTitle,
   featuredImage,
 }: DonateSectionProps) => {
-  console.log(featuredImage);
-
   const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
 
   return (
