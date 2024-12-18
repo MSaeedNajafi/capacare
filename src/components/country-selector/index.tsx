@@ -2,7 +2,7 @@
 
 import { Select, SelectItem } from '@nextui-org/react';
 import { useEffect, useState } from 'react';
-import { BankLocation } from '@/lib/common-types/bank-location';
+import { BankLocation } from '@/lib/common-types/bank-location-details';
 
 interface CountrySelectorProps {
   locations: BankLocation[];

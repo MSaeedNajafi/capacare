@@ -1,8 +1,8 @@
-import { BankLocation } from '@/lib/common-types/bank-location';
+import { BankLocationDetails } from '@/lib/common-types/bank-location-details';
 import { Text } from '@/components/common/text';
 import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 
-export const formatBankDetails = (details: BankTransferDetails[]): BankLocation[] => {
+export const formatBankDetails = (details: BankTransferDetails[]): BankLocationDetails[] => {
   return details.map((detail) => ({
     code: detail.detailsCountryCode,
     name: detail.detailsTitle,
@@ -14,7 +14,7 @@ export const formatBankDetails = (details: BankTransferDetails[]): BankLocation[
   }));
 };
 
-interface BankDetailsProps extends BankLocation {}
+interface BankDetailsProps extends BankLocationDetails {}
 
 export const BankDetails = ({ code, name, details }: BankDetailsProps) => (
   <div className="rounded-lg border-2 border-gray-200 bg-gray-50/50 p-4">

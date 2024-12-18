@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import { CountrySelector } from '@/components/country-selector';
 import { EmbeddedStripePaymentForm } from './embedded-payment-form';
-import { BankLocation } from '@/lib/common-types/bank-location';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
+import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
 
 interface PaymentHandlerProps {
-  bankDetails: BankLocation[];
   content: {
     nextButton: string;
     title: string;
@@ -34,9 +33,14 @@ const PaymentTab = ({ active, onClick, children }: { active: boolean; onClick: (
   </button>
 );
 
-export const PaymentHandler = ({ bankDetails, content }: PaymentHandlerProps) => {
+export const PaymentHandler = ({ content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<'stripe' | 'vipps'>('stripe');
+
+  const bankLocations = isoCountries.map((country) => ({
+    name: country.Name,
+    code: country.Code,
+  }));
 
   const embeddedStripePaymentFormContent = {
     nextButton: content.nextButton,
@@ -78,7 +82,7 @@ export const PaymentHandler = ({ bankDetails, content }: PaymentHandlerProps) =>
       <div className="space-y-2">
         <label className="block text-sm text-gray-500">Your country (Required provide accurate payment options):</label>
         <div className="relative">
-          <CountrySelector locations={bankDetails} onCountryChange={setSelectedCountry} initialCountry={selectedCountry} />
+          <CountrySelector locations={bankLocations} onCountryChange={setSelectedCountry} initialCountry={selectedCountry} />
         </div>
       </div>
 
