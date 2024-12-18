@@ -29,7 +29,6 @@ export const DonateSection = ({
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div className="space-y-8 rounded-md">
         <PaymentHandler
-          bankDetails={formattedBankDetails}
           content={{
             nextButton: stripeDonationButtonText,
             title: stripeDonationCardTitle,
