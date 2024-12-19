@@ -11,9 +11,10 @@ export const about = defineType({
   ],
   fields: [
     defineField({
-      name: 'title',
+      name: 'aboutTitle',
       type: 'string',
-      title: 'Title',
+      title: 'About Page Preview Title',
+      description: 'Here comes the title for the About page.',
       validation: (Rule) => Rule.required(),
       group: 'pageDetailGroup',
     }),
@@ -54,5 +55,25 @@ export const about = defineType({
       group: 'annualReportsGroup',
       validation: (Rule) => Rule.unique(),
     }),
+    defineField({
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
+    }),
   ],
+  preview: {
+    select: {
+      title: 'aboutTitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
+    },
+  },
 });

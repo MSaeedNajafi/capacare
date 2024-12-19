@@ -9,25 +9,31 @@ export const news = defineType({
   fields: [
     defineField({
       type: 'string',
-      name: 'newsTitle',
-      title: 'News Section title',
+      name: 'title',
+      title: 'News Page Preview Title',
       group: 'generalGroup',
-      description: 'Here comes the title for the News page.',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
-      name: 'newsSubtitle',
-      title: 'News Section Subtitle',
-      group: 'generalGroup',
-      description: 'Here comes the subtitle for the News page.',
-      validation: (Rule) => Rule.required(),
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
   ],
   preview: {
     select: {
       title: 'newsTitle',
-      subtitle: 'newsSubtitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });

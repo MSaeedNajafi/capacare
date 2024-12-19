@@ -4,6 +4,7 @@ export const form = defineType({
   name: 'form',
   title: 'Form',
   type: 'document',
+  description: 'Create a form element that can be used in any form section.',
   fields: [
     defineField({
       name: 'title',

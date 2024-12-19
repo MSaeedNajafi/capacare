@@ -7,37 +7,17 @@ import { Navigation } from '@/components/navigation';
 import { HamburgerMenu } from '@/components/hamburger-menu';
 import { Logo } from '@/components/common/logo';
 import { getBreakpoint } from '@/lib/utils/get-break-point/get-break-point';
+import { NavItem } from '@/lib/common-types/nav-item';
 
-export const navitems = [
-  { label: 'Home', url: '/' },
-  { label: 'What We Do', url: '/about' },
-  { label: 'News', url: '/news' },
-  { label: 'gallery', url: '/gallery' },
-  {
-    label: 'Get In Touch',
-    url: '/contact',
-  },
-  {
-    label: 'Join Us',
-    url: '',
-    children: [
-      { label: 'become a trainer', url: '/become-a-trainer' },
-      { label: 'become a student', url: '/become-a-student' },
-    ],
-  },
-];
+interface HeaderProps {
+  className?: string;
+  navItems: NavItem[];
+}
 
-export const Header = ({ ...restProps }) => {
+export const Header = ({ className, navItems }: HeaderProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { className } = restProps;
 
-  {
-    /* This useEffect ensures that the mobile menu (mobileMenuOpen) 
-    is closed automatically when the screen is resized to a desktop size 
-    */
-  }
   useEffect(() => {
-    // mobile sile of 768
     const mobileSize = getBreakpoint('md');
     const handleResize = () => {
       if (window.innerWidth >= mobileSize) {
@@ -52,12 +32,11 @@ export const Header = ({ ...restProps }) => {
   return (
     <header className={classNames(className, styles.header)}>
       <div className={styles.headerContainer}>
-        {/* Todo(Eemeli): Logo should come from Sanity */}
         <Logo src="/static/capacare_original-1.png" width={100} />
 
         <HamburgerMenu mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
-        <Navigation navItems={navitems} isMobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+        <Navigation navItems={navItems} isMobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       </div>
     </header>
   );

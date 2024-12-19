@@ -1,43 +1,36 @@
 import { defineField, defineType } from 'sanity';
 
-export const gallery = defineType({
+export const galleryPage = defineType({
   name: 'gallery',
   type: 'document',
   title: 'Gallery',
   description: 'Configure the gallery page of the website.',
-  groups: [
-    { title: 'General', name: 'generalGroup' },
-    { title: 'Gallery Items', name: 'galleryItemsGroup' },
-  ],
   fields: [
     defineField({
+      name: 'title',
       type: 'string',
-      name: 'galleryTitle',
-      group: 'generalGroup',
-      title: 'Gallery Section title',
-      description: 'Here comes the title for the Gallery Section.',
-      validation: (Rule) => Rule.required(),
+      title: 'Gallery Page Preview title',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
     }),
     defineField({
-      type: 'string',
-      name: 'gallerySubtitle',
-      group: 'generalGroup',
-      title: 'Gallery Section Subtitle',
-      description: 'Here comes the subtitle for the Gallery Section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'galleryItems',
-      type: 'array',
-      title: 'Gallery Items',
-      group: 'galleryItemsGroup',
-      description: 'Select multiple gallery items from your pre-configured gallery items to display on the gallery page.',
-      of: [
-        {
-          type: 'reference',
-          to: [{ type: 'galleryItem' }],
-        },
-      ],
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the gallery page',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the gallery page'),
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
+    },
+  },
 });

@@ -3,59 +3,34 @@ import { defineField, defineType } from 'sanity';
 export const trainer = defineType({
   name: 'trainer',
   type: 'document',
-  title: 'becomeTrainer',
-  description: 'Configure the Become a trainer page of the website.',
-  groups: [
-    { title: 'General', name: 'generalGroup' },
-    { title: 'Information', name: 'informationGroup' },
-    { title: 'Application', name: 'applicationGroup' },
-  ],
+  title: 'Trainer',
+  description: 'Configure the trainer page of the website.',
   fields: [
     defineField({
+      name: 'title',
       type: 'string',
-      name: 'becomeTrainerTitle',
-      group: 'generalGroup',
-      title: 'Become a trainer page title',
-      description: 'Here comes the title for the Become a trainer page.',
-      validation: (Rule) => Rule.required(),
+      title: 'Trainer Page Preview Title',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
     }),
     defineField({
-      type: 'string',
-      name: 'becomeTrainerSubtitle',
-      group: 'generalGroup',
-      title: 'Become a trainer page subtitle',
-      description: 'Here comes the subtitle for the Become a trainer page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'applicationSectionTitle',
-      title: 'Application form section title',
-      group: 'applicationGroup',
-      description: 'Here comes the title for the application form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'applicationSectionSubtitle',
-      group: 'applicationGroup',
-      title: 'Application form section subtitle',
-      description: 'Here comes the title for the application form section.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'applicationForm',
-      title: 'Application Form',
-      group: 'applicationGroup',
+      name: 'pageBuilder',
       type: 'reference',
-      description: 'Select the application form to display on this page',
-      to: [{ type: 'form' }],
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the trainer page',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the trainer page'),
     }),
   ],
   preview: {
     select: {
-      title: 'becomeTrainerTitle',
-      subtitle: 'becomeTrainerSubtitle',
+      title: 'title',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });

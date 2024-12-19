@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
 
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
-      to: process.env.GMAIL_USER,
+      to: process.env.CONTACT_EMAIL ?? process.env.GMAIL_USER,
       subject: formConfig.emailSubject || 'New Contact Form Submission',
       text: textContent,
       html: htmlContent,

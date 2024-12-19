@@ -8,9 +8,29 @@ export const structure = (S: StructureBuilder) =>
     .title('Content')
     .items([
       pagesStructureItems(S),
-      addDocumentTypeListItem(S, 'sponsor', 'sponsors', BsGem),
-      addDocumentTypeListItem(S, 'galleryItem', 'Gallery items', BsGem),
-      addDocumentTypeListItem(S, 'heroSection', 'Hero Sections', BsImage),
-      addDocumentTypeListItem(S, 'newsArticle', 'News Articles', BsNewspaper),
-      addDocumentTypeListItem(S, 'annualReport', 'Annual Reports', BsList),
+
+      // Page Builder
+      addDocumentTypeListItem(S, 'page', 'Page builder', BsImage),
+
+      addDocumentTypeListItem(S, 'hero', 'Hero Sections', BsImage),
+      addDocumentTypeListItem(S, 'heroSlide', 'Hero Items', BsImage),
+
+      addDocumentTypeListItem(S, 'carousel', 'Carousel Sections', BsImage),
+      addDocumentTypeListItem(S, 'carouselItem', 'Carousel Items', BsImage),
+
+      addDocumentTypeListItem(S, 'newsSection', 'News Sections', BsImage),
+      addDocumentTypeListItem(S, 'newsArticle', 'News Items', BsNewspaper),
+
+      addDocumentTypeListItem(S, 'formSection', 'Form Sections', BsImage),
+
+      addDocumentTypeListItem(S, 'gallerySection', 'Gallery Sections', BsImage),
+      addDocumentTypeListItem(S, 'galleryItem', 'Gallery Items', BsGem),
+
+      addDocumentTypeListItem(S, 'tabsSection', 'Tabs Sections', BsImage),
+      addDocumentTypeListItem(S, 'tabItem', 'Tab Items', BsImage),
+
+      addDocumentTypeListItem(S, 'informationCardSection', 'Information Cards Section', BsImage),
+      addDocumentTypeListItem(S, 'informationCard', 'Information Card Items', BsImage),
+
+      addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsNewspaper),
     ]);

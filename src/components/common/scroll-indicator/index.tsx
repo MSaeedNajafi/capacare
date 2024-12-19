@@ -42,7 +42,7 @@ export const ScrollIndicator = () => {
 
   return (
     <div
-      className={`fixed bottom-8 right-8 z-50 hidden animate-bounce transition-opacity duration-1000 md:block
+      className={`fixed bottom-8 left-8 z-50 hidden animate-bounce transition-opacity duration-1000 md:block
         ${isVisible ? 'opacity-100' : 'opacity-0'}`}
       aria-hidden="true"
     >

@@ -14,19 +14,27 @@ export const donate = defineType({
   fields: [
     defineField({
       type: 'string',
-      name: 'donateTitle',
-      title: 'Donate page title',
+      name: 'title',
+      title: 'Donate Page Preview Title',
       group: 'generalGroup',
-      description: 'Here comes the title for the Donate page.',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       type: 'string',
-      name: 'donateSubtitle',
+      name: 'subtitle',
       title: 'Donate Section Subtitle',
       group: 'generalGroup',
       description: 'Here comes the subtitle for the Donate page.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'pageBuilder',
+      type: 'reference',
+      title: 'Page Builder',
+      description: 'Select a page builder configuration to use for the homepage',
+      to: [{ type: 'page' }],
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
     defineField({
       name: 'featuredImage',
@@ -84,6 +92,13 @@ export const donate = defineType({
     select: {
       title: 'donateTitle',
       subtitle: 'donateSubtitle',
+      pageBuilder: 'pageBuilder.title',
+    },
+    prepare({ title, pageBuilder }) {
+      return {
+        title,
+        subtitle: pageBuilder ? `Using page builder: ${pageBuilder}` : 'No page builder selected',
+      };
     },
   },
 });

@@ -1,5 +1,5 @@
 import '@/styles/tailwind.scss';
-import { Text } from '../../src/components/common/text';
+import { Text } from '@/components/common/text';
 import { BlockStyleProps } from 'sanity';
 
 export const BlockquotePreview = (props: BlockStyleProps) => {
