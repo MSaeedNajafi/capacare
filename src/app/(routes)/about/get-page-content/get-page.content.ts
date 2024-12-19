@@ -18,11 +18,11 @@ export const getPageContent = async (): Promise<AboutPageContent> => {
             url
           }
         },
-        // thumbnail{
-        //   asset->{
-        //     url
-        //   }
-        // }
+        thumbnail{
+          asset->{
+            url
+          }
+        }
       }
     }
   `;

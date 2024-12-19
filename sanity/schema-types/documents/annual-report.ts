@@ -2,6 +2,7 @@ import { TbReport } from 'react-icons/tb';
 import { defineField, defineType } from 'sanity';
 import PdfUpload from '../../../src/components/PdfUpload';
 
+// TODO: change name to pdf report section
 export const annualReport = defineType({
   name: 'annualReport',
   type: 'document',
@@ -27,6 +28,17 @@ export const annualReport = defineType({
       validation: (Rule) => Rule.required(),
       components: {
         input: PdfUpload,
+      },
+    }),
+    // add optional custom thumbnail here.
+    defineField({
+      name: 'thumbnail',
+      type: 'image',
+      title: 'PDF Thumbnail',
+      description:
+        'Upload a thumbnail image for this PDF. If a thumbnail is uploaded, it will be displayed as the thumbnail for the PDF. If no thumbnail is provided, the first page of the PDF will be used as the thumbnail image.',
+      options: {
+        hotspot: true, // Allows cropping and focus adjustment
       },
     }),
   ],

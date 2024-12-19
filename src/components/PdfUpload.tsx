@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import PdfToImg from 'pdftoimg-js/browser';
-import { Text } from '@sanity/ui';
 import { FiUpload } from 'react-icons/fi';
 import { client } from '@/lib/sanity/client';
 import { set, unset } from 'sanity';
+import { Text } from '@sanity/ui';
 
 const uploadPdfToSanity = async (file: File) => {
   try {
@@ -107,16 +107,21 @@ const PdfUpload = (props: any) => {
           </div>
         </div>
       </div>
-
       <input type="file" id="pdf-upload-input" accept=".pdf" onChange={handleFileChange} className="hidden" />
+      <div className="mt-14 mt-6 flex flex-col gap-3">
+        <Text style={{ fontSize: '0.8125rem', fontWeight: 'bold' }}>PDF thumbnail</Text>
+        <Text style={{ fontSize: '0.8125rem', color: '#979cb0' }}>This will be shown as the PDF thumbnail if no thumbnail is uploaded.</Text>
 
-      {firstImage && (
-        <div className="mt-4 rounded-md border border-[#555c75] ">
-          <img src={firstImage} alt="First page of PDF" width={300} height={450} className="mx-auto my-4 block rounded-md" />
-        </div>
-      )}
+        {firstImage && (
+          <div className=" rounded-md border border-[#555c75] ">
+            <img src={firstImage} alt="First page of PDF" width={300} height={450} className="mx-auto my-4 block rounded-md" />
+          </div>
+        )}
+      </div>
 
-      {/* {pdfUrl && (
+      {/* 
+      // show the pdf inside a reader
+      {pdfUrl && (
         <div>
           <h3>Uploaded PDF</h3>
           <iframe src={pdfUrl} width="600" height="400" title="Uploaded PDF"></iframe>
