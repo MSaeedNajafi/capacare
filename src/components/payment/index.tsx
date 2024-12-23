@@ -6,7 +6,6 @@ import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
-import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
 
 // Define supported payment methods
 export type PaymentMethod = 'stripe' | 'vipps';
@@ -143,7 +142,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
 
     return (
       <div className="rounded-lg bg-white">
-        <PaymentComponent content={paymentMethod === 'stripe' ? embeddedStripePaymentFormContent : undefined} />
+        <PaymentComponent content={paymentMethod === 'stripe' ? embeddedStripePaymentFormContent : undefined} country={selectedCountry} />
       </div>
     );
   };

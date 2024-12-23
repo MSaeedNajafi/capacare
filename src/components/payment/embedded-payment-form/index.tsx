@@ -45,6 +45,7 @@ interface PaymentFormProps {
   currency?: string;
   content?: Partial<ContentText>;
   defaults?: Partial<DefaultValues>;
+  country: string;
 }
 
 const DEFAULT_CONTENT: ContentText = {
@@ -77,6 +78,7 @@ export const EmbeddedStripePaymentForm = ({
   predefinedAmounts = DEFAULT_VALUES.predefinedAmounts,
   currency = DEFAULT_VALUES.currency,
   content = DEFAULT_CONTENT,
+  country,
 }: PaymentFormProps) => {
   const finalContent: ContentText = {
     ...DEFAULT_CONTENT,
@@ -136,6 +138,7 @@ export const EmbeddedStripePaymentForm = ({
           amount: Math.round(parseFloat(amount) * 100), // Convert to cents
           currency,
           paymentType,
+          country,
         }),
       });
 
