@@ -6,69 +6,63 @@ import type { NextRequest } from 'next/server';
 type PaymentType = 'one-time' | 'monthly';
 type PaymentMethodType = Stripe.Checkout.SessionCreateParams.PaymentMethodType;
 
+// Currency mapping for countries
+const COUNTRY_CURRENCIES: Record<string, string> = {
+  // Eurozone
+  AT: 'eur',
+  BE: 'eur',
+  DE: 'eur',
+  ES: 'eur',
+  FI: 'eur',
+  FR: 'eur',
+  IE: 'eur',
+  IT: 'eur',
+  NL: 'eur',
+  PT: 'eur',
+  // Other European
+  GB: 'gbp',
+  CH: 'chf',
+  DK: 'dkk',
+  NO: 'nok',
+  SE: 'sek',
+  PL: 'pln',
+  // Americas
+  US: 'usd',
+  CA: 'cad',
+  MX: 'mxn',
+  // Asia Pacific
+  JP: 'jpy',
+  AU: 'aud',
+  NZ: 'nzd',
+  SG: 'sgd',
+  // Default to EUR if country not found
+} as const;
+
+const COUNTRY_PAYMENT_METHODS: Record<string, PaymentMethodType[]> = {
+  NL: ['card', 'ideal', 'sofort'],
+  DE: ['card', 'sofort', 'giropay', 'sepa_debit'],
+  BE: ['card', 'bancontact'],
+  PL: ['card', 'p24', 'blik'],
+  US: ['card'],
+} as const;
+
 const getPaymentMethods = (country: string): PaymentMethodType[] => {
-  // Start with card as the base payment method
-  const methods: PaymentMethodType[] = ['card'];
+  return COUNTRY_PAYMENT_METHODS[country.toUpperCase()] || ['card'];
+};
 
-  switch (country.toUpperCase()) {
-    // Netherlands
-    case 'NL':
-      methods.push('ideal');
-      methods.push('sofort');
-      break;
-
-    // Germany, Austria
-    case 'DE':
-    case 'AT':
-      methods.push('sofort');
-      methods.push('giropay');
-      break;
-
-    // Belgium
-    case 'BE':
-      methods.push('bancontact');
-      break;
-
-    // Poland
-    case 'PL':
-      methods.push('p24');
-      methods.push('blik');
-      break;
-
-    // Nordic countries
-    case 'NO':
-    case 'SE':
-    case 'DK':
-    case 'FI':
-      methods.push('klarna');
-      break;
-
-    // United States
-    case 'US':
-      // For some reason this results in an error
-      // methods.push('us_bank_account');
-      break;
-
-    // European Union (add SEPA for all EU countries)
-    case 'FR':
-    case 'ES':
-    case 'IT':
-    case 'PT':
-    case 'IE':
-    case 'LU':
-      methods.push('sepa_debit');
-      break;
-  }
-
-  return methods;
+const getCurrencyForCountry = (country: string): string => {
+  return COUNTRY_CURRENCIES[country.toUpperCase()] || 'eur';
 };
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const paymentType: PaymentType = body.paymentType || 'one-time';
-    const country: string = body.country || 'NO'; // Default to Norway if not specified
+    const country: string = body.country || 'NL';
     const stripe = getServerStripe();
+
+    // Get currency based on country, fallback to provided currency or EUR
+    const currency = getCurrencyForCountry(country);
 
     let productId: string;
     if (paymentType === 'monthly') {
@@ -94,7 +88,7 @@ export async function POST(request: NextRequest) {
         line_items: [
           {
             price_data: {
-              currency: body.currency || 'eur',
+              currency,
               product: productId!,
               unit_amount: body.amount,
               recurring: {
@@ -112,7 +106,7 @@ export async function POST(request: NextRequest) {
         line_items: [
           {
             price_data: {
-              currency: body.currency || 'eur',
+              currency,
               product_data: {
                 name: 'Capacare One-time Donation',
               },
