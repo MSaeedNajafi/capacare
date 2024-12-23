@@ -6,18 +6,11 @@ export const donateSection = defineType({
   type: 'document',
   groups: [
     { title: 'General', name: 'generalGroup' },
-    { title: 'Donation options', name: 'donateGroup' },
+    { title: 'Payment Settings', name: 'paymentSettingsGroup' },
+    { title: 'Stripe Options', name: 'stripePaymentOptionsGroup' },
     { title: 'Bank Transfer Details', name: 'BankTransferDetailsGroup' },
-    {
-      title: 'Stripe Options',
-      name: 'stripePaymentOptionsGroup',
-      // Hide the entire group if Stripe isn't selected
-      // @ts-ignore
-      hidden: ({ document }) => !document?.paymentMethods?.includes('stripe'),
-    },
   ],
-  description:
-    'Use this functionality to create various donate sections for the website. The sections created here can be used on pages where a donate section is applicable.',
+  description: 'Configure donation sections with country-specific payment methods. Stripe is available by default for all countries.',
   fields: [
     defineField({
       name: 'previewTitle',
@@ -45,7 +38,7 @@ export const donateSection = defineType({
       type: 'string',
       title: 'Background',
       group: 'generalGroup',
-      description: 'Select the background color theme for this carousel section.',
+      description: 'Select the background color theme for this section.',
       initialValue: 'background',
       options: {
         list: [
@@ -63,93 +56,43 @@ export const donateSection = defineType({
       description: 'This image will be used next to the tabs. Its height will adjust to the images next to it.',
     }),
     defineField({
-      name: 'paymentMethods',
+      name: 'countryPaymentMethods',
       type: 'array',
-      title: 'Payment Methods',
-      group: 'donateGroup',
-      description: 'Select which payment methods should be available for donations in this section.',
-      of: [
-        {
-          type: 'string',
-          options: {
-            list: [
-              { title: 'Vipps', value: 'vipps' },
-              { title: 'Stripe', value: 'stripe' },
-            ],
-          },
-        },
-      ],
-      validation: (Rule) =>
-        Rule.required()
-          .min(1)
-          .custom((paymentMethods) => {
-            if (!paymentMethods || paymentMethods.length === 0) {
-              return 'At least one payment method must be selected';
-            }
-            return true;
-          }),
+      title: 'Country-Specific Payment Methods',
+      description: 'Configure additional payment methods for specific countries. Stripe is enabled by default for all countries.',
+      group: 'paymentSettingsGroup',
+      of: [{ type: 'reference', to: [{ type: 'countryPaymentMethod' }] }],
+      validation: (Rule) => Rule.unique(),
     }),
     defineField({
-      type: 'string',
       name: 'stripeDonationCardTitle',
+      type: 'string',
       title: 'Stripe Donation Card Title',
-      description: 'Here comes the title for the Stripe donation card.',
+      description: 'Title for the Stripe donation card.',
       group: 'stripePaymentOptionsGroup',
-      // Only require this field if Stripe is selected
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          // @ts-ignore
-          const hasStripe = context.document?.paymentMethods?.includes('stripe');
-          if (hasStripe && !value) {
-            return 'This field is required when Stripe is selected as a payment method';
-          }
-          return true;
-        }),
-      // Hide the field if Stripe isn't selected
-      // @ts-ignore
-      hidden: ({ document }) => !document?.paymentMethods?.includes('stripe'),
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
       name: 'stripeDonationButtonText',
+      type: 'string',
       title: 'Stripe Donation Card Button Text',
-      description: 'Here comes the title for the Stripe donation card proceed to checkout button.',
+      description: 'Text for the Stripe donation card proceed to checkout button.',
       group: 'stripePaymentOptionsGroup',
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          // @ts-ignore
-          const hasStripe = context.document?.paymentMethods?.includes('stripe');
-          if (hasStripe && !value) {
-            return 'This field is required when Stripe is selected as a payment method';
-          }
-          return true;
-        }),
-      // @ts-ignore
-      hidden: ({ document }) => !document?.paymentMethods?.includes('stripe'),
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
       name: 'stripeDonationModalTitle',
+      type: 'string',
       title: 'Stripe Donation Checkout Title',
-      description: 'Here comes the title for the Donation checkout modal.',
+      description: 'Title for the Donation checkout modal.',
       group: 'stripePaymentOptionsGroup',
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          // @ts-ignore
-          const hasStripe = context.document?.paymentMethods?.includes('stripe');
-          if (hasStripe && !value) {
-            return 'This field is required when Stripe is selected as a payment method';
-          }
-          return true;
-        }),
-      // @ts-ignore
-      hidden: ({ document }) => !document?.paymentMethods?.includes('stripe'),
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'string',
       name: 'bankTransferDetailsSectionTitle',
+      type: 'string',
       title: 'Bank Transfer Details Section Title',
-      description: 'Here comes the title that is shown over the bank transfer details.',
+      description: 'Title shown over the bank transfer details.',
       group: 'BankTransferDetailsGroup',
     }),
     defineField({
@@ -157,7 +100,7 @@ export const donateSection = defineType({
       type: 'array',
       title: 'Bank Transfer Details',
       description:
-        'Add bank transfer details to the donation page. You can select any bank transfer detail item which has been created using the Bank transfer detail interface. You can choose the order by reordering the list. Only published bank transfer details will show up in the list.',
+        'Add bank transfer details to the donation page. You can select any bank transfer detail item which has been created using the Bank transfer detail interface.',
       of: [{ type: 'reference', to: [{ type: 'bankTransferDetails' }] }],
       options: {
         sortable: true,
@@ -168,8 +111,7 @@ export const donateSection = defineType({
   preview: {
     select: {
       title: 'previewTitle',
-      subtitle: 'items',
-      media: 'items',
+      subtitle: 'title',
     },
     prepare({ title, subtitle }) {
       return {
