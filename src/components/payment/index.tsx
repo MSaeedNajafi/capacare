@@ -72,7 +72,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
   const getAvailablePaymentMethods = (countryCode: string): PaymentMethod[] => {
     const methods: PaymentMethod[] = ['stripe'];
 
-    const countryConfig = countryPaymentsMethods.find((method) => method.country.code === countryCode);
+    const countryConfig = countryPaymentsMethods?.find((method) => method.country.code === countryCode);
 
     if (countryConfig?.additionalPaymentMethods) {
       countryConfig.additionalPaymentMethods.forEach((method) => {

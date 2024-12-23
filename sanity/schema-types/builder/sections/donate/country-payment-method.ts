@@ -48,7 +48,7 @@ export const countryPaymentMethod = defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: (Rule) => Rule.required().unique(),
     }),
   ],
   preview: {
