@@ -189,6 +189,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               stripeDonationModalTitle,
               bankTransferDetailsSectionTitle,
               bankTransferDetails,
+              countryPaymentMethods,
             } = section.donateData;
 
             return section?.donateData ? (
@@ -209,6 +210,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     stripeDonationModalTitle={stripeDonationModalTitle}
                     stripeDonationButtonText={stripeDonationButtonText}
                     featuredImage={donateImage}
+                    countryPaymentMethods={countryPaymentMethods}
                   />,
                 )}
               </Section>

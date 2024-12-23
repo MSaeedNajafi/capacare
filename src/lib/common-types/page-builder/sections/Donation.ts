@@ -11,11 +11,21 @@ export type DonateSection = {
     subtitle: string;
     background: sectionColors;
     image: SanityImageData;
-    paymentMethods: string[];
+    countryPaymentMethods: CountryPaymentMethod[];
     stripeDonationCardTitle: string;
     stripeDonationButtonText: string;
     stripeDonationModalTitle: string;
     bankTransferDetailsSectionTitle: string;
     bankTransferDetails: BankTransferDetails[];
   };
+};
+
+export type CountryPaymentMethod = {
+  _id: string;
+  _type: 'countryPaymentMethod';
+  previewTitle: string;
+  country: {
+    code: string;
+  };
+  additionalPaymentMethods: string[];
 };

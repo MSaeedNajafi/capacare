@@ -5,6 +5,7 @@ import { BankDetails, formatBankDetails } from '@/components/payment/bank-detail
 import { SanityImage } from '@/components/sanity-image';
 import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 import { SanityImageData } from '@/lib/common-types/image';
+import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 
 interface DonateSectionProps {
   bankTransferDetails: BankTransferDetails[];
@@ -13,6 +14,7 @@ interface DonateSectionProps {
   stripeDonationModalTitle: string;
   bankTransferDetailsSectionTitle: string;
   featuredImage: SanityImageData;
+  countryPaymentMethods: CountryPaymentMethod[];
 }
 
 export const DonateSection = ({
@@ -21,6 +23,7 @@ export const DonateSection = ({
   stripeDonationCardTitle,
   stripeDonationModalTitle,
   bankTransferDetailsSectionTitle,
+  countryPaymentMethods,
   featuredImage,
 }: DonateSectionProps) => {
   const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
@@ -29,6 +32,7 @@ export const DonateSection = ({
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div className="space-y-8 rounded-md">
         <PaymentHandler
+          countryPaymentsMethods={countryPaymentMethods}
           content={{
             nextButton: stripeDonationButtonText,
             title: stripeDonationCardTitle,

@@ -7,13 +7,21 @@ export const donateFragment = groq`
     title,
     subtitle,
     background,
-    paymentMethods,
     stripeDonationCardTitle,
     stripeDonationButtonText,
     stripeDonationModalTitle,
     "image": image {
       "asset": image,
       "alt": alt
+    },
+    "countryPaymentMethods": countryPaymentMethods[]->{
+      _id,
+      _type,
+      previewTitle,
+      country{
+        code
+      },
+      additionalPaymentMethods
     },
     bankTransferDetailsSectionTitle,
     bankTransferDetails[]->{
