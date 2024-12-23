@@ -43,8 +43,7 @@ const COUNTRY_PAYMENT_METHODS: Record<string, PaymentMethodType[]> = {
   DE: ['card', 'sofort', 'giropay', 'sepa_debit'],
   BE: ['card', 'bancontact'],
   PL: ['card', 'p24', 'blik'],
-  US: ['card'],
-} as const;
+};
 
 const getPaymentMethods = (country: string): PaymentMethodType[] => {
   return COUNTRY_PAYMENT_METHODS[country.toUpperCase()] || ['card'];

@@ -119,6 +119,11 @@ export const EmbeddedStripePaymentForm = ({
     setIsCustomAmount(true);
   };
 
+  const resetAmounts = () => {
+    setAmount('');
+    setIsCustomAmount(false);
+  };
+
   const createCheckoutSession = useCallback(async () => {
     if (!validateAmount(amount)) {
       setError('Please enter a valid amount');
@@ -155,6 +160,7 @@ export const EmbeddedStripePaymentForm = ({
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     } finally {
       setIsLoading(false);
+      resetAmounts();
     }
   }, [amount, currency, paymentType, onError]);
 
