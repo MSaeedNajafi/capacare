@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CountrySelector } from '@/components/country-selector';
 import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
+import { GeoResponse } from '@/app/api/geo/route';
 
 // Define supported payment methods
 export type PaymentMethod = 'stripe' | 'vipps';
@@ -68,6 +69,27 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
 export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('stripe');
+
+  useEffect(() => {
+    const fetchGeoLocation = async () => {
+      try {
+        const response = await fetch('/api/geo');
+        const data: GeoResponse = await response.json();
+
+        if (data.country) {
+          setSelectedCountry(data.country);
+        }
+      } catch (error) {
+        console.error('Failed to fetch geolocation:', error);
+        // Fallback to default country or leave as is
+      }
+    };
+
+    // Only fetch if no country is selected yet
+    if (!selectedCountry) {
+      fetchGeoLocation();
+    }
+  }, [selectedCountry]);
 
   const getAvailablePaymentMethods = (countryCode: string): PaymentMethod[] => {
     const methods: PaymentMethod[] = ['stripe'];
