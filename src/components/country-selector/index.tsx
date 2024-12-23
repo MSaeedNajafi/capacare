@@ -10,6 +10,8 @@ import { FiCheck } from 'react-icons/fi';
 
 import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
 
+const FALLBACK_COUNTRY = 'NO';
+
 /**
  * Vercel geoLocation only works in production environments.
  * This means that in development environments the correct country code won't be returned by the API.
@@ -17,9 +19,9 @@ import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
 export const CountrySelector = ({ onCountryChange, initialCountry }: CountrySelectorProps) => {
   const getInitialCountry = () => {
     if (initialCountry) {
-      return isoCountries.find((country) => country.Code === initialCountry) || isoCountries[0];
+      return isoCountries.find((country) => country.Code === initialCountry) || isoCountries.find((country) => country.Code === FALLBACK_COUNTRY)!;
     }
-    return isoCountries[0];
+    return isoCountries.find((country) => country.Code === FALLBACK_COUNTRY)!;
   };
 
   const [selectedCountry, setSelectedCountry] = useState<ISOCountry>(getInitialCountry());
@@ -38,18 +40,32 @@ export const CountrySelector = ({ onCountryChange, initialCountry }: CountrySele
         setInputValue(countryData.Name);
       }
     } else {
-      const firstCountry = isoCountries[0];
-      setSelectedCountry(firstCountry);
-      setInputValue(firstCountry.Name);
+      const defaultCountry = isoCountries.find((country) => country.Code === FALLBACK_COUNTRY)!;
+      setSelectedCountry(defaultCountry);
+      setInputValue(defaultCountry.Name);
     }
-    onCountryChange(initialCountry || isoCountries[0].Code);
+    onCountryChange(initialCountry || FALLBACK_COUNTRY);
   }, [initialCountry, onCountryChange]);
 
   useEffect(() => {
-    if (selectedCountry && !isSearching) {
-      setInputValue(selectedCountry.Name);
-    }
-  }, [selectedCountry, isSearching]);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+        setIsSearching(false);
+        if (selectedCountry) {
+          setInputValue(selectedCountry.Name);
+        } else {
+          const defaultCountry = isoCountries.find((country) => country.Code === FALLBACK_COUNTRY)!;
+          setSelectedCountry(defaultCountry);
+          setInputValue(defaultCountry.Name);
+          onCountryChange(defaultCountry.Code);
+        }
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [selectedCountry, onCountryChange]);
 
   const filteredCountries = isSearching
     ? isoCountries.filter(

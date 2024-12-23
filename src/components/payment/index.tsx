@@ -6,9 +6,12 @@ import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
+import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
 
 // Define supported payment methods
 export type PaymentMethod = 'stripe' | 'vipps';
+
+const FALLBACK_COUNTRY = 'NO';
 
 // Type guard to check if a string is a valid PaymentMethod
 function isValidPaymentMethod(method: string): method is PaymentMethod {
@@ -81,11 +84,11 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
         }
       } catch (error) {
         console.error('Failed to fetch geolocation:', error);
-        // Fallback to default country or leave as is
+        setSelectedCountry(FALLBACK_COUNTRY);
       }
     };
 
-    // Only fetch if no country is selected yet
+    // Only fetch if no country is selected
     if (!selectedCountry) {
       fetchGeoLocation();
     }
