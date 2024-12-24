@@ -17,7 +17,3 @@ export const moreArticles = groq`
     }
   }
 `;
-
-export const totalArticlesCount = groq`
-  count(*[_type == "newsArticle" && !(_id in $excludeIds)])
-`;
