@@ -56,7 +56,20 @@ export const MoreNewsSection = ({ excludeIds, className = '', moreArticlesTitle 
 
   return (
     <div className={`mt-16 flex w-full flex-col gap-6 ${className}`}>
-      <Text variant="h2">{moreArticlesTitle}</Text>
+      <div className="relative mb-2">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-gray-200"></div>
+        </div>
+        <div className="relative flex items-center justify-between">
+          <div className="bg-white pr-4">
+            <Text variant="h2" className="flex items-center gap-4 text-3xl font-bold text-gray-900">
+              {moreArticlesTitle}
+              <span className="hidden h-2 w-2 rounded-full bg-primary md:inline-block"></span>
+            </Text>
+          </div>
+          <div className="hidden bg-white pl-4 text-sm text-gray-500 md:block">{allArticles.length} articles</div>
+        </div>
+      </div>
 
       {displayedArticles.length === 0 && isLoading ? (
         <div className="flex justify-center py-8">
