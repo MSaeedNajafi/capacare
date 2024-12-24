@@ -6,7 +6,6 @@ import React, { useEffect, useState } from 'react';
 import PdfToImg from 'pdftoimg-js/browser';
 import { Text } from '@/components/common/text';
 import Image from 'next/image';
-import { Skeleton } from '@nextui-org/react';
 
 type AnnualReportsProps = {
   annualReports: AnnualReportItem[];
@@ -35,7 +34,7 @@ export const AnnualReports = ({ annualReports }: AnnualReportsProps) => {
       {annualReports &&
         annualReports.map((pdfData, index) => {
           const pdfImages = images[pdfData.pdfFile.asset.url] || [];
-          const thumbnailUrl = pdfData.thumbnail?.asset?.url; // Check for thumbnail image URL
+          const thumbnailUrl = pdfData.thumbnail?.asset?.url;
           return (
             <div key={index} className="flex flex-col">
               <Link href={pdfData.pdfFile.asset.url}>

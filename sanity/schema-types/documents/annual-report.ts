@@ -1,6 +1,6 @@
 import { TbReport } from 'react-icons/tb';
 import { defineField, defineType } from 'sanity';
-import PdfUpload from '../../../src/components/PdfUpload';
+import PdfUpload from '@/components/pdf-uploads';
 
 // TODO: change name to pdf report section
 export const annualReport = defineType({

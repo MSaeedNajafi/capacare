@@ -22,17 +22,6 @@ export default async function About() {
   const result = await getPageContent();
   const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
 
-  const items = [
-    { icon: FaMedkit, title: 'Become A student', text: 'Join our surgical training program', url: 'https://www.w3schools.com/' },
-    {
-      icon: FaUserMd,
-      title: 'Become A Trainer',
-      text: 'Do you wish to help with our surgical training program?',
-      url: 'https://www.w3schools.com/',
-    },
-    { icon: FaCreditCard, title: 'make a donation', text: 'Support our work', url: 'https://www.w3schools.com/' },
-  ];
-
   return (
     <>
       {/* <Section sectionTitle={title} sectionSubtitle={subtitle} sectionTitleVariant="h2">
