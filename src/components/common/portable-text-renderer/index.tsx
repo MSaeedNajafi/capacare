@@ -124,13 +124,20 @@ const components = {
   types: {
     accessibleImage: ({ value }: AccessibleImageProps) => {
       return (
-        <div className="relative my-6 aspect-video h-full w-full">
-          <SanityImage
-            imageAsset={value.image.asset}
-            imageAlt={value.alt}
-            fill
-            className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
-          />
+        <div className="my-6">
+          <div className="relative aspect-video h-full w-full">
+            <SanityImage
+              imageAsset={value.image.asset}
+              imageAlt={value.alt}
+              fill
+              className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
+            />
+          </div>
+          {value.caption && (
+            <Text variant="span" className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
+              {value.caption}
+            </Text>
+          )}
         </div>
       );
     },

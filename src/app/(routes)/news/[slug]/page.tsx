@@ -44,7 +44,8 @@ export default async function ArticlePage({ params }: PageProps) {
       description,
       "featuredImage": featuredImage {
         "asset": image,
-        "alt": alt
+        "alt": alt,
+        "caption": caption
       },
       portableTextEditor,
       authorName,
@@ -110,8 +111,20 @@ export default async function ArticlePage({ params }: PageProps) {
 
       {/* Featured Image */}
       {article.featuredImage && (
-        <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-lg lg:mb-12">
-          <SanityImage imageAsset={article.featuredImage.asset} imageAlt={article.featuredImage.alt || article.title} fill className="object-cover" />
+        <div className="mb-8 space-y-2 lg:mb-12">
+          <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+            <SanityImage
+              imageAsset={article.featuredImage.asset}
+              imageAlt={article.featuredImage.alt || article.title}
+              fill
+              className="object-cover"
+            />
+          </div>
+          {article.featuredImage.caption && (
+            <Text variant="span" className="block text-sm text-gray-600 dark:text-gray-400">
+              {article.featuredImage.caption}
+            </Text>
+          )}
         </div>
       )}
 
