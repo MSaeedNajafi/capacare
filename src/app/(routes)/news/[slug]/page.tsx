@@ -9,6 +9,7 @@ import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanit
 import { Button } from '@/components/common/button';
 import { article as ARTICLE_QUERY } from '@/lib/sanity/queries/article';
 import { NewsArticle } from '@/lib/common-types/news';
+import ArticleNotFound from '@/app/(routes)/news/[slug]/article-not-found';
 
 type PageProps = {
   params: {
@@ -32,7 +33,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const article: NewsArticle = await client.fetch(ARTICLE_QUERY, params);
 
   if (!article) {
-    return <div>Article not found</div>;
+    return <ArticleNotFound />;
   }
 
   const getAvatarSource = () => {
