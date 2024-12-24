@@ -150,7 +150,7 @@ const components = {
             />
           </div>
           {value.caption && (
-            <Text variant="span" className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
+            <Text variant="span" className="mt-3 text-center text-sm text-gray-600 dark:text-gray-400">
               {value.caption}
             </Text>
           )}
@@ -176,6 +176,6 @@ const components = {
   },
 };
 
-export const PortableTextRenderer = ({ value, className }: PortableTextRendererProps) => {
+export const PortableTextRenderer = ({ value }: PortableTextRendererProps) => {
   return <PortableText value={value} components={components} />;
 };

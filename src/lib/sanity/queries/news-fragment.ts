@@ -7,16 +7,17 @@ export const newsFragment = groq`
     background,
     news[]->{
       'id': _id,
-      'publishedDate': _createdAt,
       title,
       description,
-      featuredImage{
-        'image': image.asset,
-        alt
+      publishedAt,
+      "featuredImage": featuredImage {
+        "asset": image,
+        "alt": alt,
+        "caption": caption
       },
       authorName,
-      authorAvatar{
-        'image': asset,
+      "authorAvatar": authorAvatar {
+        "asset": asset,
       },
       slug {
         current

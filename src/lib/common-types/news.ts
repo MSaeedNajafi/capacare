@@ -1,20 +1,16 @@
-import { SanityImageType } from './image';
+import { SanityImageData } from './image';
 
 export type NewsArticle = {
-  id: string;
-  publishedDate: string;
+  id: number;
   title: string;
+  subtitle: string;
   description: string;
-  featuredImage: {
-    image: SanityImageType;
-    alt: string;
-  };
-  authorName: string;
-  authorAvatar: {
-    image: SanityImageType;
-  };
+  publishedAt: string;
   slug: {
     current: string;
   };
-  portableTextEditor: string;
+  featuredImage: SanityImageData;
+  portableTextEditor: any[];
+  authorName: string;
+  authorAvatar?: SanityImageData;
 };

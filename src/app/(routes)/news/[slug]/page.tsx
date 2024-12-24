@@ -7,17 +7,8 @@ import { formatDate } from '@/lib/utils/format-date/format-date';
 import { Avatar, Chip } from '@nextui-org/react';
 import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
 import { Button } from '@/components/common/button';
-import { SanityImageData } from '@/lib/common-types/image';
-
-type ArticleContent = {
-  title: string;
-  description: string;
-  featuredImage: SanityImageData;
-  portableTextEditor: any[];
-  authorName: string;
-  authorAvatar?: SanityImageData;
-  publishedDate: string;
-};
+import { article as ARTICLE_QUERY } from '@/lib/sanity/queries/article';
+import { NewsArticle } from '@/lib/common-types/news';
 
 type PageProps = {
   params: {
@@ -38,25 +29,7 @@ export async function generateStaticParams() {
 }
 
 export default async function ArticlePage({ params }: PageProps) {
-  const QUERY = groq`
-    *[_type == "newsArticle" && slug.current == $slug][0] {
-      title,
-      description,
-      "featuredImage": featuredImage {
-        "asset": image,
-        "alt": alt,
-        "caption": caption
-      },
-      portableTextEditor,
-      authorName,
-      "authorAvatar": authorAvatar {
-        "asset": asset,
-      },
-      publishedDate
-    }
-  `;
-
-  const article: ArticleContent = await client.fetch(QUERY, params);
+  const article: NewsArticle = await client.fetch(ARTICLE_QUERY, params);
 
   if (!article) {
     return <div>Article not found</div>;
@@ -83,7 +56,7 @@ export default async function ArticlePage({ params }: PageProps) {
           {article.title}
         </Text>
         <Text variant="h3" className="mb-8 text-gray-600 dark:text-gray-300">
-          {article.description}
+          {article.subtitle}
         </Text>
 
         <div className="flex flex-col items-center justify-center gap-6 text-gray-500 sm:flex-row">
@@ -103,7 +76,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
           <Chip variant="flat" color="success" radius="sm">
             <Text variant="span" className="text-sm font-bold">
-              {formatDate(article.publishedDate)}
+              {formatDate(article.publishedAt)}
             </Text>
           </Chip>
         </div>
