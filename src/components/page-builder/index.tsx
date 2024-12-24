@@ -88,7 +88,14 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'newsSection':
             const newsSection = section as NewsSectionType;
-            const { title: newsTitle, subtitle: newsSubtitle, background: newsBackground, news } = newsSection.newsData;
+            const {
+              title: newsTitle,
+              subtitle: newsSubtitle,
+              background: newsBackground,
+              news,
+              showMoreArticles,
+              moreArticlesTitle,
+            } = newsSection.newsData;
             return news?.length > 0 ? (
               <Section
                 key={newsSection._key}
@@ -100,7 +107,9 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<NewsSection newsArticles={news as NewsArticle[]} />)}
+                {wrapContent(
+                  <NewsSection newsArticles={news as NewsArticle[]} showMoreNews={showMoreArticles} moreArticlesTitle={moreArticlesTitle} />,
+                )}
               </Section>
             ) : null;
 

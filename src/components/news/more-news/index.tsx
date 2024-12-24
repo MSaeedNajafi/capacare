@@ -9,16 +9,19 @@ import { NewsArticle } from '@/lib/common-types/news';
 import { client } from '@/lib/sanity/client';
 import { moreArticles } from '@/lib/sanity/queries/more-articles';
 import { Text } from '@/components/common/text';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
 
 type MoreNewsSectionProps = {
   excludeIds: string[];
   className?: string;
+  moreArticlesTitle?: string;
 };
 
-export const MoreNewsSection = ({ excludeIds, className = '' }: MoreNewsSectionProps) => {
+export const MoreNewsSection = ({ excludeIds, className = '', moreArticlesTitle = 'More Articles' }: MoreNewsSectionProps) => {
   const [allArticles, setAllArticles] = useState<NewsArticle[]>([]);
   const [displayedArticles, setDisplayedArticles] = useState<NewsArticle[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const isMobile = useBreakpoint('md');
   const ITEMS_PER_PAGE = 5;
 
   const fetchAllArticles = async () => {
@@ -53,14 +56,16 @@ export const MoreNewsSection = ({ excludeIds, className = '' }: MoreNewsSectionP
 
   return (
     <div className={`mt-16 flex w-full flex-col gap-6 ${className}`}>
-      <Text variant="h2">More News</Text>
+      <Text variant="h2">{moreArticlesTitle}</Text>
 
       {displayedArticles.length === 0 && isLoading ? (
         <div className="flex justify-center py-8">
           <Spinner size="lg" color="primary" />
         </div>
       ) : (
-        displayedArticles.map((article) => <NewsCard key={article.id} content={article} orientation="landscape" className="w-full" />)
+        displayedArticles.map((article) => (
+          <NewsCard key={article.id} content={article} orientation={isMobile ? 'portrait' : 'landscape'} className="w-full" />
+        ))
       )}
 
       {hasMore && (

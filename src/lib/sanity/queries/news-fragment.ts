@@ -5,6 +5,8 @@ export const newsFragment = groq`
     title,
     subtitle,
     background,
+    showMoreArticles,
+    moreArticlesTitle,
     news[]->{
       'id': _id,
       title,
