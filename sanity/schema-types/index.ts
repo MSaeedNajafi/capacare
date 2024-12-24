@@ -33,7 +33,8 @@ import { formField } from '@/sanity/schema-types/fields/form-field';
 import { trainer } from '@/sanity/schema-types/pages/trainer';
 import { student } from '@/sanity/schema-types/pages/student';
 import { donate } from '@/sanity/schema-types/pages/donate';
-import { annualReport } from '@/sanity/schema-types/documents/annual-report';
+import { annualReportSection } from '@/sanity/schema-types/builder/sections/reportSection/annual-report-section';
+import { annualReport } from '@/sanity/schema-types/builder/sections/reportSection/report-item';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
@@ -58,6 +59,7 @@ const documents = [
   tabItem,
   informationCardSection,
   informationCard,
+  annualReportSection,
   annualReport,
 ];
 

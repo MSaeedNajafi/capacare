@@ -14,12 +14,24 @@ import { InformationCardSection } from '@/lib/common-types/page-builder/sections
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
 import { InformationCardsSection } from '@/components/information-cards';
+import { AnnualReportSection } from '@/lib/common-types/page-builder/sections/About';
+import { AnnualReports } from '@/app/(routes)/about/annualReports';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection | InformationCardSection)[];
+  sections: (
+    | HeroSection
+    | CarouselSection
+    | NewsSectionType
+    | FormSection
+    | GallerySection
+    | TabsSection
+    | InformationCardSection
+    | AnnualReportSection
+  )[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
+  // console.log('sections ', sections);
   return (
     <>
       {sections.map((section, index) => {
@@ -165,7 +177,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               informationCards,
             } = section.informationCardData;
 
-            return informationCards.length ? (
+            return informationCards?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={informationCardTitle}
@@ -178,6 +190,19 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 {wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />)}
               </Section>
             ) : null;
+
+          case 'annualReportSection':
+            const { title: AnnualReportsSectionTitle, subtitle: AnnualReportsSectionSubtitle, annualReports: annualReports } = section.aboutData;
+            return (
+              <Section
+                backgroundColor="secondary"
+                sectionTitle={AnnualReportsSectionTitle}
+                sectionTitleVariant="h2"
+                sectionSubtitle={AnnualReportsSectionSubtitle}
+              >
+                <AnnualReports annualReports={annualReports} />
+              </Section>
+            );
 
           default:
             return null;

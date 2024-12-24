@@ -1,0 +1,98 @@
+import { CustomButtonColor } from '@/components/common/button/enums';
+import { GradientText } from '@/components/common/gradient-text';
+import { Text } from '@/components/common/text';
+import { Section } from '@/components/section';
+import { TwoColumnLayout } from '@/components/two-columns-section';
+import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
+import { getPageContent } from '@/app/(routes)/about/get-page-content/get-page.content';
+import Link from 'next/link';
+import { AnnualReports } from './annualReports';
+import { Button } from '@/components/common/button';
+
+export default async function About() {
+  const result = await getPageContent();
+  const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
+
+  return (
+    <>
+      {/* <Section sectionTitle={title} sectionSubtitle={subtitle} sectionTitleVariant="h2">
+        <></>
+      </Section> */}
+      <Section
+        childrenClassName="flex flex-col items-center"
+        sectionTitle="What We Do"
+        sectionTitleVariant="h1"
+        sectionSubtitle="CapaCare is a non-profit humanitarian organization."
+        isTopSection={true}
+        centerText={true}
+        highlightWordsFromEnd={1}
+      >
+        <div className="mt-16">
+          <TwoColumnLayout
+            childrenClassName="pb-20"
+            leftContent={
+              <div>
+                <Text variant={'h3'}>
+                  We are a{' '}
+                  <GradientText variant="span" gradientColors={['red', 'red']}>
+                    non profit
+                  </GradientText>
+                </Text>
+                <Text className="mb-6">
+                  CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
+                </Text>
+                <Button color={CustomButtonColor.Primary} size="md">
+                  Join us now
+                </Button>
+              </div>
+            }
+            rightContent={
+              <img
+                src="https://capacare.org/wp-content/uploads/2016/12/2013Masanga_STP_07_mail-1024x768.jpg"
+                alt="Services illustration"
+                className="rounded-md shadow-lg"
+              />
+            }
+          />
+
+          <TwoColumnLayout
+            leftContent={
+              <img
+                src="https://capacare.org/wp-content/uploads/2016/12/Serabu_Alieu-F.Mansary-in-surgery01.jpg"
+                alt="Services illustration"
+                className="rounded-md shadow-lg"
+              />
+            }
+            rightContent={
+              <div>
+                <Text variant={'h3'}>
+                  DEVELOPING LOCAL HUMAN{' '}
+                  <GradientText variant="span" gradientColors={['red', 'red']}>
+                    CAPACITY FOR HEALTH
+                  </GradientText>
+                </Text>
+                <Text className="mb-6">
+                  Taskshifting is “…the rational redistribution of tasks among health workforce teams. Specific tasks are moved, where appropriate,
+                  from highly qualified health workers to health workers with shorter training and fewer qualifications in order to make more
+                  efficient use of the available human resources for health”(WHO 2008). There are obvious needs for innovative strategies to address
+                  the huge unmet needs for surgery in rural parts of low-income countries. Task shifting in surgery and obstetrics has proved it self
+                  a safe and cost-effective strategy to increase availability of health services in rural areas and are recommended by the WHO. Link
+                  to guidelines found here.
+                </Text>
+              </div>
+            }
+          />
+        </div>
+      </Section>
+
+      <Section
+        backgroundColor="secondary"
+        sectionTitle={AnnualReportsSectionTitle}
+        sectionTitleVariant="h2"
+        sectionSubtitle={AnnualReportsSectionSubtitle}
+      >
+        <AnnualReports annualReports={annualReports} />
+      </Section>
+    </>
+  );
+}

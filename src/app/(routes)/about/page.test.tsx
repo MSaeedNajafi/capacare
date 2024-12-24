@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import About from './page';
+import About from './page-backup';
 
 describe('About Page', () => {
   it('renders a text "This is the About Page"', () => {

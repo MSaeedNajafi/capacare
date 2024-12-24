@@ -30,7 +30,6 @@ export const annualReport = defineType({
         input: PdfUpload,
       },
     }),
-    // add optional custom thumbnail here.
     defineField({
       name: 'thumbnail',
       type: 'image',
