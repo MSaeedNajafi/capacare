@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Spinner } from '@nextui-org/spinner';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { NewsCard } from '@/components/news/news-card';
@@ -18,7 +19,7 @@ export const MoreNewsSection = ({ excludeIds, className = '' }: MoreNewsSectionP
   const [allArticles, setAllArticles] = useState<NewsArticle[]>([]);
   const [displayedArticles, setDisplayedArticles] = useState<NewsArticle[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const ITEMS_PER_PAGE = 10;
+  const ITEMS_PER_PAGE = 5;
 
   const fetchAllArticles = async () => {
     setIsLoading(true);
@@ -54,13 +55,24 @@ export const MoreNewsSection = ({ excludeIds, className = '' }: MoreNewsSectionP
     <div className={`mt-16 flex w-full flex-col gap-6 ${className}`}>
       <Text variant="h2">More News</Text>
 
-      {displayedArticles.map((article) => (
-        <NewsCard key={article.id} content={article} orientation="landscape" className="w-full" />
-      ))}
+      {displayedArticles.length === 0 && isLoading ? (
+        <div className="flex justify-center py-8">
+          <Spinner size="lg" color="primary" />
+        </div>
+      ) : (
+        displayedArticles.map((article) => <NewsCard key={article.id} content={article} orientation="landscape" className="w-full" />)
+      )}
 
       {hasMore && (
         <Button onClick={loadMoreArticles} className="mt-8 w-fit self-center" color={CustomButtonColor.Success} disabled={isLoading}>
-          {isLoading ? 'Loading...' : 'Load More Articles'}
+          {isLoading ? (
+            <span className="flex items-center gap-2">
+              <Spinner size="sm" color="current" />
+              Loading...
+            </span>
+          ) : (
+            'Load More Articles'
+          )}
         </Button>
       )}
     </div>
