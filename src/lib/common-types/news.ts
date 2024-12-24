@@ -1,7 +1,7 @@
 import { SanityImageData } from './image';
 
 export type NewsArticle = {
-  id: number;
+  id: string;
   title: string;
   subtitle: string;
   description: string;
