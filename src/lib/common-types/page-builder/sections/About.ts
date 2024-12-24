@@ -1,4 +1,5 @@
 import { AnnualReportItem } from '@/lib/common-types/annual-report-item';
+import { sectionColors } from '@/components/section';
 
 export type AnnualReportSection = {
   _type: 'annualReportSection';
@@ -9,6 +10,7 @@ export type AnnualReportSection = {
     subtitle: string;
     AnnualReportsSectionTitle: string;
     AnnualReportsSectionSubtitle: string;
+    background: sectionColors;
     annualReports: AnnualReportItem[];
   };
 };

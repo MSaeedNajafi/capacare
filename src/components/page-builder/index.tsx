@@ -192,13 +192,14 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             ) : null;
 
           case 'annualReportSection':
-            const { title: AnnualReportsSectionTitle, subtitle: AnnualReportsSectionSubtitle, annualReports: annualReports } = section.aboutData;
+            const { AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports, background } = section.aboutData;
+
             return (
               <Section
-                backgroundColor="secondary"
                 sectionTitle={AnnualReportsSectionTitle}
                 sectionTitleVariant="h2"
                 sectionSubtitle={AnnualReportsSectionSubtitle}
+                backgroundColor={background}
               >
                 <AnnualReports annualReports={annualReports} />
               </Section>

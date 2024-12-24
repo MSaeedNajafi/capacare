@@ -8,6 +8,7 @@ export const aboutFragment = groq`
     subtitle,
     AnnualReportsSectionTitle,
     AnnualReportsSectionSubtitle,
+    background,
     annualReports[]->{
       _id,
       pdfTitle,

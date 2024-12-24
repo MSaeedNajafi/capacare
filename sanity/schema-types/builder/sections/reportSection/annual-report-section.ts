@@ -11,6 +11,13 @@ export const annualReportSection = defineType({
   ],
   fields: [
     defineField({
+      name: 'previewTitle',
+      type: 'string',
+      title: 'Preview Title',
+      description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'AnnualReportsSectionTitle',
       type: 'string',
       title: 'Annual Reports Section title',
@@ -24,6 +31,22 @@ export const annualReportSection = defineType({
       title: 'Annual Reports Section Subtitle',
       description: 'Here comes the subtitle for the Annual Reports.',
       group: 'annualReportsGroup',
+    }),
+    defineField({
+      name: 'background',
+      type: 'string',
+      title: 'Background',
+      group: 'pageDetailGroup',
+      description: 'Select the background color theme for this carousel section.',
+      initialValue: 'background',
+      options: {
+        list: [
+          { title: 'White', value: 'background' },
+          { title: 'Secondary', value: 'secondary' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'annualReports',
@@ -43,7 +66,7 @@ export const annualReportSection = defineType({
   ],
   preview: {
     select: {
-      title: 'aboutTitle',
+      title: 'previewTitle',
     },
     prepare({ title }) {
       return {
