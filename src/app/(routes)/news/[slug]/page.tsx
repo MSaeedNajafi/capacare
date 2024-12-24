@@ -71,23 +71,23 @@ export default async function ArticlePage({ params }: PageProps) {
   };
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
+    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-16">
       {/* Back Button */}
-      <Button className="mb-8" isLinkButton href="/news">
+      <Button className="mb-12" isLinkButton href="/news">
         Back to News
       </Button>
 
       {/* Article Header */}
-      <header className="mb-8 text-center lg:mb-12">
-        <Text variant="h1" className="mb-4">
+      <header className="mb-12 space-y-8 text-center lg:mb-16">
+        <Text variant="h1" className="mb-6">
           {article.title}
         </Text>
-        <Text variant="h3" className="mb-6 text-gray-600 dark:text-gray-300">
+        <Text variant="h3" className="mb-8 text-gray-600 dark:text-gray-300">
           {article.description}
         </Text>
 
-        <div className="flex flex-col items-center justify-center gap-4 text-gray-500 sm:flex-row">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col items-center justify-center gap-6 text-gray-500 sm:flex-row">
+          <div className="flex items-center gap-3">
             <Avatar
               classNames={{
                 base: 'bg-danger-100 border-solid border-2 border-danger',
@@ -111,7 +111,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
       {/* Featured Image */}
       {article.featuredImage && (
-        <div className="mb-8 space-y-2 lg:mb-12">
+        <div className="mb-6 space-y-3 lg:mb-10">
           <div className="relative aspect-video w-full overflow-hidden rounded-lg">
             <SanityImage
               imageAsset={article.featuredImage.asset}

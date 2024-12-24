@@ -37,6 +37,19 @@ type AccessibleImageProps = {
   };
 };
 
+type SpacingBlockProps = {
+  value: {
+    size: 'sm' | 'md' | 'lg' | 'xl';
+  };
+};
+
+const spacingClasses = {
+  sm: 'my-4', // 1rem spacing
+  md: 'my-8', // 2rem spacing
+  lg: 'my-12', // 3rem spacing
+  xl: 'my-16', // 4rem spacing
+};
+
 type ContentWrapperProps = {
   value: {
     content: PortableTextBlock[];
@@ -122,6 +135,9 @@ const components = {
     number: ({ children }: BlockProps) => <ol className="my-6 ml-8 list-inside list-decimal">{children}</ol>,
   },
   types: {
+    spacing: ({ value }: SpacingBlockProps) => {
+      return <div className={spacingClasses[value.size]} aria-hidden="true" />;
+    },
     accessibleImage: ({ value }: AccessibleImageProps) => {
       return (
         <div className="my-6">

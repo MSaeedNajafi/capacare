@@ -32,6 +32,9 @@ export const portableTextEditor = defineType({
       },
     }),
     defineArrayMember({
+      type: 'spacing',
+    }),
+    defineArrayMember({
       type: 'iconItem',
     }),
     defineArrayMember({
