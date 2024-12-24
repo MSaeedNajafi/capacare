@@ -30,8 +30,6 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
     return { avatarSource, hasAvatarSource };
   };
 
-  console.log(content);
-
   return (
     <Card
       className={classNames(className, styles.newsCard)}
