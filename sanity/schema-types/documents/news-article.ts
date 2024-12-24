@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 export const newsArticle = defineType({
   name: 'newsArticle',
@@ -61,12 +61,8 @@ export const newsArticle = defineType({
     defineField({
       name: 'portableTextEditor',
       title: 'Article Content',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'block',
-        }),
-      ],
+      description: 'Create the content of your article here.',
+      type: 'portableTextEditor',
     }),
   ],
 });

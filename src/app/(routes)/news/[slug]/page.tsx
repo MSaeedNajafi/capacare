@@ -6,32 +6,16 @@ import { SanityImage } from '@/components/sanity-image';
 import { formatDate } from '@/lib/utils/format-date/format-date';
 import { Avatar, Chip } from '@nextui-org/react';
 import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
-import { FaAngleLeft } from 'react-icons/fa6';
 import { Button } from '@/components/common/button';
+import { SanityImageData } from '@/lib/common-types/image';
 
-// Types
 type ArticleContent = {
   title: string;
   description: string;
-  featuredImage: {
-    image: {
-      asset: {
-        _ref: string;
-        _type: string;
-      };
-    };
-    alt?: string;
-  };
+  featuredImage: SanityImageData;
   portableTextEditor: any[];
   authorName: string;
-  authorAvatar?: {
-    image?: {
-      asset: {
-        _ref: string;
-        _type: string;
-      };
-    };
-  };
+  authorAvatar?: SanityImageData;
   publishedDate: string;
 };
 
@@ -58,18 +42,14 @@ export default async function ArticlePage({ params }: PageProps) {
     *[_type == "newsArticle" && slug.current == $slug][0] {
       title,
       description,
-      featuredImage {
-        image {
-          asset
-        },
-        alt
+      "featuredImage": featuredImage {
+        "asset": image,
+        "alt": alt
       },
       portableTextEditor,
       authorName,
-      authorAvatar {
-        image {
-          asset
-        }
+      "authorAvatar": authorAvatar {
+        "asset": asset,
       },
       publishedDate
     }
@@ -82,7 +62,7 @@ export default async function ArticlePage({ params }: PageProps) {
   }
 
   const getAvatarSource = () => {
-    const avatarImageBuilder = getUrlForSanityImage(article.authorAvatar?.image);
+    const avatarImageBuilder = getUrlForSanityImage(article.authorAvatar?.asset!);
     const avatarSource = avatarImageBuilder ? avatarImageBuilder.url() : '';
     const hasAvatarSource = avatarSource !== '';
 
@@ -92,7 +72,7 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
       {/* Back Button */}
-      <Button className="mb-8" variant="light" startIcon={<FaAngleLeft />} isLinkButton href="/news">
+      <Button className="mb-8" isLinkButton href="/news">
         Back to News
       </Button>
 
@@ -131,12 +111,7 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Featured Image */}
       {article.featuredImage && (
         <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-lg lg:mb-12">
-          <SanityImage
-            imageAsset={article.featuredImage.image.asset}
-            imageAlt={article.featuredImage.alt || article.title}
-            fill
-            className="object-cover"
-          />
+          <SanityImage imageAsset={article.featuredImage.asset} imageAlt={article.featuredImage.alt || article.title} fill className="object-cover" />
         </div>
       )}
 

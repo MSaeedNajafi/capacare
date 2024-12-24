@@ -48,8 +48,12 @@ interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
 const components = {
   block: {
     normal: ({ children }: BlockProps) => <Text className="mb-4">{children}</Text>,
+    /**
+     * Allowing rendering of h1 elements risks breaking page layout and SEO
+     * Hence h1 tags are renderer as h2
+     */
     h1: ({ children }: BlockProps) => (
-      <Text className="mb-4 lg:mb-8" variant="h1">
+      <Text className="mb-4 lg:mb-8" variant="h2">
         {children}
       </Text>
     ),

@@ -9,7 +9,11 @@ export const portableTextEditor = defineType({
       type: 'block',
       styles: [
         { title: 'Normal', value: 'normal' },
-        { title: 'H1', value: 'h1' },
+        /**
+         * Allowing rendering of h1 elements risks breaking page layout and SEO
+         * Hence h1 tags are renderer as h2
+         */
+        { title: 'H1', value: 'h2' },
         { title: 'H2', value: 'h2' },
         { title: 'H3', value: 'h3' },
         { title: 'H4', value: 'h4' },
