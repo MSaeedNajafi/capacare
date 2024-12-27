@@ -1,13 +1,13 @@
 import { defineField, defineType } from 'sanity';
 
-export const annualReportSection = defineType({
-  name: 'annualReportSection',
+export const reportSection = defineType({
+  name: 'reportSection',
   type: 'document',
-  title: 'About',
+  title: 'Report Section',
   description: 'Configure the Aboutpage of the website.',
   groups: [
     { title: 'Page Details', name: 'pageDetailGroup' },
-    { title: 'Annual Reports Section', name: 'annualReportsGroup' },
+    { title: 'Reports Section', name: 'reportsGroup' },
   ],
   fields: [
     defineField({
@@ -18,19 +18,19 @@ export const annualReportSection = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'AnnualReportsSectionTitle',
+      name: 'reportsSectionTitle',
       type: 'string',
-      title: 'Annual Reports Section title',
-      description: 'Here comes the title for the Annual Reports.',
+      title: 'Reports Section title',
+      description: 'Here comes the title for the Reports.',
       validation: (Rule) => Rule.required(),
-      group: 'annualReportsGroup',
+      group: 'reportsGroup',
     }),
     defineField({
-      name: 'AnnualReportsSectionSubtitle',
+      name: 'reportsSectionSubtitle',
       type: 'string',
-      title: 'Annual Reports Section Subtitle',
-      description: 'Here comes the subtitle for the Annual Reports.',
-      group: 'annualReportsGroup',
+      title: 'Reports Section Subtitle',
+      description: 'Here comes the subtitle for the Reports.',
+      group: 'reportsGroup',
     }),
     defineField({
       name: 'background',
@@ -49,18 +49,18 @@ export const annualReportSection = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'annualReports',
+      name: 'reports',
       type: 'array',
-      title: 'Annual Reports',
+      title: 'Reports',
       description:
-        'Select and manage multiple annual report PDFs to display in the Annual Reports section. Each report will be accessible for viewing or download on the website.',
+        'Select and manage multiple report PDFs to display in the Reports section. Each report will be accessible for viewing or download on the website.',
       of: [
         {
           type: 'reference',
-          to: [{ type: 'annualReport' }],
+          to: [{ type: 'report' }],
         },
       ],
-      group: 'annualReportsGroup',
+      group: 'reportsGroup',
       validation: (Rule) => Rule.unique(),
     }),
   ],

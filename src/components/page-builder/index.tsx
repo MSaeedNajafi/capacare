@@ -14,20 +14,11 @@ import { InformationCardSection } from '@/lib/common-types/page-builder/sections
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
 import { InformationCardsSection } from '@/components/information-cards';
-import { AnnualReportSection } from '@/lib/common-types/page-builder/sections/About';
-import { AnnualReports } from '@/app/(routes)/about/annualReports';
+import { reportSection } from '@/lib/common-types/page-builder/sections/Report';
+import { Reports } from '@/app/(routes)/about/Reports';
 
 interface PageBuilderProps {
-  sections: (
-    | HeroSection
-    | CarouselSection
-    | NewsSectionType
-    | FormSection
-    | GallerySection
-    | TabsSection
-    | InformationCardSection
-    | AnnualReportSection
-  )[];
+  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection | InformationCardSection | reportSection)[];
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -191,16 +182,16 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               </Section>
             ) : null;
 
-          case 'annualReportSection':
-            const { AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports, background } = section.aboutData;
-            return annualReports?.length ? (
+          case 'reportSection':
+            const { reportsSectionTitle, reportsSectionSubtitle, reports, background } = section.aboutData;
+            return reports?.length ? (
               <Section
-                sectionTitle={AnnualReportsSectionTitle}
+                sectionTitle={reportsSectionTitle}
                 sectionTitleVariant="h2"
-                sectionSubtitle={AnnualReportsSectionSubtitle}
+                sectionSubtitle={reportsSectionSubtitle}
                 backgroundColor={background}
               >
-                <AnnualReports annualReports={annualReports} />
+                <Reports reports={reports} />
               </Section>
             ) : null;
 

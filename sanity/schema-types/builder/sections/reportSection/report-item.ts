@@ -3,11 +3,11 @@ import { defineField, defineType } from 'sanity';
 import PdfUpload from '@/components/pdf-uploads';
 
 // TODO: change name to pdf report section
-export const annualReport = defineType({
-  name: 'annualReport',
+export const report = defineType({
+  name: 'report',
   type: 'document',
   description:
-    'Use this functionality to add a single annual report PDF for display on the website. The uploaded PDF will appear in the Annual Report section, allowing users to view or download it.',
+    'Use this functionality to add a single report PDF for display on the website. The uploaded PDF will appear in the Report section, allowing users to view or download it.',
   icon: TbReport,
   fields: [
     defineField({
@@ -21,7 +21,7 @@ export const annualReport = defineType({
       name: 'pdfFile',
       type: 'file',
       title: 'PDF File',
-      description: 'Upload the PDF file for the annual report.',
+      description: 'Upload the PDF file for the report.',
       options: {
         accept: '.pdf',
       },

@@ -52,9 +52,9 @@ export const page = defineType({
           to: [{ type: 'informationCardSection' }],
         }),
         defineArrayMember({
-          name: 'annualReportSection',
+          name: 'reportSection',
           type: 'reference',
-          to: [{ type: 'annualReportSection' }],
+          to: [{ type: 'reportSection' }],
         }),
       ],
     }),

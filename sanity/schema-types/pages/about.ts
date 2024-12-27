@@ -7,7 +7,7 @@ export const about = defineType({
   description: 'Configure the Aboutpage of the website.',
   // groups: [
   //   { title: 'Page Details', name: 'pageDetailGroup' },
-  //   { title: 'Annual Reports Section', name: 'annualReportsGroup' },
+  //   { title: 'Reports Section', name: 'ReportsGroup' },
   // ],
   fields: [
     defineField({

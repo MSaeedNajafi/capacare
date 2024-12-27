@@ -1,23 +1,23 @@
 'use client';
 
-import { AnnualReportItem } from '@/lib/common-types/annual-report-item';
+import { ReportItem } from '@/lib/common-types/report-item';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import PdfToImg from 'pdftoimg-js/browser';
 import { Text } from '@/components/common/text';
 import Image from 'next/image';
 
-type AnnualReportsProps = {
-  annualReports: AnnualReportItem[];
+type ReportsProps = {
+  reports: ReportItem[];
 };
 
-export const AnnualReports = ({ annualReports }: AnnualReportsProps) => {
+export const Reports = ({ reports }: ReportsProps) => {
   const [images, setImages] = useState<{ [key: string]: string[] }>({});
 
   useEffect(() => {
     const loadImages = async () => {
       const imagesMap: { [key: string]: string[] } = {};
-      for (const report of annualReports) {
+      for (const report of reports) {
         const response = await fetch(report.pdfFile.asset.url);
         const pdfBuffer = await response.arrayBuffer();
         const pdfImages = await PdfToImg(pdfBuffer);
@@ -27,12 +27,12 @@ export const AnnualReports = ({ annualReports }: AnnualReportsProps) => {
     };
 
     loadImages();
-  }, [annualReports]);
+  }, [reports]);
 
   return (
     <div className="flex flex-wrap justify-center gap-4 md:flex-row md:justify-start">
-      {annualReports &&
-        annualReports.map((pdfData, index) => {
+      {reports &&
+        reports.map((pdfData, index) => {
           const pdfImages = images[pdfData.pdfFile.asset.url] || [];
           const thumbnailUrl = pdfData.thumbnail?.asset?.url;
           // console.log('thumbnailUrl:', thumbnailUrl);

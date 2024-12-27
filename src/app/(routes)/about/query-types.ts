@@ -1,9 +1,9 @@
-import { AnnualReportItem } from '@/lib/common-types/annual-report-item';
+import { ReportItem } from '@/lib/common-types/report-item';
 
 export type AboutPageContent = {
   title: string;
   subtitle: string;
-  AnnualReportsSectionTitle: string;
-  AnnualReportsSectionSubtitle?: string;
-  annualReports: AnnualReportItem[];
+  reportsSectionTitle: string;
+  reportsSectionSubtitle?: string;
+  reports: ReportItem[];
 };

@@ -1,15 +1,15 @@
 import { groq } from 'next-sanity';
 
-export const annualReportFragment = groq`
+export const reportFragment = groq`
   "aboutData": @->{
     _id,
     _type,
     title,
     subtitle,
-    AnnualReportsSectionTitle,
-    AnnualReportsSectionSubtitle,
+    reportsSectionTitle,
+    reportsSectionSubtitle,
     background,
-    annualReports[]->{
+    reports[]->{
       _id,
       pdfTitle,
        pdfFile{

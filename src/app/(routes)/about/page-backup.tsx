@@ -6,12 +6,12 @@ import { TwoColumnLayout } from '@/components/two-columns-section';
 import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
 import { getPageContent } from '@/app/(routes)/about/get-page-content/get-page.content';
 import Link from 'next/link';
-import { AnnualReports } from './annualReports';
+import { Reports } from './Reports';
 import { Button } from '@/components/common/button';
 
 export default async function About() {
   const result = await getPageContent();
-  const { title, subtitle, AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports } = result;
+  const { title, subtitle, reportsSectionTitle, reportsSectionSubtitle, reports } = result;
 
   return (
     <>
@@ -85,13 +85,8 @@ export default async function About() {
         </div>
       </Section>
 
-      <Section
-        backgroundColor="secondary"
-        sectionTitle={AnnualReportsSectionTitle}
-        sectionTitleVariant="h2"
-        sectionSubtitle={AnnualReportsSectionSubtitle}
-      >
-        <AnnualReports annualReports={annualReports} />
+      <Section backgroundColor="secondary" sectionTitle={reportsSectionTitle} sectionTitleVariant="h2" sectionSubtitle={reportsSectionSubtitle}>
+        <Reports reports={reports} />
       </Section>
     </>
   );
