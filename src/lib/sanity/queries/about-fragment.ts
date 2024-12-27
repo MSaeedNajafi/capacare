@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const aboutFragment = groq`
+export const annualReportFragment = groq`
   "aboutData": @->{
     _id,
     _type,

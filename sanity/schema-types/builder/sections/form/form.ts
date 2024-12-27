@@ -37,7 +37,7 @@ export const formSection = defineType({
       type: 'string',
       title: 'Background',
       group: 'generalGroup',
-      description: 'Select the background color theme for this carousel section.',
+      description: 'Select the background color theme for this form section.',
       initialValue: 'background',
       options: {
         list: [

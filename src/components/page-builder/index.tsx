@@ -193,8 +193,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'annualReportSection':
             const { AnnualReportsSectionTitle, AnnualReportsSectionSubtitle, annualReports, background } = section.aboutData;
-
-            return (
+            return annualReports?.length ? (
               <Section
                 sectionTitle={AnnualReportsSectionTitle}
                 sectionTitleVariant="h2"
@@ -203,7 +202,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               >
                 <AnnualReports annualReports={annualReports} />
               </Section>
-            );
+            ) : null;
 
           default:
             return null;

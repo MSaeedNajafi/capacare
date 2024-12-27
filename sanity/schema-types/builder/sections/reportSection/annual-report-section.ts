@@ -37,7 +37,7 @@ export const annualReportSection = defineType({
       type: 'string',
       title: 'Background',
       group: 'pageDetailGroup',
-      description: 'Select the background color theme for this carousel section.',
+      description: 'Select the background color theme for this report section.',
       initialValue: 'background',
       options: {
         list: [

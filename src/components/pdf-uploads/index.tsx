@@ -8,9 +8,17 @@ import { Text } from '@sanity/ui';
 const uploadPdfToSanity = async (file: File) => {
   try {
     const uploadedFile = await client.assets.upload('file', file, {
+      // const handleOnSave = async(imageObj) => {
+      //   console.log(imageObj, 'imageObj')
+      //   const image = imageObj.imageBase64;
+      //   setImageAsset(image);
+      //   await client.assets.upload("image", image, {contentType: imageObj.mimeType, fileName: imageObj.fullName});
+      //   closeImgEditor();
+      // }
       filename: file.name,
       contentType: 'application/pdf',
     });
+    // console.log('uploadedFile --> ', uploadedFile);
     return uploadedFile;
   } catch (error) {
     console.error('Sanity upload error:', error);
