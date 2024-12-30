@@ -234,6 +234,8 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 sectionTitleVariant="h2"
                 sectionSubtitle={reportsSectionSubtitle}
                 backgroundColor={background}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
               >
                 <ReportSection reports={reports} />
               </Section>
