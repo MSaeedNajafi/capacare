@@ -95,11 +95,13 @@ export const countryPaymentMethod = defineType({
       title: 'previewTitle',
       country: 'country.code',
       methods: 'additionalPaymentMethods',
-    },
-    prepare({ title, country, methods = [] }: { title: string; country: string; methods: PaymentMethod[] }) {
+    } as Record<string, string>,
+    prepare(selection: Record<string, any>) {
+      const { title, country, methods = [] } = selection;
+
       return {
-        title: title,
-        subtitle: `${country} - Additional methods: ${methods.map((m) => m.method).join(', ')}`,
+        title: String(title),
+        subtitle: `${country} - Additional methods: ${Array.isArray(methods) ? methods.map((m: any) => m.method).join(', ') : ''}`,
       };
     },
   },
