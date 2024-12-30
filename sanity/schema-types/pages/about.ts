@@ -5,25 +5,13 @@ export const about = defineType({
   type: 'document',
   title: 'About',
   description: 'Configure the Aboutpage of the website.',
-  // groups: [
-  //   { title: 'Page Details', name: 'pageDetailGroup' },
-  //   { title: 'Reports Section', name: 'ReportsGroup' },
-  // ],
   fields: [
     defineField({
-      name: 'aboutTitle',
+      name: 'title',
       type: 'string',
       title: 'About Page Preview Title',
       description: 'Here comes the title for the About page.',
       validation: (Rule) => Rule.required(),
-      // group: 'pageDetailGroup',
-    }),
-    defineField({
-      name: 'subtitle',
-      type: 'string',
-      title: 'Subtitle',
-      validation: (Rule) => Rule.required(),
-      // group: 'pageDetailGroup',
     }),
     defineField({
       name: 'pageBuilder',

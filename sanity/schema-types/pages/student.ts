@@ -5,17 +5,11 @@ export const student = defineType({
   type: 'document',
   title: 'becomeStudent',
   description: 'Configure the becomeStudent page of the website.',
-  groups: [
-    { title: 'General', name: 'generalGroup' },
-    { title: 'Information', name: 'informationGroup' },
-    { title: 'Application', name: 'applicationGroup' },
-  ],
   fields: [
     defineField({
       type: 'string',
       name: 'title',
       title: 'Student Page Preview Title',
-      group: 'generalGroup',
       description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),
