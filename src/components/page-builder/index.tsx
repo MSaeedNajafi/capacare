@@ -236,6 +236,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 backgroundColor={background}
                 isTopSection={isTopSection}
                 centerText={isTopSection}
+                highlightWordsFromEnd={1}
               >
                 <ReportSection reports={reports} />
               </Section>
