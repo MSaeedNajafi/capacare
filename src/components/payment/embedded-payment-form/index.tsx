@@ -3,7 +3,7 @@
 import { ChangeEvent, useCallback, useState } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
 import { getClientStripe } from '@/utils/stripe/get-client-stripe';
-import { CheckoutModal } from '@/app/(routes)/donate/checkout-modal';
+import { CheckoutModal } from '@/components/payment/checkout-modal';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
@@ -45,6 +45,7 @@ interface PaymentFormProps {
   currency?: string;
   content?: Partial<ContentText>;
   defaults?: Partial<DefaultValues>;
+  country: string;
 }
 
 const DEFAULT_CONTENT: ContentText = {
@@ -70,13 +71,14 @@ const DEFAULT_VALUES: DefaultValues = {
   currency: 'eur',
 };
 
-export const EmbeddedPaymentForm = ({
+export const EmbeddedStripePaymentForm = ({
   onError,
   initialPaymentType = DEFAULT_VALUES.paymentType,
   initialAmount = DEFAULT_VALUES.amount,
   predefinedAmounts = DEFAULT_VALUES.predefinedAmounts,
   currency = DEFAULT_VALUES.currency,
   content = DEFAULT_CONTENT,
+  country,
 }: PaymentFormProps) => {
   const finalContent: ContentText = {
     ...DEFAULT_CONTENT,
@@ -117,6 +119,11 @@ export const EmbeddedPaymentForm = ({
     setIsCustomAmount(true);
   };
 
+  const resetAmounts = () => {
+    setAmount('');
+    setIsCustomAmount(false);
+  };
+
   const createCheckoutSession = useCallback(async () => {
     if (!validateAmount(amount)) {
       setError('Please enter a valid amount');
@@ -136,6 +143,7 @@ export const EmbeddedPaymentForm = ({
           amount: Math.round(parseFloat(amount) * 100), // Convert to cents
           currency,
           paymentType,
+          country,
         }),
       });
 
@@ -152,6 +160,7 @@ export const EmbeddedPaymentForm = ({
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     } finally {
       setIsLoading(false);
+      resetAmounts();
     }
   }, [amount, currency, paymentType, onError]);
 

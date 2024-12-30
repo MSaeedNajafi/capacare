@@ -13,17 +13,19 @@ export const InformationCardsSection = async ({ featuredImage, informationCards 
     <>
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
         {/* Left Column - Image with adaptive height */}
-        <div className="relative hidden h-full xl:block">
-          <div className="absolute inset-0">
-            <SanityImage
-              imageAsset={featuredImage.asset}
-              imageAlt={featuredImage.alt}
-              className="h-full w-full rounded-lg object-cover shadow-md"
-              height="100%"
-              width="100%"
-            />
+        {featuredImage?.asset && (
+          <div className="relative hidden h-full xl:block">
+            <div className="absolute inset-0">
+              <SanityImage
+                imageAsset={featuredImage.asset}
+                imageAlt={featuredImage.alt}
+                className="h-full w-full rounded-lg object-cover shadow-md"
+                height="100%"
+                width="100%"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Right Column - Content */}
         <div className="space-y-8">
