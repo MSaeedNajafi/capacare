@@ -17,9 +17,15 @@ export const reportFragment = groq`
           url
         }
       },
-       thumbnail{
-         asset->{
-          url
+      thumbnail{
+        asset->{
+          url,
+          metadata {
+            dimensions {
+              width,
+              height
+            }
+          }
         }
       }
     }
