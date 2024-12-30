@@ -7,119 +7,100 @@ import { Text } from '@sanity/ui';
 import { Spinner } from '@nextui-org/react';
 import type { SanityAssetDocument, SanityImageAssetDocument } from '@sanity/client';
 
-interface SanityReference {
-  _ref: string;
-  _type?: string;
-}
-
-interface SanityValue {
-  asset?: SanityReference;
-  _type?: string;
-}
-
 interface PdfUploadProps {
   onChange: (patch: any) => void;
   onSetFieldValue: (field: string, value: any) => void;
-  value?: SanityValue;
+  value?: {
+    asset?: { _ref: string };
+    _type?: string;
+  };
 }
 
-interface UploadOptions {
-  filename: string;
-  contentType: string;
-}
-
-const uploadAssetToSanity = async (
+const uploadToSanity = async (
   type: 'file' | 'image',
   data: File | Buffer,
-  options: UploadOptions,
+  filename: string,
+  contentType: string,
 ): Promise<SanityAssetDocument | SanityImageAssetDocument> => {
   try {
-    const uploadedAsset = await client.assets.upload(type, data, options);
-    return uploadedAsset;
+    return await client.assets.upload(type, data, { filename, contentType });
   } catch (error) {
     console.error(`Sanity ${type} upload error:`, error);
     throw new Error(`Failed to upload ${type}`);
   }
 };
 
-const PdfUpload: React.FC<PdfUploadProps> = (props) => {
-  const { onChange, value, onSetFieldValue } = props;
+const PdfUpload: React.FC<PdfUploadProps> = ({ onChange, onSetFieldValue, value }) => {
+  const [uploadState, setUploadState] = useState({
+    file: null as File | null,
+    pdfUrl: null as string | null,
+    pdfName: null as string | null,
+    error: null as string | null,
+    isGeneratingThumbnail: false,
+  });
 
-  const [file, setFile] = useState<File | null>(null);
-  const [isThumbnailGenerating, setIsThumbnailGenerating] = useState<boolean>(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [pdfName, setPDFName] = useState<string | null>(null);
-
-  const loadImages = async (pdfFile: File | string): Promise<void> => {
-    try {
-      setIsThumbnailGenerating(true);
-    } catch (error) {
-      console.error('Failed to generate PDF thumbnail:', error);
-    } finally {
-      setIsThumbnailGenerating(false);
-    }
-  };
-
+  // Load existing PDF if available
   useEffect(() => {
-    const loadExistingFile = async (): Promise<void> => {
-      if (value?.asset?._ref) {
-        try {
-          const asset = (await client.getDocument(value.asset._ref)) as SanityAssetDocument;
+    const loadExistingPdf = async () => {
+      if (!value?.asset?._ref) return;
 
-          if (asset) {
-            setPdfUrl(asset.url);
-            setPDFName(asset.originalFilename || 'Untitled PDF');
-            await loadImages(asset.url);
-          }
-        } catch (error) {
-          console.error('Error loading existing PDF:', error);
+      try {
+        const asset = (await client.getDocument(value.asset._ref)) as SanityAssetDocument;
+        if (asset) {
+          setUploadState((prev) => ({
+            ...prev,
+            pdfUrl: asset.url,
+            pdfName: asset.originalFilename || 'Untitled PDF',
+          }));
         }
+      } catch (error) {
+        console.error('Error loading existing PDF:', error);
       }
     };
 
-    loadExistingFile();
+    loadExistingPdf();
   }, [value]);
 
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>): Promise<void> => {
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
-
     if (!selectedFile) {
-      setUploadError('No file selected.');
+      setUploadState((prev) => ({ ...prev, error: 'No file selected.' }));
       return;
     }
 
     if (selectedFile.type !== 'application/pdf') {
-      setUploadError('Only PDF files are allowed.');
+      setUploadState((prev) => ({ ...prev, error: 'Only PDF files are allowed.' }));
       return;
     }
 
-    setUploadError(null);
+    setUploadState((prev) => ({
+      ...prev,
+      file: selectedFile,
+      error: null,
+      isGeneratingThumbnail: true,
+    }));
 
     try {
-      setFile(selectedFile);
+      // Upload PDF
+      const uploadedPdf = await uploadToSanity('file', selectedFile, selectedFile.name, 'application/pdf');
 
-      const uploadedPdf = await uploadAssetToSanity('file', selectedFile, {
-        filename: selectedFile.name,
-        contentType: 'application/pdf',
-      });
-
-      let thumbnailAsset: SanityImageAssetDocument | null = null;
+      // Generate and upload thumbnail
       try {
-        setIsThumbnailGenerating(true);
-        const response = await fetch(URL.createObjectURL(selectedFile));
-        const pdfBuffer = await response.arrayBuffer();
-        const pdfImages = await PdfToImg(pdfBuffer);
+        const pdfBuffer = await selectedFile.arrayBuffer();
+        const [firstPageImage] = await PdfToImg(pdfBuffer);
 
-        if (pdfImages.length > 0) {
-          const base64Data = pdfImages[0].split(',')[1];
+        if (firstPageImage) {
+          const base64Data = firstPageImage.split(',')[1];
           const imageBuffer = Buffer.from(base64Data, 'base64');
-          thumbnailAsset = (await uploadAssetToSanity('image', imageBuffer, {
-            filename: `${selectedFile.name}-thumbnail.png`,
-            contentType: 'image/png',
-          })) as SanityImageAssetDocument;
+          const thumbnailAsset = (await uploadToSanity(
+            'image',
+            imageBuffer,
+            `${selectedFile.name}-thumbnail.png`,
+            'image/png',
+          )) as SanityImageAssetDocument;
 
-          const patches = [
+          // Update both PDF and thumbnail references
+          await Promise.all([
             onChange(
               set({
                 _type: 'file',
@@ -130,26 +111,31 @@ const PdfUpload: React.FC<PdfUploadProps> = (props) => {
               _type: 'image',
               asset: { _ref: thumbnailAsset._id },
             }),
-          ];
-
-          await Promise.all(patches);
+          ]);
         }
       } catch (thumbnailError) {
-        console.error('Failed to generate/upload thumbnail:', thumbnailError);
-        onChange(
+        console.error('Thumbnail generation failed:', thumbnailError);
+        // Still update PDF reference even if thumbnail fails
+        await onChange(
           set({
             _type: 'file',
             asset: { _ref: uploadedPdf._id },
           }),
         );
-      } finally {
-        setIsThumbnailGenerating(false);
       }
 
-      setPdfUrl(uploadedPdf.url);
+      setUploadState((prev) => ({
+        ...prev,
+        pdfUrl: uploadedPdf.url,
+        pdfName: selectedFile.name,
+        isGeneratingThumbnail: false,
+      }));
     } catch (error) {
-      setUploadError('Failed to upload PDF. Please try again.');
-    } finally {
+      setUploadState((prev) => ({
+        ...prev,
+        error: 'Failed to upload PDF. Please try again.',
+        isGeneratingThumbnail: false,
+      }));
     }
   };
 
@@ -158,14 +144,14 @@ const PdfUpload: React.FC<PdfUploadProps> = (props) => {
       <div className="flex items-center rounded-md border border-[#555c75]">
         <label htmlFor="pdf-upload-input" className="flex cursor-pointer items-center border-r border-[#555c75] px-4 py-2 text-white">
           <FiUpload className="mr-2" />
-          <span>{file || pdfUrl ? 'Change PDF' : 'Upload PDF'}</span>
+          <span>{uploadState.file || uploadState.pdfUrl ? 'Change PDF' : 'Upload PDF'}</span>
         </label>
 
         <div className="flex flex-1 items-center px-4 py-2">
           <div className="flex-1">
-            {pdfName ? <Text>{pdfName}</Text> : file && file.name ? <Text>{file.name}</Text> : <Text>No file selected</Text>}
+            <Text>{uploadState.pdfName || uploadState.file?.name || 'No file selected'}</Text>
           </div>
-          {isThumbnailGenerating && (
+          {uploadState.isGeneratingThumbnail && (
             <div className="flex items-center space-x-2">
               <Spinner size="sm" color="primary" />
               <span className="text-sm text-gray-400">Generating thumbnail...</span>
@@ -174,7 +160,7 @@ const PdfUpload: React.FC<PdfUploadProps> = (props) => {
         </div>
       </div>
       <input type="file" id="pdf-upload-input" accept=".pdf" onChange={handleFileChange} className="hidden" />
-      {uploadError && <p className="text-sm text-red-500">{uploadError}</p>}
+      {uploadState.error && <p className="text-sm text-red-500">{uploadState.error}</p>}
     </div>
   );
 };
