@@ -8,6 +8,7 @@ export const newsSection = defineType({
   groups: [
     { title: 'General', name: 'generalGroup' },
     { title: 'News', name: 'newsGroup' },
+    { title: 'More News Options', name: 'moreNewsGroup' },
   ],
   fields: [
     defineField({
@@ -61,6 +62,29 @@ export const newsSection = defineType({
       },
       validation: (Rule) => Rule.required().unique().length(3),
       group: 'newsGroup',
+    }),
+    defineField({
+      name: 'showMoreArticles',
+      type: 'boolean',
+      title: 'Show More Articles',
+      description: 'Enable to display additional articles in chronological order below the featured articles.',
+      initialValue: false,
+      group: 'moreNewsGroup',
+    }),
+    defineField({
+      name: 'moreArticlesTitle',
+      type: 'string',
+      title: 'More Articles Title',
+      description: 'The heading that appears above the additional articles section.',
+      group: 'moreNewsGroup',
+      hidden: ({ document }) => !document?.showMoreArticles,
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.showMoreArticles && !value) {
+            return 'More Articles Title is required when Show More Articles is enabled';
+          }
+          return true;
+        }),
     }),
   ],
   preview: {

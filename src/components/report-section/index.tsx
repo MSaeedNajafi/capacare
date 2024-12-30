@@ -11,7 +11,7 @@ type ReportsProps = {
   reports: ReportItem[];
 };
 
-export const Reports = ({ reports }: ReportsProps) => {
+export const ReportSection = ({ reports }: ReportsProps) => {
   const [images, setImages] = useState<{ [key: string]: string[] }>({});
 
   useEffect(() => {

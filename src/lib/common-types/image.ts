@@ -1,6 +1,7 @@
 export type SanityImageData = {
   asset: SanityImageType;
   alt: string;
+  caption?: string;
 };
 
 export type SanityImageType = {

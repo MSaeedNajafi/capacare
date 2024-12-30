@@ -2,11 +2,39 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import Lightbox from 'yet-another-react-lightbox';
+import Image from 'next/image';
+import Lightbox, { SlideImage, RenderSlideProps } from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import { GalleryItem } from '@/lib/common-types/gallery-item';
 import { SanityImage } from '@/components/sanity-image';
 import type { MasonryProps, RenderComponentProps } from 'masonic';
+import { useNextSanityImage } from 'next-sanity-image';
+import { client } from '@/lib/sanity/client';
+
+function NextJsImage(props: RenderSlideProps<SlideImage>) {
+  const { slide, rect } = props;
+  const cover = false;
+
+  const width = !cover ? Math.round(Math.min(rect.width, (rect.height / slide.height!) * slide.width!)) : rect.width;
+
+  const height = !cover ? Math.round(Math.min(rect.height, (rect.width / slide.width!) * slide.height!)) : rect.height;
+
+  return (
+    <div style={{ position: 'relative', width, height }}>
+      <Image
+        fill
+        alt={slide.alt || ''}
+        src={slide.src}
+        loading="eager"
+        draggable={false}
+        style={{
+          objectFit: cover ? 'cover' : 'contain',
+        }}
+        sizes={`${Math.ceil((width / window.innerWidth) * 100)}vw`}
+      />
+    </div>
+  );
+}
 
 type MasonryGalleryProps = MasonryProps<GalleryItem>;
 
@@ -34,6 +62,18 @@ export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const slides: SlideImage[] = galleryItems.map((item) => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const imageProps = useNextSanityImage(client, item.imageMedia.image);
+
+    return {
+      src: imageProps?.src || '',
+      alt: item.imageMedia.alt,
+      width: imageProps?.width || 0,
+      height: imageProps?.height || 0,
+    };
+  });
+
   const openLightbox = (index: number) => {
     setCurrentIndex(index);
     setLightboxOpen(true);
@@ -48,15 +88,7 @@ export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
         columnGutter={16}
         rowGutter={16}
       />
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        slides={galleryItems.map((item) => ({
-          src: '/placeholders/dummy-hero-5.jpg',
-          alt: item.imageMedia?.alt || 'No description available',
-        }))}
-        index={currentIndex}
-      />
+      <Lightbox open={lightboxOpen} close={() => setLightboxOpen(false)} slides={slides} index={currentIndex} render={{ slide: NextJsImage }} />
     </>
   );
 };

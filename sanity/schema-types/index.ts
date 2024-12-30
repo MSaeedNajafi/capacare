@@ -9,7 +9,7 @@ import { callToAction } from '@/sanity/schema-types/fields/call-to-action';
 import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slide';
 import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-editor';
 import { about } from '@/sanity/schema-types/pages/about';
-import { gallerySection } from '@/sanity/schema-types/builder/sections/gallery/gallerySection';
+import { gallerySection } from '@/sanity/schema-types/builder/sections/gallery/gallery-section';
 import { news } from '@/sanity/schema-types/pages/news';
 import { SchemaTypeDefinition } from 'sanity';
 import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
@@ -23,7 +23,7 @@ import { formSection } from '@/sanity/schema-types/builder/sections/form/form';
 import { navigation } from '@/sanity/schema-types/documents/navigation/navigation';
 import { galleryPage } from '@/sanity/schema-types/pages/gallery';
 import { tabsSection } from '@/sanity/schema-types/builder/sections/tabs/tabs';
-import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tabItem';
+import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tab-item';
 import { iconItem } from '@/sanity/schema-types/documents/icon-item';
 import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
 import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
@@ -35,6 +35,9 @@ import { student } from '@/sanity/schema-types/pages/student';
 import { donate } from '@/sanity/schema-types/pages/donate';
 import { reportSection } from '@/sanity/schema-types/builder/sections/report-section/report-section';
 import { report } from '@/sanity/schema-types/builder/sections/report-section/report-item';
+import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
+import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/donate/country-payment-method';
+import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
@@ -61,6 +64,9 @@ const documents = [
   informationCard,
   reportSection,
   report,
+  donateSection,
+  countryPaymentMethod,
+  spacingBlock,
 ];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];

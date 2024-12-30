@@ -6,7 +6,7 @@ import { TwoColumnLayout } from '@/components/two-columns-section';
 import { FaMedkit, FaUserMd, FaCreditCard } from 'react-icons/fa';
 import { getPageContent } from '@/app/(routes)/about/get-page-content/get-page.content';
 import Link from 'next/link';
-import { Reports } from './Reports';
+import { Index } from '@/components/report-section';
 import { Button } from '@/components/common/button';
 
 export default async function About() {
@@ -86,7 +86,7 @@ export default async function About() {
       </Section>
 
       <Section backgroundColor="secondary" sectionTitle={reportsSectionTitle} sectionTitleVariant="h2" sectionSubtitle={reportsSectionSubtitle}>
-        <Reports reports={reports} />
+        <Index reports={reports} />
       </Section>
     </>
   );

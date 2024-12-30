@@ -1,17 +1,19 @@
-import { Button } from '@/components/common/button';
-import { CustomButtonColor } from '@/components/common/button/enums';
 import { NewsCard } from '@/components/news/news-card';
 import { NewsArticle } from '@/lib/common-types/news';
 import { Fragment } from 'react';
+import { MoreNewsSection } from '@/components/news/more-news';
 
 type NewsSectionProps = {
   newsArticles: NewsArticle[];
+  showMoreNews: boolean;
+  moreArticlesTitle?: string;
 };
 
-// TODO: Update this component so it can handle any number of cards and be reused on the news overview page.
-export const NewsSection = ({ newsArticles }: NewsSectionProps) => {
+export const NewsSection = ({ newsArticles, showMoreNews = false, moreArticlesTitle }: NewsSectionProps) => {
+  const excludeIds = newsArticles.map((article) => article.id);
+
   return (
-    <Fragment>
+    <div className="flex w-full flex-col">
       {/* Small screens */}
       <div className="flex w-full flex-col gap-6 sm:hidden">
         {newsArticles.map(
@@ -40,9 +42,7 @@ export const NewsSection = ({ newsArticles }: NewsSectionProps) => {
         ))}
       </div>
 
-      <Button isLinkButton href="/news" className="mt-16 w-fit md:mt-24" color={CustomButtonColor.Success}>
-        See more
-      </Button>
-    </Fragment>
+      {showMoreNews && <MoreNewsSection excludeIds={excludeIds} moreArticlesTitle={moreArticlesTitle} />}
+    </div>
   );
 };
