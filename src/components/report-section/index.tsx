@@ -6,19 +6,34 @@ import { Text } from '@/components/common/text';
 import Image from 'next/image';
 import { getUrlForSanityImage } from '@/utils/get-sanity-image-url/get-sanity-image-url';
 
+// Update the type to reflect possible null/undefined state
 type ReportsProps = {
-  reports: ReportItem[];
+  reports: ReportItem[] | null | undefined;
 };
 
 export const ReportSection = ({ reports }: ReportsProps) => {
+  // Early return with fallback UI if no reports
+  if (!reports || reports.length === 0) {
+    return (
+      <div className="flex justify-center p-4">
+        <Text variant="p">No reports available at this time.</Text>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-wrap justify-center gap-4 md:flex-row md:justify-start">
-      {reports?.map((pdfData) => {
+      {reports.map((pdfData) => {
+        // Since we've checked for null/undefined above, we can safely remove the optional chaining
         const imageBuilder = getUrlForSanityImage(pdfData.thumbnail);
-
         if (!imageBuilder) return null;
+
         const imageUrl = imageBuilder.url();
+        // Keep optional chaining for nested properties
         const pdfUrl = pdfData?.pdfFile?.asset.url ?? '';
+
+        // Add validation for required data
+        if (!imageUrl || !pdfUrl) return null;
 
         return (
           <div key={pdfData._id} className="flex flex-col">
