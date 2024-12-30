@@ -6,15 +6,15 @@ import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
+import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 
-// Define supported payment methods
-export type PaymentMethod = 'stripe' | 'vipps';
+const PAYMENT_METHOD_TYPES = ['stripe', 'vipps'] as const;
+export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 
 const FALLBACK_COUNTRY = 'NO';
 
-// Type guard to check if a string is a valid PaymentMethod
-function isValidPaymentMethod(method: string): method is PaymentMethod {
-  return ['stripe', 'vipps'].includes(method);
+function isValidPaymentMethod(method: string): method is PaymentMethodType {
+  return PAYMENT_METHOD_TYPES.includes(method as PaymentMethodType);
 }
 
 interface PaymentHandlerProps {
@@ -29,7 +29,7 @@ interface PaymentHandlerProps {
 }
 
 const PAYMENT_METHODS: Record<
-  PaymentMethod,
+  PaymentMethodType,
   {
     title: string;
     component: React.ComponentType<any>;
@@ -55,14 +55,9 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
   <button
     onClick={onClick}
     className={`
-      rounded-md 
-      px-6 
-      py-3 
-      text-base 
-      font-medium 
-      transition-all 
-      ${active ? 'border border-[#C42928] bg-primary text-white' : 'border border-transparent bg-gray-50 text-gray-600 hover:bg-gray-100'}
-    `}
+            rounded-md px-6 py-3 text-base font-medium transition-all 
+            ${active ? 'border border-[#C42928] bg-primary text-white' : 'border border-transparent bg-gray-50 text-gray-600 hover:bg-gray-100'}
+        `}
   >
     {children}
   </button>
@@ -70,14 +65,13 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
 
 export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('stripe');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('stripe');
 
   useEffect(() => {
     const fetchGeoLocation = async () => {
       try {
         const response = await fetch('/api/geo');
         const data: GeoResponse = await response.json();
-
         if (data.country) {
           setSelectedCountry(data.country);
         }
@@ -87,21 +81,20 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
       }
     };
 
-    // Only fetch if no country is selected
     if (!selectedCountry) {
       fetchGeoLocation();
     }
   }, [selectedCountry]);
 
   const getAvailablePaymentMethods = (countryCode: string): PaymentMethod[] => {
-    const methods: PaymentMethod[] = ['stripe'];
+    const methods: PaymentMethod[] = [{ method: 'stripe' }];
 
     const countryConfig = countryPaymentsMethods?.find((method) => method.country.code === countryCode);
 
     if (countryConfig?.additionalPaymentMethods) {
-      countryConfig.additionalPaymentMethods.forEach((method) => {
-        if (isValidPaymentMethod(method)) {
-          methods.push(method);
+      countryConfig.additionalPaymentMethods.forEach((methodObj) => {
+        if (isValidPaymentMethod(methodObj.method)) {
+          methods.push(methodObj);
         }
       });
     }
@@ -109,28 +102,22 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
     return methods;
   };
 
-  const availablePaymentMethods = selectedCountry ? getAvailablePaymentMethods(selectedCountry) : ['stripe'];
+  const availablePaymentMethods = selectedCountry ? getAvailablePaymentMethods(selectedCountry) : [{ method: 'stripe' }];
 
-  const embeddedStripePaymentFormContent = {
-    nextButton: content.nextButton,
-    title: content.title,
-    modal: {
-      title: content.modal.title,
-    },
-  };
+  const currentPaymentMethod = availablePaymentMethods.find((m) => m.method === paymentMethod);
 
   const renderPaymentTabs = () => {
     if (availablePaymentMethods.length === 1) return null;
 
     return (
       <div className="-mt-3 mb-6 flex gap-3">
-        {availablePaymentMethods.map((method) => (
+        {availablePaymentMethods.map((methodObj) => (
           <PaymentTab
-            key={method}
-            active={paymentMethod === method}
-            onClick={() => setPaymentMethod(method as PaymentMethod)} // Type assertion here
+            key={methodObj.method}
+            active={paymentMethod === methodObj.method}
+            onClick={() => setPaymentMethod(methodObj.method as PaymentMethodType)}
           >
-            {PAYMENT_METHODS[method as PaymentMethod].title}
+            {PAYMENT_METHODS[methodObj.method as PaymentMethodType].title}
           </PaymentTab>
         ))}
       </div>
@@ -142,7 +129,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
 
     return (
       <div className="rounded-lg bg-white">
-        <PaymentComponent content={paymentMethod === 'stripe' ? embeddedStripePaymentFormContent : undefined} country={selectedCountry} />
+        <PaymentComponent content={paymentMethod === 'stripe' ? content : undefined} country={selectedCountry} paymentMethod={currentPaymentMethod} />
       </div>
     );
   };
