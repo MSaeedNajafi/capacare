@@ -1,6 +1,18 @@
 import { addDocumentTypeListItem } from '@/sanity-utils/add-document-type-list-item';
 import { pagesStructureItems } from '@/sanity/structure/pages/pages-structure-items';
-import { BsGem, BsImage, BsNewspaper } from 'react-icons/bs';
+import {
+  BsFileRichtext,
+  BsLayoutTextWindowReverse,
+  BsImage,
+  BsNewspaper,
+  BsCardHeading,
+  BsFileText,
+  BsPalette,
+  BsViewList,
+  BsHeart,
+  BsBank,
+  BsCollectionPlay,
+} from 'react-icons/bs';
 import { StructureBuilder } from 'sanity/structure';
 
 export const structure = (S: StructureBuilder) =>
@@ -10,27 +22,29 @@ export const structure = (S: StructureBuilder) =>
       pagesStructureItems(S),
 
       // Page Builder
-      addDocumentTypeListItem(S, 'page', 'Page builder', BsImage),
+      addDocumentTypeListItem(S, 'page', 'Page builder', BsFileRichtext),
 
-      addDocumentTypeListItem(S, 'hero', 'Hero Sections', BsImage),
+      addDocumentTypeListItem(S, 'hero', 'Hero Sections', BsLayoutTextWindowReverse),
       addDocumentTypeListItem(S, 'heroSlide', 'Hero Items', BsImage),
 
-      addDocumentTypeListItem(S, 'carousel', 'Carousel Sections', BsImage),
+      addDocumentTypeListItem(S, 'carousel', 'Carousel Sections', BsCollectionPlay),
       addDocumentTypeListItem(S, 'carouselItem', 'Carousel Items', BsImage),
 
-      addDocumentTypeListItem(S, 'newsSection', 'News Sections', BsImage),
-      addDocumentTypeListItem(S, 'newsArticle', 'News Items', BsNewspaper),
+      addDocumentTypeListItem(S, 'newsSection', 'News Sections', BsNewspaper),
+      addDocumentTypeListItem(S, 'newsArticle', 'News Items', BsImage),
 
-      addDocumentTypeListItem(S, 'formSection', 'Form Sections', BsImage),
+      addDocumentTypeListItem(S, 'formSection', 'Form Sections', BsFileText),
 
-      addDocumentTypeListItem(S, 'gallerySection', 'Gallery Sections', BsImage),
-      addDocumentTypeListItem(S, 'galleryItem', 'Gallery Items', BsGem),
+      addDocumentTypeListItem(S, 'gallerySection', 'Gallery Sections', BsPalette),
+      addDocumentTypeListItem(S, 'galleryItem', 'Gallery Items', BsImage),
 
-      addDocumentTypeListItem(S, 'tabsSection', 'Tabs Sections', BsImage),
+      addDocumentTypeListItem(S, 'tabsSection', 'Tabs Sections', BsViewList),
       addDocumentTypeListItem(S, 'tabItem', 'Tab Items', BsImage),
 
-      addDocumentTypeListItem(S, 'informationCardSection', 'Information Cards Section', BsImage),
+      addDocumentTypeListItem(S, 'informationCardSection', 'Information Cards Section', BsCardHeading),
       addDocumentTypeListItem(S, 'informationCard', 'Information Card Items', BsImage),
 
-      addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsNewspaper),
+      addDocumentTypeListItem(S, 'donateSection', 'Donate Sections', BsHeart),
+
+      addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsBank),
     ]);

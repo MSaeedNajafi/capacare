@@ -51,6 +51,11 @@ export const page = defineType({
           type: 'reference',
           to: [{ type: 'informationCardSection' }],
         }),
+        defineArrayMember({
+          name: 'donateSection',
+          type: 'reference',
+          to: [{ type: 'donateSection' }],
+        }),
       ],
     }),
   ],
