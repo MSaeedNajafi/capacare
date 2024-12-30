@@ -20,6 +20,12 @@ export type DonateSection = {
   };
 };
 
+export type PaymentMethod = {
+  method: string;
+  vipps_title?: string;
+  vipps_message?: string;
+};
+
 export type CountryPaymentMethod = {
   _id: string;
   _type: 'countryPaymentMethod';
@@ -27,5 +33,5 @@ export type CountryPaymentMethod = {
   country: {
     code: string;
   };
-  additionalPaymentMethods: string[];
+  additionalPaymentMethods: PaymentMethod[];
 };
