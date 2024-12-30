@@ -1,6 +1,6 @@
 import { TbReport } from 'react-icons/tb';
 import { defineField, defineType, FileValue, ObjectInputProps } from 'sanity';
-import PdfUploadWrapper from './pdf-upload-wrapper';
+import { PdfUploadWrapper } from './pdf-upload-wrapper';
 
 export const report = defineType({
   name: 'report',

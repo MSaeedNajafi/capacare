@@ -10,6 +10,4 @@ export const client = createClient({
   useCdn: true,
   // This should help identify where requests are coming from in the logs.
   requestTagPrefix: 'frontend',
-  token:
-    'sk0QtzbehPIvFqHtp5sQdDUsSK2JYvFajzBd5LnSeyFbWkjCAUF6TJlv0w5sihDyxR6mBk3zu76PVsU5pGZLf9oGRTRmJmJvNV0lwXRmD0AQzgQNOhkNaO8HqGY1fwET0lLzY9UFYOPJRFhYZ1xBib07WTYkl1H41rwveylJsWNFlSnp0CJw',
 });

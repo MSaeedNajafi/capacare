@@ -11,7 +11,7 @@ import { informationCardsFragment } from '@/lib/sanity/queries/information-cards
 import { donateFragment } from '@/lib/sanity/queries/donate-fragment';
 import { reportFragment } from '@/lib/sanity/queries/report-fragment';
 
-type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate' | 'something';
+type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate' | 'report';
 
 export const getPageContent = async <T>(page: Pages): Promise<T> => {
   const query = groq`
