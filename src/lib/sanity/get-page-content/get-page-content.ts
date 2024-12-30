@@ -8,6 +8,7 @@ import { formFragment } from '@/lib/sanity/queries/form-fragment';
 import { galleryFragment } from '@/lib/sanity/queries/gallery-fragment';
 import { tabsFragment } from '@/lib/sanity/queries/tabs-fragment';
 import { informationCardsFragment } from '@/lib/sanity/queries/information-cards-fragment';
+import { donateFragment } from '@/lib/sanity/queries/donate-fragment';
 
 type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate';
 
@@ -45,6 +46,10 @@ export const getPageContent = async <T>(page: Pages): Promise<T> => {
         _type == "informationCardSection" => {
           ...,
           ${informationCardsFragment}
+        },
+        _type == "donateSection" => {
+          ...,
+          ${donateFragment}
         },
       }
     }

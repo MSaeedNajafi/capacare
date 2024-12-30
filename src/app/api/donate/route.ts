@@ -4,12 +4,64 @@ import type Stripe from 'stripe';
 import type { NextRequest } from 'next/server';
 
 type PaymentType = 'one-time' | 'monthly';
+type PaymentMethodType = Stripe.Checkout.SessionCreateParams.PaymentMethodType;
+
+// Currency mapping for countries
+const COUNTRY_CURRENCIES: Record<string, string> = {
+  // Eurozone
+  AT: 'eur',
+  BE: 'eur',
+  DE: 'eur',
+  ES: 'eur',
+  FI: 'eur',
+  FR: 'eur',
+  IE: 'eur',
+  IT: 'eur',
+  NL: 'eur',
+  PT: 'eur',
+  // Other European
+  GB: 'gbp',
+  CH: 'chf',
+  DK: 'dkk',
+  NO: 'nok',
+  SE: 'sek',
+  PL: 'pln',
+  // Americas
+  US: 'usd',
+  CA: 'cad',
+  MX: 'mxn',
+  // Asia Pacific
+  JP: 'jpy',
+  AU: 'aud',
+  NZ: 'nzd',
+  SG: 'sgd',
+  // Default to EUR if country not found
+} as const;
+
+const COUNTRY_PAYMENT_METHODS: Record<string, PaymentMethodType[]> = {
+  NL: ['card', 'ideal', 'sofort'],
+  DE: ['card', 'sofort', 'giropay', 'sepa_debit'],
+  BE: ['card', 'bancontact'],
+  PL: ['card', 'p24', 'blik'],
+};
+
+const getPaymentMethods = (country: string): PaymentMethodType[] => {
+  return COUNTRY_PAYMENT_METHODS[country.toUpperCase()] || ['card'];
+};
+
+const getCurrencyForCountry = (country: string): string => {
+  return COUNTRY_CURRENCIES[country.toUpperCase()] || 'eur';
+};
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const paymentType: PaymentType = body.paymentType || 'one-time';
+    const country: string = body.country || 'NL';
     const stripe = getServerStripe();
+
+    // Get currency based on country, fallback to provided currency or EUR
+    const currency = getCurrencyForCountry(country);
 
     let productId: string;
     if (paymentType === 'monthly') {
@@ -22,7 +74,7 @@ export async function POST(request: NextRequest) {
 
     const baseSessionConfig: Partial<Stripe.Checkout.SessionCreateParams> = {
       ui_mode: 'embedded',
-      payment_method_types: ['card', 'ideal', 'sofort'],
+      payment_method_types: getPaymentMethods(country),
       return_url: `${process.env.NEXT_PUBLIC_FRONTEND_BASE_URL}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
     };
 
@@ -35,7 +87,7 @@ export async function POST(request: NextRequest) {
         line_items: [
           {
             price_data: {
-              currency: body.currency || 'eur',
+              currency,
               product: productId!,
               unit_amount: body.amount,
               recurring: {
@@ -53,7 +105,7 @@ export async function POST(request: NextRequest) {
         line_items: [
           {
             price_data: {
-              currency: body.currency || 'eur',
+              currency,
               product_data: {
                 name: 'Capacare One-time Donation',
               },

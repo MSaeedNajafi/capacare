@@ -4,5 +4,9 @@ import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
 import { CarouselSection } from '@/lib/common-types/page-builder/sections/Carousel';
 import { InformationCardSection } from '@/lib/common-types/page-builder/sections/InformationCards';
+import { DonateSection } from '@/lib/common-types/page-builder/sections/Donation';
+import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
 
-export type PageBuilder = Array<HeroSection | CarouselSection | NewsSection | FormSection | GallerySection | InformationCardSection>;
+export type PageBuilderSections = Array<
+  HeroSection | CarouselSection | NewsSection | FormSection | TabsSection | GallerySection | InformationCardSection | DonateSection
+>;
