@@ -8,15 +8,14 @@ import { CarouselSection } from '@/lib/common-types/page-builder/sections/Carous
 import { NewsSection as NewsSectionType } from '@/lib/common-types/page-builder/sections/News';
 import { FormSection } from '@/lib/common-types/page-builder/sections/Form';
 import { ContactForm } from '@/components/form';
-import { GallerySection } from '@/lib/common-types/page-builder/sections/Gallery';
-import { TabsSection } from '@/lib/common-types/page-builder/sections/Tabs';
-import { InformationCardSection } from '@/lib/common-types/page-builder/sections/InformationCards';
 import { MasonryComponent } from '@/components/masonry/client';
 import { TabsWrapper } from '@/components/tabs';
 import { InformationCardsSection } from '@/components/information-cards';
+import { PageBuilderSections } from '@/lib/common-types/page-builder/page-builder-sections';
+import { DonateSection } from '@/components/donate';
 
 interface PageBuilderProps {
-  sections: (HeroSection | CarouselSection | NewsSectionType | FormSection | GallerySection | TabsSection | InformationCardSection)[];
+  sections: PageBuilderSections;
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
@@ -59,7 +58,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
           case 'carousel':
             const carouselSection = section as CarouselSection;
             const { title: carouselTitle, subtitle: carouselSubtitle, background: carouselBackground } = carouselSection.carouselData;
-            return carouselSection.carouselData.items?.length > 0 ? (
+            return carouselSection.carouselData?.items?.length > 0 ? (
               <Section
                 key={carouselSection._key}
                 backgroundColor={carouselBackground}
@@ -117,7 +116,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const formSection = section as FormSection;
             const { title: contactTitle, subtitle: contactSubtitle, background: formBackground } = formSection.formData;
 
-            return formSection.formData ? (
+            return formSection?.formData ? (
               <Section
                 key={formSection._key}
                 backgroundColor={formBackground}
@@ -134,7 +133,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case 'gallerySection':
             const { background: galleryBackground, galleryItems } = section.galleryData;
-            return galleryItems.length ? (
+            return galleryItems?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={section.galleryData.title}
@@ -151,7 +150,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
           case 'tabsSection':
             const { title: tabsTitle, subtitle: tabsSubtitle, background: tabsBackground, image: tabsImage, tabItems } = section.tabsData;
 
-            return tabItems.length ? (
+            return tabItems?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={tabsTitle}
@@ -174,7 +173,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               informationCards,
             } = section.informationCardData;
 
-            return informationCards.length ? (
+            return informationCards?.length ? (
               <Section
                 sectionTitleVariant={titleVariant}
                 sectionTitle={informationCardTitle}
@@ -185,6 +184,44 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 centerText={isTopSection}
               >
                 {wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />)}
+              </Section>
+            ) : null;
+
+          case 'donateSection':
+            const {
+              title: donateTitle,
+              subtitle: donateSubtitle,
+              image: donateImage,
+              background: donateBackground,
+              stripeDonationCardTitle,
+              stripeDonationButtonText,
+              stripeDonationModalTitle,
+              bankTransferDetailsSectionTitle,
+              bankTransferDetails,
+              countryPaymentMethods,
+            } = section.donateData;
+
+            return section?.donateData ? (
+              <Section
+                sectionTitleVariant={titleVariant}
+                sectionTitle={donateTitle}
+                sectionSubtitle={donateSubtitle}
+                backgroundColor={donateBackground}
+                highlightWordsFromEnd={1}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
+              >
+                {wrapContent(
+                  <DonateSection
+                    stripeDonationCardTitle={stripeDonationCardTitle}
+                    bankTransferDetails={bankTransferDetails}
+                    bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
+                    stripeDonationModalTitle={stripeDonationModalTitle}
+                    stripeDonationButtonText={stripeDonationButtonText}
+                    featuredImage={donateImage}
+                    countryPaymentMethods={countryPaymentMethods}
+                  />,
+                )}
               </Section>
             ) : null;
 

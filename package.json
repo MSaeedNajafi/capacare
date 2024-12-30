@@ -23,6 +23,7 @@
     "@sanity/vision": "^3.36.2",
     "@stripe/react-stripe-js": "^2.8.1",
     "@stripe/stripe-js": "^4.9.0",
+    "@vercel/functions": "^1.5.2",
     "classnames": "^2.5.1",
     "framer-motion": "^11.2.10",
     "i": "^0.3.7",
