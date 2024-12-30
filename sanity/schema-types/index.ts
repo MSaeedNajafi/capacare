@@ -33,8 +33,8 @@ import { formField } from '@/sanity/schema-types/fields/form-field';
 import { trainer } from '@/sanity/schema-types/pages/trainer';
 import { student } from '@/sanity/schema-types/pages/student';
 import { donate } from '@/sanity/schema-types/pages/donate';
-import { reportSection } from '@/sanity/schema-types/builder/sections/reportSection/report-section';
-import { report } from '@/sanity/schema-types/builder/sections/reportSection/report-item';
+import { reportSection } from '@/sanity/schema-types/builder/sections/report-section/report-section';
+import { report } from '@/sanity/schema-types/builder/sections/report-section/report-item';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
