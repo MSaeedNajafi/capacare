@@ -4,7 +4,7 @@ export const reportSection = defineType({
   name: 'reportSection',
   type: 'document',
   title: 'Report Section',
-  description: 'Configure the Aboutpage of the website.',
+  description: 'Configure the About page of the website.',
   groups: [
     { title: 'Page Details', name: 'pageDetailGroup' },
     { title: 'Reports Section', name: 'reportsGroup' },

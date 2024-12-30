@@ -9,7 +9,7 @@ import { NewsArticle } from '@/lib/common-types/news';
 import { client } from '@/lib/sanity/client';
 import { moreArticles } from '@/lib/sanity/queries/more-articles';
 import { Text } from '@/components/common/text';
-import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 type MoreNewsSectionProps = {
   excludeIds: string[];
