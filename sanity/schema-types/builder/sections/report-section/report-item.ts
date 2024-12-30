@@ -1,13 +1,11 @@
 import { TbReport } from 'react-icons/tb';
-import { defineField, defineType } from 'sanity';
-import PdfUpload from '@/components/pdf-uploads';
+import { defineField, defineType, FileValue, ObjectInputProps } from 'sanity';
+import PdfUploadWrapper from './pdf-upload-wrapper';
 
-// TODO: change name to pdf report section
 export const report = defineType({
   name: 'report',
   type: 'document',
-  description:
-    'Use this functionality to add a single report PDF for display on the website. The uploaded PDF will appear in the Report section, allowing users to view or download it.',
+  description: 'Use this functionality to add a single report PDF for display on the website.',
   icon: TbReport,
   fields: [
     defineField({
@@ -16,7 +14,6 @@ export const report = defineType({
       title: 'PDF Title',
       description: 'The title of the PDF.',
     }),
-    //
     defineField({
       name: 'pdfFile',
       type: 'file',
@@ -24,21 +21,22 @@ export const report = defineType({
       description: 'Upload the PDF file for the report.',
       options: {
         accept: '.pdf',
+        storeOriginalFilename: true,
       },
       validation: (Rule) => Rule.required(),
       components: {
-        input: PdfUpload,
+        input: PdfUploadWrapper as React.ComponentType<ObjectInputProps<FileValue>>,
       },
     }),
     defineField({
       name: 'thumbnail',
       type: 'image',
       title: 'PDF Thumbnail',
-      description:
-        'Upload a thumbnail image for this PDF. If a thumbnail is uploaded, it will be displayed as the thumbnail for the PDF. If no thumbnail is provided, the first page of the PDF will be used as the thumbnail image.',
+      description: 'Upload a thumbnail image for this PDF.',
       options: {
-        hotspot: true, // Allows cropping and focus adjustment
+        hotspot: true,
       },
+      validation: (Rule) => Rule.required(),
     }),
   ],
   preview: {

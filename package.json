@@ -13,7 +13,8 @@
     "lint-staged": "lint-staged",
     "prepare": "husky",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@nextui-org/react": "^2.4.8",
