@@ -301,16 +301,36 @@ const PdfUpload = (props: any) => {
         console.error('Failed to upload thumbnail:', thumbnailError);
       }
 
+      console.log('Thumbnail Asset:', thumbnailAsset);
+
       // Simplified onChange logic
+      // onChange(
+      //   uploadedPdf
+      //     ? set({
+      //         _type: 'file',
+      //         asset: { _ref: uploadedPdf._id },
+      //         ...(thumbnailAsset && {
+      //           thumbnail: {
+      //             _type: 'image',
+      //             asset: { _ref: thumbnailAsset._id },
+      //           },
+      //         }),
+      //       })
+      //     : unset(),
+      // );
+
       onChange(
         uploadedPdf
           ? set({
-              _type: 'file',
-              asset: { _ref: uploadedPdf._id },
+              _type: 'file', // This directly sets the file type
+              asset: { _ref: uploadedPdf._id }, // Reference the uploaded PDF
               ...(thumbnailAsset && {
                 thumbnail: {
                   _type: 'image',
-                  asset: { _ref: thumbnailAsset._id },
+                  asset: {
+                    _type: 'reference',
+                    _ref: thumbnailAsset._id,
+                  },
                 },
               }),
             })
@@ -319,11 +339,12 @@ const PdfUpload = (props: any) => {
 
       console.log('----------------');
 
-      console.log('uploadedPdf url --> ', uploadedPdf.url);
+      // console.log('uploadedPdf url --> ', uploadedPdf.url);
 
-      console.log('thumbnailAsset -> ', thumbnailAsset);
+      // console.log('thumbnailAsset -> ', thumbnailAsset);
 
       console.log('uploadedPdf -> ', uploadedPdf);
+      console.log('-> uploadedPdf thumbnail -> ', uploadedPdf.image);
 
       console.log('----------------');
 
