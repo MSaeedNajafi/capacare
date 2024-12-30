@@ -21,8 +21,6 @@ export const structure = (S: StructureBuilder) =>
     .title('Content')
     .items([
       pagesStructureItems(S),
-
-      // Page Builder
       addDocumentTypeListItem(S, 'page', 'Page builder', BsFileRichtext),
 
       addDocumentTypeListItem(S, 'hero', 'Hero Sections', BsLayoutTextWindowReverse),
@@ -50,6 +48,6 @@ export const structure = (S: StructureBuilder) =>
       addDocumentTypeListItem(S, 'countryPaymentMethod', 'Country specific payment methods', BsBank),
       addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsBank),
 
-      addDocumentTypeListItem(S, 'reportSection', 'Report Section', BsList),
-      addDocumentTypeListItem(S, 'report', 'Report', BsList),
+      addDocumentTypeListItem(S, 'reportSection', 'Report Sections', BsList),
+      addDocumentTypeListItem(S, 'report', 'Report items', BsList),
     ]);
