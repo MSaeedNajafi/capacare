@@ -40,7 +40,7 @@ export const DonateSection = ({
               title: stripeDonationModalTitle,
             },
           }}
-        ></PaymentHandler>
+        />
 
         {/* Bank transfer details */}
         {formattedBankDetails?.length > 0 && (

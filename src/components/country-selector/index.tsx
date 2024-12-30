@@ -1,16 +1,14 @@
 import { ISOCountry } from '@/lib/common-types/iso-country';
+import React, { useState, useEffect, useRef } from 'react';
+import { FiCheck } from 'react-icons/fi';
+import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
+
+const FALLBACK_COUNTRY = 'NO';
 
 interface CountrySelectorProps {
   onCountryChange: (code: string) => void;
   initialCountry?: string;
 }
-
-import React, { useState, useEffect, useRef } from 'react';
-import { FiCheck } from 'react-icons/fi';
-
-import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
-
-const FALLBACK_COUNTRY = 'NO';
 
 /**
  * Vercel geoLocation only works in production environments.
