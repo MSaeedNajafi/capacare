@@ -23,7 +23,7 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
   const commonOrientationFooterStyles = 'flex gap-4 p-0 overflow-visible';
 
   const getAvatarSource = () => {
-    const avatarImageBuilder = getUrlForSanityImage(content.authorAvatar?.image);
+    const avatarImageBuilder = getUrlForSanityImage(content.authorAvatar?.asset!);
     const avatarSource = avatarImageBuilder ? avatarImageBuilder.url() : '';
     const hasAvatarSource = avatarSource !== '';
 
@@ -53,7 +53,7 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
         className={`relative aspect-video h-full w-full ${orientation === 'landscape' ? 'max-w-[350px]' : 'max-w-[100%]'} max-h-[250px] flex-shrink-0 basis-[40%] overflow-hidden rounded-lg`}
       >
         <SanityImage
-          imageAsset={content.featuredImage.image}
+          imageAsset={content.featuredImage.asset}
           imageAlt={content.featuredImage.alt}
           fill
           className="absolute inset-0 h-full w-full object-cover"
@@ -72,7 +72,7 @@ export const NewsCard = ({ content, orientation, className }: NewsCardProps) => 
         <CardFooter>
           <Chip variant="flat" color="success" radius="sm">
             <Text variant="span" className="text-sm font-bold">
-              {formatDate(content.publishedDate)}
+              {formatDate(content.publishedAt)}
             </Text>
           </Chip>
 

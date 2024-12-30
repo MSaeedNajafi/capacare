@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 export const newsArticle = defineType({
   name: 'newsArticle',
@@ -11,6 +11,13 @@ export const newsArticle = defineType({
       type: 'string',
       title: 'Article Title',
       description: 'The title of the news article.',
+      validation: (Rule) => Rule.required().error('You must provide a title for the news article.'),
+    }),
+    defineField({
+      name: 'subtitle',
+      type: 'string',
+      title: 'Article Subtitle',
+      description: 'The subtitle of the news article.',
       validation: (Rule) => Rule.required().error('You must provide a title for the news article.'),
     }),
     defineField({
@@ -47,6 +54,18 @@ export const newsArticle = defineType({
       description: 'The name of the author of the news article. If left empty, a default avatar icon will be used.',
     }),
     defineField({
+      name: 'publishedAt',
+      type: 'datetime',
+      title: 'Published At',
+      description: 'The date and time when this article was published.',
+      validation: (Rule) => Rule.required().error('You must set a publication date for the article.'),
+      options: {
+        dateFormat: 'DD-MM-YYYY',
+        timeFormat: 'HH:mm',
+        timeStep: 15,
+      },
+    }),
+    defineField({
       name: 'slug',
       type: 'slug',
       title: 'Slug',
@@ -61,12 +80,8 @@ export const newsArticle = defineType({
     defineField({
       name: 'portableTextEditor',
       title: 'Article Content',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'block',
-        }),
-      ],
+      description: 'Create the content of your article here.',
+      type: 'portableTextEditor',
     }),
   ],
 });

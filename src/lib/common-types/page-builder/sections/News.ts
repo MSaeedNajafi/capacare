@@ -8,6 +8,8 @@ export type NewsSection = {
   newsData: {
     title: string;
     subtitle: string;
+    showMoreArticles: boolean;
+    moreArticlesTitle?: string;
     background: sectionColors;
     news: NewsArticle[];
   };

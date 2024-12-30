@@ -37,6 +37,19 @@ type AccessibleImageProps = {
   };
 };
 
+type SpacingBlockProps = {
+  value: {
+    size: 'sm' | 'md' | 'lg' | 'xl';
+  };
+};
+
+const spacingClasses = {
+  sm: 'my-4', // 1rem spacing
+  md: 'my-8', // 2rem spacing
+  lg: 'my-12', // 3rem spacing
+  xl: 'my-16', // 4rem spacing
+};
+
 type ContentWrapperProps = {
   value: {
     content: PortableTextBlock[];
@@ -48,8 +61,12 @@ interface BlockProps extends PortableTextComponentProps<PortableTextBlock> {}
 const components = {
   block: {
     normal: ({ children }: BlockProps) => <Text className="mb-4">{children}</Text>,
+    /**
+     * Allowing rendering of h1 elements risks breaking page layout and SEO
+     * Hence h1 tags are renderer as h2
+     */
     h1: ({ children }: BlockProps) => (
-      <Text className="mb-4 lg:mb-8" variant="h1">
+      <Text className="mb-4 lg:mb-8" variant="h2">
         {children}
       </Text>
     ),
@@ -118,15 +135,25 @@ const components = {
     number: ({ children }: BlockProps) => <ol className="my-6 ml-8 list-inside list-decimal">{children}</ol>,
   },
   types: {
+    spacing: ({ value }: SpacingBlockProps) => {
+      return <div className={spacingClasses[value.size]} aria-hidden="true" />;
+    },
     accessibleImage: ({ value }: AccessibleImageProps) => {
       return (
-        <div className="relative my-6 aspect-video h-full w-full">
-          <SanityImage
-            imageAsset={value.image.asset}
-            imageAlt={value.alt}
-            fill
-            className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
-          />
+        <div className="my-6">
+          <div className="relative aspect-video h-full w-full">
+            <SanityImage
+              imageAsset={value.image.asset}
+              imageAlt={value.alt}
+              fill
+              className="absolute inset-0 mx-auto h-full w-full rounded-lg object-cover object-center"
+            />
+          </div>
+          {value.caption && (
+            <Text variant="span" className="mt-3 text-center text-sm text-gray-600 dark:text-gray-400">
+              {value.caption}
+            </Text>
+          )}
         </div>
       );
     },
@@ -149,6 +176,6 @@ const components = {
   },
 };
 
-export const PortableTextRenderer = ({ value, className }: PortableTextRendererProps) => {
+export const PortableTextRenderer = ({ value }: PortableTextRendererProps) => {
   return <PortableText value={value} components={components} />;
 };

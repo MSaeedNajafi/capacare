@@ -35,6 +35,7 @@ import { informationCard } from '@/sanity/schema-types/builder/sections/informat
 import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
 import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/donate/country-payment-method';
+import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
@@ -61,6 +62,7 @@ const documents = [
   informationCard,
   donateSection,
   countryPaymentMethod,
+  spacingBlock,
 ];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];
