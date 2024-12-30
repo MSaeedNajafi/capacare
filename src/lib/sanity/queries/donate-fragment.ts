@@ -21,7 +21,11 @@ export const donateFragment = groq`
       country{
         code
       },
-      additionalPaymentMethods
+      "additionalPaymentMethods": additionalPaymentMethods[]{
+        method,
+        vipps_title,
+        vipps_message
+      }
     },
     bankTransferDetailsSectionTitle,
     bankTransferDetails[]->{

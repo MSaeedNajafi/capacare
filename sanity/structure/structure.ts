@@ -46,5 +46,6 @@ export const structure = (S: StructureBuilder) =>
 
       addDocumentTypeListItem(S, 'donateSection', 'Donate Sections', BsHeart),
 
+      addDocumentTypeListItem(S, 'countryPaymentMethod', 'Country specific payment methods', BsBank),
       addDocumentTypeListItem(S, 'bankTransferDetails', 'Bank Transfer Details', BsBank),
     ]);
