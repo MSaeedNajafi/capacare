@@ -7,7 +7,7 @@ import { set } from 'sanity';
 import { Text } from '@sanity/ui';
 import { Spinner } from '@nextui-org/react';
 import type { SanityAssetDocument } from '@sanity/client';
-import { frontendClient } from '@/lib/sanity/frontend-client';
+import { useClient } from 'sanity';
 
 interface PdfUploadProps {
   onChange: (patch: any) => void;
@@ -36,13 +36,14 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     isGeneratingThumbnail: false,
     isUploading: false,
   });
+  const client = useClient();
 
   useEffect(() => {
     const loadExistingPdf = async () => {
       if (!value?.asset?._ref) return;
 
       try {
-        const asset = (await frontendClient.getDocument(value.asset._ref)) as SanityAssetDocument;
+        const asset = (await client.getDocument(value.asset._ref)) as SanityAssetDocument;
         if (asset) {
           setUploadState((prev) => ({
             ...prev,
@@ -65,6 +66,7 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
 
+    // File validation
     if (!selectedFile) {
       setUploadState((prev) => ({ ...prev, error: 'No file selected.' }));
       return;
@@ -72,6 +74,15 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
 
     if (selectedFile.type !== 'application/pdf') {
       setUploadState((prev) => ({ ...prev, error: 'Only PDF files are allowed.' }));
+      return;
+    }
+
+    if (selectedFile.size > 10 * 1024 * 1024) {
+      // 10MB limit
+      setUploadState((prev) => ({
+        ...prev,
+        error: 'File size exceeds limit of 10MB',
+      }));
       return;
     }
 
@@ -88,48 +99,43 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
       const pdfBuffer = await selectedFile.arrayBuffer();
       const [firstPageImage] = await PdfToImg(pdfBuffer);
 
-      // Prepare form data
-      const formData = new FormData();
-      formData.append('file', selectedFile);
+      // Upload PDF directly to Sanity
+      const pdfAsset = await client.assets.upload('file', selectedFile, {
+        filename: selectedFile.name,
+        contentType: 'application/pdf',
+      });
 
+      let thumbnailAsset = null;
       if (firstPageImage) {
         // Convert base64 to blob
         const response = await fetch(firstPageImage);
         const thumbnailBlob = await response.blob();
-        formData.append('thumbnail', thumbnailBlob, `${selectedFile.name}-thumbnail.png`);
+
+        // Upload thumbnail directly to Sanity
+        thumbnailAsset = await client.assets.upload('image', thumbnailBlob, {
+          filename: `${selectedFile.name}-thumbnail.png`,
+          contentType: 'image/png',
+        });
       }
-
-      // Upload to API route
-      const uploadResponse = await fetch('/api/upload-report-thumbnails', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!uploadResponse.ok) {
-        const errorData = await uploadResponse.json();
-        throw new Error(errorData.error || 'Upload failed');
-      }
-
-      const { pdf, thumbnail } = await uploadResponse.json();
 
       // Update Sanity references
       await Promise.all([
         onChange(
           set({
             _type: 'file',
-            asset: { _ref: pdf._id },
+            asset: { _ref: pdfAsset._id },
           }),
         ),
-        thumbnail &&
+        thumbnailAsset &&
           onSetFieldValue('thumbnail', {
             _type: 'image',
-            asset: { _ref: thumbnail._id },
+            asset: { _ref: thumbnailAsset._id },
           }),
       ]);
 
       setUploadState((prev) => ({
         ...prev,
-        pdfUrl: pdf.url,
+        pdfUrl: pdfAsset.url,
         pdfName: selectedFile.name,
         isGeneratingThumbnail: false,
         isUploading: false,
