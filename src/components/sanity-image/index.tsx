@@ -1,7 +1,7 @@
 'use client';
 
 import { SanityImageType } from '@/lib/common-types/image';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { useNextSanityImage, UseNextSanityImageProps } from 'next-sanity-image';
 import Image from 'next/image';
 
@@ -26,7 +26,7 @@ export const SanityImage = ({
   quality = 100,
   ...restProps
 }: SanityImageProps) => {
-  const imageProps = useNextSanityImage(client, imageAsset) as UseNextSanityImageProps;
+  const imageProps = useNextSanityImage(frontendClient, imageAsset) as UseNextSanityImageProps;
 
   if (!imageProps) return null;
 

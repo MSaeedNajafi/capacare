@@ -6,7 +6,7 @@ import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { NewsCard } from '@/components/news/news-card';
 import { NewsArticle } from '@/lib/common-types/news';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { moreArticles } from '@/lib/sanity/queries/more-articles';
 import { Text } from '@/components/common/text';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
@@ -27,7 +27,7 @@ export const MoreNewsSection = ({ excludeIds, className = '', moreArticlesTitle 
   const fetchAllArticles = async () => {
     setIsLoading(true);
     try {
-      const articles = await client.fetch(moreArticles, {
+      const articles = await frontendClient.fetch(moreArticles, {
         excludeIds,
         start: 0,
         end: 1000000,

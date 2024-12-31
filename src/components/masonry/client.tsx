@@ -9,7 +9,7 @@ import { GalleryItem } from '@/lib/common-types/gallery-item';
 import { SanityImage } from '@/components/sanity-image';
 import type { MasonryProps, RenderComponentProps } from 'masonic';
 import { useNextSanityImage } from 'next-sanity-image';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 
 function NextJsImage(props: RenderSlideProps<SlideImage>) {
   const { slide, rect } = props;
@@ -64,7 +64,7 @@ export const MasonryComponent = ({ galleryItems }: MasonryComponentProps) => {
 
   const slides: SlideImage[] = galleryItems.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const imageProps = useNextSanityImage(client, item.imageMedia.image);
+    const imageProps = useNextSanityImage(frontendClient, item.imageMedia.image);
 
     return {
       src: imageProps?.src || '',

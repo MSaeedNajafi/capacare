@@ -1,5 +1,5 @@
 import { groq } from 'next-sanity';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { SanityFetchError } from '@/lib/common-types/fetch-error';
 import { heroFragment } from '@/lib/sanity/queries/hero-fragment';
 import { carouselFragment } from '@/lib/sanity/queries/carousel-fragment';
@@ -61,7 +61,7 @@ export const getPageContent = async <T>(page: Pages): Promise<T> => {
   `;
 
   try {
-    return await client.fetch(
+    return await frontendClient.fetch(
       query,
       {},
       {

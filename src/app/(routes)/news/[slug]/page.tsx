@@ -1,4 +1,4 @@
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { groq } from 'next-sanity';
 import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
 import { Text } from '@/components/common/text';
@@ -18,7 +18,7 @@ type PageProps = {
 };
 
 export async function generateStaticParams() {
-  const params = await client.fetch(groq`
+  const params = await frontendClient.fetch(groq`
     *[_type == "newsArticle"]{
       "slug": slug.current
     }
@@ -30,7 +30,7 @@ export async function generateStaticParams() {
 }
 
 export default async function ArticlePage({ params }: PageProps) {
-  const article: NewsArticle = await client.fetch(ARTICLE_QUERY, params);
+  const article: NewsArticle = await frontendClient.fetch(ARTICLE_QUERY, params);
 
   if (!article) {
     return <ArticleNotFound />;
