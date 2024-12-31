@@ -1,0 +1,49 @@
+import { defineField, defineType } from 'sanity';
+
+export const footer = defineType({
+  name: 'footer',
+  title: 'Footer',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'columns',
+      title: 'Footer Columns',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          title: 'Column',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Column Title',
+              type: 'string',
+              description: 'Optional title for this column.',
+            }),
+            defineField({
+              name: 'content',
+              title: 'Content',
+              type: 'array',
+              of: [
+                { type: 'reference', to: [{ type: 'navigation' }] },
+                { type: 'logo' },
+                { type: 'description' },
+                { type: 'socialIcons' },
+                { type: 'address' },
+                { type: 'separator' },
+              ],
+              description: 'Add one or more content types for this column.',
+            }),
+          ],
+        },
+      ],
+      validation: (Rule) => Rule.max(4).error('You can have up to 4 columns.'),
+    }),
+    defineField({
+      name: 'copyright',
+      title: 'Copyright Section',
+      type: 'string',
+      description: 'Optional copyright text to display at the bottom.',
+    }),
+  ],
+});

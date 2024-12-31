@@ -13,6 +13,7 @@ import {
   BsHeart,
   BsBank,
   BsCollectionPlay,
+  BsGrid,
 } from 'react-icons/bs';
 import { StructureBuilder } from 'sanity/structure';
 
@@ -50,4 +51,6 @@ export const structure = (S: StructureBuilder) =>
 
       addDocumentTypeListItem(S, 'reportSection', 'Report Sections', BsList),
       addDocumentTypeListItem(S, 'report', 'Report items', BsList),
+
+      addDocumentTypeListItem(S, 'footer', 'Footer', BsGrid),
     ]);
