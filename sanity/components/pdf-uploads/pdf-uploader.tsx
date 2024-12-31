@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import PdfToImg from 'pdftoimg-js/browser';
 import { FiUpload } from 'react-icons/fi';
 import { set } from 'sanity';
 import { Text } from '@sanity/ui';
 import { Spinner } from '@nextui-org/react';
 import type { SanityAssetDocument } from '@sanity/client';
 import { useClient } from 'sanity';
+import { pdfjsLib } from '@/lib/utils/pdfjs-setup';
 
+// Keep your existing interfaces
 interface PdfUploadProps {
   onChange: (patch: any) => void;
   onSetFieldValue: (field: string, value: any) => void;
@@ -27,7 +28,58 @@ interface UploadState {
   isUploading: boolean;
 }
 
+// New function to generate thumbnail using PDF.js
+async function generatePDFThumbnail(pdfBuffer: ArrayBuffer): Promise<string> {
+  try {
+    // Load the PDF document
+    const loadingTask = pdfjsLib.getDocument(pdfBuffer);
+    const pdf = await loadingTask.promise;
+
+    // Get the first page
+    const page = await pdf.getPage(1);
+
+    // Calculate dimensions for a reasonable thumbnail size
+    const viewport = page.getViewport({ scale: 1.0 });
+    const desiredWidth = 800; // You can adjust this value
+    const scale = desiredWidth / viewport.width;
+    const scaledViewport = page.getViewport({ scale });
+
+    // Create canvas
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+      throw new Error('Failed to get canvas context');
+    }
+
+    // Set canvas dimensions
+    canvas.width = scaledViewport.width;
+    canvas.height = scaledViewport.height;
+
+    // Render the PDF page
+    const renderContext = {
+      canvasContext: context,
+      viewport: scaledViewport,
+    };
+
+    await page.render(renderContext).promise;
+
+    // Convert to image
+    const thumbnail = canvas.toDataURL('image/png');
+
+    // Clean up
+    canvas.remove();
+    await pdf.destroy();
+
+    return thumbnail;
+  } catch (error) {
+    console.error('Error generating PDF thumbnail:', error);
+    throw error;
+  }
+}
+
 export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) => {
+  // Keep your existing state setup
   const [uploadState, setUploadState] = useState<UploadState>({
     file: null,
     pdfUrl: null,
@@ -38,6 +90,7 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
   });
   const client = useClient();
 
+  // Keep your existing useEffect for loading PDFs
   useEffect(() => {
     const loadExistingPdf = async () => {
       if (!value?.asset?._ref) return;
@@ -63,10 +116,11 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     loadExistingPdf();
   }, [value]);
 
+  // Updated file change handler using PDF.js
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
 
-    // File validation
+    // Keep your existing file validation
     if (!selectedFile) {
       setUploadState((prev) => ({ ...prev, error: 'No file selected.' }));
       return;
@@ -78,7 +132,6 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     }
 
     if (selectedFile.size > 10 * 1024 * 1024) {
-      // 10MB limit
       setUploadState((prev) => ({
         ...prev,
         error: 'File size exceeds limit of 10MB',
@@ -95,28 +148,25 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     }));
 
     try {
-      // Generate thumbnail
+      // Generate thumbnail using PDF.js
       const pdfBuffer = await selectedFile.arrayBuffer();
-      const [firstPageImage] = await PdfToImg(pdfBuffer);
+      const thumbnailDataUrl = await generatePDFThumbnail(pdfBuffer);
 
-      // Upload PDF directly to Sanity
-      const pdfAsset = await client.assets.upload('file', selectedFile, {
-        filename: selectedFile.name,
-        contentType: 'application/pdf',
-      });
+      // Convert thumbnail data URL to blob
+      const response = await fetch(thumbnailDataUrl);
+      const thumbnailBlob = await response.blob();
 
-      let thumbnailAsset = null;
-      if (firstPageImage) {
-        // Convert base64 to blob
-        const response = await fetch(firstPageImage);
-        const thumbnailBlob = await response.blob();
-
-        // Upload thumbnail directly to Sanity
-        thumbnailAsset = await client.assets.upload('image', thumbnailBlob, {
+      // Upload PDF and thumbnail to Sanity
+      const [pdfAsset, thumbnailAsset] = await Promise.all([
+        client.assets.upload('file', selectedFile, {
+          filename: selectedFile.name,
+          contentType: 'application/pdf',
+        }),
+        client.assets.upload('image', thumbnailBlob, {
           filename: `${selectedFile.name}-thumbnail.png`,
           contentType: 'image/png',
-        });
-      }
+        }),
+      ]);
 
       // Update Sanity references
       await Promise.all([
@@ -126,11 +176,10 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
             asset: { _ref: pdfAsset._id },
           }),
         ),
-        thumbnailAsset &&
-          onSetFieldValue('thumbnail', {
-            _type: 'image',
-            asset: { _ref: thumbnailAsset._id },
-          }),
+        onSetFieldValue('thumbnail', {
+          _type: 'image',
+          asset: { _ref: thumbnailAsset._id },
+        }),
       ]);
 
       setUploadState((prev) => ({
@@ -151,6 +200,7 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     }
   };
 
+  // Keep your existing render code
   return (
     <div className="space-y-2">
       <div className="flex items-center rounded-md border border-[#555c75]">
