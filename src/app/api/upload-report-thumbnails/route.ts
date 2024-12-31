@@ -3,14 +3,12 @@ import { join } from 'path';
 import { writeFile, mkdir, unlink, readFile } from 'fs/promises';
 import { backendClient } from '@/app/api/utils/sanity/backend-client';
 
-// Define security constraints with clear limits for file handling
 const ALLOWED_FILE_TYPES = ['application/pdf'];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB in bytes
 
-// Helper function that manages temporary file storage
 async function saveFileToDisk(file: File, filename: string): Promise<string> {
-  // Ensure we have a safe place to store temporary files
-  const uploadDir = join(process.cwd(), 'tmp-uploads');
+  // Use /tmp directory instead of process.cwd()
+  const uploadDir = '/tmp/uploads';
   await mkdir(uploadDir, { recursive: true });
 
   const filepath = join(uploadDir, filename);
