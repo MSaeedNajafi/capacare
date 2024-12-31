@@ -1,5 +1,5 @@
 import React from 'react';
-import PdfUpload from 'src/components/pdf-uploads';
+import { PdfUpload } from '@/sanity/components/pdf-uploads/pdf-uploader';
 import { ObjectInputProps, FileValue, useFormValue, useClient } from 'sanity';
 
 export const PdfUploadWrapper: React.FC<ObjectInputProps<FileValue>> = (props) => {

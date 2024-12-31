@@ -27,7 +27,7 @@ interface UploadState {
   isUploading: boolean;
 }
 
-const PdfUpload: React.FC<PdfUploadProps> = ({ onChange, onSetFieldValue, value }) => {
+export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) => {
   const [uploadState, setUploadState] = useState<UploadState>({
     file: null,
     pdfUrl: null,
@@ -172,5 +172,3 @@ const PdfUpload: React.FC<PdfUploadProps> = ({ onChange, onSetFieldValue, value 
     </div>
   );
 };
-
-export default PdfUpload;
