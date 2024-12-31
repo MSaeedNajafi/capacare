@@ -6,7 +6,7 @@ import { FiUpload } from 'react-icons/fi';
 import { set } from 'sanity';
 import { Text } from '@sanity/ui';
 import { Spinner } from '@nextui-org/react';
-import type { SanityAssetDocument, SanityImageAssetDocument } from '@sanity/client';
+import type { SanityAssetDocument } from '@sanity/client';
 import { frontendClient } from '@/lib/sanity/frontend-client';
 
 interface PdfUploadProps {

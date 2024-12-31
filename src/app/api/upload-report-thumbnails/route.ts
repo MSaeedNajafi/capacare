@@ -7,7 +7,6 @@ const ALLOWED_FILE_TYPES = ['application/pdf'];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB in bytes
 
 async function saveFileToDisk(file: File, filename: string): Promise<string> {
-  // Use /tmp directory instead of process.cwd()
   const uploadDir = '/tmp/uploads';
   await mkdir(uploadDir, { recursive: true });
 
@@ -17,13 +16,12 @@ async function saveFileToDisk(file: File, filename: string): Promise<string> {
   return filepath;
 }
 
-// Helper function that reads a file and converts it to a Buffer
 async function fileToBuffer(filepath: string): Promise<Buffer> {
   return await readFile(filepath);
 }
 
 export async function POST(req: NextRequest) {
-  let savedPaths: string[] = []; // Track files for cleanup
+  let savedPaths: string[] = [];
 
   try {
     const formData = await req.formData();
