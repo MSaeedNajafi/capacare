@@ -6,6 +6,12 @@ export const footer = defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'footerName',
+      type: 'string',
+      title: 'Footer Name',
+      description: 'The name of the footer.',
+    }),
+    defineField({
       name: 'columns',
       title: 'Footer Columns',
       type: 'array',
@@ -46,4 +52,14 @@ export const footer = defineType({
       description: 'Optional copyright text to display at the bottom.',
     }),
   ],
+  preview: {
+    select: {
+      title: 'footerName',
+    },
+    prepare({ title }) {
+      return {
+        title,
+      };
+    },
+  },
 });
