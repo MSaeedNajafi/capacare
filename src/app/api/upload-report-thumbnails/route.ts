@@ -5,7 +5,7 @@ import { backendClient } from '@/app/api/utils/sanity/backend-client';
 
 // Define security constraints with clear limits for file handling
 const ALLOWED_FILE_TYPES = ['application/pdf'];
-const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB in bytes
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
 
 // Helper function that manages temporary file storage
 async function saveFileToDisk(file: File, filename: string): Promise<string> {

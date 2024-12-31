@@ -134,11 +134,11 @@ const PdfUpload: React.FC<PdfUploadProps> = ({ onChange, onSetFieldValue, value 
         isGeneratingThumbnail: false,
         isUploading: false,
       }));
-    } catch (error) {
-      console.error('Upload error:', error);
+    } catch (err: unknown) {
+      console.error('Upload error:', err);
       setUploadState((prev) => ({
         ...prev,
-        error: error.message || 'Failed to upload PDF. Please try again.',
+        error: err instanceof Error ? err.message : 'Failed to upload PDF. Please try again.',
         isGeneratingThumbnail: false,
         isUploading: false,
       }));
