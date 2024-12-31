@@ -9,7 +9,6 @@ import type { SanityAssetDocument } from '@sanity/client';
 import { useClient } from 'sanity';
 import { pdfjsLib } from '@/lib/utils/pdfjs-setup';
 
-// Keep your existing interfaces
 interface PdfUploadProps {
   onChange: (patch: any) => void;
   onSetFieldValue: (field: string, value: any) => void;
@@ -28,7 +27,6 @@ interface UploadState {
   isUploading: boolean;
 }
 
-// New function to generate thumbnail using PDF.js
 async function generatePDFThumbnail(pdfBuffer: ArrayBuffer): Promise<string> {
   try {
     // Load the PDF document
@@ -79,7 +77,6 @@ async function generatePDFThumbnail(pdfBuffer: ArrayBuffer): Promise<string> {
 }
 
 export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) => {
-  // Keep your existing state setup
   const [uploadState, setUploadState] = useState<UploadState>({
     file: null,
     pdfUrl: null,
@@ -90,7 +87,6 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
   });
   const client = useClient();
 
-  // Keep your existing useEffect for loading PDFs
   useEffect(() => {
     const loadExistingPdf = async () => {
       if (!value?.asset?._ref) return;
@@ -120,7 +116,6 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
 
-    // Keep your existing file validation
     if (!selectedFile) {
       setUploadState((prev) => ({ ...prev, error: 'No file selected.' }));
       return;
@@ -168,7 +163,6 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
         }),
       ]);
 
-      // Update Sanity references
       await Promise.all([
         onChange(
           set({
@@ -200,7 +194,6 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
     }
   };
 
-  // Keep your existing render code
   return (
     <div className="space-y-2">
       <div className="flex items-center rounded-md border border-[#555c75]">
