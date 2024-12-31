@@ -5,13 +5,11 @@ export const news = defineType({
   type: 'document',
   title: 'News',
   description: 'Configure the news page of the website.',
-  groups: [{ title: 'General', name: 'generalGroup' }],
   fields: [
     defineField({
       type: 'string',
       name: 'title',
       title: 'News Page Preview Title',
-      group: 'generalGroup',
       description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),

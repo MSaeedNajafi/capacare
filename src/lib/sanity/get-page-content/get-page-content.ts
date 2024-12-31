@@ -1,5 +1,5 @@
 import { groq } from 'next-sanity';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { SanityFetchError } from '@/lib/common-types/fetch-error';
 import { heroFragment } from '@/lib/sanity/queries/hero-fragment';
 import { carouselFragment } from '@/lib/sanity/queries/carousel-fragment';
@@ -9,6 +9,7 @@ import { galleryFragment } from '@/lib/sanity/queries/gallery-fragment';
 import { tabsFragment } from '@/lib/sanity/queries/tabs-fragment';
 import { informationCardsFragment } from '@/lib/sanity/queries/information-cards-fragment';
 import { donateFragment } from '@/lib/sanity/queries/donate-fragment';
+import { reportFragment } from '@/lib/sanity/queries/report-fragment';
 
 type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate';
 
@@ -47,6 +48,10 @@ export const getPageContent = async <T>(page: Pages): Promise<T> => {
           ...,
           ${informationCardsFragment}
         },
+        _type == "reportSection" => {
+          ...,
+          ${reportFragment}
+        },
         _type == "donateSection" => {
           ...,
           ${donateFragment}
@@ -56,7 +61,7 @@ export const getPageContent = async <T>(page: Pages): Promise<T> => {
   `;
 
   try {
-    return await client.fetch(
+    return await frontendClient.fetch(
       query,
       {},
       {

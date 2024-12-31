@@ -1,8 +1,8 @@
 import { SanityImageType } from '@/lib/common-types/image';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import imageUrlBuilder from '@sanity/image-url';
 
-const builder = imageUrlBuilder(client);
+const builder = imageUrlBuilder(frontendClient);
 
 export function getUrlForSanityImage(source: SanityImageType) {
   if (!source) return null;

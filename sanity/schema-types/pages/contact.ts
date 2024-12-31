@@ -5,17 +5,11 @@ export const contact = defineType({
   type: 'document',
   title: 'Contact',
   description: 'Configure the contact page of the website.',
-  groups: [
-    { title: 'General', name: 'generalGroup' },
-    { title: 'Details', name: 'detailsGroup' },
-    { title: 'Contact Form', name: 'contactFormGroup' },
-  ],
   fields: [
     defineField({
       type: 'string',
       name: 'title',
       title: 'Contact Page Preview title',
-      group: 'generalGroup',
       description: 'The preview title wont be shown on the website. Use it to give the item a recognisable name here in Content management system.',
       validation: (Rule) => Rule.required(),
     }),

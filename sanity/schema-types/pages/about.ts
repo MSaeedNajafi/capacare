@@ -3,24 +3,14 @@ import { defineField, defineType } from 'sanity';
 export const about = defineType({
   name: 'about',
   type: 'document',
-  title: 'about',
-  description: 'Configure the About page of the website.',
-  groups: [{ title: 'General', name: 'generalGroup' }],
+  title: 'About',
+  description: 'Configure the Aboutpage of the website.',
   fields: [
     defineField({
+      name: 'title',
       type: 'string',
-      name: 'aboutTitle',
-      group: 'generalGroup',
       title: 'About Page Preview Title',
       description: 'Here comes the title for the About page.',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      type: 'string',
-      name: 'aboutSubtitle',
-      group: 'generalGroup',
-      title: 'Here comes the About page subtitle',
-      description: 'Here comes the subtitle for the About page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -29,7 +19,7 @@ export const about = defineType({
       title: 'Page Builder',
       description: 'Select a page builder configuration to use for the homepage',
       to: [{ type: 'page' }],
-      validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
+      validation: (Rule) => Rule.required().error('A page builder configuration is required for the aboutpage'),
     }),
   ],
   preview: {

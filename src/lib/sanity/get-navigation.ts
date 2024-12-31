@@ -1,5 +1,5 @@
 import { groq } from 'next-sanity';
-import { client } from '@/lib/sanity/client';
+import { frontendClient } from '@/lib/sanity/frontend-client';
 import { Navigation } from '@/lib/common-types/navigation';
 
 const navigationQuery = groq`
@@ -18,5 +18,5 @@ const navigationQuery = groq`
 `;
 
 export async function getNavigation(): Promise<Navigation> {
-  return await client.fetch(navigationQuery);
+  return await frontendClient.fetch(navigationQuery);
 }

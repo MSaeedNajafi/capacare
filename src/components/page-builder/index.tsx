@@ -13,6 +13,7 @@ import { TabsWrapper } from '@/components/tabs';
 import { InformationCardsSection } from '@/components/information-cards';
 import { PageBuilderSections } from '@/lib/common-types/page-builder/page-builder-sections';
 import { DonateSection } from '@/components/donate';
+import { ReportSection } from '@/components/report-section';
 
 interface PageBuilderProps {
   sections: PageBuilderSections;
@@ -222,6 +223,22 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     countryPaymentMethods={countryPaymentMethods}
                   />,
                 )}
+              </Section>
+            ) : null;
+
+          case 'reportSection':
+            const { reportsSectionTitle, reportsSectionSubtitle, reports, background } = section.aboutData;
+            return reports?.length ? (
+              <Section
+                sectionTitle={reportsSectionTitle}
+                sectionTitleVariant="h2"
+                sectionSubtitle={reportsSectionSubtitle}
+                backgroundColor={background}
+                isTopSection={isTopSection}
+                centerText={isTopSection}
+                highlightWordsFromEnd={1}
+              >
+                <ReportSection reports={reports} />
               </Section>
             ) : null;
 

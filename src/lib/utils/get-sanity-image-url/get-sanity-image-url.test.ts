@@ -9,7 +9,7 @@ jest.mock('@sanity/image-url', () => {
   }));
 });
 
-jest.mock('@/lib/sanity/client', () => ({
+jest.mock('@/lib/sanity/frontend-client', () => ({
   client: {},
 }));
 

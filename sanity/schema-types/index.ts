@@ -11,11 +11,6 @@ import { portableTextEditor } from '@/sanity/schema-types/fields/portable-text-e
 import { about } from '@/sanity/schema-types/pages/about';
 import { gallerySection } from '@/sanity/schema-types/builder/sections/gallery/gallery-section';
 import { news } from '@/sanity/schema-types/pages/news';
-import { contact } from '@/sanity/schema-types/pages/contact';
-import { formField } from '@/sanity/schema-types/fields/form-field';
-import { trainer } from '@/sanity/schema-types/pages/trainer';
-import { student } from '@/sanity/schema-types/pages/student';
-import { donate } from '@/sanity/schema-types/pages/donate';
 import { SchemaTypeDefinition } from 'sanity';
 import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
 import { page as pageBuilder } from '@/sanity/schema-types/builder/page';
@@ -33,6 +28,13 @@ import { iconItem } from '@/sanity/schema-types/documents/icon-item';
 import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
 import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
 import { homepage } from '@/sanity/schema-types/pages/homepage';
+import { contact } from '@/sanity/schema-types/pages/contact';
+import { formField } from '@/sanity/schema-types/fields/form-field';
+import { trainer } from '@/sanity/schema-types/pages/trainer';
+import { student } from '@/sanity/schema-types/pages/student';
+import { donate } from '@/sanity/schema-types/pages/donate';
+import { reportSection } from '@/sanity/schema-types/builder/sections/report-section/report-section';
+import { report } from '@/sanity/schema-types/builder/sections/report-section/report-item';
 import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
 import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/donate/country-payment-method';
 import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
@@ -60,6 +62,8 @@ const documents = [
   tabItem,
   informationCardSection,
   informationCard,
+  reportSection,
+  report,
   donateSection,
   countryPaymentMethod,
   spacingBlock,

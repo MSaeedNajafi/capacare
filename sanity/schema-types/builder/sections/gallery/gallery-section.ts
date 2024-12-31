@@ -38,7 +38,7 @@ export const gallerySection = defineType({
       type: 'string',
       title: 'Background',
       group: 'generalGroup',
-      description: 'Select the background color theme for this carousel section.',
+      description: 'Select the background color theme for this gallery section.',
       initialValue: 'background',
       options: {
         list: [
