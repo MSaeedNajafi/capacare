@@ -10,6 +10,7 @@ import { schemaTypes } from '@/sanity/schema-types';
 import { media } from 'sanity-plugin-media';
 import { structure } from '@/sanity/structure/structure';
 import { CustomNavbar } from './sanity/components/custom-navbar';
+import { seoMetaFields } from 'sanity-plugin-seo';
 
 export default defineConfig({
   basePath: '/cms',
@@ -20,6 +21,7 @@ export default defineConfig({
     types: schemaTypes,
   },
   plugins: [
+    seoMetaFields(),
     structureTool({
       structure,
     }),
