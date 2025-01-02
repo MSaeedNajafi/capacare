@@ -7,6 +7,7 @@ const siteFooterQuery = groq`
       footerName,
       columns[]{
         title,
+        showHeader,
         content[]{
           ...,
           _type == 'navigation' => {

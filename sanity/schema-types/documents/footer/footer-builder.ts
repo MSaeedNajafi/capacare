@@ -9,7 +9,7 @@ export const footerBuilder = defineType({
       name: 'footerName',
       type: 'string',
       title: 'Footer Name',
-      description: 'The name of the footer.',
+      description: 'The name of the footer, this will only be displayed inside the CMS.',
     }),
     defineField({
       name: 'columns',
@@ -25,6 +25,13 @@ export const footerBuilder = defineType({
               title: 'Column Title',
               type: 'string',
               description: 'Optional title for this column.',
+            }),
+            defineField({
+              name: 'showHeader',
+              title: 'Show Column Header',
+              type: 'boolean',
+              description: 'Toggle to show or hide the column header.',
+              initialValue: true, // Default value
             }),
             defineField({
               name: 'content',

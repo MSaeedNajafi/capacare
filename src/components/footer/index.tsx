@@ -37,7 +37,7 @@ export function Footer({ footerData, className }: FooterProps) {
 
             return (
               <div key={index} className={classNames('footer-column', flexClass, justifyClass, 'mb-4')}>
-                {column.title && <h3 className="text-center text-xl font-semibold">{column.title}</h3>}
+                {column.showHeader && column.title && <h3 className="text-center text-xl font-semibold">{column.title}</h3>}
                 {column.content.map((item: any, idx: number) => {
                   switch (item._type) {
                     case 'navigation':
