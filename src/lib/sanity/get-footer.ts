@@ -28,7 +28,7 @@ const siteFooterQuery = groq`
             platforms[] {
               platform,
               url,
-              // icon
+              description
             }
           },
           _type == 'address' => {

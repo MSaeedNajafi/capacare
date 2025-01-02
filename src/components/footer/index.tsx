@@ -72,7 +72,7 @@ export function Footer({ footerData, className }: FooterProps) {
                       );
                     case 'icons':
                       return (
-                        <div key={idx}>
+                        <div key={idx} className="mb-4">
                           <FooterIcons icons={item.platforms} />
                         </div>
                       );
