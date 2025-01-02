@@ -1,4 +1,4 @@
-import { Metadata, ResolvingMetadata } from 'next';
+import { Metadata } from 'next';
 import { frontendClient } from '@/lib/sanity/frontend-client';
 import { groq } from 'next-sanity';
 import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
@@ -30,14 +30,14 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps, parent: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const article: NewsArticle = await frontendClient.fetch(ARTICLE_QUERY, params);
 
   if (!article) {
     return {};
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://your-domain.com';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://capacare.org';
   const articleUrl = `${baseUrl}/news/${params.slug}`;
 
   const getAvatarUrl = () => {
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: PageProps, parent: ResolvingM
       title: article.title,
       description: article.description,
       url: articleUrl,
-      siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Your Site Name',
+      siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Capacare',
       images: featuredImageUrl
         ? [
             {
