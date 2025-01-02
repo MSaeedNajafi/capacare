@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
 import { Logo } from '@/components/common/logo';
 import { Text } from '@/components/common/text';
+import { FooterIcons } from '@/components/common/footer-icons';
 
 interface FooterProps {
   footerData: any;
@@ -57,10 +58,9 @@ export function Footer({ footerData, className }: FooterProps) {
                       );
                     case 'logo':
                       const logoUrl = getUrlForSanityImage(item.image)?.url() ?? ''; // Resolve the image URL
-                      console.log('logoUrl ', logoUrl);
                       return (
-                        <div key={idx} className="flex justify-center">
-                          <Logo src={logoUrl} width={350} />
+                        <div key={idx}>
+                          <Logo src={logoUrl} width={150} />
                         </div>
                       );
 
@@ -70,16 +70,13 @@ export function Footer({ footerData, className }: FooterProps) {
                           {item.text}
                         </Text>
                       );
-                    case 'socialIcons':
+                    case 'icons':
                       return (
-                        <div key={idx} className="social-icons flex justify-center space-x-4">
-                          {item.platforms.map((platform: any) => (
-                            <a key={platform.url} href={platform.url} className="text-white hover:text-primary-400">
-                              <i className={platform.icon}></i> {platform.platform}
-                            </a>
-                          ))}
+                        <div key={idx}>
+                          <FooterIcons icons={item.platforms} />
                         </div>
                       );
+
                     case 'address':
                       return (
                         <address key={idx} className="text-center">

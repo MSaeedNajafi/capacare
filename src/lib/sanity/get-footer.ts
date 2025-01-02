@@ -23,13 +23,12 @@ const siteFooterQuery = groq`
           },
           _type == 'description' => {
             text,
-            icon
           },
-          _type == 'socialIcons' => {
+          _type == 'icons' => {
             platforms[] {
               platform,
               url,
-              icon
+              // icon
             }
           },
           _type == 'address' => {

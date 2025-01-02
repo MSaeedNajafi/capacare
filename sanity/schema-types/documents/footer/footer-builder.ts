@@ -41,7 +41,7 @@ export const footerBuilder = defineType({
                 { type: 'reference', to: [{ type: 'navigation' }] },
                 { type: 'logo' },
                 { type: 'description' },
-                { type: 'socialIcons' },
+                { type: 'icons' },
                 { type: 'address' },
                 { type: 'separator' },
               ],

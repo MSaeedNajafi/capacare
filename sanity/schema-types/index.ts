@@ -40,7 +40,7 @@ import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/don
 import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
 import { logo } from '@/sanity/schema-types/fields/logo';
 import { description } from '@/sanity/schema-types/fields/description';
-import { socialIcons } from '@/sanity/schema-types/fields/social-icons';
+import { Icons as icons } from '@/sanity/schema-types/fields/icons';
 import { address } from '@/sanity/schema-types/fields/address';
 import { separator } from '@/sanity/schema-types/fields/separator';
 import { footerBuilder } from '@/sanity/schema-types/documents/footer/footer-builder';
@@ -56,7 +56,7 @@ const fields = [
   iconItem,
   logo,
   description,
-  socialIcons,
+  icons,
   address,
   separator,
 ];
