@@ -1,37 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import {
-  ConsentCategory,
-  ConsentPreferences,
-  CookieCategories,
-  CookieCategoryInfo,
-  isValidCategory,
-  isValidPreferences,
-} from '@/lib/common-types/consent';
-
-const cookieCategories: CookieCategories = {
-  necessary: {
-    title: 'Essential Cookies',
-    description:
-      'Required for the website to function properly. These cookies enable basic functions like page navigation, secure areas, and proper website operation.',
-    required: true,
-  },
-  functional: {
-    title: 'Functional Cookies',
-    description:
-      'Enable enhanced features and website performance monitoring through Vercels platform. These cookies help us improve your experience.',
-  },
-  recaptcha: {
-    title: 'Security Cookies (reCAPTCHA)',
-    description: 'Power our anti-spam system to protect our contact forms from automated bots. These cookies are from Google reCAPTCHA service.',
-  },
-  payment: {
-    title: 'Payment Processing Cookies',
-    description:
-      'Enable secure donation processing through Stripe. These cookies are essential only when making donations and are only set when you use the donation feature.',
-  },
-};
+import { ConsentCategory, ConsentPreferences, CookieCategoryInfo, isValidCategory, isValidPreferences } from '@/lib/common-types/consent';
+import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-settings-button';
+import { removeCookies } from '@/utils/clear-cookies';
+import { cookieCategories } from '@/components/cookie-consent-manager/cookie-categories';
 
 interface PreferencesToggleProps {
   category: ConsentCategory;
@@ -39,54 +12,6 @@ interface PreferencesToggleProps {
   onChange: () => void;
   disabled: boolean;
 }
-
-const removeCookies = (revokedCategories: ConsentCategory[]): void => {
-  const removeStripeMCookie = () => {
-    const domains = ['m.stripe.com', '.m.stripe.com', 'stripe.com', '.stripe.com'];
-
-    domains.forEach((domain) => {
-      document.cookie = `m=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure; samesite=none`;
-      document.cookie = `m=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure`;
-    });
-  };
-
-  const cookies = document.cookie.split(';');
-
-  revokedCategories.forEach((category) => {
-    if (category === 'payment') {
-      removeStripeMCookie();
-
-      cookies.forEach((cookie) => {
-        const [name] = cookie.split('=').map((c) => c.trim());
-        if (name.includes('stripe') || name === 'm') {
-          const domains = ['.stripe.com', 'm.stripe.com', 'b.stripe.com', '.stripe.network', window.location.hostname];
-
-          domains.forEach((domain) => {
-            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure; samesite=none`;
-          });
-        }
-      });
-    }
-  });
-
-  const verifyMCookieRemoval = () => {
-    const allCookies = document.cookie.split(';');
-    return !allCookies.some((cookie) => cookie.trim().startsWith('m='));
-  };
-
-  if (!verifyMCookieRemoval()) {
-    const iframe = document.createElement('iframe');
-    iframe.style.display = 'none';
-    iframe.src = 'about:blank';
-    document.body.appendChild(iframe);
-
-    if (iframe.contentWindow) {
-      iframe.contentWindow.document.cookie = 'm=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=m.stripe.com; secure; samesite=none';
-    }
-
-    document.body.removeChild(iframe);
-  }
-};
 
 export const CookieConsentManager = () => {
   const [showBanner, setShowBanner] = useState(false);
@@ -206,7 +131,7 @@ export const CookieConsentManager = () => {
     const previousPreferences = rawData;
     const revokedCategories = Object.keys(previousPreferences)
       .filter(isValidCategory)
-      .filter((category) => previousPreferences[category] === true && preferences[category] === false);
+      .filter((category) => previousPreferences[category] === true && !preferences[category]);
 
     if (revokedCategories.includes('payment')) {
       removeCookies(revokedCategories);
@@ -256,26 +181,19 @@ export const CookieConsentManager = () => {
   }
 
   if (!showBanner && !showPreferences) {
-    return (
-      <button
-        onClick={() => setShowPreferences(true)}
-        className="fixed bottom-4 right-4 z-50 rounded-md border border-danger-500
-                    bg-secondary-500 px-4 py-2 font-body text-danger-500
-                    shadow-lg transition-colors duration-200 hover:bg-secondary-600"
-        aria-label="Cookie Settings"
-      >
-        Cookie Settings
-      </button>
-    );
+    return <CookieSettingsButton onOpenSettings={() => setShowPreferences(true)} />;
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-danger-500/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-danger-500/50 sm:items-end">
       {showPreferences ? (
         <div
-          className="fixed left-1/2 top-1/2 z-[51] max-h-[90vh] w-11/12
-                        max-w-2xl -translate-x-1/2 -translate-y-1/2 transform overflow-y-auto
-                        rounded-lg border border-danger-500 bg-secondary-500 p-8 shadow-xl"
+          className="fixed bottom-0 z-[51] max-h-[90vh] w-full transform
+                    overflow-y-auto rounded-t-lg border border-danger-500
+                    bg-secondary-500 p-4 shadow-xl
+                    sm:bottom-auto sm:left-1/2 sm:top-1/2
+                    sm:w-11/12 sm:max-w-2xl sm:-translate-x-1/2
+                    sm:-translate-y-1/2 sm:rounded-lg sm:p-8"
           role="dialog"
           aria-label="Cookie Preferences"
         >
@@ -299,19 +217,20 @@ export const CookieConsentManager = () => {
             </div>
           ))}
 
-          <div className="flex justify-end gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
               onClick={() => setShowPreferences(false)}
-              className="rounded-md border border-danger-600 bg-danger-500 px-4
-                                py-2 font-body text-secondary-500 transition-colors
-                                duration-200 hover:bg-danger-600"
+              className="w-full rounded-md border border-danger-600 bg-danger-500
+                        px-4 py-2 font-body text-secondary-500 transition-colors
+                        duration-200 hover:bg-danger-600 sm:w-auto"
             >
               Cancel
             </button>
             <button
               onClick={handleSavePreferences}
-              className="rounded-md bg-primary-500 px-4 py-2 font-body
-                                text-secondary-500 transition-colors duration-200 hover:bg-primary-600"
+              className="w-full rounded-md bg-primary-500 px-4 py-2 font-body
+                        text-secondary-500 transition-colors duration-200
+                        hover:bg-primary-600 sm:w-auto"
             >
               Save Preferences
             </button>
@@ -319,8 +238,9 @@ export const CookieConsentManager = () => {
         </div>
       ) : (
         <div
-          className="mx-auto w-full max-w-3xl rounded-t-lg border-x border-t
-                        border-danger-500 bg-secondary-500 p-6 shadow-xl"
+          className="mx-4 w-full max-w-3xl rounded-t-lg border-x border-t
+                    border-danger-500 bg-secondary-500 p-4 shadow-xl sm:mx-auto
+                    sm:p-6"
           role="alertdialog"
           aria-label="Cookie Consent"
         >
@@ -333,25 +253,25 @@ export const CookieConsentManager = () => {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
               onClick={handleEssentialOnly}
-              className="rounded-md border border-danger-600 bg-danger-500 px-4
-                                py-2 font-body text-secondary-500 transition-colors
-                                duration-200 hover:bg-danger-600"
+              className="w-full rounded-md border border-danger-600 bg-danger-500
+                        px-4 py-2 font-body text-secondary-500 transition-colors
+                        duration-200 hover:bg-danger-600 sm:w-auto"
             >
               Essential Only
             </button>
             <button
               onClick={() => setShowPreferences(true)}
-              className="rounded-md border border-danger-600 bg-danger-500 px-4
-                                py-2 font-body text-secondary-500 transition-colors
-                                duration-200 hover:bg-danger-600"
+              className="w-full rounded-md border border-danger-600 bg-danger-500
+                        px-4 py-2 font-body text-secondary-500 transition-colors
+                        duration-200 hover:bg-danger-600 sm:w-auto"
             >
               Customize
             </button>
             <button
               onClick={handleAcceptAll}
-              className="rounded-md border border-primary-600 bg-primary-500 px-4
-                                py-2 font-body text-secondary-500 transition-colors
-                                duration-200 hover:bg-primary-600 sm:ml-2"
+              className="w-full rounded-md border border-primary-600 bg-primary-500
+                        px-4 py-2 font-body text-secondary-500 transition-colors
+                        duration-200 hover:bg-primary-600 sm:w-auto"
             >
               Accept All
             </button>

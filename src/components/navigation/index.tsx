@@ -6,6 +6,7 @@ import { FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { NavItem } from '@/lib/common-types/nav-item';
 import { NavLinkItem } from './NavLinkItem';
+import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-settings-button';
 
 interface NavProp {
   navItems: NavItem[];
@@ -43,16 +44,28 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
             />
           ))}
         </div>
-        <Button
-          color={CustomButtonColor.Primary}
-          size="md"
-          isDonateButton
-          endContentIcon={<FaHeart />}
-          onClick={() => router.push('/donate')}
-          className={classNames(isMobileMenuOpen ? 'w-full' : '', 'shadow-lg')}
-        >
-          Donate
-        </Button>
+        <div className={classNames('flex items-center gap-2', isMobileMenuOpen ? 'w-full flex-col' : '')}>
+          <Button
+            color={CustomButtonColor.Primary}
+            size="md"
+            isDonateButton
+            endContentIcon={<FaHeart />}
+            onClick={() => router.push('/donate')}
+            className={classNames(isMobileMenuOpen ? 'w-full' : '', 'shadow-lg')}
+          >
+            Donate
+          </Button>
+          {isMobileMenuOpen && (
+            <CookieSettingsButton
+              variant="inline"
+              onOpenSettings={() => {
+                window.dispatchEvent(new Event('openCookieSettings'));
+                setMobileMenuOpen(false);
+              }}
+              className="flex w-full justify-center rounded-md md:hidden"
+            />
+          )}
+        </div>
       </div>
     </nav>
   );
