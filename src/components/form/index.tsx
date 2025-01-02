@@ -7,7 +7,7 @@ import { LoadingSpinner } from '@/components/loading-spinner';
 import { FormRenderer } from '@/components/form/form-renderer';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 
-function ContactFormContent({ form }: ContactFormProps) {
+export function ContactForm({ form }: ContactFormProps) {
   const { isChecking, consentStatus } = useCookieConsent(['recaptcha']);
 
   if (isChecking) {
@@ -18,13 +18,9 @@ function ContactFormContent({ form }: ContactFormProps) {
     return <ReCaptchaConsentPlaceholder />;
   }
 
-  return <FormRenderer form={form} />;
-}
-
-export function ContactForm(props: ContactFormProps) {
   return (
     <ReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_CAPTCHA_KEY}>
-      <ContactFormContent {...props} />
+      <FormRenderer form={form} />
     </ReCaptchaProvider>
   );
 }
