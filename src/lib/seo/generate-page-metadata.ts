@@ -9,11 +9,11 @@ interface MetadataDefaults {
 
 const PAGE_DEFAULTS: Record<Pages, MetadataDefaults> = {
   home: {
-    title: 'Capacare | Medical Education for Healthcare in Africa',
+    title: 'Home | Capacare',
     description: 'Capacare provides medical education and training to increase the number of skilled staff at district hospitals',
   },
   about: {
-    title: 'About Capacare | Our Medical Education Mission',
+    title: 'About | Capacare',
     description: "Learn about Capacare's mission to transform healthcare through medical education in Africa.",
   },
   news: {
