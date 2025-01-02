@@ -7,7 +7,7 @@ import type { Metadata } from 'next';
 import { Nunito_Sans, Raleway } from 'next/font/google';
 import { ScrollIndicator } from '@/components/common/scroll-indicator';
 import { getNavigation } from '@/lib/sanity/get-navigation';
-import { getFooter } from '@/lib/sanity/get-footer';
+import { getSiteFooter } from '@/lib/sanity/get-footer';
 
 const nunitoSans = Nunito_Sans({
   weight: ['900'], // Black
@@ -65,7 +65,10 @@ export default async function RootLayout({
     return item.isEnabled;
   });
 
-  const footerData = await getFooter();
+  const getFoter = await getSiteFooter();
+  const { footer } = getFoter;
+
+  // console.log('footer ', footer);
 
   return (
     <html lang="en">
@@ -73,7 +76,7 @@ export default async function RootLayout({
         <NextUIProvider>
           <Header className="header-container" navItems={enabledNavItems} />
           <main className="main-container">{children}</main>
-          <Footer className="footer-container" footerData={footerData} />
+          <Footer className="footer-container" footerData={footer} />
           <ScrollIndicator />
         </NextUIProvider>
       </body>

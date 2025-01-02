@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
-export const footer = defineType({
-  name: 'footer',
+export const footerBuilder = defineType({
+  name: 'footerBuilder',
   title: 'Footer',
   type: 'document',
   fields: [

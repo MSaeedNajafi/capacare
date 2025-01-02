@@ -52,5 +52,5 @@ export const structure = (S: StructureBuilder) =>
       addDocumentTypeListItem(S, 'reportSection', 'Report Sections', BsList),
       addDocumentTypeListItem(S, 'report', 'Report items', BsList),
 
-      addDocumentTypeListItem(S, 'footer', 'Footer', BsGrid),
+      addDocumentTypeListItem(S, 'footerBuilder', 'Footers', BsGrid),
     ]);
