@@ -1,9 +1,15 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ConsentCategory, ConsentPreferences, CookieCategories, CookieCategoryInfo } from '@/lib/common-types/consent';
+import {
+  ConsentCategory,
+  ConsentPreferences,
+  CookieCategories,
+  CookieCategoryInfo,
+  isValidCategory,
+  isValidPreferences,
+} from '@/lib/common-types/consent';
 
-// Define our cookie categories with clear descriptions for users
 const cookieCategories: CookieCategories = {
   necessary: {
     title: 'Essential Cookies',
@@ -27,7 +33,6 @@ const cookieCategories: CookieCategories = {
   },
 };
 
-// Props for the toggle switch subcomponent
 interface PreferencesToggleProps {
   category: ConsentCategory;
   checked: boolean;
@@ -35,13 +40,58 @@ interface PreferencesToggleProps {
   disabled: boolean;
 }
 
+const removeCookies = (revokedCategories: ConsentCategory[]): void => {
+  const removeStripeMCookie = () => {
+    const domains = ['m.stripe.com', '.m.stripe.com', 'stripe.com', '.stripe.com'];
+
+    domains.forEach((domain) => {
+      document.cookie = `m=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure; samesite=none`;
+      document.cookie = `m=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure`;
+    });
+  };
+
+  const cookies = document.cookie.split(';');
+
+  revokedCategories.forEach((category) => {
+    if (category === 'payment') {
+      removeStripeMCookie();
+
+      cookies.forEach((cookie) => {
+        const [name] = cookie.split('=').map((c) => c.trim());
+        if (name.includes('stripe') || name === 'm') {
+          const domains = ['.stripe.com', 'm.stripe.com', 'b.stripe.com', '.stripe.network', window.location.hostname];
+
+          domains.forEach((domain) => {
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; secure; samesite=none`;
+          });
+        }
+      });
+    }
+  });
+
+  const verifyMCookieRemoval = () => {
+    const allCookies = document.cookie.split(';');
+    return !allCookies.some((cookie) => cookie.trim().startsWith('m='));
+  };
+
+  if (!verifyMCookieRemoval()) {
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = 'about:blank';
+    document.body.appendChild(iframe);
+
+    if (iframe.contentWindow) {
+      iframe.contentWindow.document.cookie = 'm=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=m.stripe.com; secure; samesite=none';
+    }
+
+    document.body.removeChild(iframe);
+  }
+};
+
 export const CookieConsentManager = () => {
-  // State Management
   const [showBanner, setShowBanner] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
-
-  // Initialize preferences with necessary cookies enabled by default
   const [preferences, setPreferences] = useState<ConsentPreferences>({
     necessary: true,
     functional: false,
@@ -49,7 +99,6 @@ export const CookieConsentManager = () => {
     payment: false,
   });
 
-  // Effect to initialize consent management
   useEffect(() => {
     const initializeConsent = () => {
       const storedConsent = localStorage.getItem('cookieConsent');
@@ -58,11 +107,15 @@ export const CookieConsentManager = () => {
         setShowBanner(true);
       } else {
         try {
-          const savedPreferences = JSON.parse(storedConsent) as ConsentPreferences;
-          setPreferences(savedPreferences);
-          handleScriptLoading(savedPreferences);
+          const parsedData = JSON.parse(storedConsent);
+
+          if (isValidPreferences(parsedData)) {
+            setPreferences(parsedData);
+            handleScriptLoading(parsedData);
+          } else {
+            setShowBanner(true);
+          }
         } catch (e) {
-          console.error('Error parsing stored consent:', e);
           setShowBanner(true);
         }
       }
@@ -72,7 +125,6 @@ export const CookieConsentManager = () => {
     initializeConsent();
   }, []);
 
-  // Effect to listen for requests to open cookie settings
   useEffect(() => {
     const handleOpenSettings = () => {
       setShowPreferences(true);
@@ -83,9 +135,7 @@ export const CookieConsentManager = () => {
     return () => window.removeEventListener('openCookieSettings', handleOpenSettings);
   }, []);
 
-  // Function to handle script loading based on consent
   const handleScriptLoading = (consentPreferences: ConsentPreferences): void => {
-    // Handle reCAPTCHA loading
     if (consentPreferences.recaptcha) {
       const existingRecaptcha = document.querySelector('script[src*="recaptcha"]');
       if (!existingRecaptcha) {
@@ -97,7 +147,6 @@ export const CookieConsentManager = () => {
       }
     }
 
-    // Process other scripts based on their data-cookie-consent attribute
     const scripts = document.querySelectorAll('script[data-cookie-consent]');
     scripts.forEach((script) => {
       const category = script.getAttribute('data-cookie-consent') as ConsentCategory;
@@ -114,7 +163,6 @@ export const CookieConsentManager = () => {
     });
   };
 
-  // Cookie Management Functions
   const handleAcceptAll = (): void => {
     const allConsent: ConsentPreferences = {
       necessary: true,
@@ -128,8 +176,6 @@ export const CookieConsentManager = () => {
     handleScriptLoading(allConsent);
     setShowBanner(false);
     setShowPreferences(false);
-
-    // Dispatch storage event for cross-component communication
     window.dispatchEvent(new Event('storage'));
   };
 
@@ -146,18 +192,35 @@ export const CookieConsentManager = () => {
     handleScriptLoading(essentialConsent);
     setShowBanner(false);
     setShowPreferences(false);
-
-    // Dispatch storage event for cross-component communication
     window.dispatchEvent(new Event('storage'));
   };
 
-  const handleSavePreferences = (): void => {
-    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
-    handleScriptLoading(preferences);
-    setShowBanner(false);
-    setShowPreferences(false);
+  const handleSavePreferences = async (): Promise<void> => {
+    const rawData = JSON.parse(localStorage.getItem('cookieConsent') || '{}');
 
-    // Dispatch storage event for cross-component communication
+    if (!isValidPreferences(rawData)) {
+      console.error('Invalid preferences data in localStorage');
+      return;
+    }
+
+    const previousPreferences = rawData;
+    const revokedCategories = Object.keys(previousPreferences)
+      .filter(isValidCategory)
+      .filter((category) => previousPreferences[category] === true && preferences[category] === false);
+
+    if (revokedCategories.includes('payment')) {
+      removeCookies(revokedCategories);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      const mCookieStillExists = document.cookie.split(';').some((cookie) => cookie.trim().startsWith('m='));
+
+      if (mCookieStillExists) {
+        removeCookies(revokedCategories);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
+
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
     window.dispatchEvent(new Event('storage'));
     window.location.reload();
   };
@@ -171,37 +234,34 @@ export const CookieConsentManager = () => {
     }));
   };
 
-  // Toggle Switch Component
   const PreferencesToggle = ({ checked, onChange, disabled }: PreferencesToggleProps) => (
     <div className="relative inline-block h-6 w-12">
       <label className="relative block h-full w-full">
         <input type="checkbox" checked={checked} onChange={onChange} disabled={disabled} className="absolute h-0 w-0 opacity-0" />
         <span
           className={`absolute bottom-0 left-0 right-0 top-0 cursor-pointer 
-            ${checked ? 'bg-primary-500' : 'bg-default-600'} 
-            ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
-            rounded-full transition-colors duration-300
-            before:absolute before:bottom-0.5 before:left-0.5 before:h-5 before:w-5 
-            before:rounded-full before:bg-white before:transition-transform before:duration-300 
-            before:content-[''] ${checked ? 'before:translate-x-6' : ''}`}
+                        ${checked ? 'bg-primary-500' : 'bg-default-600'} 
+                        ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
+                        rounded-full transition-colors duration-300
+                        before:absolute before:bottom-0.5 before:left-0.5 before:h-5 before:w-5 
+                        before:rounded-full before:bg-white before:transition-transform before:duration-300 
+                        before:content-[''] ${checked ? 'before:translate-x-6' : ''}`}
         />
       </label>
     </div>
   );
 
-  // Don't render anything until initialization is complete
   if (!isInitialized) {
     return null;
   }
 
-  // Render settings button when banner is hidden
   if (!showBanner && !showPreferences) {
     return (
       <button
         onClick={() => setShowPreferences(true)}
-        className={`fixed bottom-4 right-4 z-50 rounded-md border border-danger-500
-  bg-secondary-500 px-4 py-2 font-body text-danger-500
-  shadow-lg transition-colors duration-200 hover:bg-secondary-600`}
+        className="fixed bottom-4 right-4 z-50 rounded-md border border-danger-500
+                    bg-secondary-500 px-4 py-2 font-body text-danger-500
+                    shadow-lg transition-colors duration-200 hover:bg-secondary-600"
         aria-label="Cookie Settings"
       >
         Cookie Settings
@@ -209,15 +269,13 @@ export const CookieConsentManager = () => {
     );
   }
 
-  // Main Render
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-danger-500/50">
       {showPreferences ? (
-        // Preferences Panel
         <div
-          className={`fixed left-1/2 top-1/2 z-[51] max-h-[90vh] w-11/12
-            max-w-2xl -translate-x-1/2 -translate-y-1/2 transform overflow-y-auto 
-            rounded-lg border border-danger-500 bg-secondary-500 p-8 shadow-xl`}
+          className="fixed left-1/2 top-1/2 z-[51] max-h-[90vh] w-11/12
+                        max-w-2xl -translate-x-1/2 -translate-y-1/2 transform overflow-y-auto
+                        rounded-lg border border-danger-500 bg-secondary-500 p-8 shadow-xl"
           role="dialog"
           aria-label="Cookie Preferences"
         >
@@ -226,7 +284,6 @@ export const CookieConsentManager = () => {
             Customize your cookie preferences below. Some cookies are necessary for the website to function and cannot be disabled.
           </div>
 
-          {/* Cookie category toggles */}
           {(Object.entries(cookieCategories) as [ConsentCategory, CookieCategoryInfo][]).map(([category, { title, description, required }]) => (
             <div key={category} className="mb-6">
               <div className="mb-2 flex items-center justify-between">
@@ -242,30 +299,28 @@ export const CookieConsentManager = () => {
             </div>
           ))}
 
-          {/* Action buttons */}
           <div className="flex justify-end gap-4">
             <button
               onClick={() => setShowPreferences(false)}
               className="rounded-md border border-danger-600 bg-danger-500 px-4
-                py-2 font-body text-secondary-500 transition-colors
-                duration-200 hover:bg-danger-600"
+                                py-2 font-body text-secondary-500 transition-colors
+                                duration-200 hover:bg-danger-600"
             >
               Cancel
             </button>
             <button
               onClick={handleSavePreferences}
               className="rounded-md bg-primary-500 px-4 py-2 font-body
-                text-secondary-500 transition-colors duration-200 hover:bg-primary-600"
+                                text-secondary-500 transition-colors duration-200 hover:bg-primary-600"
             >
               Save Preferences
             </button>
           </div>
         </div>
       ) : (
-        // Initial Consent Banner
         <div
-          className={`mx-auto w-full max-w-3xl rounded-t-lg border-x border-t
-  border-danger-500 bg-secondary-500 p-6 shadow-xl`}
+          className="mx-auto w-full max-w-3xl rounded-t-lg border-x border-t
+                        border-danger-500 bg-secondary-500 p-6 shadow-xl"
           role="alertdialog"
           aria-label="Cookie Consent"
         >
@@ -279,24 +334,24 @@ export const CookieConsentManager = () => {
             <button
               onClick={handleEssentialOnly}
               className="rounded-md border border-danger-600 bg-danger-500 px-4
-                py-2 font-body text-secondary-500 transition-colors
-                duration-200 hover:bg-danger-600"
+                                py-2 font-body text-secondary-500 transition-colors
+                                duration-200 hover:bg-danger-600"
             >
               Essential Only
             </button>
             <button
               onClick={() => setShowPreferences(true)}
               className="rounded-md border border-danger-600 bg-danger-500 px-4
-                py-2 font-body text-secondary-500 transition-colors
-                duration-200 hover:bg-danger-600"
+                                py-2 font-body text-secondary-500 transition-colors
+                                duration-200 hover:bg-danger-600"
             >
               Customize
             </button>
             <button
               onClick={handleAcceptAll}
               className="rounded-md border border-primary-600 bg-primary-500 px-4
-                py-2 font-body text-secondary-500 transition-colors
-                duration-200 hover:bg-primary-600 sm:ml-2"
+                                py-2 font-body text-secondary-500 transition-colors
+                                duration-200 hover:bg-primary-600 sm:ml-2"
             >
               Accept All
             </button>
