@@ -5,21 +5,22 @@ import React, { useEffect, useState } from 'react';
 // Type Definitions
 // ---------------
 
-// Define the possible categories of cookies we'll manage
-type ConsentCategory = 'necessary' | 'functionality' | 'tracking' | 'targeting';
+// Define the categories of cookies we'll manage
+type ConsentCategory = 'necessary' | 'functional' | 'recaptcha' | 'payment';
 
-// Interface for tracking the consent status of each cookie category
+// Interface for tracking consent status of each cookie category
 interface ConsentPreferences {
-  necessary: boolean;
-  functionality: boolean;
-  tracking: boolean;
-  targeting: boolean;
+  necessary: boolean; // Vercel essential deployment cookies
+  functional: boolean; // Vercel enhancement cookies (A/B testing, etc.)
+  recaptcha: boolean; // Google reCAPTCHA cookies
+  payment: boolean; // Stripe payment processing cookies
 }
 
 // Interface for storing information about each cookie category
 interface CookieCategoryInfo {
   title: string;
   description: string;
+  required?: boolean; // If true, this category cannot be disabled
 }
 
 // Type for mapping cookie categories to their information
@@ -35,20 +36,28 @@ interface PreferencesToggleProps {
   disabled: boolean;
 }
 
+// Cookie domain configurations for cleanup
+const COOKIE_DOMAINS = {
+  google: '.google.com',
+  stripe: '.stripe.com',
+  vercel: '.vercel.app',
+} as const;
+
 // Main Component
 // -------------
-export const CookieConsent = () => {
+export const CookieConsent: React.FC = () => {
   // State Management
   // ---------------
   const [showConsent, setShowConsent] = useState<boolean>(false);
   const [showPreferences, setShowPreferences] = useState<boolean>(false);
+  const [isInitialized, setIsInitialized] = useState<boolean>(false);
 
   // Initialize consent preferences with necessary cookies enabled by default
   const [preferences, setPreferences] = useState<ConsentPreferences>({
-    necessary: true,
-    functionality: false,
-    tracking: false,
-    targeting: false,
+    necessary: true, // Always true and cannot be disabled
+    functional: false,
+    recaptcha: false,
+    payment: false,
   });
 
   // Cookie Category Definitions
@@ -56,20 +65,104 @@ export const CookieConsent = () => {
   const cookieCategories: CookieCategories = {
     necessary: {
       title: 'Essential Cookies',
-      description: 'Required for the website to function properly. Cannot be disabled.',
+      description:
+        'Required for the website to function properly. These cookies enable basic functions like page navigation and access to secure areas of the website.',
+      required: true,
     },
-    functionality: {
-      title: 'Functionality Cookies',
-      description: 'Enable enhanced features and personalization.',
+    functional: {
+      title: 'Functional Cookies',
+      description: 'Enable enhanced features and website performance monitoring through Vercel platform.',
     },
-    tracking: {
-      title: 'Analytics Cookies',
-      description: 'Help us understand how visitors interact with our website.',
+    recaptcha: {
+      title: 'Security Cookies (reCAPTCHA)',
+      description: 'Power our anti-spam system to protect our contact forms from automated bots. These cookies are from Google reCAPTCHA service.',
     },
-    targeting: {
-      title: 'Marketing Cookies',
-      description: 'Used to deliver personalized advertisements.',
+    payment: {
+      title: 'Payment Processing Cookies',
+      description:
+        'Enable secure donation processing through Stripe. These cookies are essential only when making donations and are only set when you use the donation feature.',
     },
+  };
+
+  // Cookie Management Functions
+  // -------------------------
+
+  // Function to clean up cookies based on user preferences
+  const manageCookies = (preferences: ConsentPreferences) => {
+    const cookies = document.cookie.split(';');
+
+    cookies.forEach((cookie) => {
+      const [name] = cookie.split('=');
+      const trimmedName = name.trim();
+
+      // Handle Vercel cookies - keep necessary ones
+      if (trimmedName.startsWith('__vercel')) {
+        if (!preferences.necessary && !trimmedName.includes('_live_token')) {
+          removeCookie(trimmedName, COOKIE_DOMAINS.vercel);
+        }
+        return;
+      }
+
+      // Handle Google cookies (reCAPTCHA)
+      if ((trimmedName.includes('google') || trimmedName.startsWith('_ga')) && !preferences.recaptcha) {
+        removeCookie(trimmedName, COOKIE_DOMAINS.google);
+      }
+
+      // Handle Stripe cookies
+      if (trimmedName.includes('stripe') && !preferences.payment) {
+        removeCookie(trimmedName, COOKIE_DOMAINS.stripe);
+      }
+    });
+  };
+
+  // Helper function to remove a cookie
+  const removeCookie = (name: string, domain: string) => {
+    const cookieOptions = [`${name}=`, 'expires=Thu, 01 Jan 1970 00:00:00 GMT', 'path=/', `domain=${domain}`].join('; ');
+
+    document.cookie = cookieOptions;
+  };
+
+  // Function to handle loading of scripts based on consent
+  const handleScriptLoading = (consentPreferences: ConsentPreferences): void => {
+    // Handle reCAPTCHA loading
+    const existingRecaptcha = document.querySelector('script[src*="recaptcha"]');
+    if (consentPreferences.recaptcha && !existingRecaptcha) {
+      const recaptchaScript = document.createElement('script');
+      recaptchaScript.src = 'https://www.google.com/recaptcha/api.js';
+      recaptchaScript.async = true;
+      recaptchaScript.defer = true;
+      document.body.appendChild(recaptchaScript);
+    }
+
+    // Handle Stripe loading
+    const existingStripe = document.querySelector('script[src*="stripe"]');
+    if (consentPreferences.payment && !existingStripe) {
+      const stripeScript = document.createElement('script');
+      stripeScript.src = 'https://js.stripe.com/v3/';
+      stripeScript.async = true;
+      document.body.appendChild(stripeScript);
+    }
+
+    // Handle other scripts with data-cookie-consent attribute
+    const scripts = document.querySelectorAll('script[data-cookie-consent]');
+    scripts.forEach((script) => {
+      const consentLevel = script.getAttribute('data-cookie-consent') as ConsentCategory;
+      if (consentPreferences[consentLevel]) {
+        const newScript = document.createElement('script');
+
+        // Copy all attributes except data-cookie-consent
+        Array.from(script.attributes).forEach((attr) => {
+          if (attr.name !== 'data-cookie-consent') {
+            newScript.setAttribute(attr.name, attr.value);
+          }
+        });
+
+        newScript.textContent = script.textContent;
+        if (script.parentNode) {
+          script.parentNode.replaceChild(newScript, script);
+        }
+      }
+    });
   };
 
   // Effects
@@ -84,56 +177,29 @@ export const CookieConsent = () => {
         const savedPreferences = JSON.parse(storedConsent) as ConsentPreferences;
         setPreferences(savedPreferences);
         handleScriptLoading(savedPreferences);
+        manageCookies(savedPreferences);
       } catch (e) {
         console.error('Error parsing stored consent:', e);
         setShowConsent(true);
       }
     }
+    setIsInitialized(true);
   }, []);
-
-  // Utility Functions
-  // ----------------
-
-  // Function to handle loading of scripts based on consent
-  const handleScriptLoading = (consentPreferences: ConsentPreferences): void => {
-    const scripts = document.querySelectorAll('script[data-cookie-consent]');
-
-    scripts.forEach((script) => {
-      const consentLevel = script.getAttribute('data-cookie-consent') as ConsentCategory;
-
-      if (consentPreferences[consentLevel]) {
-        const newScript = document.createElement('script');
-
-        // Copy all attributes except data-cookie-consent
-        Array.from(script.attributes).forEach((attr) => {
-          if (attr.name !== 'data-cookie-consent') {
-            newScript.setAttribute(attr.name, attr.value);
-          }
-        });
-
-        newScript.type = 'text/javascript';
-        newScript.textContent = script.textContent;
-
-        if (script.parentNode) {
-          script.parentNode.replaceChild(newScript, script);
-        }
-      }
-    });
-  };
 
   // Consent Management Functions
   // --------------------------
   const handleAcceptAll = (): void => {
     const allConsent: ConsentPreferences = {
       necessary: true,
-      functionality: true,
-      tracking: true,
-      targeting: true,
+      functional: true,
+      recaptcha: true,
+      payment: true,
     };
 
     setPreferences(allConsent);
     localStorage.setItem('cookieConsent', JSON.stringify(allConsent));
     handleScriptLoading(allConsent);
+    manageCookies(allConsent);
     setShowConsent(false);
     setShowPreferences(false);
   };
@@ -141,14 +207,15 @@ export const CookieConsent = () => {
   const handleEssentialOnly = (): void => {
     const essentialConsent: ConsentPreferences = {
       necessary: true,
-      functionality: false,
-      tracking: false,
-      targeting: false,
+      functional: false,
+      recaptcha: false,
+      payment: false,
     };
 
     setPreferences(essentialConsent);
     localStorage.setItem('cookieConsent', JSON.stringify(essentialConsent));
     handleScriptLoading(essentialConsent);
+    manageCookies(essentialConsent);
     setShowConsent(false);
     setShowPreferences(false);
   };
@@ -156,12 +223,13 @@ export const CookieConsent = () => {
   const handleSavePreferences = (): void => {
     localStorage.setItem('cookieConsent', JSON.stringify(preferences));
     handleScriptLoading(preferences);
+    manageCookies(preferences);
     setShowConsent(false);
     setShowPreferences(false);
   };
 
   const handlePreferenceChange = (category: ConsentCategory): void => {
-    if (category === 'necessary') return; // Necessary cookies can't be disabled
+    if (cookieCategories[category].required) return;
 
     setPreferences((prev) => ({
       ...prev,
@@ -188,6 +256,11 @@ export const CookieConsent = () => {
     </div>
   );
 
+  // Only render after initialization to prevent flash of content
+  if (!isInitialized) {
+    return null;
+  }
+
   // Render Functions
   // --------------
 
@@ -212,8 +285,8 @@ export const CookieConsent = () => {
         // Preferences Panel
         <div
           className="fixed left-1/2 top-1/2 z-[51] max-h-[90vh] w-11/12
-          max-w-2xl -translate-x-1/2 -translate-y-1/2 transform overflow-y-auto rounded-lg border
-          border-danger-500 bg-secondary-500 p-8 shadow-xl"
+            max-w-2xl -translate-x-1/2 -translate-y-1/2 transform overflow-y-auto
+            rounded-lg border border-danger-500 bg-secondary-500 p-8 shadow-xl"
         >
           <div className="mb-4 font-heading text-xl font-bold text-danger-500">Cookie Preferences</div>
           <div className="mb-6 font-body leading-relaxed text-danger-500">
@@ -221,7 +294,7 @@ export const CookieConsent = () => {
           </div>
 
           {/* Cookie category toggles */}
-          {(Object.entries(cookieCategories) as [ConsentCategory, CookieCategoryInfo][]).map(([category, { title, description }]) => (
+          {(Object.entries(cookieCategories) as [ConsentCategory, CookieCategoryInfo][]).map(([category, { title, description, required }]) => (
             <div key={category} className="mb-6">
               <div className="mb-2 flex items-center justify-between">
                 <div className="font-heading font-semibold text-danger-500">{title}</div>
@@ -229,7 +302,7 @@ export const CookieConsent = () => {
                   category={category}
                   checked={preferences[category]}
                   onChange={() => handlePreferenceChange(category)}
-                  disabled={category === 'necessary'}
+                  disabled={required || false}
                 />
               </div>
               <div className="font-body text-sm text-danger-400">{description}</div>
@@ -258,12 +331,13 @@ export const CookieConsent = () => {
         // Initial Consent Banner
         <div
           className="mx-auto w-full max-w-3xl rounded-t-lg border-x border-t
-          border-danger-500 bg-secondary-500 p-6 shadow-xl"
+            border-danger-500 bg-secondary-500 p-6 shadow-xl"
         >
           <div className="mb-4 font-heading text-xl font-bold text-danger-500">Cookie Consent</div>
           <div className="mb-6 font-body leading-relaxed text-danger-500">
-            We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. You can choose to accept all
-            cookies or customize your preferences.
+            We use cookies to enhance your browsing experience and protect our website from spam. Essential cookies help our website function
+            properly. Additional cookies are used for security (reCAPTCHA) and payment processing (Stripe) when you use those features. You can choose
+            to accept all cookies or customize your preferences.
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
@@ -296,3 +370,5 @@ export const CookieConsent = () => {
     </div>
   );
 };
+
+export default CookieConsent;
