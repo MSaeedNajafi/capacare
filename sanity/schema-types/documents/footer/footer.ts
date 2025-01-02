@@ -11,6 +11,7 @@ export const footer = defineType({
       title: 'Site Footer',
       to: [{ type: 'footerBuilder' }],
       description: 'Select a footer to be used across the entire website.',
+      validation: (Rule) => Rule.required().error('You must select a footer.'),
     }),
   ],
   preview: {
