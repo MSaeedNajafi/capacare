@@ -68,9 +68,9 @@ export default async function RootLayout({
   const getFoter = await getSiteFooter();
   const { footer } = getFoter;
 
-  console.log('footer ', footer);
+  // console.log('footer ', footer);
   // footer.columns.map((c) => {
-  //   console.log('c => ', c);
+  //   console.log('c => ', c.content);
   // });
 
   return (

@@ -1,5 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
+import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
+import { Logo } from '@/components/common/logo';
+import { Text } from '@/components/common/text';
 
 interface FooterProps {
   footerData: any;
@@ -11,9 +14,9 @@ export function Footer({ footerData, className }: FooterProps) {
 
   return (
     <footer className={classNames(className, 'bg-warning-500 py-8 text-white')}>
-      <div className="container mx-auto px-4">
+      <div className="mx-auto ">
         {/* Flex container for the footer columns */}
-        <div className="flex flex-wrap justify-center space-x-4 md:justify-between">
+        <div className="flex flex-wrap justify-center md:justify-between">
           {footerData.columns.map((column: any, index: number) => {
             // Determine the number of columns in the row
             const columnCount = column.columnCount || 1; // Default to 1 column if not provided
@@ -36,7 +39,7 @@ export function Footer({ footerData, className }: FooterProps) {
             }
 
             return (
-              <div key={index} className={classNames('footer-column', flexClass, justifyClass, 'mb-4')}>
+              <div key={index} className={classNames('footer-column', flexClass, justifyClass)}>
                 {column.showHeader && column.title && <h3 className="text-center text-xl font-semibold">{column.title}</h3>}
                 {column.content.map((item: any, idx: number) => {
                   switch (item._type) {
@@ -53,16 +56,19 @@ export function Footer({ footerData, className }: FooterProps) {
                         </ul>
                       );
                     case 'logo':
+                      const logoUrl = getUrlForSanityImage(item.image)?.url() ?? ''; // Resolve the image URL
+                      console.log('logoUrl ', logoUrl);
                       return (
                         <div key={idx} className="flex justify-center">
-                          <img src={item.image} alt={item.altText} className="h-auto max-w-full" />
+                          <Logo src={logoUrl} width={350} />
                         </div>
                       );
+
                     case 'description':
                       return (
-                        <p key={idx} className="text-center">
-                          <i className={item.icon}></i> {item.text}
-                        </p>
+                        <Text key={idx} className="mb-4 text-xs text-default-700">
+                          {item.text}
+                        </Text>
                       );
                     case 'socialIcons':
                       return (
