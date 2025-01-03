@@ -4,6 +4,8 @@ import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanit
 import { Logo } from '@/components/common/logo';
 import { Text } from '@/components/common/text';
 import { FooterIcons } from '@/components/common/footer-icons';
+import { SocialIcon } from '../common/social-icon';
+import { FiMapPin } from 'react-icons/fi';
 
 interface FooterProps {
   footerData: any;
@@ -16,10 +18,8 @@ export function Footer({ footerData, className }: FooterProps) {
   return (
     <footer className={classNames(className, 'bg-warning-500 py-8 text-white')}>
       <div className="mx-auto ">
-        {/* Flex container for the footer columns */}
-        <div className="flex flex-wrap justify-center md:justify-between">
+        <div className="flex flex-wrap justify-center space-x-4 md:justify-between">
           {footerData.columns.map((column: any, index: number) => {
-            // Determine the number of columns in the row
             const columnCount = column.columnCount || 1; // Default to 1 column if not provided
 
             // Dynamically set flex classes based on columnCount
@@ -41,7 +41,16 @@ export function Footer({ footerData, className }: FooterProps) {
 
             return (
               <div key={index} className={classNames('footer-column', flexClass, justifyClass)}>
-                {column.showHeader && column.title && <h3 className="text-center text-xl font-semibold">{column.title}</h3>}
+                {column.showHeader && (
+                  <div className="mb-4 flex flex-row items-center  gap-2.5">
+                    {column.showIconWithHeader && <SocialIcon size={20} Icon={FiMapPin} />}
+                    {column.title && (
+                      <Text className="font-bold text-primary-400" variant="h6">
+                        {column.title}
+                      </Text>
+                    )}
+                  </div>
+                )}
                 {column.content.map((item: any, idx: number) => {
                   switch (item._type) {
                     case 'navigation':
@@ -76,12 +85,24 @@ export function Footer({ footerData, className }: FooterProps) {
                           <FooterIcons icons={item.platforms} />
                         </div>
                       );
-
+                    // case 'address':
+                    //   return (
+                    //     <address key={idx} className="text-center">
+                    //       <i className={item.icon}></i> {item.addressLine}
+                    //     </address>
+                    //   );
                     case 'address':
                       return (
-                        <address key={idx} className="text-center">
-                          <i className={item.icon}></i> {item.addressLine}
-                        </address>
+                        <div key={idx} className="flex flex-row items-center gap-2.5">
+                          <address className="mb-4 mt-4 not-italic">
+                            {item.recipient && <Text className="text-default-700">{item.recipient}</Text>}
+                            {item.line1 && <Text className="text-default-700">{item.line1}</Text>}
+                            {item.line2 && <Text className="text-default-700">{item.line2}</Text>}
+                            {item.streetAddress && <Text className="text-default-700">{item.streetAddress}</Text>}
+                            {item.postalCode && item.city && <Text className="text-default-700">{`${item.city}, ${item.postalCode}`}</Text>}
+                            {item.country && <Text className="text-default-700">{item.country}</Text>}
+                          </address>
+                        </div>
                       );
                     case 'separator':
                       return <hr key={idx} className="my-4 border-t border-white" />;
@@ -97,7 +118,9 @@ export function Footer({ footerData, className }: FooterProps) {
 
       {footerData.copyright && (
         <div className="footer-copyright mt-8 text-center">
-          <p>{footerData.copyright}</p>
+          <Text>
+            {new Date().getFullYear()} © {footerData.copyright}
+          </Text>
         </div>
       )}
     </footer>

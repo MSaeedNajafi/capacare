@@ -17,7 +17,6 @@ type FooterIconsProps = {
 };
 
 export const FooterIcons: React.FC<FooterIconsProps> = ({ icons }) => {
-  console.log('icons ', icons);
   return (
     <div className="flex space-x-4">
       {icons.map((icon, idx) => {

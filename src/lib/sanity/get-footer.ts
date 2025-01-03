@@ -8,6 +8,7 @@ const siteFooterQuery = groq`
       columns[]{
         title,
         showHeader,
+        showIconWithHeader,
         content[]{
           ...,
           _type == 'navigation' => {
@@ -32,8 +33,12 @@ const siteFooterQuery = groq`
             }
           },
           _type == 'address' => {
-            addressLine,
-            icon
+            recipient,
+            line1,
+            line2,
+            city,
+            postalCode,
+            country
           },
           _type == 'separator' => {
             style

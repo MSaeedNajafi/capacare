@@ -31,8 +31,17 @@ export const footerBuilder = defineType({
               title: 'Show Column Header',
               type: 'boolean',
               description: 'Toggle to show or hide the column header.',
-              initialValue: true, // Default value
+              initialValue: true,
             }),
+            defineField({
+              name: 'showIconWithHeader',
+              title: 'Show Icon with Header',
+              type: 'boolean',
+              description: 'Toggle to show an icon next to the header on the frontend.',
+              hidden: ({ parent }) => !parent?.showHeader,
+              initialValue: false,
+            }),
+
             defineField({
               name: 'content',
               title: 'Content',
