@@ -6,13 +6,16 @@ import { Text } from '@/components/common/text';
 import { FooterIcons } from '@/components/common/footer-icons';
 import { SocialIcon } from '../common/social-icon';
 import { FiMapPin } from 'react-icons/fi';
+import { NavItem } from '@/lib/common-types/nav-item';
+import { Link } from '@nextui-org/react';
 
 interface FooterProps {
   footerData: any;
-  className?: string; // Allow className to be passed as a prop
+  className?: string;
+  navItems?: NavItem[];
 }
 
-export function Footer({ footerData, className }: FooterProps) {
+export function Footer({ footerData, className, navItems }: FooterProps) {
   if (!footerData) return null;
 
   return (
@@ -53,18 +56,24 @@ export function Footer({ footerData, className }: FooterProps) {
                 )}
                 {column.content.map((item: any, idx: number) => {
                   switch (item._type) {
-                    case 'navigation':
-                      return (
-                        <ul key={idx} className="text-center">
-                          {item.navItems.map((navItem: any) => (
-                            <li key={navItem.url}>
-                              <a href={navItem.url} className="text-sm text-white hover:text-primary-400">
-                                {navItem.label}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      );
+                    case 'reference':
+                      if (item._ref === 'navigation') {
+                        return (
+                          <nav className="flex flex-col gap-5 ">
+                            {navItems &&
+                              navItems.map((item, index) => {
+                                return (
+                                  <Link key={index} href={item.url} className="text-sm no-underline hover:text-primary-400 ">
+                                    <Text key={index} variant="btnText" className="text-default-700 hover:text-primary-400">
+                                      {item.label.toUpperCase()}
+                                    </Text>
+                                  </Link>
+                                );
+                              })}
+                          </nav>
+                        );
+                      }
+                      return null;
                     case 'logo':
                       const logoUrl = getUrlForSanityImage(item.image)?.url() ?? ''; // Resolve the image URL
                       return (
@@ -85,12 +94,6 @@ export function Footer({ footerData, className }: FooterProps) {
                           <FooterIcons icons={item.platforms} />
                         </div>
                       );
-                    // case 'address':
-                    //   return (
-                    //     <address key={idx} className="text-center">
-                    //       <i className={item.icon}></i> {item.addressLine}
-                    //     </address>
-                    //   );
                     case 'address':
                       return (
                         <div key={idx} className="flex flex-row items-center gap-2.5">

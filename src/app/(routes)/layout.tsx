@@ -68,18 +68,13 @@ export default async function RootLayout({
   const getFoter = await getSiteFooter();
   const { footer } = getFoter;
 
-  // console.log('footer ', footer);
-  // footer.columns.map((c) => {
-  //   console.log('c => ', c.content);
-  // });
-
   return (
     <html lang="en">
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
         <NextUIProvider>
           <Header className="header-container" navItems={enabledNavItems} />
           <main className="main-container">{children}</main>
-          <Footer className="footer-container" footerData={footer} />
+          <Footer className="footer-container" footerData={footer} navItems={enabledNavItems} />
           <ScrollIndicator />
         </NextUIProvider>
       </body>
