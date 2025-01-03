@@ -41,6 +41,7 @@ export const Icons = defineType({
               name: 'url',
               title: 'URL',
               type: 'url',
+              hidden: ({ parent }) => ['FiMail', 'FiMapPin'].includes(parent?.platform),
               description: 'Add the URL for this platform.',
             }),
             defineField({
@@ -71,8 +72,6 @@ export const Icons = defineType({
     }),
   ],
 });
-
-// import { defineField, defineType } from 'sanity';
 
 // export const Icons = defineType({
 //   name: 'icons',
