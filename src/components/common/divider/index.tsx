@@ -1,3 +1,9 @@
+/**
+ * A horizontal divider component that renders a line separator.
+ * Takes optional className prop to extend default styling.
+ * Default styling includes a light gray border and vertical margin.
+ */
+
 interface DividerProps {
   className?: string;
 }
