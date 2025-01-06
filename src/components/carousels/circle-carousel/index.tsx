@@ -1,9 +1,21 @@
+/**
+ * CircleCarousel is a 3D rotating carousel component that displays items in a circular formation.
+ * Features:
+ * - 3D rotation effect using CSS transforms
+ * - Responsive design for mobile and desktop
+ * - Navigation controls for prev/next slides
+ * - Detailed view panel for current slide
+ * - Expandable description on mobile
+ * - Blur effect for non-active slides
+ * - Uses keen-slider for smooth animations and touch interactions
+ */
+
 'use client';
 
 import { Button } from '@/components/common/button';
 import { SanityImage } from '@/components/sanity-image';
-import { DetailItem } from '@/components/carousel/detail-item';
-import { CarouselItem } from '@/components/carousel/types';
+import { DetailItem } from '@/components/carousels/carousel/detail-item';
+import { CarouselItem } from '@/components/carousels/carousel/types';
 import 'keen-slider/keen-slider.min.css';
 import { KeenSliderInstance, KeenSliderPlugin, useKeenSlider } from 'keen-slider/react';
 import { useCallback, useEffect, useRef, useState } from 'react';

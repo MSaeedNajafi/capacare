@@ -1,6 +1,6 @@
 import { HeroSlide, HeroSlideProps } from '@/components/hero/hero-slide';
-import { Carousel } from 'src/components/common/carousels';
-import { CarouselOptions } from '@/components/common/carousels/slider-carousel/types';
+import { Carousel } from 'src/components/carousels';
+import { CarouselOptions } from '@/components/carousels/slider-carousel/types';
 
 interface HeroData {
   heroSectionSlides: HeroSlideProps[];

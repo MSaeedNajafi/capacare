@@ -1,5 +1,5 @@
-import { CircleCarousel } from '@/components/carousel/circle-carousel';
-import { CarouselItem } from '@/components/carousel/types';
+import { CircleCarousel } from '@/components/carousels/circle-carousel';
+import { CarouselItem } from '@/components/carousels/carousel/types';
 
 interface CarouselProps {
   carouselItems: CarouselItem[];

@@ -27,8 +27,8 @@ import { useState, useEffect, ReactElement } from 'react';
 import { KeenSliderInstance, useKeenSlider } from 'keen-slider/react';
 import { Arrow, ArrowType } from '../arrow-button';
 import { DotButtons } from '../dot-buttons';
-import { ServerCarousel } from '@/components/common/carousels/slider-carousel/server-carousel';
-import { CarouselOptions } from '@/components/common/carousels/slider-carousel/types';
+import { ServerCarousel } from '@/components/carousels/slider-carousel/server-carousel';
+import { CarouselOptions } from '@/components/carousels/slider-carousel/types';
 import classNames from 'classnames';
 
 interface CarouselClientProps {

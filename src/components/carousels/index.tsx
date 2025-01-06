@@ -1,8 +1,8 @@
 import { ReactElement } from 'react';
 import 'keen-slider/keen-slider.min.css';
 import { ClientCarousel } from './slider-carousel/client-carousel';
-import { ServerCarousel } from '@/components/common/carousels/slider-carousel/server-carousel';
-import { CarouselOptions } from '@/components/common/carousels/slider-carousel/types';
+import { ServerCarousel } from '@/components/carousels/slider-carousel/server-carousel';
+import { CarouselOptions } from '@/components/carousels/slider-carousel/types';
 
 export interface CarouselProps {
   slides: ReactElement[];

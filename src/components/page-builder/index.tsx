@@ -1,6 +1,6 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
-import { Carousel } from 'src/components/carousel';
+import { Carousel } from '@/components/carousels/carousel';
 import { NewsArticle } from '@/lib/common-types/news';
 import { NewsSection } from '@/components/news/news-section';
 import { HeroSection } from '@/lib/common-types/page-builder/sections/Hero';
