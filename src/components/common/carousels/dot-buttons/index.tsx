@@ -1,3 +1,18 @@
+/**
+ * DotButtons Component - Navigation dots for carousel/slider pagination.
+ * Features:
+ * - Indicates current slide position
+ * - Clickable dots for direct slide navigation
+ * - Customizable position
+ * - Screen reader accessibility
+ * - Animated state transitions
+ *
+ * @prop currentSlide - Index of active slide
+ * @prop totalSlides - Total number of slides
+ * @prop onDotClick - Callback when dot is clicked
+ * @prop position - Optional CSS position class (default: 'bottom-4')
+ */
+
 import classNames from 'classnames';
 
 interface DotButtonsProps {
