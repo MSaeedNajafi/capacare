@@ -1,3 +1,18 @@
+/**
+ * Arrow Component - A reusable navigation arrow that renders in different directions and states.
+ * Features:
+ * - Four arrow directions (left, right, up, down)
+ * - Disabled state with reduced opacity
+ * - Light/dark color variants
+ * - Screen reader accessibility
+ * - Tailwind styling with transitions
+ *
+ * @prop disabled - Controls the arrow's disabled state
+ * @prop arrowType - Sets arrow direction (left/right/up/down)
+ * @prop arrowDark - Optional toggle for dark color variant
+ * @prop onClick - Click handler for arrow interaction
+ */
+
 import { FaArrowLeft, FaArrowRight, FaArrowUp, FaArrowDown } from 'react-icons/fa'; // Import your desired arrow icons
 import React from 'react';
 
