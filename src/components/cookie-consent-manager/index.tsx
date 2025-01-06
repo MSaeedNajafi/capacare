@@ -245,7 +245,15 @@ export const CookieConsentManager = () => {
           <Text className="mb-6 text-danger-500">
             We use cookies to enhance your browsing experience and protect our website from spam. Essential cookies help our website function
             properly. Additional cookies are used for security (reCAPTCHA) and payment processing (Stripe) when you use those features. You can choose
-            to accept all cookies or customize your preferences.
+            to accept all cookies or customize your preferences. By using our website, you agree to our{' '}
+            <a href="/terms-of-service" className="text-primary-500 hover:underline">
+              Terms of Service
+            </a>{' '}
+            and{' '}
+            <a href="/privacy-policy" className="text-primary-500 hover:underline">
+              Privacy Policy
+            </a>
+            .
           </Text>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
