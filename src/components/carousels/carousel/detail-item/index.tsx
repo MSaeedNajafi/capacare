@@ -1,3 +1,10 @@
+/**
+ * DetailItem displays a label-value pair either inline or stacked.
+ * In inline mode (default), uses a 6.25rem fixed-width label column.
+ * Features primary-colored labels, white text values, and optional line clamping.
+ * Responsive margins (mb-3 on mobile, mb-4 on sm breakpoint).
+ */
+
 import { LineClamp, Text } from '@/components/common/text';
 
 interface DetailItemProps {

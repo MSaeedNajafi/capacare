@@ -1,3 +1,8 @@
+/**
+ * Carousel is a wrapper component that adds responsive margin and renders CircleCarousel.
+ * Provides margin-top spacing that varies across breakpoints (mt-8 mobile, mt-20 md, -mt-16 lg).
+ */
+
 import { CircleCarousel } from '@/components/carousels/circle-carousel';
 import { CarouselItem } from '@/components/carousels/carousel/types';
 
