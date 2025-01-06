@@ -24,7 +24,7 @@ export default async function PrivacyPolicy() {
       <Text variant="h1">Terms of Service</Text>
 
       <div className="prose prose-lg dark:prose-invert mx-auto mt-12">
-        <PortableTextRenderer value={content.portableTextEditor} />
+        {content.portableTextEditor && <PortableTextRenderer value={content.portableTextEditor} />}
       </div>
     </article>
   );
