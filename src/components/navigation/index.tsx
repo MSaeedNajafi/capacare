@@ -62,7 +62,7 @@ export const Navigation = ({ navItems, isMobileMenuOpen, setMobileMenuOpen, size
                 window.dispatchEvent(new Event('openCookieSettings'));
                 setMobileMenuOpen(false);
               }}
-              className="flex w-full justify-center rounded-md md:hidden"
+              className="flex h-10 w-full justify-center rounded-md md:hidden"
             />
           )}
         </div>

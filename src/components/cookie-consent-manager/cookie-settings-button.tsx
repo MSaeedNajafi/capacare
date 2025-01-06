@@ -8,9 +8,9 @@ interface CookieSettingsButtonProps {
   variant?: 'fixed' | 'inline';
 }
 
-export const CookieSettingsButton: React.FC<CookieSettingsButtonProps> = ({ onOpenSettings, className, variant = 'fixed' }) => {
+export const CookieSettingsButton = ({ onOpenSettings, className, variant = 'fixed' }: CookieSettingsButtonProps) => {
   const baseClasses =
-    'rounded-md border border-danger-600 bg-danger-500 p-3 text-secondary-500 shadow-lg transition-all duration-200 hover:bg-danger-600 hover:scale-110';
+    'flex items-center justify-center rounded-md border border-danger-600 bg-danger-500 p-3 text-secondary-500 shadow-lg transition-all duration-200 hover:bg-danger-600 hover:scale-110';
   const fixedClasses = 'fixed bottom-4 right-4 z-50 hidden md:block';
 
   return (

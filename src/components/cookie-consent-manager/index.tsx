@@ -5,6 +5,7 @@ import { ConsentCategory, ConsentPreferences, CookieCategoryInfo, isValidCategor
 import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-settings-button';
 import { removeCookies } from '@/utils/clear-cookies';
 import { cookieCategories } from '@/components/cookie-consent-manager/cookie-categories';
+import { Text } from '@/components/common/text';
 
 interface PreferencesToggleProps {
   category: ConsentCategory;
@@ -98,7 +99,6 @@ export const CookieConsentManager = () => {
 
     setPreferences(allConsent);
     localStorage.setItem('cookieConsent', JSON.stringify(allConsent));
-    handleScriptLoading(allConsent);
     setShowBanner(false);
     setShowPreferences(false);
     window.dispatchEvent(new Event('storage'));
@@ -188,24 +188,23 @@ export const CookieConsentManager = () => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-danger-500/50 sm:items-end">
       {showPreferences ? (
         <div
-          className="fixed bottom-0 z-[51] max-h-[90vh] w-full transform
-                    overflow-y-auto rounded-t-lg border border-danger-500
-                    bg-secondary-500 p-4 shadow-xl
-                    sm:bottom-auto sm:left-1/2 sm:top-1/2
-                    sm:w-11/12 sm:max-w-2xl sm:-translate-x-1/2
-                    sm:-translate-y-1/2 sm:rounded-lg sm:p-8"
+          className="fixed bottom-0 z-[51] max-h-[90vh] w-full transform overflow-y-auto rounded-t-lg border border-danger-500 bg-secondary-500 p-4 shadow-xl sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-11/12 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:p-8"
           role="dialog"
           aria-label="Cookie Preferences"
         >
-          <div className="mb-4 font-heading text-xl font-bold text-danger-500">Cookie Preferences</div>
-          <div className="mb-6 font-body leading-relaxed text-danger-500">
+          <Text variant="h4" className="mb-4 text-danger-500">
+            Cookie Preferences
+          </Text>
+          <Text className="mb-6 text-danger-500">
             Customize your cookie preferences below. Some cookies are necessary for the website to function and cannot be disabled.
-          </div>
+          </Text>
 
           {(Object.entries(cookieCategories) as [ConsentCategory, CookieCategoryInfo][]).map(([category, { title, description, required }]) => (
             <div key={category} className="mb-6">
               <div className="mb-2 flex items-center justify-between">
-                <div className="font-heading font-semibold text-danger-500">{title}</div>
+                <Text variant="h6" className="text-danger-500">
+                  {title}
+                </Text>
                 <PreferencesToggle
                   category={category}
                   checked={preferences[category]}
@@ -213,67 +212,59 @@ export const CookieConsentManager = () => {
                   disabled={required || false}
                 />
               </div>
-              <div className="font-body text-sm text-danger-400">{description}</div>
+              <Text variant="subText" className="text-danger-400">
+                {description}
+              </Text>
             </div>
           ))}
 
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
               onClick={() => setShowPreferences(false)}
-              className="w-full rounded-md border border-danger-600 bg-danger-500
-                        px-4 py-2 font-body text-secondary-500 transition-colors
-                        duration-200 hover:bg-danger-600 sm:w-auto"
+              className="w-full rounded-md border border-danger-600 bg-danger-500 px-4 py-2 font-body text-secondary-500 transition-colors duration-200 hover:bg-danger-600 sm:w-auto"
             >
-              Cancel
+              <Text variant="btnText">Cancel</Text>
             </button>
             <button
               onClick={handleSavePreferences}
-              className="w-full rounded-md bg-primary-500 px-4 py-2 font-body
-                        text-secondary-500 transition-colors duration-200
-                        hover:bg-primary-600 sm:w-auto"
+              className="w-full rounded-md bg-primary-500 px-4 py-2 font-body text-secondary-500 transition-colors duration-200 hover:bg-primary-600 sm:w-auto"
             >
-              Save Preferences
+              <Text variant="btnText">Save Preferences</Text>
             </button>
           </div>
         </div>
       ) : (
         <div
-          className="mx-4 w-full max-w-3xl rounded-t-lg border-x border-t
-                    border-danger-500 bg-secondary-500 p-4 shadow-xl sm:mx-auto
-                    sm:p-6"
+          className="mx-4 w-full max-w-3xl rounded-t-lg border-x border-t border-danger-500 bg-secondary-500 p-4 shadow-xl sm:mx-auto sm:p-6"
           role="alertdialog"
           aria-label="Cookie Consent"
         >
-          <div className="mb-4 font-heading text-xl font-bold text-danger-500">Cookie Consent</div>
-          <div className="mb-6 font-body leading-relaxed text-danger-500">
+          <Text variant="h4" className="mb-4 text-danger-500">
+            Cookie Consent
+          </Text>
+          <Text className="mb-6 text-danger-500">
             We use cookies to enhance your browsing experience and protect our website from spam. Essential cookies help our website function
             properly. Additional cookies are used for security (reCAPTCHA) and payment processing (Stripe) when you use those features. You can choose
             to accept all cookies or customize your preferences.
-          </div>
+          </Text>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
             <button
               onClick={handleEssentialOnly}
-              className="w-full rounded-md border border-danger-600 bg-danger-500
-                        px-4 py-2 font-body text-secondary-500 transition-colors
-                        duration-200 hover:bg-danger-600 sm:w-auto"
+              className="w-full rounded-md border border-danger-600 bg-danger-500 px-4 py-2 font-body text-secondary-500 transition-colors duration-200 hover:bg-danger-600 sm:w-auto"
             >
-              Essential Only
+              <Text variant="btnText">Essential Only</Text>
             </button>
             <button
               onClick={() => setShowPreferences(true)}
-              className="w-full rounded-md border border-danger-600 bg-danger-500
-                        px-4 py-2 font-body text-secondary-500 transition-colors
-                        duration-200 hover:bg-danger-600 sm:w-auto"
+              className="w-full rounded-md border border-danger-600 bg-danger-500 px-4 py-2 font-body text-secondary-500 transition-colors duration-200 hover:bg-danger-600 sm:w-auto"
             >
-              Customize
+              <Text variant="btnText">Customize</Text>
             </button>
             <button
               onClick={handleAcceptAll}
-              className="w-full rounded-md border border-primary-600 bg-primary-500
-                        px-4 py-2 font-body text-secondary-500 transition-colors
-                        duration-200 hover:bg-primary-600 sm:w-auto"
+              className="w-full rounded-md border border-primary-600 bg-primary-500 px-4 py-2 font-body text-secondary-500 transition-colors duration-200 hover:bg-primary-600 sm:w-auto"
             >
-              Accept All
+              <Text variant="btnText">Accept All</Text>
             </button>
           </div>
         </div>
