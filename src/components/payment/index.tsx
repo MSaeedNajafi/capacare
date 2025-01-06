@@ -8,7 +8,7 @@ import { StripeConsentPlaceholder } from '@/components/payment/embedded-payment-
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
 import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
-import { LoadingSpinner } from '@/components/loading-spinner';
+import { LoadingSpinner } from '@/components/loading-spinner/loading-spinner';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 
 const PAYMENT_METHOD_TYPES = ['stripe', 'vipps'] as const;

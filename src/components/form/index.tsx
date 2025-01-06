@@ -3,7 +3,7 @@
 import { ContactFormProps } from '@/lib/common-types/custom-form';
 import { ReCaptchaProvider } from 'next-recaptcha-v3';
 import { ReCaptchaConsentPlaceholder } from '@/components/form/security-consent-placeholder';
-import { LoadingSpinner } from '@/components/loading-spinner';
+import { LoadingSpinner } from '@/components/loading-spinner/loading-spinner';
 import { FormRenderer } from '@/components/form/form-renderer';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 
