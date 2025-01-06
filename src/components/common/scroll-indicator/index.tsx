@@ -1,3 +1,18 @@
+/**
+ * ScrollIndicator Component
+ *
+ * A React component that displays a bouncing down arrow indicator when the page
+ * is scrollable. The indicator automatically hides when the user approaches the
+ * bottom of the page or when the page becomes non-scrollable.
+ *
+ * Features:
+ * - Shows/hides based on page scrollability
+ * - Smooth fade transitions
+ * - Responsive (hidden on mobile)
+ * - Automatically removes from DOM when hidden
+ * - Handles window resize events
+ */
+
 'use client';
 
 import { useEffect, useState } from 'react';

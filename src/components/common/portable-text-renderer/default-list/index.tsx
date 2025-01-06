@@ -1,3 +1,10 @@
+/**
+ * List components and utilities for handling nested content:
+ * - extractListItems: Recursively extracts text content from React nodes
+ * - ListItem: Individual list item with bullet point and text
+ * - DefaultList: Renders array of strings as bulleted list
+ */
+
 import { Text } from '@/components/common/text';
 import React from 'react';
 
