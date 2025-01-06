@@ -21,3 +21,15 @@ export interface FormField {
   maxFileSize?: number;
   acceptedFileTypes?: string[];
 }
+
+export interface FormData {
+  [key: string]: string | File;
+}
+
+export interface FormErrors {
+  [key: string]: string;
+}
+
+export interface ContactFormProps {
+  form: CustomForm;
+}

@@ -38,8 +38,10 @@ import { report } from '@/sanity/schema-types/builder/sections/report-section/re
 import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
 import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/donate/country-payment-method';
 import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
+import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
+import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
 
-const pages = [about, home, news, contact, trainer, student, donate, homepage];
+const pages = [about, home, news, contact, trainer, student, donate, homepage, termsOfService, privacyPolicy];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
 const documents = [
   pageBuilder,

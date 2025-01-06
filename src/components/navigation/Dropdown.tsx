@@ -32,7 +32,7 @@ export const Dropdown = ({ childMenu, isMobileMenuOpen, size, closeDropdown, isO
           key={childIndex}
           href={child.url}
           className={classNames(styles.dropdownItem, pathname === child.url ? styles.activeItem : styles.inactiveItem)}
-          onClick={closeDropdown}
+          onPress={closeDropdown}
           size={size}
         >
           {child.label[0].toUpperCase() + child.label.slice(1)}
