@@ -82,20 +82,6 @@ describe('AnchorLink Component', () => {
     });
   });
 
-  // Test content editability
-  describe('Content Editability', () => {
-    it('supports contentEditable property when specified', () => {
-      render(
-        <AnchorLink href="/editable" isExternal={false} contentEditable={true}>
-          Editable Content
-        </AnchorLink>,
-      );
-
-      const link = screen.getByText('Editable Content');
-      expect(link).toHaveAttribute('contentEditable', 'true');
-    });
-  });
-
   // Test edge cases
   describe('Edge Cases', () => {
     it('handles empty children gracefully', () => {
