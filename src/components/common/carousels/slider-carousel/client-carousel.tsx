@@ -1,3 +1,26 @@
+/**
+ * ClientCarousel Component - A feature-rich, responsive carousel built on keen-slider.
+ * Features:
+ * - Server-side rendering support with hydration
+ * - Auto-sliding with configurable intervals
+ * - Navigation arrows and dot indicators
+ * - Customizable slides per view
+ * - Responsive breakpoints
+ * - Drag interaction support
+ * - Performance-optimized rendering
+ *
+ * @prop slides - Array of React elements to display as slides
+ * @prop options - Configuration object for carousel behavior and appearance
+ *   - showDotButtons: Toggle dot navigation
+ *   - showArrows: Toggle arrow navigation
+ *   - showArrowsOutsideFrame: Position arrows outside carousel frame
+ *   - autoSwitch: Enable auto-sliding
+ *   - switchEvery: Auto-slide interval in ms
+ *   - visibleSlides: Number of slides visible at once
+ *   - breakpoints: Responsive layout configuration
+ *   - dotButtonPositionClass: Custom position for dot navigation
+ */
+
 'use client';
 
 import { useState, useEffect, ReactElement } from 'react';
@@ -75,10 +98,10 @@ export const ClientCarousel = ({
   }
 
   return (
-    <div className={classNames('relative h-full w-full', { 'px-14': options?.showArrowsOutsideFrame })}>
+    <div data-testid="carousel-container" className={classNames('relative h-full w-full', { 'px-14': options?.showArrowsOutsideFrame })}>
       <div ref={sliderRef} className="keen-slider">
         {slides.map((slide, index) => (
-          <div className="keen-slider__slide" key={index}>
+          <div role="article" aria-label={`Slide ${index + 1}`} className="keen-slider__slide" key={index}>
             {slide}
           </div>
         ))}
