@@ -1,3 +1,27 @@
+/**
+ * FormRenderer Component - A comprehensive form handling component with file upload and reCAPTCHA integration
+ *
+ * Features:
+ * - Dynamic form field rendering based on configuration
+ * - File upload support with type and size validation
+ * - reCAPTCHA v3 integration
+ * - Responsive grid layout
+ * - Real-time form validation
+ * - Comprehensive error handling
+ * - Customizable submit button
+ *
+ * @prop form - Configuration object for form structure and behavior
+ *   - fields: Array of form field configurations
+ *     - identifier: Unique field identifier
+ *     - type: Field type (text, email, file, textarea, select)
+ *     - label: Field display label
+ *     - required: Whether field is mandatory
+ *     - maxFileSize: Maximum file size in MB (for file fields)
+ *     - acceptedFileTypes: Array of accepted MIME types (for file fields)
+ *     - options: Array of options (for select fields)
+ *   - submitButtonText: Custom text for submit button
+ */
+
 import { useReCaptcha } from 'next-recaptcha-v3';
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { FormErrors, FormField } from '@/lib/common-types/custom-form';
@@ -123,7 +147,6 @@ export function FormRenderer({ form }: ContactFormProps) {
       setSubmitStatus('success');
       setFormData({});
     } catch (error) {
-      console.error(error);
       setSubmitStatus('error');
       setSubmitError(error instanceof Error ? error.message : 'Failed to send message');
     } finally {
