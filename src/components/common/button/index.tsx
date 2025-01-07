@@ -1,5 +1,5 @@
 /**
- * @fileoverview Button Component
+ * Button Component
  *
  * The Button component is a versatile UI element that can render as either a button or link.
  * It supports multiple variants including:
