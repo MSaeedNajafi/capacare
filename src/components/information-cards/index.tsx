@@ -1,3 +1,17 @@
+/**
+ * InformationCardsSection Component - A responsive section displaying featured image and information cards.
+ * Features:
+ * - Two-column layout on XL screens
+ * - Adaptive height image display
+ * - Responsive grid system
+ * - Shadow and rounded corner styling
+ * - Dynamic information cards rendering
+ * - Hidden image on smaller screens
+ *
+ * @prop featuredImage - SanityImageData object containing image asset and alt text
+ * @prop informationCards - Array of InformationCardType objects to display
+ */
+
 import { SanityImageData } from '@/lib/common-types/image';
 import { InformationCard as InformationCardType } from '@/lib/common-types/information-card';
 import { InformationCard } from '@/components/information-cards/information-card';
