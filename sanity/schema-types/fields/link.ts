@@ -14,15 +14,10 @@ export const link = defineType({
     }),
     defineField({
       name: 'href',
-      title: 'Link URL',
-      type: 'url',
-      description: 'The URL the link points to.',
-      validation: (Rule) =>
-        Rule.required()
-          .uri({
-            scheme: ['http', 'https', 'mailto', 'tel'],
-          })
-          .error('A valid URL is required.'),
+      title: 'Link URL or Path',
+      type: 'string',
+      description: 'The URL the link points to, can be a full URL or a relative path.',
+      validation: (Rule) => Rule.required().error('A valid URL or path is required.'),
     }),
   ],
 });

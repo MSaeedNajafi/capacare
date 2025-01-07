@@ -21,7 +21,9 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
   return (
     <footer className={classNames(className, 'bg-warning-500 py-8 text-white')}>
       <div className="mx-auto ">
-        <div className="flex flex-wrap justify-center space-x-8 md:justify-between">
+        {/* <div className="flex flex-wrap justify-center space-x-8 md:justify-between"> */}
+        {/* <div className="flex flex-wrap justify-center space-x-8 "> */}
+        <div className="flex flex-col justify-center gap-4 space-x-0  md:flex-row md:flex-wrap lg:space-x-8">
           {footerData.columns.map((column: any, index: number) => {
             const columnCount = column.columnCount || 1;
 
@@ -40,7 +42,7 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
               flexClass = 'flex-1 md:flex-1/4'; // For 4 columns, each takes 25% width
               justifyClass = 'justify-around'; // Space-around for 4 columns
             }
-            if (columnCount === 4) {
+            if (columnCount === 5) {
               flexClass = 'flex-1 md:flex-1/5'; // For 5 columns, each takes 20% width
               justifyClass = 'justify-around'; // Space-around for 5 columns
             }
@@ -115,7 +117,7 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
                         return <hr key={idx} className="my-4 border-t border-white" />;
                       case 'link':
                         return (
-                          <div>
+                          <div className="mb-5">
                             <Link key={idx} href={item.href} className="text-sm no-underline hover:text-primary-400 ">
                               <Text key={idx} variant="btnText" className="text-default-700 hover:text-primary-400">
                                 {item.name.toUpperCase()}
