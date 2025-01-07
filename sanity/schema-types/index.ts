@@ -45,6 +45,7 @@ import { address } from '@/sanity/schema-types/fields/address';
 import { separator } from '@/sanity/schema-types/fields/separator';
 import { footerBuilder } from '@/sanity/schema-types/documents/footer/footer-builder';
 import { footer } from '@/sanity/schema-types/documents/footer/footer';
+import { link } from '@/sanity/schema-types/fields/link';
 
 const pages = [about, home, news, contact, trainer, student, donate, homepage];
 const fields = [
@@ -59,6 +60,7 @@ const fields = [
   icons,
   address,
   separator,
+  link,
 ];
 const documents = [
   pageBuilder,

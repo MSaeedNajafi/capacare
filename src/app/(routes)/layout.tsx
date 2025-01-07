@@ -68,6 +68,8 @@ export default async function RootLayout({
   const getFoter = await getSiteFooter();
   const { footer } = getFoter;
 
+  // console.log('footer ', footer.columns[4].content);
+
   return (
     <html lang="en">
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>

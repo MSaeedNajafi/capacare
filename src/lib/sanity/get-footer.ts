@@ -42,6 +42,10 @@ const siteFooterQuery = groq`
           },
           _type == 'separator' => {
             style
+          },
+          _type == 'link' => { 
+            name,
+            href
           }
         }
       },
