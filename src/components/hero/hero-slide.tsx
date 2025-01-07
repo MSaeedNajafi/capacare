@@ -25,8 +25,6 @@ export const HeroSlide = ({ ...content }: HeroSlideProps) => {
   const { image, toptitle, maintitle, subtitle, ctas } = content;
   const isExternalLink = (href: string) => href.startsWith('http') || href.startsWith('https');
 
-  console.log(ctas);
-
   return (
     <div className="relative h-[calc(100vh_-_5.75rem)] w-full">
       <SanityImage imageAsset={image.asset} imageAlt={image.alt} priority fill={true} className="object-cover object-center" />

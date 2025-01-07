@@ -1,3 +1,19 @@
+/**
+ * CookieSettingsButton is a customizable button component for managing cookie preferences.
+ * It provides two layout variants (fixed or inline positioning) and supports custom styling.
+ *
+ * Features:
+ * - Fixed positioning option for persistent visibility (hidden on mobile)
+ * - Inline variant for custom placement
+ * - Hover animations and transition effects
+ * - Accessible with aria-label
+ * - Custom class support for styling flexibility
+ *
+ * @param onOpenSettings - Callback function triggered when button is clicked
+ * @param className - Optional custom CSS classes
+ * @param variant - Layout variant: 'fixed' (default) or 'inline'
+ */
+
 import React from 'react';
 import { MdSettings } from 'react-icons/md';
 import classNames from 'classnames';
