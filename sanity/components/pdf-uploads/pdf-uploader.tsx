@@ -126,7 +126,7 @@ export const PdfUpload = ({ onChange, onSetFieldValue, value }: PdfUploadProps) 
       return;
     }
 
-    if (selectedFile.size > 10 * 1024 * 1024) {
+    if (selectedFile.size > 50 * 1024 * 1024) {
       setUploadState((prev) => ({
         ...prev,
         error: 'File size exceeds limit of 10MB',

@@ -1,3 +1,5 @@
+'use client';
+
 import defaultTheme from 'tailwindcss/defaultTheme';
 import { useEffect, useState } from 'react';
 import { getBreakpoint } from '@/utils/get-break-point/get-break-point';

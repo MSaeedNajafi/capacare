@@ -46,8 +46,10 @@ import { separator } from '@/sanity/schema-types/fields/separator';
 import { footerBuilder } from '@/sanity/schema-types/documents/footer/footer-builder';
 import { footer } from '@/sanity/schema-types/documents/footer/footer';
 import { link } from '@/sanity/schema-types/fields/link';
+import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
+import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
 
-const pages = [about, home, news, contact, trainer, student, donate, homepage];
+const pages = [about, home, news, contact, trainer, student, donate, homepage, termsOfService, privacyPolicy];
 const fields = [
   accessibleImage,
   heroSectionSlide,

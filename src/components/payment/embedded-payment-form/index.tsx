@@ -1,14 +1,12 @@
 'use client';
 
-import { ChangeEvent, useCallback, useState } from 'react';
+import { ChangeEvent, useCallback, useState, useEffect } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
-import { getClientStripe } from '@/utils/stripe/get-client-stripe';
+import { cleanupStripe, getClientStripe } from '@/utils/stripe/get-client-stripe';
 import { CheckoutModal } from '@/components/payment/checkout-modal';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
-
-const stripePromise = getClientStripe();
 
 export type PaymentType = 'one-time' | 'monthly';
 type Amount = string;
@@ -48,6 +46,7 @@ interface PaymentFormProps {
   country: string;
 }
 
+// Default content for the form
 const DEFAULT_CONTENT: ContentText = {
   title: 'Support Us',
   paymentTypes: {
@@ -64,6 +63,7 @@ const DEFAULT_CONTENT: ContentText = {
   },
 };
 
+// Default values for the form
 const DEFAULT_VALUES: DefaultValues = {
   paymentType: 'one-time',
   amount: '',
@@ -80,6 +80,7 @@ export const EmbeddedStripePaymentForm = ({
   content = DEFAULT_CONTENT,
   country,
 }: PaymentFormProps) => {
+  // Merge provided content with defaults
   const finalContent: ContentText = {
     ...DEFAULT_CONTENT,
     ...content,
@@ -93,22 +94,51 @@ export const EmbeddedStripePaymentForm = ({
     },
   };
 
-  // Form state
+  // Form state management
   const [paymentType, setPaymentType] = useState<PaymentType>(initialPaymentType);
   const [amount, setAmount] = useState<Amount>(initialAmount);
   const [isCustomAmount, setIsCustomAmount] = useState(false);
 
-  // Stripe checkout state
+  // Stripe and checkout state management
+  const [stripePromise, setStripePromise] = useState<Promise<any> | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    let mounted = true;
+
+    const initializeStripe = async () => {
+      try {
+        if (mounted) {
+          const stripe = await getClientStripe();
+          setStripePromise(Promise.resolve(stripe));
+        }
+      } catch (error) {
+        console.error('Failed to initialize Stripe:', error);
+        if (mounted) {
+          setError('Failed to initialize payment system');
+        }
+      }
+    };
+
+    initializeStripe();
+
+    return () => {
+      mounted = false;
+      // Clean up Stripe when the component unmounts
+      cleanupStripe();
+    };
+  }, []);
+
+  // Form validation
   const validateAmount = (value: string): boolean => {
     const numAmount = parseFloat(value);
     return !isNaN(numAmount) && numAmount > 0;
   };
 
+  // Form event handlers
   const handlePredefinedAmountClick = (value: string) => {
     setAmount(value);
     setIsCustomAmount(false);
@@ -124,6 +154,7 @@ export const EmbeddedStripePaymentForm = ({
     setIsCustomAmount(false);
   };
 
+  // Checkout session creation
   const createCheckoutSession = useCallback(async () => {
     if (!validateAmount(amount)) {
       setError('Please enter a valid amount');
@@ -162,8 +193,9 @@ export const EmbeddedStripePaymentForm = ({
       setIsLoading(false);
       resetAmounts();
     }
-  }, [amount, currency, paymentType, onError]);
+  }, [amount, currency, paymentType, onError, country]);
 
+  // Modal management
   const handleClose = () => {
     setIsOpen(false);
     setTimeout(() => {
@@ -171,6 +203,7 @@ export const EmbeddedStripePaymentForm = ({
     }, 100);
   };
 
+  // Utility functions
   const getButtonClasses = (isActive: boolean): string => {
     return `cursor-pointer rounded-lg border-2 px-4 py-3 font-medium transition-all ${
       isActive
@@ -187,7 +220,7 @@ export const EmbeddedStripePaymentForm = ({
             {finalContent.title}
           </Text>
 
-          {/* Payment Type Tabs */}
+          {/* Payment Type Selection */}
           <div className="mb-6 flex gap-3">
             <Button
               className={getButtonClasses(paymentType === 'one-time')}
@@ -208,7 +241,7 @@ export const EmbeddedStripePaymentForm = ({
             </Button>
           </div>
 
-          {/* Amount Buttons */}
+          {/* Amount Selection */}
           <div className="mb-6 grid grid-cols-3 gap-3">
             {predefinedAmounts.map((value) => (
               <Button
@@ -241,26 +274,28 @@ export const EmbeddedStripePaymentForm = ({
           )}
 
           {/* Submit Button */}
-          <Button className="w-full rounded-lg py-4 transition-all" onClick={createCheckoutSession} disabled={isLoading}>
+          <Button className="w-full rounded-lg py-4 transition-all" onClick={createCheckoutSession} disabled={isLoading || !stripePromise}>
             {isLoading ? 'Processing...' : finalContent.nextButton}
           </Button>
         </CardBody>
       </Card>
 
-      {/* Stripe Checkout Modal */}
-      <CheckoutModal
-        isOpen={isOpen}
-        onClose={handleClose}
-        clientSecret={clientSecret}
-        stripePromise={stripePromise}
-        isLoading={isLoading}
-        texts={{
-          title: finalContent.modal.title,
-          loadingText: finalContent.modal.loading,
-          failedText: finalContent.modal.failed,
-          cancelButton: finalContent.modal.cancel,
-        }}
-      />
+      {/* Stripe Checkout Modal - Only render when stripePromise exists */}
+      {stripePromise && clientSecret && (
+        <CheckoutModal
+          isOpen={isOpen}
+          onClose={handleClose}
+          clientSecret={clientSecret}
+          stripePromise={stripePromise}
+          isLoading={isLoading}
+          texts={{
+            title: finalContent.modal.title,
+            loadingText: finalContent.modal.loading,
+            failedText: finalContent.modal.failed,
+            cancelButton: finalContent.modal.cancel,
+          }}
+        />
+      )}
     </>
   );
 };

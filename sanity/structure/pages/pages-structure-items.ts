@@ -22,6 +22,8 @@ export const pagesStructureItems = (S: StructureBuilder) =>
           addPagesStructureItem(S, 'student', 'Student'),
           addPagesStructureItem(S, 'contact', 'Contact'),
           addPagesStructureItem(S, 'donate', 'Donate'),
+          addPagesStructureItem(S, 'terms-of-service', 'Terms Of Service'),
+          addPagesStructureItem(S, 'privacy-policy', 'Privacy Policy'),
 
           S.listItem().title('Footer').child(S.document().schemaType('siteFooter').documentId('siteFooter').title('Select Site Footer')),
         ]),
