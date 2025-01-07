@@ -45,18 +45,7 @@ export const NavLinkItem = ({ label, url, childMenu, isMobileMenuOpen, size, onC
       onMouseEnter={!isMobileMenuOpen ? toggleDropdown : undefined}
       onMouseLeave={!isMobileMenuOpen ? toggleDropdown : undefined}
     >
-      <Link
-        href={!childMenu ? url : undefined}
-        className={classNames(linkClassNames, 'self-center')}
-        onClick={() => {
-          if (!childMenu) {
-            onCloseMenu();
-          } else if (isMobileMenuOpen) {
-            toggleDropdown();
-          }
-        }}
-        size={size}
-      >
+      <Link href={!childMenu ? url : undefined} className={classNames(linkClassNames, 'self-center')} size={size}>
         <span className={classNames(styles.linkText, dropdownOpen ? 'text-success-500' : '')}>{label[0].toUpperCase() + label.slice(1)}</span>
         {childMenu && (
           <FaChevronDown
