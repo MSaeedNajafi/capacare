@@ -1,3 +1,19 @@
+/**
+ * A donation section component that renders payment options and bank transfer details.
+ * Features a Stripe payment handler and optional bank transfer information in a two-column layout.
+ * The right column displays a featured image on larger screens.
+ *
+ * @component
+ * @param {Object} props
+ * @param {BankTransferDetails[]} props.bankTransferDetails - Array of bank transfer information
+ * @param {string} props.stripeDonationButtonText - Text for the Stripe donation button
+ * @param {string} props.stripeDonationCardTitle - Title for the Stripe donation card
+ * @param {string} props.stripeDonationModalTitle - Title for the Stripe donation modal
+ * @param {string} props.bankTransferDetailsSectionTitle - Title for bank transfer section
+ * @param {SanityImageData} props.featuredImage - Featured image data from Sanity
+ * @param {CountryPaymentMethod[]} props.countryPaymentMethods - Available payment methods by country
+ */
+
 import { PaymentHandler } from '@/components/payment';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
@@ -6,6 +22,7 @@ import { SanityImage } from '@/components/sanity-image';
 import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 import { SanityImageData } from '@/lib/common-types/image';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
+import React from 'react';
 
 interface DonateSectionProps {
   bankTransferDetails: BankTransferDetails[];
@@ -51,10 +68,10 @@ export const DonateSection = ({
               </Text>
 
               {formattedBankDetails.map((details, index) => (
-                <>
+                <React.Fragment key={index}>
                   <BankDetails key={details.code} {...details} />
                   {index < formattedBankDetails.length - 1 && <div className="my-6 h-px" />}
-                </>
+                </React.Fragment>
               ))}
             </CardBody>
           </Card>
