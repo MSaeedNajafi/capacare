@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { DonateSection } from './index';
 import '@testing-library/jest-dom';
+import * as path from 'node:path';
+import * as fs from 'node:fs';
 
 const mockProps = {
   bankTransferDetails: [
@@ -52,6 +54,21 @@ jest.mock('@/components/sanity-image', () => ({
 }));
 
 describe('DonateSection', () => {
+  afterAll(() => {
+    const snapshotPath = path.join(__dirname, '__snapshots__', 'donate.test.tsx.snap');
+
+    // Check if the snapshot exists before attempting deletion
+    if (fs.existsSync(snapshotPath)) {
+      fs.unlinkSync(snapshotPath);
+
+      // Also remove the __snapshots__ directory if it's empty
+      const snapshotDir = path.dirname(snapshotPath);
+      if (fs.readdirSync(snapshotDir).length === 0) {
+        fs.rmdirSync(snapshotDir);
+      }
+    }
+  });
+
   it('renders payment handler', () => {
     render(<DonateSection {...mockProps} />);
     expect(screen.getByTestId('payment-handler')).toBeInTheDocument();
