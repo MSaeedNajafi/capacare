@@ -25,6 +25,8 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
           {footerData.columns.map((column: any, index: number) => {
             const columnCount = column.columnCount || 1;
 
+            // TO BE REMOVED.
+
             let flexClass = 'flex-1'; // Default to flex-1 for 1 column
             let justifyClass = 'justify-center'; // Default to center for 1 column
 
