@@ -238,7 +238,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 centerText={isTopSection}
                 highlightWordsFromEnd={1}
               >
-                <ReportSection reports={reports} />
+                {wrapContent(<ReportSection reports={reports} />)}
               </Section>
             ) : null;
 
