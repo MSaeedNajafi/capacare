@@ -4,9 +4,12 @@ import { useEffect, useState } from 'react';
 import { CountrySelector } from '@/components/country-selector';
 import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
+import { StripeConsentPlaceholder } from '@/components/payment/embedded-payment-form/stripe-consent-placeholder';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
 import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
+import { LoadingSpinner } from '@/components/loading-spinner';
+import { useCookieConsent } from '@/hooks/use-cookie-consent';
 
 const PAYMENT_METHOD_TYPES = ['stripe', 'vipps'] as const;
 export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
@@ -55,9 +58,9 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
   <button
     onClick={onClick}
     className={`
-            rounded-md px-6 py-3 text-base font-medium transition-all 
-            ${active ? 'border border-[#C42928] bg-primary text-white' : 'border border-transparent bg-gray-50 text-gray-600 hover:bg-gray-100'}
-        `}
+      rounded-md px-6 py-3 text-base font-medium transition-all 
+      ${active ? 'border border-[#C42928] bg-primary text-white' : 'border border-transparent bg-gray-50 text-gray-600 hover:bg-gray-100'}
+    `}
   >
     {children}
   </button>
@@ -66,6 +69,8 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
 export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('stripe');
+
+  const { isChecking: isCheckingConsent, consentStatus } = useCookieConsent(['payment']);
 
   useEffect(() => {
     const fetchGeoLocation = async () => {
@@ -125,6 +130,17 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
   };
 
   const renderPaymentContent = () => {
+    // Show loading spinner while checking consent
+    if (isCheckingConsent) {
+      return <LoadingSpinner />;
+    }
+
+    // Show placeholder if Stripe is selected but consent is not given
+    if (paymentMethod === 'stripe' && !consentStatus.payment) {
+      return <StripeConsentPlaceholder />;
+    }
+
+    // Get the component for the selected payment method
     const PaymentComponent = PAYMENT_METHODS[paymentMethod].component;
 
     return (
@@ -136,6 +152,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
 
   return (
     <div className="space-y-8">
+      {/* Country selector section */}
       <div className="space-y-2">
         <label className="block text-sm text-gray-500">Your country (Required to provide accurate payment options):</label>
         <div className="relative">
@@ -143,6 +160,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
         </div>
       </div>
 
+      {/* Payment method tabs and content */}
       {renderPaymentTabs()}
       {renderPaymentContent()}
     </div>

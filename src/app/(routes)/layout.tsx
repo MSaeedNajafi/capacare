@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import { Nunito_Sans, Raleway } from 'next/font/google';
 import { ScrollIndicator } from '@/components/common/scroll-indicator';
 import { getNavigation } from '@/lib/sanity/get-navigation';
+import { CookieConsentManager } from '@/components/cookie-consent-manager';
 
 const nunitoSans = Nunito_Sans({
   weight: ['900'], // Black
@@ -69,6 +70,8 @@ export default async function RootLayout({
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
         <NextUIProvider>
           <Header className="header-container" navItems={enabledNavItems} />
+          <CookieConsentManager />
+
           <main className="main-container">{children}</main>
           <Footer className="footer-container" navItems={enabledNavItems} />
           <ScrollIndicator />

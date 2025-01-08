@@ -4,6 +4,7 @@ import { Text } from '@/components/common/text';
 import { SanityImage } from '@/components/sanity-image';
 import { CallToAction } from '@/lib/common-types/call-to-action';
 import { SanityImageData } from '@/lib/common-types/image';
+import Link from 'next/link';
 
 export interface HeroSlideProps {
   toptitle?: string;
@@ -22,6 +23,9 @@ const getButtonColor = (buttonType: string): CustomButtonColor => {
 
 export const HeroSlide = ({ ...content }: HeroSlideProps) => {
   const { image, toptitle, maintitle, subtitle, ctas } = content;
+  const isExternalLink = (href: string) => href.startsWith('http') || href.startsWith('https');
+
+  console.log(ctas);
 
   return (
     <div className="relative h-[calc(100vh_-_5.75rem)] w-full">
@@ -40,11 +44,25 @@ export const HeroSlide = ({ ...content }: HeroSlideProps) => {
           {subtitle}
         </Text>
         <div className="flex flex-wrap justify-center gap-4">
-          {ctas.map((button, index) => (
-            <Button key={index} color={getButtonColor(button.buttonType)} size="lg" radius="md" className="font-bold">
-              {button.label}
-            </Button>
-          ))}
+          {ctas.map((button, index) => {
+            if (isExternalLink(button.href)) {
+              return (
+                <a key={index} href={button.href} target="_blank" rel="noopener noreferrer" className="inline-block">
+                  <Button color={getButtonColor(button.buttonType)} size="lg" radius="md" className="font-bold">
+                    {button.label}
+                  </Button>
+                </a>
+              );
+            }
+
+            return (
+              <Link key={index} href={button.href} className="inline-block">
+                <Button color={getButtonColor(button.buttonType)} size="lg" radius="md" className="font-bold">
+                  {button.label}
+                </Button>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

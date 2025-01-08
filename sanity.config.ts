@@ -1,5 +1,5 @@
 /**
- * This configuration is used to for the Sanity Studio that’s mounted on the `/app/cms/[[...index]]/page.tsx` route
+ * This configuration is used to for the Sanity Studio that's mounted on the `/app/cms/[[...index]]/page.tsx` route
  */
 
 import { visionTool } from '@sanity/vision';
@@ -12,11 +12,30 @@ import { structure } from '@/sanity/structure/structure';
 import { CustomNavbar } from './sanity/components/custom-navbar';
 import { seoMetaFields } from 'sanity-plugin-seo';
 
+// This function determines which document types should be protected from deletion
+function isProtectedDocumentType(schemaType: string) {
+  const protectedTypes = [
+    'navigation',
+    'home',
+    'about',
+    'gallery',
+    'news',
+    'trainer',
+    'student',
+    'contact',
+    'donate',
+    'terms-of-service',
+    'privacy-policy',
+    'footer',
+  ];
+
+  return protectedTypes.includes(schemaType);
+}
+
 export default defineConfig({
   basePath: '/cms',
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID as string,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET as string,
-  // Add and edit the content schema in the './sanity/schema' folder
   schema: {
     types: schemaTypes,
   },
@@ -25,11 +44,23 @@ export default defineConfig({
     structureTool({
       structure,
     }),
-    // Vision is a tool that lets you query your content with GROQ in the studio
-    // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: '2024-04-02' }),
     media(),
   ],
   studio: { components: { navbar: CustomNavbar } },
-  document: {},
+  document: {
+    // The actions resolver determines which actions are available for each document
+    actions: (previousActions, context) => {
+      const { schemaType } = context;
+
+      // If this is a protected document type, we filter out the delete action
+      if (isProtectedDocumentType(schemaType)) {
+        return previousActions.filter((action) => {
+          return action.action !== 'delete';
+        });
+      }
+
+      return previousActions;
+    },
+  },
 });
