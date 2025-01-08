@@ -21,8 +21,6 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
   return (
     <footer className={classNames(className, 'bg-warning-500 py-8 text-white')}>
       <div className="mx-auto ">
-        {/* <div className="flex flex-wrap justify-center space-x-8 md:justify-between"> */}
-        {/* <div className="flex flex-wrap justify-center space-x-8 "> */}
         <div className="flex flex-col justify-center gap-4 space-x-0  md:flex-row md:flex-wrap lg:space-x-8">
           {footerData.columns.map((column: any, index: number) => {
             const columnCount = column.columnCount || 1;
