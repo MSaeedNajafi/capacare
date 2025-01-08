@@ -1,3 +1,16 @@
+/**
+ * MasonryGallery Component - A responsive image gallery with lightbox integration
+ * Features:
+ * - Dynamic masonry layout with configurable columns
+ * - Lightbox integration for full-screen image viewing
+ * - Server-side rendering support with dynamic imports
+ * - Hover effects for image descriptions
+ * - Next.js Image optimization
+ * - Sanity.io image integration
+ * - Responsive design with customizable column widths
+ * - Lazy loading support
+ */
+
 'use client';
 
 import { useState } from 'react';

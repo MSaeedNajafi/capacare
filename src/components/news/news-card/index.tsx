@@ -1,3 +1,44 @@
+/**
+ * NewsCard Component - A responsive card component for displaying news articles with flexible layouts.
+ *
+ * This component provides a rich display of news article content with two orientation options:
+ * landscape (horizontal) and portrait (vertical). It handles various content types including
+ * featured images, titles, descriptions, author information, and publication dates.
+ *
+ * Features:
+ * - Responsive layout with portrait/landscape orientations
+ * - Sanity.io image integration with optimized loading
+ * - Author avatar display with fallback handling
+ * - Ellipsized text for description overflow
+ * - Interactive elements (read more button)
+ * - Publication date formatting
+ * - Semantic HTML structure with accessibility considerations
+ *
+ * Layout Details:
+ * - Landscape: Image on left, content on right in a horizontal arrangement
+ * - Portrait: Image on top, content below in a vertical stack
+ * - Maintains aspect ratio for featured images
+ * - Responsive spacing and sizing
+ *
+ * @prop content - NewsArticle object containing all article data
+ *   - id: Unique identifier for the article
+ *   - title: Article headline
+ *   - description: Article summary/description
+ *   - publishedAt: Publication date string
+ *   - slug: URL-friendly identifier object
+ *   - featuredImage: Sanity image data for article thumbnail
+ *   - authorName: Name of the article's author
+ *   - authorAvatar: Optional Sanity image data for author's avatar
+ * @prop orientation - Layout direction ('portrait' | 'landscape')
+ * @prop className - Optional additional CSS classes
+ *
+ * Technical Implementation:
+ * - Uses NextUI Card component as base
+ * - Implements dynamic classNames based on orientation
+ * - Handles missing author avatars gracefully
+ * - Optimizes image loading with Sanity's image pipeline
+ */
+
 import { Button } from '@/components/common/button';
 import { EllipsizedText } from '@/components/common/ellipsized-text/ellipsized-text';
 import { Text } from '@/components/common/text';
