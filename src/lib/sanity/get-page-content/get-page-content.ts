@@ -11,12 +11,29 @@ import { informationCardsFragment } from '@/lib/sanity/queries/information-cards
 import { donateFragment } from '@/lib/sanity/queries/donate-fragment';
 import { reportFragment } from '@/lib/sanity/queries/report-fragment';
 
-type Pages = 'home' | 'about' | 'news' | 'galleryPage' | 'contact' | 'trainer' | 'student' | 'donate';
-
 export const getPageContent = async <T>(page: Pages): Promise<T> => {
   const query = groq`
     *[_type == '${page}' && !(_id in path("drafts.**"))][0]{
       title,
+      seo {
+        metaTitle,
+        metaDesc,
+        shareTitle,
+        shareDesc,
+        shareGraphic {
+          asset->{
+            url,
+            metadata {
+              dimensions {
+                width,
+                height
+              }
+            }
+          },
+          alt
+        },
+        keywords
+      },
       "pageBuilder": pageBuilder->.pageBuilder[]{
         _type,
         _key,
