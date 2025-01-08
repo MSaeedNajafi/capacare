@@ -1,10 +1,32 @@
+/**
+ * CheckoutModal Component - A Stripe checkout integration modal.
+ * Features:
+ * - Embedded Stripe Checkout integration
+ * - Responsive modal design
+ * - Customizable text MODAL_CONTENT
+ * - Loading and error state handling
+ * - Accessible modal implementation
+ * - Client-side only rendering with 'use client' directive
+ *
+ * @prop isOpen - Boolean to control modal visibility
+ * @prop onClose - Callback function to handle modal closing
+ * @prop clientSecret - Stripe client secret for checkout session
+ * @prop stripePromise - Initialized Stripe promise instance
+ * @prop isLoading - Boolean to indicate loading state
+ * @prop texts - Optional object for customizing modal text MODAL_CONTENT
+ *   - title: Modal header text
+ *   - loadingText: Loading state message
+ *   - failedText: Error state message
+ *   - cancelButton: Cancel button text
+ */
+
 'use client';
 
 import { Modal, ModalContent, ModalHeader, ModalFooter, ModalBody } from '@nextui-org/react';
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
 import { Button } from '@/components/common/button';
 
-const CONTENT = {
+export const MODAL_CONTENT = {
   TEXT: {
     DEFAULT: {
       TITLE: 'Complete Your Payment',
@@ -31,10 +53,10 @@ interface CheckoutModalProps {
 
 export const CheckoutModal = ({ isOpen, onClose, clientSecret, stripePromise, texts: customTexts }: CheckoutModalProps) => {
   const texts = {
-    title: customTexts?.title ?? CONTENT.TEXT.DEFAULT.TITLE,
-    loadingText: customTexts?.loadingText ?? CONTENT.TEXT.DEFAULT.LOADING,
-    failedText: customTexts?.failedText ?? CONTENT.TEXT.DEFAULT.FAILED,
-    cancelButton: customTexts?.cancelButton ?? CONTENT.TEXT.DEFAULT.CANCEL,
+    title: customTexts?.title ?? MODAL_CONTENT.TEXT.DEFAULT.TITLE,
+    loadingText: customTexts?.loadingText ?? MODAL_CONTENT.TEXT.DEFAULT.LOADING,
+    failedText: customTexts?.failedText ?? MODAL_CONTENT.TEXT.DEFAULT.FAILED,
+    cancelButton: customTexts?.cancelButton ?? MODAL_CONTENT.TEXT.DEFAULT.CANCEL,
   };
 
   const renderContent = () => {
