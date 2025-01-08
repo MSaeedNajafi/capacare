@@ -17,7 +17,7 @@
 import { PaymentHandler } from '@/components/payment';
 import { Card, CardBody } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
-import { BankDetails, formatBankDetails } from '@/components/payment/bank-details';
+import { BankDetails, formatBankDetails } from '@/components/payment/bank-details/bank-details';
 import { SanityImage } from '@/components/sanity-image';
 import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 import { SanityImageData } from '@/lib/common-types/image';

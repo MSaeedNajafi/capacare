@@ -1,3 +1,25 @@
+/**
+ * PaymentHandler Component - A payment processing interface with country-specific payment methods
+ *
+ * Features:
+ * - Dynamic payment method selection based on user's country
+ * - Geolocation-based country detection with fallback
+ * - Support for multiple payment providers (Stripe, Vipps)
+ * - Cookie consent integration for payment processing
+ * - Responsive tab-based interface for payment method selection
+ * - Error handling for geolocation and API failures
+ * - Customizable content and translations
+ *
+ * @component
+ * @prop {CountryPaymentMethod[]} countryPaymentsMethods - Array of available payment methods per country
+ *   - country: { code: string } - Country code identifier
+ *   - additionalPaymentMethods: Array of payment method configurations
+ * @prop {Object} content - Customizable text content
+ *   - nextButton: string - Text for the next step button
+ *   - title: string - Component title
+ *   - modal: { title: string } - Modal dialog title
+ */
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -81,7 +103,6 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
           setSelectedCountry(data.country);
         }
       } catch (error) {
-        console.error('Failed to fetch geolocation:', error);
         setSelectedCountry(FALLBACK_COUNTRY);
       }
     };
