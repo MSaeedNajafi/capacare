@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { CheckoutModal, MODAL_CONTENT } from './index';
 import '@testing-library/jest-dom';
 
