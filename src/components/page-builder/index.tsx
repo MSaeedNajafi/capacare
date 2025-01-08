@@ -1,3 +1,51 @@
+/**
+ * PageBuilder Component - A dynamic, section-based page composition system.
+ * This component is used on all the main pages. It makes changing order and content of page easy.
+ * For example, if site admin would like to create a contact form section on homepage, it can be easily added in the sanity backend to the homepage page builder
+ * The contact form is then fetched and rendered to the homepage
+ * Same goes for every other available page section type
+ *
+ * Features:
+ * - Dynamic section rendering based on section type (_type property)
+ * - Automatic section ordering and layout management
+ * - Special handling for top sections with customizable title variants
+ * - Conditional content wrapping for improved layout control
+ * - Null handling for empty or invalid sections
+ * - Responsive design support through section components
+ * - Type-safe section handling with TypeScript
+ *
+ * The PageBuilder renders different section types including:
+ * - Hero sections with carousel functionality
+ * - Content carousels with customizable items
+ * - News sections with optional "show more" functionality
+ * - Contact forms with configurable fields
+ * - Gallery sections with masonry layout
+ * - Tab-based content sections
+ * - Information card layouts
+ * - Donation sections with payment integration
+ * - Report sections for document displays
+ *
+ * @prop sections - Array of PageBuilderSections
+ *   Each section object must include:
+ *   - _type: Determines the section type to render
+ *   - _key: Unique identifier for React rendering
+ *   - Additional type-specific data (heroData, carouselData, etc.)
+ *
+ * @example
+ * const sections = [
+ *   {
+ *     _type: 'hero',
+ *     _key: 'hero-1',
+ *     heroData: {
+ *       slides: [...]
+ *     }
+ *   },
+ *   // ... other sections
+ * ];
+ *
+ * <PageBuilder sections={sections} />
+ */
+
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from '@/components/carousels/carousel';
