@@ -1,3 +1,34 @@
+/**
+ * Creates a Stripe checkout session for donations with country-specific payment methods
+ *
+ * This POST endpoint initializes a Stripe checkout session for either one-time or monthly donations.
+ * It automatically configures payment methods and currency based on the customer's country, with
+ * support for various European, American, and Asia-Pacific regions.
+ *
+ * @param request - NextRequest with JSON body containing:
+ *   - paymentType: 'one-time' | 'monthly' (defaults to 'one-time')
+ *   - country: string (ISO 2-letter code, defaults to 'NL')
+ *   - amount: number (in smallest currency unit, e.g., cents)
+ *
+ * @returns {Object} JSON response
+ *   Success: { client_secret: string }
+ *   Error: { error: string, details: string } with 500 status
+ *
+ * Features:
+ * - Country-specific payment methods (e.g., iDEAL for NL, SOFORT for DE)
+ * - Automatic currency selection based on country
+ * - Supports both one-time and recurring monthly donations
+ * - Uses Stripe's embedded checkout mode
+ *
+ * @example
+ * POST /api/checkout/create
+ * {
+ *   "paymentType": "monthly",
+ *   "country": "DE",
+ *   "amount": 2000  // 20.00 in local currency
+ * }
+ */
+
 import { NextResponse } from 'next/server';
 import { getServerStripe } from '@/utils/stripe/get-server-stripe';
 import type Stripe from 'stripe';

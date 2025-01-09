@@ -1,3 +1,46 @@
+/**
+ * Processes contact form submissions and sends them via email using Gmail
+ *
+ * This endpoint handles form submissions with dynamic fields and file attachments.
+ * It validates the submission using reCAPTCHA, processes any uploaded files,
+ * and sends an email containing the form data in both HTML and plain text formats.
+ *
+ * @param request - NextRequest with formData containing:
+ *   - captchaToken: string - reCAPTCHA token for validation
+ *   - formConfig: JSON string containing:
+ *     - fields: Array of field configurations with:
+ *       - identifier: string
+ *       - label: string
+ *       - type: string ('text' | 'file' | etc.)
+ *     - emailSubject: string (optional)
+ *   - [field.identifier]: string | File - Form field values matching formConfig
+ *
+ * @returns {Object} JSON response
+ *   Success: { message: 'Email sent successfully' }
+ *   Validation Error: { error: string } with appropriate status
+ *   Server Error: { message: 'Failed to send email', error: string } with 500 status
+ *
+ * Features:
+ * - Dynamic form field handling based on provided configuration
+ * - File attachment support with buffer conversion
+ * - Dual-format email content (HTML and plain text)
+ * - reCAPTCHA protection against spam
+ *
+ * @example
+ * POST /api/contact
+ * FormData:
+ *   captchaToken: "03AGdBq24..."
+ *   formConfig: {
+ *     "fields": [
+ *       {"identifier": "name", "label": "Full Name", "type": "text"},
+ *       {"identifier": "resume", "label": "Resume", "type": "file"}
+ *     ],
+ *     "emailSubject": "New Contact Form Submission"
+ *   }
+ *   name: "John Doe"
+ *   resume: [File]
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { validateCaptchaToken } from '@/app/api/utils/captcha';
