@@ -176,9 +176,16 @@ export const PaymentHandler = ({ countryPaymentsMethods }: PaymentHandlerProps) 
 
     const PaymentComponent = PAYMENT_METHODS[paymentMethod].component;
 
+    const commonProps = {
+      country: selectedCountry,
+      paymentMethod: currentPaymentMethod,
+    };
+
+    const componentProps = paymentMethod === 'stripe' ? { ...commonProps, content: true } : commonProps;
+
     return (
       <div className="rounded-lg bg-white">
-        <PaymentComponent content={paymentMethod === 'stripe'} country={selectedCountry} paymentMethod={currentPaymentMethod} />
+        <PaymentComponent {...componentProps} />
       </div>
     );
   };

@@ -1,3 +1,29 @@
+/**
+ * EmbeddedStripePaymentForm Component - A comprehensive payment form integration with Stripe
+ *
+ * Features:
+ * - Dual payment options: one-time and monthly subscriptions
+ * - Predefined and custom amount selections
+ * - Server-side integration with Stripe API
+ * - Responsive layout with Next.js and NextUI components
+ * - Real-time form validation
+ * - Error handling and user feedback
+ * - Internationalization support
+ * - Secure payment processing
+ * - Modal-based checkout flow
+ *
+ * @component
+ * @prop {() => void} [onSuccess] - Callback function triggered on successful payment
+ * @prop {(error: Error) => void} [onError] - Callback function triggered on payment error
+ * @prop {PaymentType} [initialPaymentType='one-time'] - Initial payment frequency selection
+ * @prop {Amount} [initialAmount=''] - Initial payment amount
+ * @prop {Amount[]} [predefinedAmounts=['10', '50', '100']] - Array of predefined payment amounts
+ * @prop {string} [currency='eur'] - Currency code for payments
+ * @prop {Partial<ContentText>} [content] - Customizable text content
+ * @prop {string} country - Country code for payment processing
+ * @prop {Partial<DefaultValues>} [defaults] - Default values for form fields
+ */
+
 'use client';
 
 import { ChangeEvent, useCallback, useState, useEffect } from 'react';

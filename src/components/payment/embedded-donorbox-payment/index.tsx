@@ -1,30 +1,41 @@
 /**
- * EmbeddedDonorboxPayment Component - A payment option for Donorbox integration
+ * EmbeddedDonorboxPayment Component - A modal-based donation interface using Donorbox.
  * Features:
- * - Card-based layout using NextUI components
- * - Modal integration for Donorbox form
- * - Customizable payment messaging
- * - Responsive design
- * - Accessible button and modal implementation
+ * - Responsive modal dialog for donation form display
+ * - Country-specific form rendering support
+ * - Customizable styling through NextUI components
+ * - Mobile-friendly design
+ * - Accessible modal interactions
+ * - Server-side rendering support with client-side hydration
+ * - Clean separation of form selection logic
+ *
+ * @component
+ * @prop {string} [country] - Optional two-letter country code to determine which Donorbox form to display
+ *   - 'NL': Shows Netherlands-specific donation form
+ *   - undefined/others: Shows international donation form
+ *
+ * Key Behaviors:
+ * - Initial card display with donation button
+ * - Modal trigger with animation
+ * - Responsive modal sizing
+ * - Country-based form selection
+ * - Graceful fallback to international form
  */
 
 'use client';
 
 import { useState } from 'react';
-import { Card, CardBody, Modal, ModalContent, ModalHeader, ModalBody } from '@nextui-org/react';
+import { Card, CardBody, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
-import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
-import NLDonorboxForm from '@/components/payment/donorbox/donorbox-nl';
+import { InternationalDonorboxForm, NLDonorboxForm } from '@/components/payment/donorbox/donorbox-form';
 
 interface EmbeddedDonorboxPaymentProps {
-  paymentMethod?: PaymentMethod;
   country?: string;
 }
 
-export const EmbeddedDonorboxPayment = ({ paymentMethod }: EmbeddedDonorboxPaymentProps) => {
+export const EmbeddedDonorboxPayment = ({ country }: EmbeddedDonorboxPaymentProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
@@ -41,25 +52,43 @@ export const EmbeddedDonorboxPayment = ({ paymentMethod }: EmbeddedDonorboxPayme
           </Button>
         </CardBody>
       </Card>
-
       <Modal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        size="2xl"
-        scrollBehavior="inside"
+        size="5xl"
+        scrollBehavior="outside"
         classNames={{
-          base: 'border border-gray-100 bg-white shadow-lg mt-16 md:mt-32',
+          base: 'border border-gray-100 bg-white shadow-lg mt-8 md:mt-32 max-w-[95vw] mx-auto',
+          wrapper: 'max-w-[95vw] mx-auto md:max-w-[85vw] lg:max-w-[75vw]',
+          body: 'p-0',
         }}
       >
         <ModalContent>
           <ModalHeader className="border-b border-gray-200 px-6 pt-6 text-2xl font-bold">Make a Donation</ModalHeader>
-          <ModalBody className="px-6 py-6">
-            <div className="flex justify-center">
-              <NLDonorboxForm />
+          <ModalBody className="px-6 pb-0 pt-6">
+            <div className="flex w-full justify-center">
+              <DonorboxFormSelector country={country} />
             </div>
           </ModalBody>
+          <ModalFooter className="flex justify-end border-t border-gray-200 px-6 py-4">
+            <Button onClick={handleCloseModal} className="px-6">
+              Cancel
+            </Button>
+          </ModalFooter>
         </ModalContent>
       </Modal>
     </>
   );
+};
+
+const DonorboxFormSelector = ({ country }: { country?: string }) => {
+  switch (country?.toUpperCase()) {
+    case 'NL':
+      return <NLDonorboxForm />;
+    // Add more cases here for other countries
+    // case 'DE':
+    //   return <DEDonorboxForm />;
+    default:
+      return <InternationalDonorboxForm />;
+  }
 };
