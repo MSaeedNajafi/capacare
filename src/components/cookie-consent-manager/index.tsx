@@ -1,9 +1,21 @@
+/**
+ * CookieConsentManager handles cookie consent preferences and displays UI for managing cookie settings.
+ *
+ * Features:
+ * - Manages user consent for different cookie categories (necessary, functional, recaptcha, payment)
+ * - Persists preferences in localStorage
+ * - Handles dynamic script loading based on consent
+ * - Provides banner for initial consent and detailed preferences modal
+ * - Supports cookie removal when consent is revoked
+ * - Responsive design with mobile considerations
+ */
+
 'use client';
 
 import React, { useEffect, useState } from 'react';
 import { ConsentCategory, ConsentPreferences, CookieCategoryInfo, isValidCategory, isValidPreferences } from '@/lib/common-types/consent';
-import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-settings-button';
-import { removeCookies } from '@/utils/clear-cookies';
+import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-button/cookie-settings-button';
+import { removeCookies } from '@/lib/utils/clear-cookies/clear-cookies';
 import { cookieCategories } from '@/components/cookie-consent-manager/cookie-categories';
 import { Text } from '@/components/common/text';
 

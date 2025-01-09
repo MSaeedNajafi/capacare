@@ -1,3 +1,8 @@
+/**
+ * A wrapper component that applies a subtle gradient background with rounded corners and inner shadow.
+ * Takes optional className to extend default styles.
+ */
+
 interface GradientWrapperProps {
   children: React.ReactNode;
   className?: string;

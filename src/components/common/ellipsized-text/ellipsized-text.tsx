@@ -1,3 +1,9 @@
+/**
+ * A text component that clamps content to a specified number of lines and adds ellipsis.
+ * Wraps the base Text component with webkit line clamping styles.
+ * Props: children (string content), linesToClamp (number), variant (optional TextVariant)
+ */
+
 import { Text } from '@/components/common/text';
 import { TextVariants } from '@/lib/common-types/text';
 import { CSSProperties } from 'react';

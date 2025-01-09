@@ -41,3 +41,7 @@ next-env.d.ts
 .husky/_
 /.idea/
 .vscode
+
+# Jest Snapshot files
+**/__snapshots__/
+*.snap

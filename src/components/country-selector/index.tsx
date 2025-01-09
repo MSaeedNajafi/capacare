@@ -1,7 +1,18 @@
+/**
+ * A searchable country selector component that displays a dropdown of ISO countries.
+ * Supports search by country name or ISO code, keyboard navigation, and click-outside handling.
+ * Displays selected country with ISO code and provides search functionality for finding countries.
+ *
+ * @component
+ * @param {Object} props
+ * @param {function} props.onCountryChange - Callback function that receives the selected country code
+ * @param {string} [props.initialCountry] - Optional initial country code (defaults to 'NO' for Norway)
+ */
+
 import { ISOCountry } from '@/lib/common-types/iso-country';
 import React, { useState, useEffect, useRef } from 'react';
 import { FiCheck } from 'react-icons/fi';
-import { isoCountries } from '@/utils/iso-3166-countries/country-codes';
+import { isoCountries } from '@/lib/utils/iso-3166-countries/country-codes';
 
 const FALLBACK_COUNTRY = 'NO';
 

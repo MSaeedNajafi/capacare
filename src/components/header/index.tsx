@@ -1,3 +1,21 @@
+/**
+ * Header Component - A responsive navigation header with mobile support
+ * Features:
+ * - Responsive design with mobile hamburger menu
+ * - Automatic mobile menu state management
+ * - Custom logo integration
+ * - Dynamic navigation items
+ * - Window resize handling
+ * - CSS module styling support
+ * - Mobile breakpoint detection
+ *
+ * @prop className - Optional CSS class for custom styling
+ * @prop navItems - Array of navigation items defining the menu structure
+ *   - label: Display text for the navigation item
+ *   - href: Target URL for the navigation item
+ *   - target: Optional link target attribute
+ */
+
 'use client';
 
 import { useEffect, useState } from 'react';

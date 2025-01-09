@@ -1,3 +1,14 @@
+/**
+ * ReCaptchaConsentPlaceholder Component - A security consent interface for reCAPTCHA integration
+ * Features:
+ * - Visual security indicator with shield icon
+ * - Clear consent messaging
+ * - Cookie settings configuration trigger
+ * - Responsive design
+ * - Accessible button interaction
+ * - Custom event dispatch for cookie settings
+ */
+
 import { FaShieldHalved } from 'react-icons/fa6';
 
 export const ReCaptchaConsentPlaceholder = () => {

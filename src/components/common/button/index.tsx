@@ -1,3 +1,18 @@
+/**
+ * Button Component
+ *
+ * The Button component is a versatile UI element that can render as either a button or link.
+ * It supports multiple variants including:
+ * - Different sizes (xs, sm, md, lg)
+ * - Color schemes (primary, secondary, success)
+ * - Icon placement (start/end)
+ * - Loading states with spinner
+ * - Disabled states
+ * - Border radius variations
+ * - Link functionality with Next.js integration
+ *
+ */
+
 'use client';
 
 import classNames from 'classnames';

@@ -1,3 +1,9 @@
+/**
+ * A text component that applies a gradient color effect to its content.
+ * Extends Text component with support for customizable gradient colors.
+ * Takes a gradientColors prop as [startColor, endColor] tuple.
+ */
+
 import { CSSProperties } from 'react';
 import classNames from 'classnames';
 import styles from './gradient-text.module.scss';

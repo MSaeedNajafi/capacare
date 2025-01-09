@@ -1,3 +1,12 @@
+/**
+ * HamburgerMenu Component - A toggleable hamburger menu button with animated bars
+ * Features:
+ * - Animated open/close transitions
+ * - Accessible button interaction
+ * - CSS module styling
+ * - TypeScript support
+ * - State-driven animation
+ */
 import styles from './hamburger-menu.module.scss';
 
 type HamburgerMenuProps = {

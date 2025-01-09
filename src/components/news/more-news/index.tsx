@@ -1,3 +1,33 @@
+/**
+ * MoreNewsSection Component - A dynamic news article loading section with pagination.
+ *
+ * Features:
+ * - Server-side compatible with Next.js ('use client' directive)
+ * - Responsive design with mobile/desktop layout switching
+ * - Infinite scroll-style "Load More" functionality
+ * - Loading states with spinner indicators
+ * - Pagination with configurable items per page
+ * - Article exclusion capability
+ * - Error handling for failed article fetches
+ * - Decorative UI elements like dividers and dot indicators
+ *
+ * The component fetches news articles in batches, excluding specified articles by ID.
+ * It initially loads a set number of articles and provides a "Load More" button
+ * to fetch additional articles. The layout automatically adjusts between portrait
+ * and landscape orientations based on screen size.
+ *
+ * @prop excludeIds - Array of article IDs to exclude from the fetched results
+ * @prop className - Optional CSS classes to apply to the root container
+ * @prop moreArticlesTitle - Optional custom title for the section (defaults to 'More Articles')
+ *
+ * Technical details:
+ * - Uses Sanity.io for content fetching
+ * - Implements custom breakpoint hook for responsive design
+ * - Manages loading states for both initial load and pagination
+ * - Implements error boundary pattern for fetch failures
+ * - Uses optimistic UI updates for smooth user experience
+ */
+
 'use client';
 
 import { useState, useEffect } from 'react';

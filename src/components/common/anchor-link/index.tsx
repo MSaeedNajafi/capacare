@@ -1,3 +1,11 @@
+/**
+ * @fileoverview AnchorLink Component
+ *
+ * This component creates an enhanced link element that supports both internal and external navigation
+ * while maintaining accessibility and security best practices. It extends Next.js's Link component
+ * with additional features like external link indicators and styling utilities.
+ */
+
 import classNames from 'classnames';
 import Link from 'next/link';
 import { FaExternalLinkAlt } from 'react-icons/fa';

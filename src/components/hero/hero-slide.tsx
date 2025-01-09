@@ -1,3 +1,23 @@
+/**
+ * HeroSlide Component - A responsive, full-width hero section with image background
+ * Features:
+ * - Full viewport height minus header
+ * - Background image with overlay
+ * - Responsive text sizing
+ * - Multiple CTA buttons support
+ * - External/internal link handling
+ * - Customizable button styles
+ *
+ * @prop toptitle - Optional secondary heading displayed above main title
+ * @prop maintitle - Primary heading text
+ * @prop subtitle - Supporting text displayed below main title
+ * @prop image - SanityImage data object containing asset and alt text
+ * @prop ctas - Array of CallToAction objects for buttons
+ *   - href: URL for button link
+ *   - label: Button text
+ *   - buttonType: Determines button color scheme
+ */
+
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { Text } from '@/components/common/text';
@@ -24,8 +44,6 @@ const getButtonColor = (buttonType: string): CustomButtonColor => {
 export const HeroSlide = ({ ...content }: HeroSlideProps) => {
   const { image, toptitle, maintitle, subtitle, ctas } = content;
   const isExternalLink = (href: string) => href.startsWith('http') || href.startsWith('https');
-
-  console.log(ctas);
 
   return (
     <div className="relative h-[calc(100vh_-_5.75rem)] w-full">

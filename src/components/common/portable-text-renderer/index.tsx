@@ -1,3 +1,14 @@
+/**
+ * A rich text renderer for Portable Text content from Sanity CMS.
+ * Supports various block types including headings, lists, images, and custom components.
+ * Features:
+ * - Typography components with responsive spacing
+ * - Accessible images with captions
+ * - Custom gradient content wrappers
+ * - Icon components with dynamic loading
+ * - Internal/external link handling
+ */
+
 'use client';
 
 import { AnchorLink } from '@/components/common/anchor-link';
@@ -7,7 +18,7 @@ import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProp
 import React from 'react';
 import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
 import { GradientWrapper } from '@/components/common/portable-text-renderer/gradient-wrapper';
-import { IconItem } from '@/components/tabs/content';
+import { IconItem } from 'src/components/common/portable-text-renderer/icon-item';
 import * as Icons from 'react-icons/md';
 
 type IconItemBlockProps = {

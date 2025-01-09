@@ -1,6 +1,6 @@
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
-import { Carousel } from 'src/components/carousel';
+import { Carousel } from '@/components/carousels/carousel';
 import { NewsArticle } from '@/lib/common-types/news';
 import { NewsSection } from '@/components/news/news-section';
 import { HeroSection } from '@/lib/common-types/page-builder/sections/Hero';
@@ -20,18 +20,21 @@ interface PageBuilderProps {
 }
 
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
+  // Helper function to wrap content with proper key for top sections
+  const wrapContent = (content: React.ReactNode, sectionKey: string) => {
+    if (!content) return null;
+    return (
+      <div key={`wrapper-${sectionKey}`} className="centered-header-section">
+        {content}
+      </div>
+    );
+  };
+
   return (
     <>
       {sections.map((section, index) => {
         const isTopSection = index === 0;
         const titleVariant = isTopSection && section._type !== 'hero' ? 'h1' : 'h2';
-
-        const wrapContent = (content: React.ReactNode) => {
-          if (isTopSection && section._type !== 'hero') {
-            return <div className="centered-header-section">{content}</div>;
-          }
-          return content;
-        };
 
         switch (section._type) {
           case 'hero':
@@ -61,7 +64,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const { title: carouselTitle, subtitle: carouselSubtitle, background: carouselBackground } = carouselSection.carouselData;
             return carouselSection.carouselData?.items?.length > 0 ? (
               <Section
-                key={carouselSection._key}
+                key={section._key}
                 backgroundColor={carouselBackground}
                 sectionTitle={carouselTitle}
                 sectionSubtitle={carouselSubtitle}
@@ -69,7 +72,23 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(
+                {isTopSection ? (
+                  wrapContent(
+                    <Carousel
+                      carouselItems={carouselSection.carouselData.items.map((item) => ({
+                        name: item.name,
+                        location: item.location,
+                        description: item.description,
+                        url: item.url,
+                        image: {
+                          asset: item.image.asset,
+                          alt: item.image.alt,
+                        },
+                      }))}
+                    />,
+                    section._key,
+                  )
+                ) : (
                   <Carousel
                     carouselItems={carouselSection.carouselData.items.map((item) => ({
                       name: item.name,
@@ -81,7 +100,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                         alt: item.image.alt,
                       },
                     }))}
-                  />,
+                  />
                 )}
               </Section>
             ) : null;
@@ -98,7 +117,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             } = newsSection.newsData;
             return news?.length > 0 ? (
               <Section
-                key={newsSection._key}
+                key={section._key}
                 childrenClassName="flex flex-col items-center"
                 backgroundColor={newsBackground}
                 sectionTitle={newsTitle}
@@ -107,8 +126,13 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(
-                  <NewsSection newsArticles={news as NewsArticle[]} showMoreNews={showMoreArticles} moreArticlesTitle={moreArticlesTitle} />,
+                {isTopSection ? (
+                  wrapContent(
+                    <NewsSection newsArticles={news as NewsArticle[]} showMoreNews={showMoreArticles} moreArticlesTitle={moreArticlesTitle} />,
+                    section._key,
+                  )
+                ) : (
+                  <NewsSection newsArticles={news as NewsArticle[]} showMoreNews={showMoreArticles} moreArticlesTitle={moreArticlesTitle} />
                 )}
               </Section>
             ) : null;
@@ -116,10 +140,9 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
           case 'formSection':
             const formSection = section as FormSection;
             const { title: contactTitle, subtitle: contactSubtitle, background: formBackground } = formSection.formData;
-
             return formSection?.formData ? (
               <Section
-                key={formSection._key}
+                key={section._key}
                 backgroundColor={formBackground}
                 sectionTitleVariant={titleVariant}
                 sectionTitle={contactTitle}
@@ -128,31 +151,36 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<ContactForm form={formSection.formData} />)}
+                {isTopSection ? wrapContent(<ContactForm form={formSection.formData} />, section._key) : <ContactForm form={formSection.formData} />}
               </Section>
             ) : null;
 
           case 'gallerySection':
-            const { background: galleryBackground, galleryItems } = section.galleryData;
+            const { background: galleryBackground, galleryItems, title: galleryTitle, subtitle: gallerySubtitle } = section.galleryData;
             return galleryItems?.length ? (
               <Section
+                key={section._key}
                 sectionTitleVariant={titleVariant}
-                sectionTitle={section.galleryData.title}
-                sectionSubtitle={section.galleryData.subtitle}
+                sectionTitle={galleryTitle}
+                sectionSubtitle={gallerySubtitle}
                 backgroundColor={galleryBackground}
                 highlightWordsFromEnd={1}
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<MasonryComponent galleryItems={galleryItems} />)}
+                {isTopSection ? (
+                  wrapContent(<MasonryComponent galleryItems={galleryItems} />, section._key)
+                ) : (
+                  <MasonryComponent galleryItems={galleryItems} />
+                )}
               </Section>
             ) : null;
 
           case 'tabsSection':
             const { title: tabsTitle, subtitle: tabsSubtitle, background: tabsBackground, image: tabsImage, tabItems } = section.tabsData;
-
             return tabItems?.length ? (
               <Section
+                key={section._key}
                 sectionTitleVariant={titleVariant}
                 sectionTitle={tabsTitle}
                 sectionSubtitle={tabsSubtitle}
@@ -161,7 +189,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<TabsWrapper tabConfig={tabItems} wrapperImage={tabsImage} />)}
+                {isTopSection ? (
+                  wrapContent(<TabsWrapper tabConfig={tabItems} wrapperImage={tabsImage} />, section._key)
+                ) : (
+                  <TabsWrapper tabConfig={tabItems} wrapperImage={tabsImage} />
+                )}
               </Section>
             ) : null;
 
@@ -176,6 +208,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
             return informationCards?.length ? (
               <Section
+                key={section._key}
                 sectionTitleVariant={titleVariant}
                 sectionTitle={informationCardTitle}
                 sectionSubtitle={informationCardSubtitle}
@@ -184,7 +217,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />)}
+                {isTopSection ? (
+                  wrapContent(<InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />, section._key)
+                ) : (
+                  <InformationCardsSection featuredImage={informationCardImage} informationCards={informationCards} />
+                )}
               </Section>
             ) : null;
 
@@ -204,6 +241,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
             return section?.donateData ? (
               <Section
+                key={section._key}
                 sectionTitleVariant={titleVariant}
                 sectionTitle={donateTitle}
                 sectionSubtitle={donateSubtitle}
@@ -212,7 +250,20 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 isTopSection={isTopSection}
                 centerText={isTopSection}
               >
-                {wrapContent(
+                {isTopSection ? (
+                  wrapContent(
+                    <DonateSection
+                      stripeDonationCardTitle={stripeDonationCardTitle}
+                      bankTransferDetails={bankTransferDetails}
+                      bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
+                      stripeDonationModalTitle={stripeDonationModalTitle}
+                      stripeDonationButtonText={stripeDonationButtonText}
+                      featuredImage={donateImage}
+                      countryPaymentMethods={countryPaymentMethods}
+                    />,
+                    section._key,
+                  )
+                ) : (
                   <DonateSection
                     stripeDonationCardTitle={stripeDonationCardTitle}
                     bankTransferDetails={bankTransferDetails}
@@ -221,7 +272,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     stripeDonationButtonText={stripeDonationButtonText}
                     featuredImage={donateImage}
                     countryPaymentMethods={countryPaymentMethods}
-                  />,
+                  />
                 )}
               </Section>
             ) : null;
@@ -230,15 +281,16 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             const { reportsSectionTitle, reportsSectionSubtitle, reports, background } = section.aboutData;
             return reports?.length ? (
               <Section
+                key={section._key}
                 sectionTitle={reportsSectionTitle}
-                sectionTitleVariant="h2"
+                sectionTitleVariant={titleVariant}
                 sectionSubtitle={reportsSectionSubtitle}
                 backgroundColor={background}
                 isTopSection={isTopSection}
                 centerText={isTopSection}
                 highlightWordsFromEnd={1}
               >
-                {wrapContent(<ReportSection reports={reports} />)}
+                {isTopSection ? wrapContent(<ReportSection reports={reports} />, section._key) : <ReportSection reports={reports} />}
               </Section>
             ) : null;
 
