@@ -6,9 +6,6 @@
  * @component
  * @param {Object} props
  * @param {BankTransferDetails[]} props.bankTransferDetails - Array of bank transfer information
- * @param {string} props.stripeDonationButtonText - Text for the Stripe donation button
- * @param {string} props.stripeDonationCardTitle - Title for the Stripe donation card
- * @param {string} props.stripeDonationModalTitle - Title for the Stripe donation modal
  * @param {string} props.bankTransferDetailsSectionTitle - Title for bank transfer section
  * @param {SanityImageData} props.featuredImage - Featured image data from Sanity
  * @param {CountryPaymentMethod[]} props.countryPaymentMethods - Available payment methods by country
@@ -26,38 +23,18 @@ import React from 'react';
 
 interface DonateSectionProps {
   bankTransferDetails: BankTransferDetails[];
-  stripeDonationButtonText: string;
-  stripeDonationCardTitle: string;
-  stripeDonationModalTitle: string;
   bankTransferDetailsSectionTitle: string;
   featuredImage: SanityImageData;
   countryPaymentMethods: CountryPaymentMethod[];
 }
 
-export const DonateSection = ({
-  bankTransferDetails,
-  stripeDonationButtonText,
-  stripeDonationCardTitle,
-  stripeDonationModalTitle,
-  bankTransferDetailsSectionTitle,
-  countryPaymentMethods,
-  featuredImage,
-}: DonateSectionProps) => {
+export const DonateSection = ({ bankTransferDetails, bankTransferDetailsSectionTitle, countryPaymentMethods, featuredImage }: DonateSectionProps) => {
   const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
 
   return (
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div className="space-y-8 rounded-md">
-        <PaymentHandler
-          countryPaymentsMethods={countryPaymentMethods}
-          content={{
-            nextButton: stripeDonationButtonText,
-            title: stripeDonationCardTitle,
-            modal: {
-              title: stripeDonationModalTitle,
-            },
-          }}
-        />
+        <PaymentHandler countryPaymentsMethods={countryPaymentMethods} />
 
         {/* Bank transfer details */}
         {formattedBankDetails?.length > 0 && (

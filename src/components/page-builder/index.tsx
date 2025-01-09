@@ -231,9 +231,6 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               subtitle: donateSubtitle,
               image: donateImage,
               background: donateBackground,
-              stripeDonationCardTitle,
-              stripeDonationButtonText,
-              stripeDonationModalTitle,
               bankTransferDetailsSectionTitle,
               bankTransferDetails,
               countryPaymentMethods,
@@ -253,11 +250,8 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 {isTopSection ? (
                   wrapContent(
                     <DonateSection
-                      stripeDonationCardTitle={stripeDonationCardTitle}
                       bankTransferDetails={bankTransferDetails}
                       bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
-                      stripeDonationModalTitle={stripeDonationModalTitle}
-                      stripeDonationButtonText={stripeDonationButtonText}
                       featuredImage={donateImage}
                       countryPaymentMethods={countryPaymentMethods}
                     />,
@@ -265,11 +259,8 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                   )
                 ) : (
                   <DonateSection
-                    stripeDonationCardTitle={stripeDonationCardTitle}
                     bankTransferDetails={bankTransferDetails}
                     bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
-                    stripeDonationModalTitle={stripeDonationModalTitle}
-                    stripeDonationButtonText={stripeDonationButtonText}
                     featuredImage={donateImage}
                     countryPaymentMethods={countryPaymentMethods}
                   />

@@ -53,13 +53,6 @@ function isValidPaymentMethod(method: string): method is PaymentMethodType {
 
 interface PaymentHandlerProps {
   countryPaymentsMethods: CountryPaymentMethod[];
-  content: {
-    nextButton: string;
-    title: string;
-    modal: {
-      title: string;
-    };
-  };
 }
 
 const PAYMENT_METHODS: Record<
@@ -101,7 +94,7 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
   </button>
 );
 
-export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandlerProps) => {
+export const PaymentHandler = ({ countryPaymentsMethods }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('donorbox');
 
@@ -185,7 +178,7 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
 
     return (
       <div className="rounded-lg bg-white">
-        <PaymentComponent content={paymentMethod === 'stripe' ? content : undefined} country={selectedCountry} paymentMethod={currentPaymentMethod} />
+        <PaymentComponent content={paymentMethod === 'stripe'} country={selectedCountry} paymentMethod={currentPaymentMethod} />
       </div>
     );
   };
