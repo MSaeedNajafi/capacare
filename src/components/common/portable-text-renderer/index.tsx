@@ -18,7 +18,7 @@ import { PortableText, PortableTextComponentProps, PortableTextMarkComponentProp
 import React from 'react';
 import { extractListItems, DefaultList } from '@/components/common/portable-text-renderer/default-list';
 import { GradientWrapper } from '@/components/common/portable-text-renderer/gradient-wrapper';
-import { IconItem } from '@/components/tabs/content';
+import { IconItem } from 'src/components/common/portable-text-renderer/icon-item';
 import * as Icons from 'react-icons/md';
 
 type IconItemBlockProps = {

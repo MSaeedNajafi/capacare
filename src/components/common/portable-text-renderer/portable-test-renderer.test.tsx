@@ -10,7 +10,7 @@ jest.mock('@/components/common/portable-text-renderer/gradient-wrapper', () => (
   GradientWrapper: ({ children }: any) => <div data-testid="gradient-wrapper">{children}</div>,
 }));
 
-jest.mock('@/components/tabs/content', () => ({
+jest.mock('@/components/common/portable-text-renderer/icon-item', () => ({
   IconItem: ({ icon: Icon, title, description, small }: any) => (
     <div data-testid="icon-item" data-small={small}>
       <Icon data-testid="icon" />

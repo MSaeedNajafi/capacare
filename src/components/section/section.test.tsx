@@ -21,7 +21,6 @@ describe('Section Component', () => {
       </Section>,
     );
 
-    // Use getByTestId instead of getByRole since we're testing the main section element
     const section = screen.getByTestId('section');
     expect(section).toHaveClass('bg-background');
     expect(section).toHaveClass('text-background-foreground');
@@ -40,7 +39,6 @@ describe('Section Component', () => {
       </Section>,
     );
 
-    // Look for the text content within the Text component
     const titleElement = screen.getByText((content, element) => {
       return element?.tagName.toLowerCase() === 'p' && content.includes('Main Title');
     });

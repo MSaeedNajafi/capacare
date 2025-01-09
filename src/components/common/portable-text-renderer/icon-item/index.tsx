@@ -1,4 +1,21 @@
-import { Card } from '@nextui-org/react';
+/**
+ * IconItem Component - A flexible component that displays an icon with optional title and description.
+ * Features:
+ * - Customizable icon from any React component
+ * - Optional title and description text
+ * - Responsive sizing with small variant
+ * - Consistent styling with primary color theme
+ * - Smooth hover transitions
+ * - Accessible text rendering using Text component
+ * - Group hover effects
+ *
+ * @component
+ * @prop {React.ComponentType<{ className?: string }>} icon - React component to be used as the icon
+ * @prop {string} [title] - Optional title text displayed next to the icon
+ * @prop {string} [description] - Optional description text displayed below the title
+ * @prop {boolean} [small=false] - Toggle for smaller icon and padding size
+ */
+
 import { Text } from '@/components/common/text';
 
 interface IconItemProps {
@@ -28,15 +45,4 @@ export const IconItem = ({ icon: Icon, title, description, small = false }: Icon
       {description && <Text variant="p">{description}</Text>}
     </div>
   </div>
-);
-
-interface ContentCardProps {
-  items?: readonly string[];
-  customContent: React.ReactNode;
-}
-
-export const ContentCard = ({ customContent }: ContentCardProps) => (
-  <Card className="group bg-white p-1 shadow-md transition-all duration-300">
-    <div className="space-y-8">{customContent}</div>
-  </Card>
 );
