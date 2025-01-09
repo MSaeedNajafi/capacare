@@ -67,7 +67,7 @@ export const footerBuilder = defineType({
       name: 'copyright',
       title: 'Copyright Section',
       type: 'string',
-      description: 'Optional copyright text to display at the bottom.',
+      description: 'If a copyright text is provided, it will be displayed at the bottom of the page. Otherwise, no copyright text will be shown.',
     }),
   ],
   preview: {
