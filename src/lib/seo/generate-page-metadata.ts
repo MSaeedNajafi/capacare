@@ -37,7 +37,7 @@ const PAGE_DEFAULTS: Record<Pages, MetadataDefaults> = {
     description: 'Learn about becoming a medical student with Capacare.',
   },
   donate: {
-    title: 'Donate | Support Capacare',
+    title: 'Donate | Capacare',
     description: 'Support our mission to provide medical education across Africa.',
   },
 };
