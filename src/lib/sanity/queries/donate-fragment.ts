@@ -7,9 +7,6 @@ export const donateFragment = groq`
     title,
     subtitle,
     background,
-    stripeDonationCardTitle,
-    stripeDonationButtonText,
-    stripeDonationModalTitle,
     "image": image {
       "asset": image,
       "alt": alt
@@ -23,6 +20,11 @@ export const donateFragment = groq`
       },
       "additionalPaymentMethods": additionalPaymentMethods[]{
         method,
+        // Stripe-specific fields
+        stripe_donation_card_title,
+        stripe_donation_button_text,
+        stripe_donation_modal_title,
+        // Vipps-specific fields
         vipps_title,
         vipps_message
       }

@@ -1,13 +1,12 @@
 /**
- * Donorbox is used on the legacy Wordpress site.
- * If Capacare wants to keep using Donorbox, we could use this component in a modal.
+ * This donorbox is linking to Donorbox instance developed for testing purposes
  */
 
 'use client';
 
 import { useEffect } from 'react';
 
-const DonorboxForm = () => {
+const NLDonorboxForm = () => {
   useEffect(() => {
     const script = document.createElement('script');
     script.src = 'https://donorbox.org/widget.js';
@@ -36,4 +35,4 @@ const DonorboxForm = () => {
   );
 };
 
-export default DonorboxForm;
+export default NLDonorboxForm;

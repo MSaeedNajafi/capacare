@@ -12,9 +12,6 @@ export type DonateSection = {
     background: sectionColors;
     image: SanityImageData;
     countryPaymentMethods: CountryPaymentMethod[];
-    stripeDonationCardTitle: string;
-    stripeDonationButtonText: string;
-    stripeDonationModalTitle: string;
     bankTransferDetailsSectionTitle: string;
     bankTransferDetails: BankTransferDetails[];
   };
@@ -22,6 +19,11 @@ export type DonateSection = {
 
 export type PaymentMethod = {
   method: string;
+  // Stripe-specific fields
+  stripe_donation_card_title?: string;
+  stripe_donation_button_text?: string;
+  stripe_donation_modal_title?: string;
+  // Vipps-specific fields
   vipps_title?: string;
   vipps_message?: string;
 };

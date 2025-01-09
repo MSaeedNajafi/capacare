@@ -1,23 +1,28 @@
 /**
- * PaymentHandler Component - A payment processing interface with country-specific payment methods
+ * PaymentHandler Component
  *
- * Features:
- * - Dynamic payment method selection based on user's country
- * - Geolocation-based country detection with fallback
- * - Support for multiple payment providers (Stripe, Vipps)
- * - Cookie consent integration for payment processing
- * - Responsive tab-based interface for payment method selection
- * - Error handling for geolocation and API failures
- * - Customizable content and translations
+ * A dynamic payment method selector and renderer that handles multiple payment options based on user's country.
  *
- * @component
- * @prop {CountryPaymentMethod[]} countryPaymentsMethods - Array of available payment methods per country
- *   - country: { code: string } - Country code identifier
- *   - additionalPaymentMethods: Array of payment method configurations
- * @prop {Object} content - Customizable text content
- *   - nextButton: string - Text for the next step button
- *   - title: string - Component title
- *   - modal: { title: string } - Modal dialog title
+ * Core Features:
+ * - Auto-detects user's country via geolocation API
+ * - Supports multiple payment methods: Donorbox (default), Stripe, and Vipps
+ * - Country-specific payment method configuration
+ * - Cookie consent integration for Stripe payments
+ *
+ * Behavior:
+ * - Always includes Donorbox as a default payment option
+ * - Additional payment methods are loaded based on country configuration
+ * - Automatically falls back to Donorbox if selected payment method becomes unavailable
+ * - Shows consent placeholder for Stripe when payment cookies are not accepted
+ * - Preserves payment method selection when possible during country changes
+ *
+ * Props:
+ * @param {CountryPaymentMethod[]} countryPaymentsMethods - Array of country-specific payment configurations
+ * @param {Object} content - Content configuration for payment UI elements
+ *   @param {string} content.nextButton - Text for the next/continue button
+ *   @param {string} content.title - Main title for the payment section
+ *   @param {Object} content.modal - Modal-specific content configuration
+ *   @param {string} content.modal.title - Title for the payment modal
  */
 
 'use client';
@@ -26,6 +31,7 @@ import { useEffect, useState } from 'react';
 import { CountrySelector } from '@/components/country-selector';
 import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
+import { EmbeddedDonorboxPayment } from 'src/components/payment/embedded-donorbox-payment';
 import { StripeConsentPlaceholder } from '@/components/payment/embedded-payment-form/stripe-consent-placeholder';
 import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
@@ -33,10 +39,13 @@ import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation
 import { LoadingSpinner } from '@/components/loading-spinner/loading-spinner';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 
-const PAYMENT_METHOD_TYPES = ['stripe', 'vipps'] as const;
+const PAYMENT_METHOD_TYPES = ['donorbox', 'stripe', 'vipps'] as const;
 export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 
 const FALLBACK_COUNTRY = 'NO';
+
+// Donorbox is default
+const DEFAULT_PAYMENT_METHODS: PaymentMethod[] = [{ method: 'donorbox' }];
 
 function isValidPaymentMethod(method: string): method is PaymentMethodType {
   return PAYMENT_METHOD_TYPES.includes(method as PaymentMethodType);
@@ -60,6 +69,10 @@ const PAYMENT_METHODS: Record<
     component: React.ComponentType<any>;
   }
 > = {
+  donorbox: {
+    title: 'Donorbox',
+    component: EmbeddedDonorboxPayment,
+  },
   stripe: {
     title: 'Stripe',
     component: EmbeddedStripePaymentForm,
@@ -90,7 +103,7 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
 
 export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('stripe');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('donorbox');
 
   const { isChecking: isCheckingConsent, consentStatus } = useCookieConsent(['payment']);
 
@@ -113,13 +126,15 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
   }, [selectedCountry]);
 
   const getAvailablePaymentMethods = (countryCode: string): PaymentMethod[] => {
-    const methods: PaymentMethod[] = [{ method: 'stripe' }];
+    // Start with only donorbox as default
+    const methods: PaymentMethod[] = [...DEFAULT_PAYMENT_METHODS];
 
     const countryConfig = countryPaymentsMethods?.find((method) => method.country.code === countryCode);
 
     if (countryConfig?.additionalPaymentMethods) {
+      // Add configured payment methods for the country
       countryConfig.additionalPaymentMethods.forEach((methodObj) => {
-        if (isValidPaymentMethod(methodObj.method)) {
+        if (isValidPaymentMethod(methodObj.method) && !methods.some((m) => m.method === methodObj.method)) {
           methods.push(methodObj);
         }
       });
@@ -128,7 +143,14 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
     return methods;
   };
 
-  const availablePaymentMethods = selectedCountry ? getAvailablePaymentMethods(selectedCountry) : [{ method: 'stripe' }];
+  const availablePaymentMethods = selectedCountry ? getAvailablePaymentMethods(selectedCountry) : DEFAULT_PAYMENT_METHODS;
+
+  // If the currently selected payment method is no longer available, switch to donorbox
+  useEffect(() => {
+    if (!availablePaymentMethods.some((m) => m.method === paymentMethod)) {
+      setPaymentMethod('donorbox');
+    }
+  }, [availablePaymentMethods, paymentMethod]);
 
   const currentPaymentMethod = availablePaymentMethods.find((m) => m.method === paymentMethod);
 
@@ -151,17 +173,14 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
   };
 
   const renderPaymentContent = () => {
-    // Show loading spinner while checking consent
     if (isCheckingConsent) {
       return <LoadingSpinner />;
     }
 
-    // Show placeholder if Stripe is selected but consent is not given
     if (paymentMethod === 'stripe' && !consentStatus.payment) {
       return <StripeConsentPlaceholder />;
     }
 
-    // Get the component for the selected payment method
     const PaymentComponent = PAYMENT_METHODS[paymentMethod].component;
 
     return (
@@ -173,7 +192,6 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
 
   return (
     <div className="space-y-8">
-      {/* Country selector section */}
       <div className="space-y-2">
         <label className="block text-sm text-gray-500">Your country (Required to provide accurate payment options):</label>
         <div className="relative">
@@ -181,7 +199,6 @@ export const PaymentHandler = ({ countryPaymentsMethods, content }: PaymentHandl
         </div>
       </div>
 
-      {/* Payment method tabs and content */}
       {renderPaymentTabs()}
       {renderPaymentContent()}
     </div>

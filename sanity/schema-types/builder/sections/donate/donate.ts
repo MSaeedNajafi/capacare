@@ -7,10 +7,9 @@ export const donateSection = defineType({
   groups: [
     { title: 'General', name: 'generalGroup' },
     { title: 'Payment Settings', name: 'paymentSettingsGroup' },
-    { title: 'Stripe Options', name: 'stripePaymentOptionsGroup' },
     { title: 'Bank Transfer Details', name: 'BankTransferDetailsGroup' },
   ],
-  description: 'Configure donation sections with country-specific payment methods. Stripe is available by default for all countries.',
+  description: 'Configure donation sections with country-specific payment methods.',
   fields: [
     defineField({
       name: 'previewTitle',
@@ -59,34 +58,10 @@ export const donateSection = defineType({
       name: 'countryPaymentMethods',
       type: 'array',
       title: 'Country-Specific Payment Methods',
-      description: 'Configure additional payment methods for specific countries. Stripe is enabled by default for all countries.',
+      description: 'Configure payment methods for specific countries.',
       group: 'paymentSettingsGroup',
       of: [{ type: 'reference', to: [{ type: 'countryPaymentMethod' }] }],
       validation: (Rule) => Rule.unique(),
-    }),
-    defineField({
-      name: 'stripeDonationCardTitle',
-      type: 'string',
-      title: 'Stripe Donation Card Title',
-      description: 'Title for the Stripe donation card.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'stripeDonationButtonText',
-      type: 'string',
-      title: 'Stripe Donation Card Button Text',
-      description: 'Text for the Stripe donation card proceed to checkout button.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'stripeDonationModalTitle',
-      type: 'string',
-      title: 'Stripe Donation Checkout Title',
-      description: 'Title for the Donation checkout modal.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'bankTransferDetailsSectionTitle',
