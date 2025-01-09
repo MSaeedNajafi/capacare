@@ -11,10 +11,12 @@ export const separator = defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Solid', value: 'solid' },
-          { title: 'Dashed', value: 'dashed' },
+          { title: 'Solid', value: 'border-solid' },
+          { title: 'Dashed', value: 'border-dashed' },
+          { title: 'Dotted', value: 'border-dotted' },
         ],
       },
+      description: 'Choose the style of the separator. You can select between a solid line or a dashed/dotted line to visually separate content.',
     }),
   ],
 });

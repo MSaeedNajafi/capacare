@@ -49,7 +49,7 @@ export const Icons = defineType({
               title: 'Description',
               type: 'string',
               hidden: ({ parent }) => !['FiMail', 'FiMapPin'].includes(parent?.platform),
-              description: 'Optional description, available for Email or Location.',
+              description: 'An optional description field, only applicable for the "Email" and "Location" platforms.',
             }),
           ],
         },

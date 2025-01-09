@@ -25,8 +25,6 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
           {footerData.columns.map((column: any, index: number) => {
             const columnCount = column.columnCount || 1;
 
-            // TO BE REMOVED.
-
             let flexClass = 'flex-1'; // Default to flex-1 for 1 column
             let justifyClass = 'justify-center'; // Default to center for 1 column
 
@@ -114,7 +112,7 @@ export function Footer({ footerData, className, navItems }: FooterProps) {
                           </div>
                         );
                       case 'separator':
-                        return <hr key={idx} className="my-4 border-t border-white" />;
+                        return <hr key={idx} className={`my-4 border-t ${item.style} border-white`} />;
                       case 'link':
                         return (
                           <div className="mb-5">

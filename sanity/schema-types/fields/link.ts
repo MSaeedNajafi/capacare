@@ -9,14 +9,15 @@ export const link = defineType({
       name: 'name',
       title: 'Link Name',
       type: 'string',
-      description: 'The display name of the link.',
+      description: 'The text that will be displayed for the link. This is typically the clickable label that users will see.',
       validation: (Rule) => Rule.required().error('Link name is required.'),
     }),
     defineField({
       name: 'href',
       title: 'Link URL or Path',
       type: 'string',
-      description: 'The URL the link points to, can be a full URL or a relative path.',
+      description:
+        'The URL the link points to. This can either be a full URL (e.g., https://www.google.com) or a relative path (e.g., /terms-of-service).',
       validation: (Rule) => Rule.required().error('A valid URL or path is required.'),
     }),
   ],

@@ -27,7 +27,7 @@ export const address = defineType({
       name: 'streetAddress',
       title: 'Street Address',
       type: 'string',
-      description: 'Street address or postbox (e.g., Postboks 3250 Sluppen)',
+      description: 'Street address or postbox (e.g., Mekelweg 4)',
     }),
     defineField({
       name: 'postalCode',
@@ -39,7 +39,7 @@ export const address = defineType({
       name: 'country',
       title: 'Country',
       type: 'string',
-      description: 'Country name (e.g., Norge)',
+      description: 'Country name (e.g., Netherlands)',
     }),
   ],
 });
