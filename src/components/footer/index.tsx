@@ -1,13 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
+import { Link } from '@nextui-org/react';
+import { FiMapPin } from 'react-icons/fi';
 import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
+import { NavItem } from '@/lib/common-types/nav-item';
 import { Logo } from '@/components/common/logo';
 import { Text } from '@/components/common/text';
 import { FooterIcons } from '@/components/common/footer-icons';
-import { SocialIcon } from '../common/social-icon';
-import { FiMapPin } from 'react-icons/fi';
-import { NavItem } from '@/lib/common-types/nav-item';
-import { Link } from '@nextui-org/react';
+import { SocialIcon } from '@/components/common/social-icon';
 
 interface FooterProps {
   footerData: any;
