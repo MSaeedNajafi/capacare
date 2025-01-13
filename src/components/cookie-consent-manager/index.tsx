@@ -197,7 +197,7 @@ export const CookieConsentManager = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-danger-500/50 sm:items-end">
+    <div className="fixed inset-0 z-1000 z-50 flex items-center justify-center bg-danger-500/50 sm:items-end">
       {showPreferences ? (
         <div
           className="fixed bottom-0 z-[51] max-h-[90vh] w-full transform overflow-y-auto rounded-t-lg border border-danger-500 bg-secondary-500 p-4 shadow-xl sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-11/12 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:p-8"
