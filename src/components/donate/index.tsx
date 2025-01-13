@@ -1,14 +1,36 @@
 /**
- * A donation section component that renders payment options and bank transfer details.
- * Features a Stripe payment handler and optional bank transfer information in a two-column layout.
- * The right column displays a featured image on larger screens.
+ * DonateSection Component - A comprehensive donation page section with multiple payment options.
+ * Features:
+ * - Dynamic payment handler supporting multiple payment methods (Stripe, Donorbox, etc.)
+ * - Country-specific payment method selection
+ * - Bank transfer information display with formatting
+ * - Responsive two-column layout
+ * - Featured image display on larger screens
  *
  * @component
  * @param {Object} props
- * @param {BankTransferDetails[]} props.bankTransferDetails - Array of bank transfer information
- * @param {string} props.bankTransferDetailsSectionTitle - Title for bank transfer section
- * @param {SanityImageData} props.featuredImage - Featured image data from Sanity
- * @param {CountryPaymentMethod[]} props.countryPaymentMethods - Available payment methods by country
+ * @param {BankTransferDetails[]} props.bankTransferDetails - Array of bank account details for different regions
+ * @param {string} props.bankTransferDetailsSectionTitle - Heading for the bank transfer section
+ * @param {SanityImageData} props.featuredImage - Sanity image data for the featured image
+ * @param {CountryPaymentMethod[]} props.countryPaymentMethods - Country-specific payment method configurations
+ * @param {string} props.defaultInternationalDonorboxForm - Default Donorbox form URL for international donations
+ * @param {CountryDonorboxForm[]} props.countryDonorboxForms - Country-specific Donorbox form configurations
+ *
+ * Layout Structure:
+ * - Mobile/Tablet (< xl): Single column layout
+ *   - Payment handler
+ *   - Bank transfer details (if available)
+ *
+ * - Desktop (≥ xl): Two-column layout
+ *   - Left: Payment options and bank details
+ *   - Right: Featured image
+ *
+ * Key Features:
+ * - Intelligent payment method selection based on user's country
+ * - Formatted bank transfer details with visual separators
+ * - Responsive image handling
+ * - Shadow effects for visual depth
+ * - Accessibility-friendly structure
  */
 
 import { PaymentHandler } from '@/components/payment';
@@ -18,7 +40,7 @@ import { BankDetails, formatBankDetails } from '@/components/payment/bank-detail
 import { SanityImage } from '@/components/sanity-image';
 import { BankTransferDetails } from '@/lib/common-types/page-builder/bank-transfer-detail';
 import { SanityImageData } from '@/lib/common-types/image';
-import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
+import { CountryDonorboxForm, CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import React from 'react';
 
 interface DonateSectionProps {
@@ -26,15 +48,28 @@ interface DonateSectionProps {
   bankTransferDetailsSectionTitle: string;
   featuredImage: SanityImageData;
   countryPaymentMethods: CountryPaymentMethod[];
+  defaultInternationalDonorboxForm: string;
+  countryDonorboxForms: CountryDonorboxForm[];
 }
 
-export const DonateSection = ({ bankTransferDetails, bankTransferDetailsSectionTitle, countryPaymentMethods, featuredImage }: DonateSectionProps) => {
+export const DonateSection = ({
+  bankTransferDetails,
+  bankTransferDetailsSectionTitle,
+  countryPaymentMethods,
+  featuredImage,
+  defaultInternationalDonorboxForm,
+  countryDonorboxForms,
+}: DonateSectionProps) => {
   const formattedBankDetails = bankTransferDetails?.length ? formatBankDetails(bankTransferDetails) : [];
 
   return (
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div className="space-y-8 rounded-md">
-        <PaymentHandler countryPaymentsMethods={countryPaymentMethods} />
+        <PaymentHandler
+          countryPaymentsMethods={countryPaymentMethods}
+          defaultInternationalDonorboxForm={defaultInternationalDonorboxForm}
+          countryDonorboxForms={countryDonorboxForms}
+        />
 
         {/* Bank transfer details */}
         {formattedBankDetails?.length > 0 && (

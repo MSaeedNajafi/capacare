@@ -1,25 +1,31 @@
 /**
  * EmbeddedDonorboxPayment Component - A modal-based donation interface using Donorbox.
  * Features:
- * - Responsive modal dialog for donation form display
- * - Country-specific form rendering support
- * - Customizable styling through NextUI components
- * - Mobile-friendly design
- * - Accessible modal interactions
- * - Server-side rendering support with client-side hydration
- * - Clean separation of form selection logic
+ * - Country-specific donation form routing
+ * - Responsive modal design with mobile optimization
+ * - Initial card display with donation CTA
+ * - Full-screen modal with embedded Donorbox form
+ * - Graceful fallback to international form
  *
  * @component
- * @prop {string} [country] - Optional two-letter country code to determine which Donorbox form to display
- *   - 'NL': Shows Netherlands-specific donation form
- *   - undefined/others: Shows international donation form
+ * @param {Object} props
+ * @param {string} props.defaultInternationalDonorboxForm - Default Donorbox form URL for international donors
+ * @param {CountryDonorboxForm[]} props.countryDonorboxForms - Array of country-specific Donorbox form configurations
+ * @param {string} [props.country] - Optional two-letter country code (e.g., 'US', 'NO') for form selection
+ *
+ * Modal Breakpoints:
+ * - Mobile (< md): 95vw width, top margin 8
+ * - Tablet (md): 85vw width, top margin 32
+ * - Desktop (lg+): 75vw width, top margin 32
  *
  * Key Behaviors:
- * - Initial card display with donation button
- * - Modal trigger with animation
- * - Responsive modal sizing
- * - Country-based form selection
- * - Graceful fallback to international form
+ * - Determines appropriate form URL based on user's country
+ * - Case-insensitive country code matching
+ * - Falls back to default international form when:
+ *   - No country is provided
+ *   - Country doesn't match any configured forms
+ * - Manages modal state and transitions
+ * - Preserves scroll position of parent page
  */
 
 'use client';
@@ -28,16 +34,29 @@ import { useState } from 'react';
 import { Card, CardBody, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter } from '@nextui-org/react';
 import { Text } from '@/components/common/text';
 import { Button } from '@/components/common/button';
-import { InternationalDonorboxForm, NLDonorboxForm } from '@/components/payment/donorbox/donorbox-form';
+import { DonorboxForm } from '@/components/payment/donorbox/donorbox-form';
+import { CountryDonorboxForm } from '@/lib/common-types/page-builder/sections/Donation';
 
 interface EmbeddedDonorboxPaymentProps {
+  defaultInternationalDonorboxForm: string;
+  countryDonorboxForms: CountryDonorboxForm[];
   country?: string;
 }
 
-export const EmbeddedDonorboxPayment = ({ country }: EmbeddedDonorboxPaymentProps) => {
+export const EmbeddedDonorboxPayment = ({ defaultInternationalDonorboxForm, countryDonorboxForms, country }: EmbeddedDonorboxPaymentProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
+
+  const getFormUrl = () => {
+    if (!country) return defaultInternationalDonorboxForm;
+
+    const countryForm = countryDonorboxForms.find((form) => form.country.code.toUpperCase() === country.toUpperCase());
+
+    return countryForm ? countryForm.donorboxUrl : defaultInternationalDonorboxForm;
+  };
+
+  const formUrl = getFormUrl();
 
   return (
     <>
@@ -67,7 +86,7 @@ export const EmbeddedDonorboxPayment = ({ country }: EmbeddedDonorboxPaymentProp
           <ModalHeader className="border-b border-gray-200 px-6 pt-6 text-2xl font-bold">Make a Donation</ModalHeader>
           <ModalBody className="px-6 pb-0 pt-6">
             <div className="flex w-full justify-center">
-              <DonorboxFormSelector country={country} />
+              <DonorboxForm formUrl={formUrl} />
             </div>
           </ModalBody>
           <ModalFooter className="flex justify-end border-t border-gray-200 px-6 py-4">
@@ -79,16 +98,4 @@ export const EmbeddedDonorboxPayment = ({ country }: EmbeddedDonorboxPaymentProp
       </Modal>
     </>
   );
-};
-
-const DonorboxFormSelector = ({ country }: { country?: string }) => {
-  switch (country?.toUpperCase()) {
-    case 'NL':
-      return <NLDonorboxForm />;
-    // Add more cases here for other countries
-    // case 'DE':
-    //   return <DEDonorboxForm />;
-    default:
-      return <InternationalDonorboxForm />;
-  }
 };

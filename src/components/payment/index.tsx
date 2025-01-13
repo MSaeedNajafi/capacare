@@ -1,28 +1,41 @@
 /**
- * PaymentHandler Component
+ * PaymentHandler Component - A comprehensive donation method manager with geolocation and country-specific routing.
+ * Features:
+ * - Multi-payment method support (Donorbox, Stripe, Vipps)
+ * - Geolocation-based country detection
+ * - Cookie consent integration for Stripe
+ * - Dynamic payment method tabs
+ * - Responsive design
  *
- * A dynamic payment method selector and renderer that handles multiple payment options based on user's country.
+ * @component
+ * @param {Object} props
+ * @param {CountryPaymentMethod[]} props.countryPaymentsMethods - Country-specific payment method configurations
+ * @param {string} props.defaultInternationalDonorboxForm - Default Donorbox form URL for international donations
+ * @param {CountryDonorboxForm[]} props.countryDonorboxForms - Country-specific Donorbox form configurations
  *
- * Core Features:
- * - Auto-detects user's country via geolocation API
- * - Supports multiple payment methods: Donorbox (default), Stripe, and Vipps
- * - Country-specific payment method configuration
- * - Cookie consent integration for Stripe payments
+ * Payment Methods:
+ * - Donorbox: Default payment method, always available
+ * - Stripe: Requires cookie consent, falls back to consent placeholder if not granted
+ * - Vipps: Available for supported countries only
  *
- * Behavior:
- * - Always includes Donorbox as a default payment option
- * - Additional payment methods are loaded based on country configuration
- * - Automatically falls back to Donorbox if selected payment method becomes unavailable
- * - Shows consent placeholder for Stripe when payment cookies are not accepted
+ * Key Behaviors:
+ * - Auto-detects user's country (falls back to 'NO' if geolocation fails)
+ * - Dynamically updates available payment methods based on selected country
+ * - Falls back to Donorbox if selected payment method becomes unavailable
  * - Preserves payment method selection when possible during country changes
+ * - Hides payment tabs when only one method is available
  *
- * Props:
- * @param {CountryPaymentMethod[]} countryPaymentsMethods - Array of country-specific payment configurations
- * @param {Object} content - Content configuration for payment UI elements
- *   @param {string} content.nextButton - Text for the next/continue button
- *   @param {string} content.title - Main title for the payment section
- *   @param {Object} content.modal - Modal-specific content configuration
- *   @param {string} content.modal.title - Title for the payment modal
+ * State Management:
+ * - Tracks selected country
+ * - Manages payment method selection
+ * - Handles cookie consent status
+ * - Manages loading states
+ *
+ * UI Components:
+ * - Country selector dropdown
+ * - Payment method tabs (when multiple methods available)
+ * - Dynamic payment form container
+ * - Loading spinner for consent checks
  */
 
 'use client';
@@ -33,7 +46,7 @@ import { EmbeddedStripePaymentForm } from './embedded-payment-form';
 import { EmbeddedVippsPayment } from '@/components/payment/embedded-vipps-payment';
 import { EmbeddedDonorboxPayment } from 'src/components/payment/embedded-donorbox-payment';
 import { StripeConsentPlaceholder } from '@/components/payment/embedded-payment-form/stripe-consent-placeholder';
-import { CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
+import { CountryDonorboxForm, CountryPaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { GeoResponse } from '@/app/api/geo/route';
 import { PaymentMethod } from '@/lib/common-types/page-builder/sections/Donation';
 import { LoadingSpinner } from '@/components/loading-spinner/loading-spinner';
@@ -49,10 +62,6 @@ const DEFAULT_PAYMENT_METHODS: PaymentMethod[] = [{ method: 'donorbox' }];
 
 function isValidPaymentMethod(method: string): method is PaymentMethodType {
   return PAYMENT_METHOD_TYPES.includes(method as PaymentMethodType);
-}
-
-interface PaymentHandlerProps {
-  countryPaymentsMethods: CountryPaymentMethod[];
 }
 
 const PAYMENT_METHODS: Record<
@@ -94,7 +103,13 @@ const PaymentTab = ({ active, onClick, children }: PaymentTabProps) => (
   </button>
 );
 
-export const PaymentHandler = ({ countryPaymentsMethods }: PaymentHandlerProps) => {
+interface PaymentHandlerProps {
+  countryPaymentsMethods: CountryPaymentMethod[];
+  defaultInternationalDonorboxForm: string;
+  countryDonorboxForms: CountryDonorboxForm[];
+}
+
+export const PaymentHandler = ({ countryPaymentsMethods, defaultInternationalDonorboxForm, countryDonorboxForms }: PaymentHandlerProps) => {
   const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('donorbox');
 
@@ -179,6 +194,8 @@ export const PaymentHandler = ({ countryPaymentsMethods }: PaymentHandlerProps) 
     const commonProps = {
       country: selectedCountry,
       paymentMethod: currentPaymentMethod,
+      defaultInternationalDonorboxForm: defaultInternationalDonorboxForm,
+      countryDonorboxForms: countryDonorboxForms,
     };
 
     const componentProps = paymentMethod === 'stripe' ? { ...commonProps, content: true } : commonProps;

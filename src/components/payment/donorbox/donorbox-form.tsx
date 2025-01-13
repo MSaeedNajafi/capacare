@@ -1,27 +1,26 @@
 /**
- * DonorboxForm Component - A dynamic donation form integration using Donorbox's widget.
+ * DonorboxForm Component - A responsive iframe-based donation form integration.
  * Features:
- * - Responsive design with mobile optimization
- * - Dynamic script loading and cleanup
- * - Configurable donation form URL
- * - Automatic mobile/desktop layout switching
- * - PayPal Express integration support (currently disabled)
- * - Iframe security configuration for payments
- * - Memory leak prevention with proper cleanup
+ * - Automatically injects and manages Donorbox widget script
+ * - Responsive design with mobile/desktop layouts
+ * - PayPal Express integration support
+ * - Secure payment handling
+ * - Client-side only functionality
  *
  * @component
- * @prop {string} formUrl - The complete Donorbox form URL to be embedded
+ * @param {Object} props
+ * @param {string} props.formUrl - The Donorbox form URL to embed (e.g. https://donorbox.org/embed/campaign_name)
  *
- * Implementation Details:
- * - Dynamically injects Donorbox widget script
- * - Handles responsive layout changes
- * - Manages script cleanup on unmount
- * - Uses iframe with specific security attributes
- * - Implements mobile-first responsive design
+ * Key Behaviors:
+ * - Injects Donorbox widget script on mount
+ * - Removes script on unmount to prevent conflicts
+ * - Handles window resize events for responsive layout
+ * - Uses different dimensions for mobile vs desktop views
+ * - Supports secure payment processing
  *
- * Usage Examples:
- * - NLDonorboxForm: Pre-configured form for Netherlands donations
- * - InternationalDonorboxForm: Pre-configured form for international donations
+ * Responsive Breakpoints:
+ * - Mobile: < 768px (full width, taller form)
+ * - Desktop: ≥ 768px (fixed width, shorter form)
  */
 
 'use client';
@@ -43,25 +42,20 @@ export const DonorboxForm = ({ formUrl }: DonorboxFormProps) => {
     script.setAttribute('paypalExpress', 'false');
     document.getElementsByTagName('head')[0].appendChild(script);
 
-    // Set up responsive behavior
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
 
     handleResize();
-
-    // Add resize listener
     window.addEventListener('resize', handleResize);
 
     return () => {
-      // Clean up script
       const scripts = document.getElementsByTagName('script');
       for (let i = 0; i < scripts.length; i++) {
         if (scripts[i].src === DONORBOX_SCRIPT_URL) {
           scripts[i].remove();
         }
       }
-      // Remove resize listener
       window.removeEventListener('resize', handleResize);
     };
   }, []);
@@ -83,7 +77,3 @@ export const DonorboxForm = ({ formUrl }: DonorboxFormProps) => {
     </div>
   );
 };
-
-export const NLDonorboxForm = () => <DonorboxForm formUrl="https://donorbox.org/embed/test_capacare" />;
-
-export const InternationalDonorboxForm = () => <DonorboxForm formUrl="https://donorbox.org/embed/test_capacare_international" />;

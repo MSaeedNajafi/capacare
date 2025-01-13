@@ -14,7 +14,6 @@ export const donateFragment = groq`
     "countryPaymentMethods": countryPaymentMethods[]->{
       _id,
       _type,
-      previewTitle,
       country{
         code
       },
@@ -28,6 +27,15 @@ export const donateFragment = groq`
         vipps_title,
         vipps_message
       }
+    },
+    defaultInternationalDonorboxForm,
+    "countryDonorboxForms": countryDonorboxForms[]->{
+      _id,
+      _type,
+      country{
+        code
+      },
+      donorboxUrl
     },
     bankTransferDetailsSectionTitle,
     bankTransferDetails[]->{
