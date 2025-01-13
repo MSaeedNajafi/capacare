@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import { Nunito_Sans, Raleway } from 'next/font/google';
 import { ScrollIndicator } from '@/components/common/scroll-indicator';
 import { getNavigation } from '@/lib/sanity/get-navigation';
+import { getSiteFooter } from '@/lib/sanity/get-footer';
 import { CookieConsentManager } from '@/components/cookie-consent-manager';
 
 const nunitoSans = Nunito_Sans({
@@ -65,6 +66,9 @@ export default async function RootLayout({
     return item.isEnabled;
   });
 
+  const getFoter = await getSiteFooter();
+  const { footer } = getFoter;
+
   return (
     <html lang="en">
       <body className={classNames(nunitoSans.variable, raleway.variable, 'bg-background text-foreground antialiased light')}>
@@ -73,7 +77,7 @@ export default async function RootLayout({
           <CookieConsentManager />
 
           <main className="main-container">{children}</main>
-          <Footer className="footer-container" navItems={enabledNavItems} />
+          <Footer className="footer-container" footerData={footer} navItems={enabledNavItems} />
           <ScrollIndicator />
         </NextUIProvider>
       </body>

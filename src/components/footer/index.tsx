@@ -1,112 +1,148 @@
-'use client';
-import { Divider } from '@/components/common/divider';
-import { Logo } from '@/components/common/logo';
-import { SocialIcon } from '@/components/common/social-icon';
-import { Text } from '@/components/common/text';
+import React from 'react';
 import classNames from 'classnames';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { FiFacebook, FiInstagram, FiMail, FiMapPin } from 'react-icons/fi';
-import styles from './footer.module.scss';
+import { Link } from '@nextui-org/react';
+import { FiMapPin } from 'react-icons/fi';
+import { getUrlForSanityImage } from '@/lib/utils/get-sanity-image-url/get-sanity-image-url';
 import { NavItem } from '@/lib/common-types/nav-item';
+import { Logo } from '@/components/common/logo';
+import { Text } from '@/components/common/text';
+import { FooterIcons } from '@/components/common/footer-icons';
+import { SocialIcon } from '@/components/common/social-icon';
 
 interface FooterProps {
-  navItems: NavItem[];
-  [key: string]: any;
+  footerData: any;
+  className?: string;
+  navItems?: NavItem[];
 }
 
-export const Footer = ({ navItems, ...restProps }: FooterProps) => {
-  const { className } = restProps;
-  const pathname = usePathname();
+export function Footer({ footerData, className, navItems }: FooterProps) {
+  if (!footerData) return null;
 
   return (
-    <footer className={classNames(className, styles.footerContainer)}>
-      <div className="flex flex-wrap gap-8 md:flex-row md:flex-wrap lg:flex-nowrap">
-        {/* Column 1 */}
-        <div className="min-w-[200px] flex-1">
-          <Logo src="/static/capacare_logo_footer.png" width={150} />
-          <Text className="mb-4 text-xs text-default-700">
-            CapaCare is a non-profit humanitarian organization dedicated to medical education and training in developing countries.
-          </Text>
+    <footer className={classNames(className, 'bg-warning-500 py-8 text-white')}>
+      <div className="mx-auto ">
+        <div className="flex flex-col justify-center gap-8   md:flex-row md:flex-wrap ">
+          {footerData.columns.map((column: any, index: number) => {
+            const columnCount = column.columnCount || 1;
 
-          <div className={styles.socialIconContainer}>
-            <SocialIcon redirectUrl="https://www.facebook.com" size={20} Icon={FiFacebook} />
-            <SocialIcon redirectUrl="https://www.instagram.com" size={20} Icon={FiInstagram} />
-          </div>
-        </div>
+            let flexClass = 'flex-1'; // Default to flex-1 for 1 column
+            let justifyClass = 'justify-center'; // Default to center for 1 column
 
-        {/* Column 2 */}
-        <div className="min-w-[240px] flex-1">
-          <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={FiMapPin} />
-            <Text className="font-bold text-primary-400" variant="h6">
-              CapaCare International
-            </Text>
-          </div>
+            if (columnCount === 2) {
+              flexClass = 'flex-1 md:flex-1/2'; // For 2 columns, each takes 50% width
+              justifyClass = 'justify-center'; // Center the 2 columns
+            }
+            if (columnCount === 3) {
+              flexClass = 'flex-1 md:flex-1/3'; // For 3 columns, each takes 33% width
+              justifyClass = 'justify-around'; // Space-around for 3 columns
+            }
+            if (columnCount === 4) {
+              flexClass = 'flex-1 md:flex-1/4'; // For 4 columns, each takes 25% width
+              justifyClass = 'justify-around'; // Space-around for 4 columns
+            }
+            if (columnCount === 5) {
+              flexClass = 'flex-1 md:flex-1/5'; // For 5 columns, each takes 20% width
+              justifyClass = 'justify-around'; // Space-around for 5 columns
+            }
 
-          <div className="flex flex-row items-center gap-2.5">
-            <address className="mb-4 mt-4 not-italic">
-              <Text className="text-default-700">c/o Dr. Håkon Bolkan</Text>
-              <Text className="text-default-700">St. Olavs Hospital</Text>
-              <Text className="text-default-700">Kirurgisk Avdeling</Text>
-              <Text className="text-default-700">Postboks 3250 Sluppen</Text>
-              <Text className="text-default-700">N-7006 Trondheim</Text>
-              <Text className="text-default-700">Norge</Text>
-            </address>
-          </div>
-          <Divider className="mb-6" />
-          <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={FiMail} />
-            <Text>
-              <Link className="text-default-700 hover:text-primary-400 hover:no-underline" href="mailto:post@capacare.org">
-                post@capacare.org
-              </Link>
-            </Text>
-          </div>
-        </div>
+            return (
+              <div key={index} className={classNames('footer-column', flexClass, justifyClass)}>
+                {column.showHeader && (
+                  <div className="mb-4 flex flex-row items-center  gap-2.5">
+                    {column.showIconWithHeader && <SocialIcon size={20} Icon={FiMapPin} />}
+                    {column.title && (
+                      <Text className="font-bold text-primary-400" variant="h6">
+                        {column.title}
+                      </Text>
+                    )}
+                  </div>
+                )}
+                {Array.isArray(column.content) && column.content.length > 0 ? (
+                  column.content.map((item: any, idx: number) => {
+                    switch (item._type) {
+                      case 'reference':
+                        if (item._ref === 'navigation') {
+                          return (
+                            <nav className="flex flex-col gap-5 ">
+                              {navItems &&
+                                navItems.map((item, index) => {
+                                  return (
+                                    <Link key={index} href={item.url} className="text-sm no-underline hover:text-primary-400 ">
+                                      <Text key={index} variant="btnText" className="text-default-700 hover:text-primary-400">
+                                        {item.label.toUpperCase()}
+                                      </Text>
+                                    </Link>
+                                  );
+                                })}
+                            </nav>
+                          );
+                        }
+                        return null;
+                      case 'logo':
+                        const logoUrl = getUrlForSanityImage(item.image)?.url() ?? ''; // Resolve the image URL
+                        return (
+                          <div key={idx}>
+                            <Logo src={logoUrl} width={150} />
+                          </div>
+                        );
 
-        {/* Column 3 */}
-        <div className="min-w-[240px] flex-1">
-          <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={FiMapPin} />
-            <Text className="font-bold text-primary-400" variant="h6">
-              CapaCare Netherlands
-            </Text>
-          </div>
-          <Text className="mb-4 mt-4 text-default-700">NSBI: 94996</Text>
-          <Divider className="mb-6" />
-          <div className="flex flex-row items-center gap-2.5">
-            <SocialIcon size={20} Icon={FiMail} />
-
-            <Text>
-              <Link className="text-xs text-default-700 hover:text-primary-400 hover:no-underline" href="mailto:capacarenetherlands@capacare.org">
-                capacarenetherlands@capacare.org
-              </Link>
-            </Text>
-          </div>
-        </div>
-
-        {/* Column 4 */}
-        <div className="min-w-[160px] flex-1">
-          <div className="mb-5 flex h-10 flex-row items-center gap-2.5">
-            <Text className="font-bold text-primary-400" variant="h6">
-              Navigation
-            </Text>
-          </div>
-
-          <nav className="flex flex-col gap-5 ">
-            {navItems.map((item, index) => {
-              return (
-                <Link key={index} href={item.url} className={styles.navLinks}>
-                  <Text key={index} variant="btnText" className="text-default-700 hover:text-primary-400">
-                    {item.label.toUpperCase()}
-                  </Text>
-                </Link>
-              );
-            })}
-          </nav>
+                      case 'description':
+                        return (
+                          <Text key={idx} className="mb-4 text-xs text-default-700">
+                            {item.text}
+                          </Text>
+                        );
+                      case 'icons':
+                        return (
+                          <div key={idx} className="mb-4">
+                            <FooterIcons icons={item.platforms} />
+                          </div>
+                        );
+                      case 'address':
+                        return (
+                          <div key={idx} className="flex flex-row items-center gap-2.5">
+                            <address className="mb-4 mt-4 not-italic">
+                              {item.recipient && <Text className="text-default-700">{item.recipient}</Text>}
+                              {item.line1 && <Text className="text-default-700">{item.line1}</Text>}
+                              {item.line2 && <Text className="text-default-700">{item.line2}</Text>}
+                              {item.streetAddress && <Text className="text-default-700">{item.streetAddress}</Text>}
+                              {item.postalCode && item.city && <Text className="text-default-700">{`${item.city}, ${item.postalCode}`}</Text>}
+                              {item.country && <Text className="text-default-700">{item.country}</Text>}
+                            </address>
+                          </div>
+                        );
+                      case 'separator':
+                        return <hr key={idx} className={`my-4 border-t ${item.style} border-white`} />;
+                      case 'link':
+                        return (
+                          <div className="mb-5">
+                            <Link key={idx} href={item.href} className="text-sm no-underline hover:text-primary-400 ">
+                              <Text key={idx} variant="btnText" className="text-default-700 hover:text-primary-400">
+                                {item.name.toUpperCase()}
+                              </Text>
+                            </Link>
+                          </div>
+                        );
+                      default:
+                        return null;
+                    }
+                  })
+                ) : (
+                  <Text>No content Selected.</Text>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
+
+      {footerData.copyright && (
+        <div className="footer-copyright mt-8 text-center">
+          <Text>
+            {new Date().getFullYear()} © {footerData.copyright}
+          </Text>
+        </div>
+      )}
     </footer>
   );
-};
+}
