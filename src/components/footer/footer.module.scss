@@ -1,17 +1,17 @@
 .footerContainer {
-  @apply h-full bg-warning-500 text-white;
+  @apply bg-warning-500 py-8 text-white;
 }
 
-.footerContent {
+.footerColumns {
   @apply container mx-auto grid grid-cols-1 gap-8 px-4 md:grid-cols-4;
 }
 
 .socialIconContainer {
-  @apply flex space-x-4;
+  @apply flex justify-center space-x-4;
 }
 
 .navLinks {
-  @apply text-sm no-underline;
+  @apply text-center text-sm no-underline;
 }
 
 .navLinks:hover {

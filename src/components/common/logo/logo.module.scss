@@ -8,6 +8,5 @@
   &:hover {
     @apply transition-transform duration-500 ease-in-out;
     filter: grayscale(50%);
-    transform: scale(1.02);
   }
 }

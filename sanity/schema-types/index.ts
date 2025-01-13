@@ -37,11 +37,32 @@ import { report } from '@/sanity/schema-types/builder/sections/report-section/re
 import { donateSection } from '@/sanity/schema-types/builder/sections/donate/donate';
 import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/donate/country-payment-method';
 import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
+import { logo } from '@/sanity/schema-types/fields/logo';
+import { description } from '@/sanity/schema-types/fields/description';
+import { Icons as icons } from '@/sanity/schema-types/fields/icons';
+import { address } from '@/sanity/schema-types/fields/address';
+import { separator } from '@/sanity/schema-types/fields/separator';
+import { footerBuilder } from '@/sanity/schema-types/documents/footer/footer-builder';
+import { footer } from '@/sanity/schema-types/documents/footer/footer';
+import { link } from '@/sanity/schema-types/fields/link';
 import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
 import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
 
 const pages = [about, home, news, contact, trainer, student, donate, termsOfService, privacyPolicy];
-const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
+const fields = [
+  accessibleImage,
+  heroSectionSlide,
+  portableTextEditor,
+  formField,
+  callToAction,
+  iconItem,
+  logo,
+  description,
+  icons,
+  address,
+  separator,
+  link,
+];
 const documents = [
   pageBuilder,
   heroSection,
@@ -68,6 +89,8 @@ const documents = [
   donateSection,
   countryPaymentMethod,
   spacingBlock,
+  footerBuilder,
+  footer,
 ];
 
 export const schemaTypes: SchemaTypeDefinition[] = [...pages, ...fields, ...documents];
