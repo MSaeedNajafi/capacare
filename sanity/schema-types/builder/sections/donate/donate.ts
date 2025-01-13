@@ -7,6 +7,7 @@ export const donateSection = defineType({
   groups: [
     { title: 'General', name: 'generalGroup' },
     { title: 'Payment Settings', name: 'paymentSettingsGroup' },
+    { title: 'Donorbox Settings', name: 'donorboxSettingsGroup' },
     { title: 'Bank Transfer Details', name: 'BankTransferDetailsGroup' },
   ],
   description: 'Configure donation sections with country-specific payment methods.',
@@ -53,6 +54,33 @@ export const donateSection = defineType({
       type: 'accessibleImage',
       title: 'Image',
       description: 'This image will be used next to the tabs. Its height will adjust to the images next to it.',
+    }),
+    defineField({
+      name: 'defaultInternationalDonorboxForm',
+      type: 'url',
+      title: 'Default International Donorbox Form',
+      description: 'The default Donorbox form URL that will be used when no country-specific form is configured',
+      group: 'donorboxSettingsGroup',
+      validation: (Rule) =>
+        Rule.required()
+          .uri({
+            scheme: ['https'],
+          })
+          .custom((url) => {
+            if (!url?.startsWith('https://donorbox.org/embed/')) {
+              return 'URL must be a valid Donorbox embed URL starting with https://donorbox.org/embed/';
+            }
+            return true;
+          }),
+    }),
+    defineField({
+      name: 'countryDonorboxForms',
+      type: 'array',
+      title: 'Country-Specific Donorbox Forms',
+      description: 'Configure Donorbox forms for specific countries.',
+      group: 'donorboxSettingsGroup',
+      of: [{ type: 'reference', to: [{ type: 'countryDonorboxForm' }] }],
+      validation: (Rule) => Rule.unique(),
     }),
     defineField({
       name: 'countryPaymentMethods',

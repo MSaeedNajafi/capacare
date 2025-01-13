@@ -1,116 +1,84 @@
 import { render } from '@testing-library/react';
-import { DonorboxForm, NLDonorboxForm, InternationalDonorboxForm } from './donorbox-form';
+import { DonorboxForm } from './donorbox-form';
 
-// Mock window methods and properties
-const mockAddEventListener = jest.fn();
-const mockRemoveEventListener = jest.fn();
-const originalWindow = { ...window };
+const DONORBOX_SCRIPT_URL = 'https://donorbox.org/widget.js';
 
 describe('DonorboxForm', () => {
-  beforeEach(() => {
-    // Reset mocks
-    jest.clearAllMocks();
+  const mockAddEventListener = jest.fn();
+  const mockRemoveEventListener = jest.fn();
+  const originalWindow = { ...window };
 
-    // Mock window methods
+  beforeEach(() => {
+    jest.clearAllMocks();
     window.addEventListener = mockAddEventListener;
     window.removeEventListener = mockRemoveEventListener;
-
-    // Mock innerWidth
-    Object.defineProperty(window, 'innerWidth', {
-      writable: true,
-      configurable: true,
-      value: 1024,
-    });
   });
 
   afterEach(() => {
-    // Restore window methods
     window.addEventListener = originalWindow.addEventListener;
     window.removeEventListener = originalWindow.removeEventListener;
-
-    // Clean up any remaining scripts
     document.getElementsByTagName('head')[0].innerHTML = '';
   });
 
-  it('renders without crashing', () => {
-    const { container } = render(<DonorboxForm formUrl="https://test.com" />);
-    expect(container).toBeTruthy();
+  it('renders the donation form iframe with correct URL parameters', () => {
+    const formUrl = 'https://test.com';
+    const { container } = render(<DonorboxForm formUrl={formUrl} />);
+
+    const iframe = container.querySelector('iframe');
+    expect(iframe).toBeInTheDocument();
+    expect(iframe?.src).toMatch(/https:\/\/test\.com\/?(\?|&)default_interval=o&show_content=true/);
+    expect(iframe?.getAttribute('allow')).toBe('payment');
   });
 
-  it('injects Donorbox script on mount', () => {
-    render(<DonorboxForm formUrl="https://test.com" />);
-
-    const scripts = document.getElementsByTagName('script');
-    const donorboxScript = Array.from(scripts).find((script) => script.src === 'https://donorbox.org/widget.js');
-
-    expect(donorboxScript).toBeTruthy();
-    expect(donorboxScript?.getAttribute('paypalExpress')).toBe('false');
-  });
-
-  it('removes Donorbox script on unmount', () => {
+  it('injects and removes Donorbox script appropriately', () => {
     const { unmount } = render(<DonorboxForm formUrl="https://test.com" />);
 
+    const injectedScript = document.querySelector(`script[src="${DONORBOX_SCRIPT_URL}"]`);
+    expect(injectedScript).toBeInTheDocument();
+    expect(injectedScript?.getAttribute('paypalExpress')).toBe('false');
+
     unmount();
-
-    const scripts = document.getElementsByTagName('script');
-    const donorboxScript = Array.from(scripts).find((script) => script.src === 'https://donorbox.org/widget.js');
-
-    expect(donorboxScript).toBeFalsy();
+    expect(document.querySelector(`script[src="${DONORBOX_SCRIPT_URL}"]`)).not.toBeInTheDocument();
   });
 
-  it('adds resize listener on mount and removes it on unmount', () => {
+  it('handles window resize events', () => {
     const { unmount } = render(<DonorboxForm formUrl="https://test.com" />);
 
     expect(mockAddEventListener).toHaveBeenCalledWith('resize', expect.any(Function));
 
     unmount();
-
     expect(mockRemoveEventListener).toHaveBeenCalledWith('resize', expect.any(Function));
   });
 
-  it('updates iframe dimensions for mobile view', () => {
-    // Set mobile viewport
+  it('applies mobile styles when viewport width < 768px', () => {
+    // Mock mobile viewport
     Object.defineProperty(window, 'innerWidth', {
       writable: true,
       configurable: true,
-      value: 500,
+      value: 767,
     });
 
     const { container } = render(<DonorboxForm formUrl="https://test.com" />);
-    const iframe = container.querySelector('iframe');
 
-    expect(iframe?.height).toBe('800px');
+    const iframe = container.querySelector('iframe');
+    expect(iframe).toHaveAttribute('height', '800px');
     expect(iframe?.style.minWidth).toBe('100%');
     expect(iframe?.style.width).toBe('100%');
   });
 
-  it('updates iframe dimensions for desktop view', () => {
-    // Set desktop viewport
+  it('applies desktop styles when viewport width >= 768px', () => {
+    // Mock desktop viewport
     Object.defineProperty(window, 'innerWidth', {
       writable: true,
       configurable: true,
-      value: 1024,
+      value: 768,
     });
 
     const { container } = render(<DonorboxForm formUrl="https://test.com" />);
-    const iframe = container.querySelector('iframe');
 
-    expect(iframe?.height).toBe('600px');
+    const iframe = container.querySelector('iframe');
+    expect(iframe).toHaveAttribute('height', '600px');
     expect(iframe?.style.minWidth).toBe('500px');
     expect(iframe?.style.width).toBe('500px');
-  });
-});
-
-describe('Preset DonorboxForms', () => {
-  it('renders NLDonorboxForm with correct URL', () => {
-    const { container } = render(<NLDonorboxForm />);
-    const iframe = container.querySelector('iframe');
-    expect(iframe?.src).toContain('test_capacare');
-  });
-
-  it('renders InternationalDonorboxForm with correct URL', () => {
-    const { container } = render(<InternationalDonorboxForm />);
-    const iframe = container.querySelector('iframe');
-    expect(iframe?.src).toContain('test_capacare_international');
   });
 });

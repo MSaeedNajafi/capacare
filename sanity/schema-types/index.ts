@@ -39,6 +39,7 @@ import { countryPaymentMethod } from '@/sanity/schema-types/builder/sections/don
 import { spacingBlock } from '@/sanity/schema-types/fields/spacing-block';
 import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
 import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
+import { countryDonorboxForm } from '@/sanity/schema-types/builder/sections/donate/country-donorbox-form';
 
 const pages = [about, home, news, contact, trainer, student, donate, termsOfService, privacyPolicy];
 const fields = [accessibleImage, heroSectionSlide, portableTextEditor, formField, callToAction, iconItem];
@@ -66,6 +67,7 @@ const documents = [
   reportSection,
   report,
   donateSection,
+  countryDonorboxForm,
   countryPaymentMethod,
   spacingBlock,
 ];

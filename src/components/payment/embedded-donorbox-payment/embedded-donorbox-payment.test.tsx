@@ -1,6 +1,16 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { EmbeddedDonorboxPayment } from './index';
 import { ReactNode } from 'react';
+import { CountryDonorboxForm } from '@/lib/common-types/page-builder/sections/Donation';
+
+// Mock the DonorboxForm component
+jest.mock('@/components/payment/donorbox/donorbox-form', () => ({
+  DonorboxForm: jest.fn(({ formUrl }) => (
+    <div data-testid="donorbox-form" data-form-url={formUrl}>
+      Donorbox Form
+    </div>
+  )),
+}));
 
 interface MockComponentProps {
   children?: ReactNode;
@@ -13,12 +23,6 @@ interface MockModalProps extends MockComponentProps {
   scrollBehavior?: string;
   classNames?: any;
 }
-
-// Mock the donorbox form components
-jest.mock('@/components/payment/donorbox/donorbox-form', () => ({
-  InternationalDonorboxForm: jest.fn(() => <div data-testid="international-form">International Form</div>),
-  NLDonorboxForm: jest.fn(() => <div data-testid="nl-form">NL Form</div>),
-}));
 
 // Mock NextUI components
 jest.mock('@nextui-org/react', () => ({
@@ -60,13 +64,39 @@ jest.mock('@nextui-org/react', () => ({
   ),
 }));
 
+const mockCountryDonorboxForms: CountryDonorboxForm[] = [
+  {
+    _id: '1',
+    _type: 'countryDonorboxForm',
+    country: {
+      code: 'NO',
+    },
+    donorboxUrl: 'https://donorbox.org/embed/test_norway',
+  },
+  {
+    _id: '2',
+    _type: 'countryDonorboxForm',
+    country: {
+      code: 'NL',
+    },
+    donorboxUrl: 'https://donorbox.org/embed/test_netherlands',
+  },
+];
+
+const mockDefaultInternationalDonorboxForm = 'https://donorbox.org/embed/test_international';
+
 describe('EmbeddedDonorboxPayment', () => {
+  const defaultProps = {
+    defaultInternationalDonorboxForm: mockDefaultInternationalDonorboxForm,
+    countryDonorboxForms: mockCountryDonorboxForms,
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
   it('renders initial card with donate button', () => {
-    render(<EmbeddedDonorboxPayment />);
+    render(<EmbeddedDonorboxPayment {...defaultProps} />);
 
     expect(screen.getByText('Donate with Donorbox')).toBeInTheDocument();
     expect(screen.getByText('Click the button below to make a donation through Donorbox')).toBeInTheDocument();
@@ -74,7 +104,7 @@ describe('EmbeddedDonorboxPayment', () => {
   });
 
   it('shows modal when donate button is clicked', () => {
-    render(<EmbeddedDonorboxPayment />);
+    render(<EmbeddedDonorboxPayment {...defaultProps} />);
 
     const donateButton = screen.getByRole('button', { name: 'Donate Now' });
     fireEvent.click(donateButton);
@@ -84,7 +114,7 @@ describe('EmbeddedDonorboxPayment', () => {
   });
 
   it('closes modal when cancel button is clicked', () => {
-    render(<EmbeddedDonorboxPayment />);
+    render(<EmbeddedDonorboxPayment {...defaultProps} />);
 
     // Open modal
     fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
@@ -95,38 +125,42 @@ describe('EmbeddedDonorboxPayment', () => {
     expect(screen.queryByTestId('modal')).not.toBeInTheDocument();
   });
 
-  describe('DonorboxFormSelector', () => {
-    it('renders International form by default', () => {
-      render(<EmbeddedDonorboxPayment />);
+  describe('Form URL Selection', () => {
+    it('uses default international form when no country is provided', () => {
+      render(<EmbeddedDonorboxPayment {...defaultProps} />);
 
       fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
-      expect(screen.getByTestId('international-form')).toBeInTheDocument();
+      const form = screen.getByTestId('donorbox-form');
+      expect(form.getAttribute('data-form-url')).toBe(mockDefaultInternationalDonorboxForm);
     });
 
-    it('renders NL form for Netherlands', () => {
-      render(<EmbeddedDonorboxPayment country="NL" />);
+    it('uses country-specific form when country matches', () => {
+      render(<EmbeddedDonorboxPayment {...defaultProps} country="NO" />);
 
       fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
-      expect(screen.getByTestId('nl-form')).toBeInTheDocument();
+      const form = screen.getByTestId('donorbox-form');
+      expect(form.getAttribute('data-form-url')).toBe('https://donorbox.org/embed/test_norway');
     });
 
-    it('renders International form for unknown country codes', () => {
-      render(<EmbeddedDonorboxPayment country="XX" />);
+    it('uses default form when country does not match any specific form', () => {
+      render(<EmbeddedDonorboxPayment {...defaultProps} country="US" />);
 
       fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
-      expect(screen.getByTestId('international-form')).toBeInTheDocument();
+      const form = screen.getByTestId('donorbox-form');
+      expect(form.getAttribute('data-form-url')).toBe(mockDefaultInternationalDonorboxForm);
     });
 
-    it('handles lowercase country codes', () => {
-      render(<EmbeddedDonorboxPayment country="nl" />);
+    it('handles case-insensitive country codes', () => {
+      render(<EmbeddedDonorboxPayment {...defaultProps} country="nl" />);
 
       fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
-      expect(screen.getByTestId('nl-form')).toBeInTheDocument();
+      const form = screen.getByTestId('donorbox-form');
+      expect(form.getAttribute('data-form-url')).toBe('https://donorbox.org/embed/test_netherlands');
     });
   });
 
   it('renders modal with correct structure', () => {
-    render(<EmbeddedDonorboxPayment />);
+    render(<EmbeddedDonorboxPayment {...defaultProps} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Donate Now' }));
 
