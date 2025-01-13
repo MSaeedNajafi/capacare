@@ -50,9 +50,7 @@ export const EmbeddedDonorboxPayment = ({ defaultInternationalDonorboxForm, coun
 
   const getFormUrl = () => {
     if (!country) return defaultInternationalDonorboxForm;
-
-    const countryForm = countryDonorboxForms.find((form) => form.country.code.toUpperCase() === country.toUpperCase());
-
+    const countryForm = countryDonorboxForms?.find((form) => form.country.code.toUpperCase() === country.toUpperCase());
     return countryForm ? countryForm.donorboxUrl : defaultInternationalDonorboxForm;
   };
 
