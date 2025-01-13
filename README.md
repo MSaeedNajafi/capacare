@@ -14,6 +14,8 @@ Make a copy of the .env-example file and rename it .env
 cp .env-example .env
 ```
 
+Some features might not work until all the environment variables are filled properly
+
 Then, run the development server:
 
 ```bash
