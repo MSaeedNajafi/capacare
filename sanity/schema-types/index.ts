@@ -48,6 +48,7 @@ import { link } from '@/sanity/schema-types/fields/link';
 import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
 import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
 import { countryDonorboxForm } from '@/sanity/schema-types/builder/sections/donate/country-donorbox-form';
+import { stripeSuccessPage } from '@/sanity/schema-types/pages/stripe-success-page';
 
 const pages = [about, home, news, contact, trainer, student, donate, termsOfService, privacyPolicy];
 const fields = [
@@ -90,6 +91,7 @@ const documents = [
   donateSection,
   countryDonorboxForm,
   countryPaymentMethod,
+  stripeSuccessPage,
   spacingBlock,
   footerBuilder,
   footer,
