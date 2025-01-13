@@ -1,3 +1,48 @@
+/**
+ * PageBuilder Component - A dynamic page section renderer for content-managed pages.
+ * Features:
+ * - Dynamic section type rendering
+ * - First section special handling
+ * - Responsive section layouts
+ * - Consistent section styling
+ *
+ * @component
+ * @param {Object} props
+ * @param {PageBuilderSections} props.sections - Array of section configurations from CMS
+ *
+ * Supported Section Types:
+ * - Hero: Full-width hero section with slides
+ * - Carousel: Image carousel with title and descriptions
+ * - News: News article grid with "show more" functionality
+ * - Form: Contact form section
+ * - Gallery: Masonry-style image gallery
+ * - Tabs: Tabbed content section with images
+ * - InformationCard: Card-based information display
+ * - Donate: Payment integration section
+ * - Report: Document/report listing section
+ *
+ * Special Handling:
+ * - First section (index === 0):
+ *   - Gets special 'centered-header-section' wrapper
+ *   - Uses h1 for titles (except hero sections)
+ *   - Centers text content
+ * - All other sections:
+ *   - Use h2 for titles
+ *   - Follow standard layout rules
+ *
+ * Section Features:
+ * - Consistent background color handling
+ * - Title and subtitle support
+ * - Null handling for empty section data
+ * - Optional highlight words in titles
+ * - Responsive layouts
+ *
+ * Layout Management:
+ * - Section-specific className handling
+ * - Consistent spacing between sections
+ * - Proper nesting of section content
+ */
+
 import { Hero } from '@/components/hero';
 import { Section } from '@/components/section';
 import { Carousel } from '@/components/carousels/carousel';
@@ -231,12 +276,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
               subtitle: donateSubtitle,
               image: donateImage,
               background: donateBackground,
-              stripeDonationCardTitle,
-              stripeDonationButtonText,
-              stripeDonationModalTitle,
               bankTransferDetailsSectionTitle,
               bankTransferDetails,
               countryPaymentMethods,
+              defaultInternationalDonorboxForm,
+              countryDonorboxForms,
             } = section.donateData;
 
             return section?.donateData ? (
@@ -253,25 +297,23 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 {isTopSection ? (
                   wrapContent(
                     <DonateSection
-                      stripeDonationCardTitle={stripeDonationCardTitle}
                       bankTransferDetails={bankTransferDetails}
                       bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
-                      stripeDonationModalTitle={stripeDonationModalTitle}
-                      stripeDonationButtonText={stripeDonationButtonText}
                       featuredImage={donateImage}
                       countryPaymentMethods={countryPaymentMethods}
+                      defaultInternationalDonorboxForm={defaultInternationalDonorboxForm}
+                      countryDonorboxForms={countryDonorboxForms}
                     />,
                     section._key,
                   )
                 ) : (
                   <DonateSection
-                    stripeDonationCardTitle={stripeDonationCardTitle}
                     bankTransferDetails={bankTransferDetails}
                     bankTransferDetailsSectionTitle={bankTransferDetailsSectionTitle}
-                    stripeDonationModalTitle={stripeDonationModalTitle}
-                    stripeDonationButtonText={stripeDonationButtonText}
                     featuredImage={donateImage}
                     countryPaymentMethods={countryPaymentMethods}
+                    defaultInternationalDonorboxForm={defaultInternationalDonorboxForm}
+                    countryDonorboxForms={countryDonorboxForms}
                   />
                 )}
               </Section>
