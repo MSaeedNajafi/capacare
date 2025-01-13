@@ -1,3 +1,16 @@
+/**
+ * Utility functions for Google reCAPTCHA v3 token verification
+ */
+
+/**
+ * Verifies a reCAPTCHA token with Google's verification API
+ *
+ * Makes a request to Google's siteverify endpoint to validate the token
+ * and checks if the returned score meets the minimum threshold (0.5).
+ *
+ * @param token - reCAPTCHA response token from client
+ * @returns {Promise<boolean>} True if verification succeeds and score > 0.5
+ */
 export async function verifyCaptcha(token: string) {
   try {
     const response = await fetch('https://www.google.com/recaptcha/api/siteverify', {
@@ -16,6 +29,19 @@ export async function verifyCaptcha(token: string) {
   }
 }
 
+/**
+ * Validates a reCAPTCHA token from form submission
+ *
+ * Performs validation checks on the token:
+ * 1. Verifies token exists and is a string
+ * 2. Validates token with Google's reCAPTCHA service
+ *
+ * @param token - FormDataEntryValue from form submission
+ * @returns {Promise<Object>} Validation result containing:
+ *   - isValid: boolean
+ *   - error: string | null - Error message if validation fails
+ *   - status: number - HTTP status code (200, 400, or 401)
+ */
 export async function validateCaptchaToken(token: FormDataEntryValue | null) {
   if (!token || token instanceof File) {
     return {

@@ -1,3 +1,7 @@
+/**
+ * A React component that provides error boundary functionality for graceful error handling
+ */
+
 import { useEffect } from 'react';
 
 interface ErrorBoundaryProps {

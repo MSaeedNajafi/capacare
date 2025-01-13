@@ -20,6 +20,12 @@ export const donate = defineType({
       to: [{ type: 'page' }],
       validation: (Rule) => Rule.required().error('A page builder configuration is required for the donate page'),
     }),
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seoMetaFields',
+      description: 'Configure SEO metadata for the donate page',
+    }),
   ],
   preview: {
     select: {

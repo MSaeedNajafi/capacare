@@ -27,7 +27,6 @@ import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tab-item';
 import { iconItem } from '@/sanity/schema-types/documents/icon-item';
 import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
 import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
-import { homepage } from '@/sanity/schema-types/pages/homepage';
 import { contact } from '@/sanity/schema-types/pages/contact';
 import { formField } from '@/sanity/schema-types/fields/form-field';
 import { trainer } from '@/sanity/schema-types/pages/trainer';
@@ -49,7 +48,7 @@ import { link } from '@/sanity/schema-types/fields/link';
 import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
 import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
 
-const pages = [about, home, news, contact, trainer, student, donate, homepage, termsOfService, privacyPolicy];
+const pages = [about, home, news, contact, trainer, student, donate, termsOfService, privacyPolicy];
 const fields = [
   accessibleImage,
   heroSectionSlide,

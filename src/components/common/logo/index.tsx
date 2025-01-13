@@ -1,3 +1,10 @@
+/**
+ * A clickable logo component that redirects to home page when clicked.
+ * Uses Next.js Image component with width-based scaling.
+ * Height is set to 0 as workaround for Next.js Image requirements while maintaining aspect ratio.
+ * Props: width (number), src (string path to image)
+ */
+
 'use client';
 import styles from './logo.module.scss';
 import Image from 'next/image';

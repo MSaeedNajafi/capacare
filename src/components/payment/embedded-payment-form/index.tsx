@@ -2,7 +2,7 @@
 
 import { ChangeEvent, useCallback, useState, useEffect } from 'react';
 import { Card, CardBody } from '@nextui-org/react';
-import { cleanupStripe, getClientStripe } from '@/utils/stripe/get-client-stripe';
+import { cleanupStripe, getClientStripe } from '@/lib/utils/stripe/get-client-stripe';
 import { CheckoutModal } from '@/components/payment/checkout-modal';
 import { Button } from '@/components/common/button';
 import { CustomButtonColor } from '@/components/common/button/enums';

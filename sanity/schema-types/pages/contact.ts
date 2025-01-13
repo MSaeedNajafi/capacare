@@ -21,6 +21,12 @@ export const contact = defineType({
       to: [{ type: 'page' }],
       validation: (Rule) => Rule.required().error('A page builder configuration is required for the homepage'),
     }),
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seoMetaFields',
+      description: 'Configure SEO metadata for the contact page',
+    }),
   ],
   preview: {
     select: {

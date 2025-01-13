@@ -1,3 +1,18 @@
+/**
+ * Text Component
+ *
+ * A flexible text component supporting multiple typography variants,
+ * line clamping, and selective word highlighting.
+ *
+ * @component
+ * @param {ReactNode} children - Text content
+ * @param {TextVariants} [variant='p'] - Typography variant
+ * @param {string} [className] - Additional CSS classes
+ * @param {LineClamp} [lineClamp] - Number of lines before truncation
+ * @param {CSSProperties} [style] - Inline styles
+ * @param {number} [highlightWordsFromEnd=0] - Number of words to highlight from end
+ */
+
 import { TextVariants } from '@/lib/common-types/text';
 import classNames from 'classnames';
 import { CSSProperties, ReactNode } from 'react';

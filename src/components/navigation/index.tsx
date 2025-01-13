@@ -6,7 +6,7 @@ import { FaHeart } from 'react-icons/fa6';
 import { CustomButtonColor } from '@/components/common/button/enums';
 import { NavItem } from '@/lib/common-types/nav-item';
 import { NavLinkItem } from './NavLinkItem';
-import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-settings-button';
+import { CookieSettingsButton } from '@/components/cookie-consent-manager/cookie-button/cookie-settings-button';
 
 interface NavProp {
   navItems: NavItem[];

@@ -1,3 +1,10 @@
+/**
+ * SocialIcon Component
+ *
+ * Renders a social media icon that can optionally function as a link.
+ * Applies different hover styles based on whether it's a link or static icon.
+ */
+
 import { IconType } from 'react-icons';
 import Link from 'next/link';
 import styles from './social-icon.module.scss';

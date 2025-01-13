@@ -1,8 +1,20 @@
+/**
+ * Hero Component - A responsive hero section featuring an auto-sliding carousel
+ * Features:
+ * - Server-side rendering compatible
+ * - Auto-sliding carousel with configurable timing
+ * - Dot navigation indicators
+ * - Single slide view
+ * - Content-agnostic slide rendering
+ * - Configurable carousel behavior
+ *
+ * @prop heroSectionSlides - Array of HeroSlideProps for slide content
+ */
 import { HeroSlide, HeroSlideProps } from '@/components/hero/hero-slide';
-import { Carousel } from 'src/components/common/carousels';
-import { CarouselOptions } from '@/components/common/carousels/slider-carousel/types';
+import { Carousel } from 'src/components/carousels';
+import { CarouselOptions } from '@/components/carousels/slider-carousel/types';
 
-interface HeroData {
+export interface HeroData {
   heroSectionSlides: HeroSlideProps[];
 }
 

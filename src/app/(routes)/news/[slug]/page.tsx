@@ -1,3 +1,4 @@
+import { Metadata } from 'next';
 import { frontendClient } from '@/lib/sanity/frontend-client';
 import { groq } from 'next-sanity';
 import { PortableTextRenderer } from '@/components/common/portable-text-renderer';
@@ -27,6 +28,103 @@ export async function generateStaticParams() {
   return params.map((param: { slug: string }) => ({
     slug: param.slug,
   }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const article: NewsArticle = await frontendClient.fetch(ARTICLE_QUERY, params);
+
+  if (!article) {
+    return {};
+  }
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://capacare.org';
+  const articleUrl = `${baseUrl}/news/${params.slug}`;
+
+  const getAvatarUrl = () => {
+    if (!article.authorAvatar || !article.authorAvatar.asset) {
+      return '';
+    }
+    const imageBuilder = getUrlForSanityImage(article.authorAvatar.asset);
+    if (!imageBuilder) {
+      return '';
+    }
+    return imageBuilder.url();
+  };
+
+  const getFeaturedImageUrl = () => {
+    if (!article.featuredImage || !article.featuredImage.asset) {
+      return '';
+    }
+    const imageBuilder = getUrlForSanityImage(article.featuredImage.asset);
+    if (!imageBuilder) {
+      return '';
+    }
+    return imageBuilder.url();
+  };
+
+  const avatarUrl = getAvatarUrl();
+  const featuredImageUrl = getFeaturedImageUrl();
+
+  return {
+    title: article.title,
+    description: article.description,
+    authors: [{ name: article.authorName, url: avatarUrl }],
+    openGraph: {
+      title: article.title,
+      description: article.description,
+      url: articleUrl,
+      siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Capacare',
+      images: featuredImageUrl
+        ? [
+            {
+              url: featuredImageUrl,
+              alt: article.featuredImage?.alt || article.title,
+            },
+          ]
+        : [],
+      locale: 'en_US',
+      type: 'article',
+      publishedTime: article.publishedAt,
+      authors: article.authorName,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.description,
+      images: featuredImageUrl ? [featuredImageUrl] : [],
+      creator: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
+    },
+    alternates: {
+      canonical: articleUrl,
+    },
+    other: {
+      'article:published_time': article.publishedAt,
+      'article:author': article.authorName,
+      'script:ld+json': JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        headline: article.title,
+        description: article.description,
+        image: featuredImageUrl,
+        datePublished: article.publishedAt,
+        author: [
+          {
+            '@type': 'Person',
+            name: article.authorName,
+            url: avatarUrl,
+          },
+        ],
+        publisher: {
+          '@type': 'Organization',
+          name: process.env.NEXT_PUBLIC_SITE_NAME,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/logo.png`,
+          },
+        },
+      }),
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: PageProps) {
