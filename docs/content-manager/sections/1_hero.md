@@ -1,6 +1,6 @@
 # Working with Hero Sections
 
-The hero section serves as your website's primary visual storyteller, occupying the prominent space at the top of your web pages. This document will guide you through understanding, creating, and implementing hero sections effectively in your content management system.
+The hero section serves as your website's primary visual storyteller, occupying the prominent space at the top of your web pages. This document will guide you through understanding, creating, and implementing hero sections effectively in your content management system. The hero section has been originally designed to be used as the top section on the homepage of the website.
 
 ## Understanding the Structure
 

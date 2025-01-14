@@ -29,6 +29,7 @@ The Navigation section controls the website's main navigation bar. Within this s
 - Control visibility of pages using the 'Show in navigation' toggle
 - Reorder navigation items through drag-and-drop functionality
 - Customize the navigation structure for optimal user experience
+- Creation of adding new pages to the navigation is not currently supported.
 
 ### Footer Configuration
 
