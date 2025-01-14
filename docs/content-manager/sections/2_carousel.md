@@ -138,7 +138,7 @@ For optimal performance and accessibility:
 
 To maintain smooth carousel operation:
 
-- Optimize all images before upload
+- Optimize all images before upload. Try to get image size as low as possible. Larger image sizes affect the loading speed of the site. Max file size of 500kb is recommended. You can use sites such as https://www.adobe.com/express/feature/image/resize to resize you large images.
 - Consider lazy loading for items not immediately visible
 - Remove unused items and carousel containers
 - Regularly audit your content for outdated materials
