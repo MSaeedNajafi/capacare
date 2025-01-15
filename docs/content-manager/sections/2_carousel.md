@@ -69,6 +69,15 @@ Optional Elements:
    - Use drag-and-drop to arrange your items
 6. Publish your completed carousel container
 
+### Adding Carousel to Pages
+
+After creating your carousel section, you'll need to add it into your website's pages.
+
+1. Navigate to Pages in your Sanity Studio
+2. Select the appropriate page from the list of available pages (Home in initial design)
+3. Within the page builder configuration, select your newly created carousel section
+4. Publish your updated page
+
 ## Content Guidelines
 
 ### Creating Effective Text Content

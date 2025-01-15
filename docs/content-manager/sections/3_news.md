@@ -81,6 +81,15 @@ Optional Elements:
    - Add a title for the additional articles section
 7. Publish your completed news section
 
+### Adding News to Pages
+
+After creating your news section, you'll need to add it into your website's pages.
+
+1. Navigate to Pages in your Sanity Studio
+2. Select the appropriate page from the list of available pages (News)
+3. Within the page builder configuration, select your newly created news section
+4. Publish your updated page
+
 ## Content Guidelines
 
 ### Creating Effective Text Content

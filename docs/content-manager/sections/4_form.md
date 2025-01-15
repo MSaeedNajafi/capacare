@@ -77,6 +77,30 @@ Optional Elements:
 6. Customize the submit button text if needed
 7. Publish your completed form section
 
+### Adding Forms to Pages
+
+After creating your form section, you'll need to add it into your website's pages.
+
+1. Navigate to Pages in your Sanity Studio
+2. Select the appropriate page from the list of available pages (such as Contact or Become a Trainer)
+3. Within the page builder configuration, select your newly created form section
+4. Publish your updated page
+
+```
+Contact Page:
+Preview Title: "Main Contact Page"
+Page Builder: Form Layout
+SEO:
+  Title: "Contact Us | Your Company Name"
+  Description: "Get in touch with our team"
+
+Form Section:
+  Title: "Contact Us"
+  Subtitle: "We'd love to hear from you"
+  Background: White
+  Fields: [Contact Form Fields]
+```
+
 ## Content Guidelines
 
 ### Creating Effective Form Fields
