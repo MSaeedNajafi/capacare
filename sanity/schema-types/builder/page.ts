@@ -15,6 +15,8 @@ export const page = defineType({
       name: 'pageBuilder',
       type: 'array',
       title: 'Page builder',
+      description:
+        'Each page consist of sections. The sections are organised on the page in the same order from top to bottom you can see here. You are free to remove and add sections as you see fit.',
       of: [
         defineArrayMember({
           name: 'hero',

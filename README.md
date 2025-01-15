@@ -1,4 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Capacare Website
+
+## About
+
+The Capacare website serves as the digital platform for our NGO, providing a dynamic and accessible interface to both site visitors and site admins. Site is built with modern web technologies and a focus on maintainability, this project combines the power of Next.js for frontend development with Sanity CMS for flexible content management.
+
+## Site Architecture
+
+The project consists of two main components that work together to deliver a comprehensive web presence for Capacare:
+
+### Public Frontend
+
+The public-facing website provides visitors with a comprehensive view of Capacare's mission and activities. Visitors can among other things:
+
+- Explore detailed information about our organization and its mission
+- Learn about our partnerships and collaborative initiatives
+- Stay updated with the latest news and developments
+- Access contact information and communication channels
+- Support our cause through various donation options, with Donorbox serving as our primary payment processing platform
+
+### Content Management System
+
+The integrated Sanity-based CMS empowers site administrators with extensive control over the website's content and presentation. This system enables:
+
+- Dynamic content updates across all pages
+- Flexible page layout customization
+- Content ordering and restructuring capabilities
+- Visual element management and optimization
+- Streamlined workflow for content creators and administrators
+
+## Technical Overview
+
+### Core Technologies
+
+- **Frontend Framework**: Next.js, delivering a fast and SEO-friendly user experience
+- **Content Management**: Sanity CMS, enabling non-technical team members to manage content efficiently
+- **Deployment**: Vercel platform, ensuring reliable and scalable hosting
+- **CI/CD**: GitHub Actions, automating our testing and deployment pipeline
+
+### Environment Management
+
+The project maintains separate environments with dedicated Sanity datasets:
+
+- Development environment using a development dataset for testing and feature development
+- Production environment with a separate dataset ensuring content stability
+
+### Documentation
+
+For comprehensive technical documentation, implementation details, and development guides, please refer to our [Documentation](./docs) folder.
+
+---
+
+---
 
 ## Getting Started
 
@@ -30,17 +82,9 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
-## Learn More
+## Learn Next.js
 
 To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.

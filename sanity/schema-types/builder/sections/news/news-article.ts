@@ -76,7 +76,6 @@ export const newsArticle = defineType({
       },
       validation: (Rule) => Rule.required().error('You must generate a slug for the news article.'),
     }),
-    // TODO: Implement block content field after working on block content ticket
     defineField({
       name: 'portableTextEditor',
       title: 'Article Content',
