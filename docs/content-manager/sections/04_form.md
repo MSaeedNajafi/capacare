@@ -4,7 +4,7 @@ The forms section provides a flexible way to create and manage interactive forms
 
 The forms section is used in initial design on "Contact" page and on "Become a trainer" page.
 
-When a website user submits a form Google Recaptcha v3 is used to check that user is used to check that the user is a human. Read more about this at [Recaptcha Configuration Guide](../../integrations/4_recaptcha.md). The filled form is then emailed by configured mailer Gmail account to configured contact email. To find out more about email configurations check Gmail Email Configuration at [Gmail Email Configuration Guide](../../integrations/3_gmail.md).
+When a website user submits a form Google Recaptcha v3 is used to check that user is used to check that the user is a human. Read more about this at [Recaptcha Configuration Guide](../../integrations/04_recaptcha). The filled form is then emailed by configured mailer Gmail account to configured contact email. To find out more about email configurations check Gmail Email Configuration at [Gmail Email Configuration Guide](../../integrations/02_gmail).
 
 ## Understanding the Structure
 

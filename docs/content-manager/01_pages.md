@@ -64,7 +64,7 @@ For detailed information about combining different sections into a page, please 
   - Image galleries
   - News sections
 
-3. SEO (Search Engine Optimization). These settings are optional. The site uses sensible defaults out of the box. You can read more about how to customize SEO settings at [SEO Guide](./4_seo.md).
+3. SEO (Search Engine Optimization). These settings are optional. The site uses sensible defaults out of the box. You can read more about how to customize SEO settings at [SEO Guide](./03_seo).
 
 ## Content Editing Workflow
 

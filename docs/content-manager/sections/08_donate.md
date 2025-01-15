@@ -51,7 +51,7 @@ The system currently supports three payment methods:
 
    - Currently configured for Netherlands donations
    - Connected to Capacare Stripe Netherlands account
-   - Expandable to other countries with additional Stripe accounts in the future. Read more about this at [Stripe Payment Configuration](../../integrations/5_stripe.md) documentation
+   - Expandable to other countries with additional Stripe accounts in the future. Read more about this at [Stripe Payment Configuration](../../integrations/05_stripe) documentation
 
 3. Vipps
    - Messaging-based payment system
@@ -119,7 +119,7 @@ Consider these factors when implementing payment methods:
 Stripe Implementation:
 
 - Currently optimized for Netherlands donations
-- Future expansion possible with international Stripe account [Stripe Payment Configuration](../../integrations/5_stripe.md)
+- Future expansion possible with international Stripe account [Stripe Payment Configuration](../../integrations/05_stripe)
 - Requires careful configuration of success/error pages
 - After a donation checkout the user gets directed to a stripe donation success page. Contents of this page can be configured in Sanity > pages > Stripe Success page
 
