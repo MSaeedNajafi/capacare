@@ -157,6 +157,7 @@ Your carousel sections should work flawlessly across devices:
 When changes aren't visible:
 
 - Ensure all changes are published
+- Refresh the webpage a few times for cache to update
 - Verify the correct carousel container is referenced
 - Check that items are properly linked in the container
 

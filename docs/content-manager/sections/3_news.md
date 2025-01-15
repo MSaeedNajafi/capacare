@@ -162,6 +162,7 @@ Your news content should work flawlessly across devices:
 When articles aren't visible:
 
 - Ensure all changes are published
+- Refresh the webpage a few times for cache to update and the changes to become visible
 - Verify the article is referenced in the news section
 - Check that the publication date is correct
 - Confirm all required fields are properly filled

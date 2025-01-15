@@ -243,8 +243,9 @@ Your hero sections should work flawlessly across devices:
 When changes aren't visible:
 
 1. Ensure all changes are published
-2. Perform a hard refresh (Ctrl/Cmd + Shift + R)
-3. Verify the correct hero container is referenced
+2. Refresh the webpage a few times for cache to update and the changes to become visible
+3. Perform a hard refresh (Ctrl/Cmd + Shift + R)
+4. Verify the correct hero container is referenced
 
 For visual inconsistencies:
 
