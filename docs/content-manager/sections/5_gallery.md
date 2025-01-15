@@ -205,9 +205,6 @@ For optimal performance:
 
 - Monitor image file sizes
 - Optimize all images before upload. Try to get image size as low as possible. Larger image sizes affect the loading speed of the site. Max file size of 500kb is recommended. You can use sites such as https://www.adobe.com/express/feature/image/resize to resize you large images.
-- Implement lazy loading where appropriate
-- Consider mobile responsiveness
-- Test across different devices and browsers
 
 ## Best Practices
 
