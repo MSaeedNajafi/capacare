@@ -86,8 +86,6 @@ Your updated footer will be visible on the website once published. If changes ar
 - **Windows**: Press Ctrl + F5
 - **Mac**: Press Cmd + Shift + R
 
-Here’s the additional section you can add to the bottom of your README:
-
 ---
 
 ## Copyright Section
