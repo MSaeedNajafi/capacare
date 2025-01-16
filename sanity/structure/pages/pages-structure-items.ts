@@ -22,6 +22,7 @@ export const pagesStructureItems = (S: StructureBuilder) =>
           addPagesStructureItem(S, 'student', 'Student'),
           addPagesStructureItem(S, 'contact', 'Contact'),
           addPagesStructureItem(S, 'donate', 'Donate'),
+          addPagesStructureItem(S, 'stripe-success-page', 'Stripe Success Page'),
           addPagesStructureItem(S, 'terms-of-service', 'Terms Of Service'),
           addPagesStructureItem(S, 'privacy-policy', 'Privacy Policy'),
 

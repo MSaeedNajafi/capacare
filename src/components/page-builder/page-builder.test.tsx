@@ -264,7 +264,6 @@ describe('PageBuilder', () => {
     expect(JSON.parse(getByTestId('gallery-section').dataset.items || '[]')[0].image.alt).toBe('Gallery Image 1');
     expect(JSON.parse(getByTestId('tabs-section').dataset.config || '[]')[0].title).toBe('Tab 1');
     expect(JSON.parse(getByTestId('info-cards-section').dataset.cards || '[]')[0].title).toBe('Card 1');
-    expect(JSON.parse(getByTestId('donate-section').dataset.props || '{}').stripeDonationCardTitle).toBe('Donate with Stripe');
     expect(JSON.parse(getByTestId('report-section').dataset.reports || '[]')[0].title).toBe('Report 1');
   });
 

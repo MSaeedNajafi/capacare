@@ -5,6 +5,9 @@ interface PaymentMethod {
   method: string;
   vipps_message?: string;
   vipps_title?: string;
+  stripe_donation_card_title?: string;
+  stripe_donation_button_text?: string;
+  stripe_donation_modal_title?: string;
 }
 
 export const countryPaymentMethod = defineType({
@@ -42,7 +45,7 @@ export const countryPaymentMethod = defineType({
       name: 'additionalPaymentMethods',
       type: 'array',
       title: 'Additional Payment Methods',
-      description: 'Select additional payment methods for this country (Stripe is enabled by default)',
+      description: 'Configure payment methods for this country',
       of: [
         {
           type: 'object',
@@ -54,19 +57,78 @@ export const countryPaymentMethod = defineType({
               title: 'Payment Method',
               options: {
                 list: [
+                  { title: 'Stripe', value: 'stripe' },
                   { title: 'Vipps', value: 'vipps' },
                   // Add more payment methods as they are developed
                 ],
               },
               validation: (Rule) => Rule.required(),
             },
+            // Stripe-specific fields
+            {
+              name: 'stripe_donation_card_title',
+              type: 'string',
+              title: 'Stripe Donation Card Title',
+              description: 'Title for the Stripe donation card.',
+              hidden: ({ parent }) => parent?.method !== 'stripe',
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const { parent } = context;
+                  // @ts-ignore
+                  if (parent?.method === 'stripe' && !value) {
+                    return 'Stripe donation card title is required for Stripe payment method';
+                  }
+                  return true;
+                }),
+            },
+            {
+              name: 'stripe_donation_button_text',
+              type: 'string',
+              title: 'Stripe Donation Card Button Text',
+              description: 'Text for the Stripe donation card proceed to checkout button.',
+              hidden: ({ parent }) => parent?.method !== 'stripe',
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const { parent } = context;
+                  // @ts-ignore
+                  if (parent?.method === 'stripe' && !value) {
+                    return 'Stripe donation button text is required for Stripe payment method';
+                  }
+                  return true;
+                }),
+            },
+            {
+              name: 'stripe_donation_modal_title',
+              type: 'string',
+              title: 'Stripe Donation Checkout Title',
+              description: 'Title for the Donation checkout modal.',
+              hidden: ({ parent }) => parent?.method !== 'stripe',
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const { parent } = context;
+                  // @ts-ignore
+                  if (parent?.method === 'stripe' && !value) {
+                    return 'Stripe donation modal title is required for Stripe payment method';
+                  }
+                  return true;
+                }),
+            },
+            // Vipps-specific fields
             {
               name: 'vipps_title',
               type: 'string',
               title: 'Vipps Title',
               description: 'Add the title to be displayed for Vipps payment',
               hidden: ({ parent }) => parent?.method !== 'vipps',
-              validation: (Rule) => Rule.required(),
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const { parent } = context;
+                  // @ts-ignore
+                  if (parent?.method === 'vipps' && !value) {
+                    return 'Vipps title is required for Vipps payment method';
+                  }
+                  return true;
+                }),
             },
             {
               name: 'vipps_message',
@@ -74,7 +136,15 @@ export const countryPaymentMethod = defineType({
               title: 'Vipps Payment Message',
               description: 'Add a message to display the correct Vipps payment information',
               hidden: ({ parent }) => parent?.method !== 'vipps',
-              validation: (Rule) => Rule.required(),
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const { parent } = context;
+                  // @ts-ignore
+                  if (parent?.method === 'vipps' && !value) {
+                    return 'Vipps message is required for Vipps payment method';
+                  }
+                  return true;
+                }),
             },
           ],
         },

@@ -1,9 +1,6 @@
-import { form } from '@/sanity/schema-types/documents/form';
 import { galleryItem } from '@/sanity/schema-types/builder/sections/gallery/gallery-item';
-import { heroSection } from '@/sanity/schema-types/documents/hero-section';
 import { hero } from '@/sanity/schema-types/builder/sections/hero/hero';
-import { newsArticle } from '@/sanity/schema-types/documents/news-article';
-import { sponsor } from '@/sanity/schema-types/documents/sponsor';
+import { newsArticle } from '@/sanity/schema-types/builder/sections/news/news-article';
 import { accessibleImage } from '@/sanity/schema-types/fields/accessible-image';
 import { callToAction } from '@/sanity/schema-types/fields/call-to-action';
 import { heroSectionSlide } from '@/sanity/schema-types/fields/hero-section-slide';
@@ -12,7 +9,7 @@ import { about } from '@/sanity/schema-types/pages/about';
 import { gallerySection } from '@/sanity/schema-types/builder/sections/gallery/gallery-section';
 import { news } from '@/sanity/schema-types/pages/news';
 import { SchemaTypeDefinition } from 'sanity';
-import { bankTransferDetails } from '@/sanity/schema-types/documents/bank-transfer-details';
+import { bankTransferDetails } from '@/sanity/schema-types/builder/sections/donate/bank-transfer-details';
 import { page as pageBuilder } from '@/sanity/schema-types/builder/page';
 import { newsSection } from '@/sanity/schema-types/builder/sections/news/news';
 import { carousel } from '@/sanity/schema-types/builder/sections/carousel/carousel';
@@ -24,7 +21,7 @@ import { navigation } from '@/sanity/schema-types/documents/navigation/navigatio
 import { galleryPage } from '@/sanity/schema-types/pages/gallery';
 import { tabsSection } from '@/sanity/schema-types/builder/sections/tabs/tabs';
 import { tabItem } from '@/sanity/schema-types/builder/sections/tabs/tab-item';
-import { iconItem } from '@/sanity/schema-types/documents/icon-item';
+import { iconItem } from '@/sanity/schema-types/fields/icon-item';
 import { informationCardSection } from '@/sanity/schema-types/builder/sections/information-cards/information-cards';
 import { informationCard } from '@/sanity/schema-types/builder/sections/information-cards/information-card';
 import { contact } from '@/sanity/schema-types/pages/contact';
@@ -47,6 +44,8 @@ import { footer } from '@/sanity/schema-types/documents/footer/footer';
 import { link } from '@/sanity/schema-types/fields/link';
 import { termsOfService } from '@/sanity/schema-types/pages/terms-of-service';
 import { privacyPolicy } from '@/sanity/schema-types/pages/privacy-policy';
+import { countryDonorboxForm } from '@/sanity/schema-types/builder/sections/donate/country-donorbox-form';
+import { stripeSuccessPage } from '@/sanity/schema-types/pages/stripe-success-page';
 
 const pages = [about, home, news, contact, trainer, student, donate, termsOfService, privacyPolicy];
 const fields = [
@@ -65,12 +64,9 @@ const fields = [
 ];
 const documents = [
   pageBuilder,
-  heroSection,
   newsArticle,
   galleryItem,
-  form,
   bankTransferDetails,
-  sponsor,
   hero,
   heroSlide,
   carousel,
@@ -87,7 +83,9 @@ const documents = [
   reportSection,
   report,
   donateSection,
+  countryDonorboxForm,
   countryPaymentMethod,
+  stripeSuccessPage,
   spacingBlock,
   footerBuilder,
   footer,

@@ -7,10 +7,10 @@ export const donateSection = defineType({
   groups: [
     { title: 'General', name: 'generalGroup' },
     { title: 'Payment Settings', name: 'paymentSettingsGroup' },
-    { title: 'Stripe Options', name: 'stripePaymentOptionsGroup' },
+    { title: 'Donorbox Settings', name: 'donorboxSettingsGroup' },
     { title: 'Bank Transfer Details', name: 'BankTransferDetailsGroup' },
   ],
-  description: 'Configure donation sections with country-specific payment methods. Stripe is available by default for all countries.',
+  description: 'Configure donation sections with country-specific payment methods.',
   fields: [
     defineField({
       name: 'previewTitle',
@@ -56,37 +56,40 @@ export const donateSection = defineType({
       description: 'This image will be used next to the tabs. Its height will adjust to the images next to it.',
     }),
     defineField({
-      name: 'countryPaymentMethods',
+      name: 'defaultInternationalDonorboxForm',
+      type: 'url',
+      title: 'Default International Donorbox Form',
+      description: 'The default Donorbox form URL that will be used when no country-specific form is configured',
+      group: 'donorboxSettingsGroup',
+      validation: (Rule) =>
+        Rule.required()
+          .uri({
+            scheme: ['https'],
+          })
+          .custom((url) => {
+            if (!url?.startsWith('https://donorbox.org/embed/')) {
+              return 'URL must be a valid Donorbox embed URL starting with https://donorbox.org/embed/';
+            }
+            return true;
+          }),
+    }),
+    defineField({
+      name: 'countryDonorboxForms',
       type: 'array',
-      title: 'Country-Specific Payment Methods',
-      description: 'Configure additional payment methods for specific countries. Stripe is enabled by default for all countries.',
-      group: 'paymentSettingsGroup',
-      of: [{ type: 'reference', to: [{ type: 'countryPaymentMethod' }] }],
+      title: 'Country-Specific Donorbox Forms',
+      description: 'Configure Donorbox forms for specific countries.',
+      group: 'donorboxSettingsGroup',
+      of: [{ type: 'reference', to: [{ type: 'countryDonorboxForm' }] }],
       validation: (Rule) => Rule.unique(),
     }),
     defineField({
-      name: 'stripeDonationCardTitle',
-      type: 'string',
-      title: 'Stripe Donation Card Title',
-      description: 'Title for the Stripe donation card.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'stripeDonationButtonText',
-      type: 'string',
-      title: 'Stripe Donation Card Button Text',
-      description: 'Text for the Stripe donation card proceed to checkout button.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'stripeDonationModalTitle',
-      type: 'string',
-      title: 'Stripe Donation Checkout Title',
-      description: 'Title for the Donation checkout modal.',
-      group: 'stripePaymentOptionsGroup',
-      validation: (Rule) => Rule.required(),
+      name: 'countryPaymentMethods',
+      type: 'array',
+      title: 'Country-Specific Payment Methods',
+      description: 'Configure payment methods for specific countries.',
+      group: 'paymentSettingsGroup',
+      of: [{ type: 'reference', to: [{ type: 'countryPaymentMethod' }] }],
+      validation: (Rule) => Rule.unique(),
     }),
     defineField({
       name: 'bankTransferDetailsSectionTitle',

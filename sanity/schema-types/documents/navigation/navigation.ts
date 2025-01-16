@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { ArrayMemberWithoutDelete } from '@/sanity/schema-types/documents/navigation/array-member-without-delete';
 
 export const navigation = defineType({
   name: 'navigation',
@@ -8,7 +9,12 @@ export const navigation = defineType({
     defineField({
       name: 'navItems',
       title: 'Navigation Items',
+      description:
+        "Change the the name of the navigation item in navbar. Turn off 'Show in navigation' to hide page from navbar. Drag navigation items to different positions to change the order they are shown in the navbar.",
       type: 'array',
+      components: {
+        input: ArrayMemberWithoutDelete,
+      },
       of: [
         {
           type: 'object',
